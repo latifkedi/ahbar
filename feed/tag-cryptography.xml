@@ -5,69 +5,69 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-cryptography.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-cryptography.xml</id>
-  <updated>2026-11-22T12:54:57.251901169+00:00</updated>
+  <updated>2026-11-23T15:28:39.189882291+00:00</updated>
   <entry>
-    <title>Classical Oracle Separation of QMA from the QCMA Hierarchy and Quantum Cryptography Even When P = QCMA</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-22-32-classical-oracle-separation-of-qma"/>
-    <link rel="related" href="https://arxiv.org/abs/2611.26574v1"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-22-32-classical-oracle-separation-of-qma</id>
-    <updated>2026-11-19T18:40:14+00:00</updated>
-    <summary type="html">&lt;p&gt;Remark: This work is in submission at STOC&amp;apos;27 and thus the full manuscript has been publicly posted on the conference website since November 3rd, 2026. Inspired by the Codeword-Hash Structure problem recently introduced by Cakan (arXiV, 2026) to separate $\mathsf{QMA}$ from $\mathsf{QCIP}$, we introduce a new problem called Codeword-Hash pairs in Noise ($\mathsf{CHN}$) and prove that, in the query complexity model, it is in $\mathsf{QMA}$ but hard for the $\mathsf{QCMA}$ hierarchy $\mathsf{QCMAH} = \bigcup_{d\geq1}\mathsf{QCMA}^{\mathsf{QCMA}^{\cdots^{\mathsf{QCMA}}}}$, the classical-witness quantum-verifier analogue of $\mathsf{PH}=\bigcup_{d\ge1}\mathsf{NP}^{\mathsf{NP}^{\cdots^{\mathsf{NP}}}}$. Using this problem, we show that there exists a classical oracle ${O}$ such that $\mathsf{P}^{O}=\mathsf{BQP}^{O}=\mathsf{QCMA}^{O} =\mathsf{QCMAH}^{O} \subset \mathsf{QMA}^{O} \text{ but } \mathsf{QMA}^{O}\not\subseteq\mathsf{QCMAH}^{O},$ thus showing that quantum state or quantum proof advantage could exist even if classical computers can efficiently solve any problem that can be quantumly verified with a classical proof.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.26574v1&quot;&gt;arXiv Quantum &amp;amp; Condensed Matter (quant-ph, cond-mat)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #quantum-computing #condensed-matter #cryptography #combinatorics&lt;/p&gt;</summary>
+    <title>Coppersmith’s Method for Bivariate Modular Equations: Optimal Small-Root Bounds</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-23-56-coppersmith-s-method-for-bivariate"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/2985"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-23-56-coppersmith-s-method-for-bivariate</id>
+    <updated>2026-11-22T13:21:57+00:00</updated>
+    <summary type="html">&lt;p&gt;Since Coppersmith introduced his lattice-based method for finding small roots of bivariate polynomial equations over the integers in 1996, a general theoretical characterization of the optimal small-root bounds achievable by this method has remained elusive. In this paper, we resolve this long-standing open problem by providing rigorous proofs of optimality and an explicit method for computing these bounds. Specifically, using our newly introduced notion of quasi-Newton polygons, we rigorously determine the optimal small-root bounds achievable by Coron&amp;apos;s lattice construction (EUROCRYPT 2004).&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/2985&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>DailySafe: Benchmarking Dynamic Safety Awareness in Everyday Multi-Turn Multimodal Interactions</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-22-57-dailysafe-benchmarking-dynamic-safety-awareness"/>
-    <link rel="related" href="https://arxiv.org/abs/2611.26298v1"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-22-57-dailysafe-benchmarking-dynamic-safety-awareness</id>
-    <updated>2026-11-19T15:51:12+00:00</updated>
-    <summary type="html">&lt;p&gt;As multimodal large language models (MLLMs) become increasingly integrated into everyday life, their ability to provide safe and reliable assistance in realistic daily activities remains insufficiently explored. Existing safety benchmarks primarily focus on isolated harmful requests or adversarial scenarios, overlooking the safety risks that may arise as ordinary tasks unfold. In practice, users pursue legitimate goals through multi-turn, multimodal interactions, where seemingly benign requests may become safety-critical when considered alongside earlier actions and visual observations.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.26298v1&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp&lt;/p&gt;</summary>
+    <title>PCC: Proof-Carrying Credentials for Enhanced Anonymity and Post-Quantum Delegation</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-23-57-pcc-proof-carrying-credentials-for"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/2992"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-23-57-pcc-proof-carrying-credentials-for</id>
+    <updated>2026-11-23T00:34:05+00:00</updated>
+    <summary type="html">&lt;p&gt;Delegatable Anonymous Credentials (DACs) let an authority be delegated through a chain of intermediaries and later exercised anonymously, as in DeFi credit delegation. Because presentation is the operation a holder repeats at every use, its cost is what matters in practice; yet existing DACs build this presentation from the delegation chain itself. We call this limitation prover awareness: to present, a holder must possess and process delegation-lineage material whose shape mirrors the chain.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/2992&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #post-quantum&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Dugong: Composing Uncertified DAG Consensus</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-23-23-dugong-composing-uncertified-dag-consensus"/>
+    <link rel="related" href="https://arxiv.org/abs/2611.27473v1"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-23-23-dugong-composing-uncertified-dag-consensus</id>
+    <updated>2026-11-20T11:24:47+00:00</updated>
+    <summary type="html">&lt;p&gt;There is a significant number of uncertified DAG consensus protocols spanning partial synchrony and asynchrony as well as crash, Byzantine, and hybrid fault models, yet each protocol is designed, proved, and implemented from scratch. We introduce Dugong, a single parameterized protocol that unifies uncertified DAG consensus protocols. Its core algorithm, the Decider can implement eight existing protocols and yields four new ones by just tuning its parameters.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.27473v1&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #cryptography #rust&lt;/p&gt;</summary>
   </entry>
   <entry>
     <title>Package managers have an integrity problem</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-22-43-package-managers-have-an-integrity"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-23-42-package-managers-have-an-integrity"/>
     <link rel="related" href="https://blog.trailofbits.com/2026/10/14/package-managers-have-an-integrity-problem/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-22-43-package-managers-have-an-integrity</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-23-42-package-managers-have-an-integrity</id>
     <updated>2026-10-14T11:00:00+00:00</updated>
     <summary type="html">&lt;p&gt;I tested 25 of the most popular package managers to check whether they detect a compromised package repository injecting malicious code into legitimate packages. This code integrity problem could be solved using cryptographic hashes or signatures, but many package managers are still vulnerable to this threat. Of the 25 package managers reviewed 1 , fewer than half used lockfiles that checked for tampering by default, and only two verified the integrity of every package they downloaded.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://blog.trailofbits.com/2026/10/14/package-managers-have-an-integrity-problem/&quot;&gt;Trail of Bits Security Research&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #cryptography #rust #databases&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>BEEP: IOPPs from List Decoding with Better Elimination of Pretenders</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-22-59-beep-iopps-from-list-decoding"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/2930"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-22-59-beep-iopps-from-list-decoding</id>
-    <updated>2026-11-18T08:44:34+00:00</updated>
-    <summary type="html">&lt;p&gt;We present an improved soundness analysis of the DEEP technique for linear codes (after a minor modification), which, unlike its predecessor, results in negligible error bounds for parameters typically used in practice. The modification consists simply in performing $m$ DEEP samples, instead of one. The resulting DEEP sampling error decreases exponentially with $m$, and in practice $m=2$-$5$ makes it tiny.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/2930&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp&lt;/p&gt;</summary>
+    <title>One Proof to Rule Them All: Practical, Sublinear Verification for Actively Secure MPC on $\mathbb{Z}_{2^k}$ with Dishonest Majority and a Dealer (Full Version)</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-23-60-one-proof-to-rule-them"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/1741"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-23-60-one-proof-to-rule-them</id>
+    <updated>2026-08-19T17:27:02+00:00</updated>
+    <summary type="html">&lt;p&gt;Towards bridging the gap between passively and actively secure multiparty computation (MPC), the use of sublinear distributed zero-knowledge (DZK) proofs gained popularity. Such proofs enable extending a passively secure protocol by adding a verification step whose communication is sublinear in the circuit size. For arbitrarily many parties and a dishonest majority, adding a trusted dealer enables efficient computation, as recently shown by Asterisk (IEEE S&amp;amp;P&amp;apos;24) without requiring DZK.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/1741&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #rust #distributed-systems&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Nonlinear invariants of CRAFT. This note shows that the round function of CRAFT admits nonlinear invariants that activate only four S-boxes.</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-22-60-nonlinear-invariants-of-craft"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/2931"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-22-60-nonlinear-invariants-of-craft</id>
-    <updated>2026-11-18T09:04:44+00:00</updated>
-    <summary type="html">&lt;p&gt;This note shows that the round function of CRAFT admits nonlinear invariants that activate only four S-boxes. These invariants extend to invariants of the full cipher that hold for $2^{120}$ out of $2^{128}$ keys and $2^{60}$ out of $2^{64}$ possible tweaks. Since there are four similar nonlinear invariants that hold under independent conditions on the master key, this yields nearly $2^{122}$ weak keys for the all-zero tweak.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/2931&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp&lt;/p&gt;</summary>
+    <title>When Confirmation Tags Are Not Enough: Full Key Recovery from Ordinary Decapsulation Outputs in a HCR-KEM</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-23-61-when-confirmation-tags-are-not"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/2929"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-23-61-when-confirmation-tags-are-not</id>
+    <updated>2026-11-18T07:13:23+00:00</updated>
+    <summary type="html">&lt;p&gt;Reconciliation allows lattice-based key encapsulation mechanisms to derive a common secret despite noise. Yet confirming the resulting verifier word need not establish that the ciphertext itself is valid. This distinction matters when a design seeks to avoid full ciphertext re-encryption by checking only a confirmation tag.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/2929&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #post-quantum #combinatorics&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Optimized G+G Signature</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-22-61-optimized-g-g-signature"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/943"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-22-61-optimized-g-g-signature</id>
-    <updated>2026-05-13T03:04:51+00:00</updated>
-    <summary type="html">&lt;p&gt;At ASIACRYPT 2023, Devevey, Passelègue, and Stehlé introduced the G+G signature, a Fiat–Shamir lattice signature based on Gaussian convolution that avoids rejection sampling during signing. Although G+G achieves competitive signature sizes, its spherical Gaussian response distribution leaves room for further optimization. In this work, we propose an optimized G+G signature by incorporating asymmetric secret-key distributions into key generation and introducing a three-block non-spherical Gaussian response distribution.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/943&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #post-quantum&lt;/p&gt;</summary>
+    <title>Probabilistic Polynomial Time is a healer: Consensus with Mobile-Omission Faults</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-23-62-probabilistic-polynomial-time-is-a"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/2990"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-23-62-probabilistic-polynomial-time-is-a</id>
+    <updated>2026-11-22T19:38:20+00:00</updated>
+    <summary type="html">&lt;p&gt;We study synchronous Byzantine agreement (BA) with $t$ adaptive Byzantine corruptions and mobile, arbitrarily overlapping send and receive omission sets of per-round sizes $s$ and $r$. The adversary can selectively drop outgoing (respectively, incoming) messages for send omissions (respectively, receive omissions). Mobile means the adversary can choose a set of fresh send/receive omissions for each round.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/2990&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #consensus&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Nonlinear Invariant Attacks on Full CRAFT: Chosen-Tweak Key Recovery. A nonlinear invariant is a Boolean function of the state that every round preserves, up to a constant, for a class of keys.</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-22-62-nonlinear-invariant-attacks-on-full"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/2918"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-22-62-nonlinear-invariant-attacks-on-full</id>
-    <updated>2026-11-16T20:21:12+00:00</updated>
-    <summary type="html">&lt;p&gt;A nonlinear invariant is a Boolean function of the state that every round preserves, up to a constant, for a class of keys. It then relates plaintext and ciphertext with correlation one, whatever the number of rounds. Finding one is in general a problem about the whole state.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/2918&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>A Quasipolynomial Quantum Algorithm for the Vector Dihedral Coset Problem with Smooth Modulus</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-22-63-a-quasipolynomial-quantum-algorithm-for"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/2925"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-22-63-a-quasipolynomial-quantum-algorithm-for</id>
-    <updated>2026-11-17T18:57:51+00:00</updated>
-    <summary type="html">&lt;p&gt;We give a quantum algorithm for the vector dihedral coset problem over $\mathbb{Z}_q^n$, in which the goal is to recover $\mathbf{s} \in \mathbb{Z}_q^n$ given independent samples of the form $\frac{1}{\sqrt{2}}\bigl(\ket{0,\mathbf{x}}+\ket{1,\mathbf{x}+\mathbf{s}}\bigr)$, for $\mathbf{x}\sim \mathbb{Z}_q^n$. When the modulus $q$ is $B$-smooth, the algorithm uses $n^{O(B^{1+o(1)}\log q)}B^{O(B^{2+o(1)}\log q)}$ samples and time. For $B = \mathrm{polylog}(n)$ and $q=\mathrm{poly}(n)$, this gives a quasipolynomial time- and sample-complexity.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/2925&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #number-theory&lt;/p&gt;</summary>
+    <title>A Core-Spectral Theory of Differential Hull Clustering in Nibble SPNs: Improved Differential Distinguishers for CRAFT</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-23-63-a-core-spectral-theory-of"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/2973"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-23-63-a-core-spectral-theory-of</id>
+    <updated>2026-11-21T08:02:48+00:00</updated>
+    <summary type="html">&lt;p&gt;Differential hull clustering, i.e., the phenomenon that the differential probability of a cipher can exceed its best single trail by many orders of magnitude, has long been observed, but a structural explanation of where the clustering comes from has been missing. This paper gives such an explanation for four-bit nibble SPNs: the core-restricted clustering gap is governed by the recurrent cores of the round function, i.e. the irreducible recurrent components of the differential transition.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/2973&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #clean-tech #computer-vision&lt;/p&gt;</summary>
   </entry>
 </feed>
