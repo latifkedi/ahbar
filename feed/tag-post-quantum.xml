@@ -5,29 +5,45 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-post-quantum.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-post-quantum.xml</id>
-  <updated>2026-11-23T15:28:39.189882291+00:00</updated>
+  <updated>2026-11-24T15:23:00.691838026+00:00</updated>
   <entry>
-    <title>PCC: Proof-Carrying Credentials for Enhanced Anonymity and Post-Quantum Delegation</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-23-57-pcc-proof-carrying-credentials-for"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/2992"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-23-57-pcc-proof-carrying-credentials-for</id>
-    <updated>2026-11-23T00:34:05+00:00</updated>
-    <summary type="html">&lt;p&gt;Delegatable Anonymous Credentials (DACs) let an authority be delegated through a chain of intermediaries and later exercised anonymously, as in DeFi credit delegation. Because presentation is the operation a holder repeats at every use, its cost is what matters in practice; yet existing DACs build this presentation from the delegation chain itself. We call this limitation prover awareness: to present, a holder must possess and process delegation-lineage material whose shape mirrors the chain.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/2992&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #post-quantum&lt;/p&gt;</summary>
+    <title>WEPWAWET-CORE: A Hardware-Resident ML-DSA Architecture with Fabric-Generated, Fabric-Sealed Keys for Post-Quantum Avionics</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-24-41-wepwawet-core-a-hardware-resident"/>
+    <link rel="related" href="https://arxiv.org/abs/2611.30396v1"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-24-41-wepwawet-core-a-hardware-resident</id>
+    <updated>2026-11-23T09:57:47+00:00</updated>
+    <summary type="html">&lt;p&gt;Spacecraft that exchange commands over crosslinks need quantum-resistant signatures, for which the Module-Lattice-Based Digital Signature Algorithm (ML-DSA, FIPS 204) is the standard, yet a software signer runs its data-dependent rejection loop, and keeps its key, on cores and memory shared with attitude control and payload processing. This paper shows that for a hardware-assisted signer the cost that matters is not the arithmetic but the number of times the processor crosses into the fabric, and that the boundary which minimizes those crossings is also where the key can be sealed. A gem5-supported analysis of three control granularities over the same kernels shows that only one job per signature, with the whole rejection loop on chip, takes the processor off the critical path.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.30396v1&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #cryptography #post-quantum&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Lincege.jl: LINked Cluster Expansions on a GEneral GEometry</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-24-31-lincege-jl-linked-cluster-expansions"/>
+    <link rel="related" href="https://arxiv.org/abs/2611.31102v1"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-24-31-lincege-jl-linked-cluster-expansions</id>
+    <updated>2026-11-23T17:42:37+00:00</updated>
+    <summary type="html">&lt;p&gt;The numerical linked-cluster expansion (NLCE) is a powerful tool for studying properties of quantum lattice models directly in the thermodynamic limit. Here, we introduce Lincege.jl, a versatile, efficient, and easy-to-use package for generating the clusters needed to perform the NLCE on a general finite or infinite lattice. Lincege.jl takes as input only the Bravais lattice vectors, the basis information, and the expansion unit and uses a depth-first search to efficiently generate clusters, their lattice constants, and the sub-cluster information.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.31102v1&quot;&gt;arXiv Quantum &amp;amp; Condensed Matter (quant-ph, cond-mat)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #quantum-computing #condensed-matter #post-quantum&lt;/p&gt;</summary>
   </entry>
   <entry>
     <title>Isopolia: A Three-Tier Latency L1 Architecture for Autonomous AI Agents - Owned-Object FastPay (D4 Fencing), Day-1 X25519 + ML-KEM-768 Privacy, and Endogenous AMM Liquidation Bounds</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-23-59-isopolia-a-three-tier-latency"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-24-57-isopolia-a-three-tier-latency"/>
     <link rel="related" href="https://ethresear.ch/t/isopolia-a-three-tier-latency-l1-architecture-for-autonomous-ai-agents-owned-object-fastpay-d4-fencing-day-1-x25519-ml-kem-768-privacy-and-endogenous-amm-liquidation-bounds/26272"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-23-59-isopolia-a-three-tier-latency</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-24-57-isopolia-a-three-tier-latency</id>
     <updated>2026-11-19T19:10:12+00:00</updated>
     <summary type="html">&lt;p&gt;Overview: What We Are Building Isopolia is a sovereign Layer-1 protocol and deterministic execution stack built specifically for autonomous AI-agent economies (machine-to-machine micropayments via MCP / x402 / A2A, verifiable compute leasing, on-chain agent identity did:isop , and decentralized governance). Autonomous agents impose conflicting requirements on base-layer design: Sub-50 ms micropayments vs. shared-state safety : Tool calls and GPU streaming cannot wait for global BFT ordering, yet running a fast-path alongside BFT consensus without strict mutual exclusion creates cross-domain double-spend and state-divergence hazards.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/isopolia-a-three-tier-latency-l1-architecture-for-autonomous-ai-agents-owned-object-fastpay-d4-fencing-day-1-x25519-ml-kem-768-privacy-and-endogenous-amm-liquidation-bounds/26272&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #zkp #consensus #rust #post-quantum&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>When Confirmation Tags Are Not Enough: Full Key Recovery from Ordinary Decapsulation Outputs in a HCR-KEM</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-23-61-when-confirmation-tags-are-not"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/2929"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-23-61-when-confirmation-tags-are-not</id>
-    <updated>2026-11-18T07:13:23+00:00</updated>
-    <summary type="html">&lt;p&gt;Reconciliation allows lattice-based key encapsulation mechanisms to derive a common secret despite noise. Yet confirming the resulting verifier word need not establish that the ciphertext itself is valid. This distinction matters when a design seeks to avoid full ciphertext re-encryption by checking only a confirmation tag.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/2929&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #post-quantum #combinatorics&lt;/p&gt;</summary>
+    <title>Breaking the One-Way Property of a SHA-3 Implementation via Fault Injection: Key Recovery Attacks on Post-Quantum Digital Signatures</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-24-59-breaking-the-one-way-property"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/619"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-24-59-breaking-the-one-way-property</id>
+    <updated>2026-03-30T10:37:06+00:00</updated>
+    <summary type="html">&lt;p&gt;This paper presents fault‑injection attacks on six candidates of the Round‑2 NIST post‑quantum digital signatures call: code-based schemes CROSS and LESS, multivariate schemes MAYO, and MPC-in-the-Head schemes Mirath, RYDE, and PERK. These schemes rely on SHA‑3‑based hash functions to securely embed secret-dependent values in the signature construction. We show that a single instruction skip fault targeting the Keccak-f permutation during the sponge squeezing phase can reveal these secret values and enable full key recovery.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/619&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #post-quantum&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Collective order from language models without communication, memory or shared context</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-24-87-collective-order-from-language-models"/>
+    <link rel="related" href="https://arxiv.org/abs/2611.30521v1"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-24-87-collective-order-from-language-models</id>
+    <updated>2026-11-23T11:38:18+00:00</updated>
+    <summary type="html">&lt;p&gt;Physical matter orders without a centre: units interact only with neighbours, and fluctuations carry them over energy barriers from a locally stable arrangement to the ordered state. We ask whether language-model agents can do the same, treating each memoryless query as a particle that sees its neighbours but cannot communicate, has no identifier or shared context and receives the same question as all others. Such a particle behaves as if at zero temperature: told a rule or a temperature, it returns the most probable state, and a collective can freeze in a local minimum.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.30521v1&quot;&gt;arXiv Game Theory, Complex Systems &amp;amp; Soc-Phys (cs.GT, nlin.AO, physics.soc-ph)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #decision-theory #complex-systems #post-quantum #agents&lt;/p&gt;</summary>
   </entry>
 </feed>

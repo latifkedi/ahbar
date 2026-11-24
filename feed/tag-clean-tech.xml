@@ -5,37 +5,29 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-clean-tech.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-clean-tech.xml</id>
-  <updated>2026-11-23T15:28:39.189882291+00:00</updated>
+  <updated>2026-11-24T15:23:00.691838026+00:00</updated>
   <entry>
-    <title>Non-penetrating World Models. We study a new problem of preventing object penetration in interactive video world models.</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-23-10-non-penetrating-world-models"/>
-    <link rel="related" href="https://arxiv.org/abs/2611.27963"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-23-10-non-penetrating-world-models</id>
-    <updated>2026-11-19T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;We study a new problem of preventing object penetration in interactive video world models. To understand how existing models handle this, we introduce NoPeBench, a benchmark that evaluates how world models respond to physical obstacles. Our evaluation reveals that none of the open-source models can reliably prevent such failures.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.27963&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #clean-tech #computer-vision&lt;/p&gt;</summary>
+    <title>ViDecide: Teaching Video Diffusion Models to Reason and Plan Step by Step</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-24-12-videcide-teaching-video-diffusion-models"/>
+    <link rel="related" href="https://arxiv.org/abs/2611.26389"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-24-12-videcide-teaching-video-diffusion-models</id>
+    <updated>2026-11-18T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;Current leading video generation models can synthesize highly realistic videos, while still frequently violating physical and logical constraints in multi-step reasoning and planning, even after training with large-scale reasoning data or existing diffusion RL methods. We attribute these failures to the conventional video training paradigm, which treats a solution as a fixed-length clip rather than a chain of decisions. We present ViDecide, a decision-centric framework that trains video diffusion models to predict state transitions causally and decide when to stop, with a decision-focused training schedule.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.26389&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #clean-tech #computer-vision&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Clover-35B-A3B-Preview Technical Report</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-23-13-clover-35b-a3b-preview-technical"/>
-    <link rel="related" href="https://arxiv.org/abs/2611.24636"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-23-13-clover-35b-a3b-preview-technical</id>
-    <updated>2026-11-17T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;We introduce Clover-35B-A3B-Preview (Clover), a mixture-of-experts diffusion language model with 35 billion total parameters and 3 billion activated parameters, supporting thinking-mode generation. Clover adapts Gated Delta Networks to block diffusion by combining recurrent memory of previously generated context with bidirectional softmax attention inside the current block. Historical memory readout competes with current-block tokens in a shared softmax, with learnable block-size calibration and a separate, zero-initialized right-context convolution branch.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.24636&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #clean-tech #agents&lt;/p&gt;</summary>
+    <title>ViDiHand2: Unifying Video Diffusion Priors and Hand Geometry for 3D Hand Motion Reconstruction in the Wild</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-24-15-vidihand2-unifying-video-diffusion-priors"/>
+    <link rel="related" href="https://arxiv.org/abs/2611.30597"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-24-15-vidihand2-unifying-video-diffusion-priors</id>
+    <updated>2026-11-22T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;Learning robot manipulation from egocentric human videos requires accurate metric 3D hand motion. Recent methods leverage pretrained video diffusion model (VDM) priors to recover occluded hands directly from full-frame videos, but their appearance-based depth regression generalizes poorly to unseen cameras. In this work, we propose ViDiHand2, a geometry-driven framework that reformulates VDM-based hand depth estimation from direct regression into fine-grained geometric constraint solving.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.30597&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #clean-tech #computer-vision&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>A Core-Spectral Theory of Differential Hull Clustering in Nibble SPNs: Improved Differential Distinguishers for CRAFT</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-23-63-a-core-spectral-theory-of"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/2973"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-23-63-a-core-spectral-theory-of</id>
-    <updated>2026-11-21T08:02:48+00:00</updated>
-    <summary type="html">&lt;p&gt;Differential hull clustering, i.e., the phenomenon that the differential probability of a cipher can exceed its best single trail by many orders of magnitude, has long been observed, but a structural explanation of where the clustering comes from has been missing. This paper gives such an explanation for four-bit nibble SPNs: the core-restricted clustering gap is governed by the recurrent cores of the round function, i.e. the irreducible recurrent components of the differential transition.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/2973&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #clean-tech #computer-vision&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>America’s Hidden AI Advantage. The United States—not China—dominates diffusion.</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-23-81-america-s-hidden-ai-advantage"/>
-    <link rel="related" href="https://www.foreignaffairs.com/united-states/americas-hidden-ai-advantage"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-23-81-america-s-hidden-ai-advantage</id>
-    <updated>2026-11-18T09:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;The United States—not China—dominates diffusion.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.foreignaffairs.com/united-states/americas-hidden-ai-advantage&quot;&gt;Foreign Affairs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #geopolitics #defense-strategy #clean-tech #computer-vision&lt;/p&gt;</summary>
+    <title>Open Vision Banana: An Open Framework for Unified Visual Perception through Generation in RGB Space</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-24-16-open-vision-banana-an-open"/>
+    <link rel="related" href="https://arxiv.org/abs/2611.28489"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-24-16-open-vision-banana-an-open</id>
+    <updated>2026-11-20T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;Vision Banana showed that a closed image generator, instruction-tuned to paint perception outputs as RGB images, becomes a generalist vision model. Does this carry over to open generators, and if not, what fails? We answer with Open Vision Banana (OVB), an open framework that adapts the 7B diffusion generator of Qwen-Image-2.1 into one instruction-driven model for metric depth, semantic, instance, and referring segmentation, using a single shared low-rank adapter and public data.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.28489&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #clean-tech #computer-vision&lt;/p&gt;</summary>
   </entry>
 </feed>

@@ -5,53 +5,93 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-agents.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-agents.xml</id>
-  <updated>2026-11-23T15:28:39.189882291+00:00</updated>
+  <updated>2026-11-24T15:23:00.691838026+00:00</updated>
   <entry>
-    <title>Clover-35B-A3B-Preview Technical Report</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-23-13-clover-35b-a3b-preview-technical"/>
-    <link rel="related" href="https://arxiv.org/abs/2611.24636"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-23-13-clover-35b-a3b-preview-technical</id>
-    <updated>2026-11-17T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;We introduce Clover-35B-A3B-Preview (Clover), a mixture-of-experts diffusion language model with 35 billion total parameters and 3 billion activated parameters, supporting thinking-mode generation. Clover adapts Gated Delta Networks to block diffusion by combining recurrent memory of previously generated context with bidirectional softmax attention inside the current block. Historical memory readout competes with current-block tokens in a shared softmax, with learnable block-size calibration and a separate, zero-initialized right-context convolution branch.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.24636&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #clean-tech #agents&lt;/p&gt;</summary>
+    <title>Let the Fixer Decide: Training a Code Localizer from the Fixer&apos;s Likelihood</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-24-11-let-the-fixer-decide-training"/>
+    <link rel="related" href="https://arxiv.org/abs/2611.12164"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-24-11-let-the-fixer-decide-training</id>
+    <updated>2026-11-08T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;Code localizers are usually trained to predict the files a reference patch edits, but the code a fixer needs to read is not the same as the code it changes. We propose Fixer-Guided Localization (FGL): the localizer proposes several localizations, a frozen fixer scores each by how likely it makes a verified patch, and the localizer is trained on these scores with weighted supervised fine-tuning, without running tests and without reinforcement learning. We build the full pipeline on Gemma 4 E4B for the Kaggle Gemma-4 Developer Agent competition, from 1,629 test-verified Kimi K3 trajectories.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.12164&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #agents #reinforcement-learning&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Duopra: From Full-Duplex Conversation to Full-Duplex Agency</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-23-15-duopra-from-full-duplex-conversation"/>
-    <link rel="related" href="https://arxiv.org/abs/2611.25773"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-23-15-duopra-from-full-duplex-conversation</id>
+    <title>ToolSmith: An Automatic Tool-Generation Framework for Multimodal Search Agents</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-24-13-toolsmith-an-automatic-tool-generation"/>
+    <link rel="related" href="https://arxiv.org/abs/2611.31198"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-24-13-toolsmith-an-automatic-tool-generation</id>
+    <updated>2026-11-22T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;Recent multimodal search agents use reasoning, vision, and live web search across many turns to answer questions beyond parametric knowledge by orchestrating a small library of hand-crafted search and visual tools. However, the library is laborious to create and maintain, and frozen when new query types, evidence formats, and failure modes are encountered in the wild. Human practitioners, by contrast, cope with insufficient tools by fashioning new ones from familiar parts and reusing them across tasks.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.31198&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #agents&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>SynthDCB: World Distillation for Scalable Device Control Benchmarking. Scaling device-control evaluation requires scaling both interactive worlds and the tasks agents must solve.</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-24-14-synthdcb-world-distillation-for-scalable"/>
+    <link rel="related" href="https://arxiv.org/abs/2611.18639"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-24-14-synthdcb-world-distillation-for-scalable</id>
     <updated>2026-11-18T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Full-duplex interaction models exhibit strong conversational agency, enabling natural, low-latency turn-taking, backchannels, and interruptions. However, completing tasks further requires task agency: timely tool invocation and argument revision following user corrections. Frontend-backend agents separate initiation from execution: the frontend decides whether and what to request, while the backend determines how.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.25773&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #agents&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;Scaling device-control evaluation requires scaling both interactive worlds and the tasks agents must solve. We introduce SynthDCB, a benchmark for environment awareness and device control built through world distillation (WD). World distillation transforms knowledge of device behaviors, constraints, and environmental effects into modular executable components.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.18639&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #agents #robotics&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Security updates for Tuesday</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-24-37-security-updates-for-tuesday"/>
+    <link rel="related" href="https://lwn.net/Articles/1109472/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-24-37-security-updates-for-tuesday</id>
+    <updated>2026-11-24T14:03:12+00:00</updated>
+    <summary type="html">&lt;p&gt;Security updates have been issued by AlmaLinux (buildah, cifs-utils, cockpit-files, cockpit-machines, container-tools:rhel8, curl, expat, fence-agents, flatpak, fltk, gfs2-utils, gimp:2.8, gnome-remote-desktop, grafana, gstreamer1-plugins-bad-free, java-1.8.0-openjdk, kernel, libgsf, libpcap, librabbitmq, libreoffice, mingw-expat, nginx, nginx:1.24, nginx:1.26, openssh, php8.4, php:7.4, php:8.2, podman,…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1109472/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance #databases #agents&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>LLM agents work for their parent companies, not for you</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-24-17-llm-agents-work-for-their"/>
+    <link rel="related" href="https://michaelharley.net/posts/2026/11/01/llm-agents-work-for-their-parent-companies-not-for-you/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-24-17-llm-agents-work-for-their</id>
+    <updated>2026-11-24T12:40:15Z</updated>
+    <summary type="html">&lt;p&gt;Published via Hacker News in AI &amp;amp; Machine Learning. Primary discussion and technical specification available at the linked source.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://michaelharley.net/posts/2026/11/01/llm-agents-work-for-their-parent-companies-not-for-you/&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #software-architecture #open-source #agents&lt;/p&gt;</summary>
   </entry>
   <entry>
     <title>System of agentic AI for the discovery of metal–organic frameworks</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-23-49-system-of-agentic-ai-for"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-24-49-system-of-agentic-ai-for"/>
     <link rel="related" href="https://www.nature.com/articles/s43588-026-01058-x"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-23-49-system-of-agentic-ai-for</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-24-49-system-of-agentic-ai-for</id>
     <updated>2026-11-20T00:00:00+00:00</updated>
     <summary type="html">&lt;p&gt;Nature Computational Science, Published online: 20 November 2026; doi:10.1038/s43588-026-01058-x An agentic AI system, MOFGen, is developed to accelerate the discovery of synthesizable metal–organic frameworks.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.nature.com/articles/s43588-026-01058-x&quot;&gt;Nature Computational Science&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #bioinformatics #materials-science #agents&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Fuzzers vs. AI: Comparing Fuzzilli and BigSleep on JavaScript Engines</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-23-44-fuzzers-vs-ai-comparing-fuzzilli"/>
-    <link rel="related" href="https://projectzero.google/2026/10/fuzzing-v-AI.html"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-23-44-fuzzers-vs-ai-comparing-fuzzilli</id>
-    <updated>2026-10-27T07:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;Summary Project Zero compared two automated tools used by Google to find vulnerabilities in Chrome’s JavaScript engine, V8, on a regular basis. Fuzzilli is a generative JavaScript engine fuzzer and BigSleep is an LLM-based bug finding system. In the past six months, BigSleep found more vulnerabilities than Fuzzilli (45 versus 37) with a 25% overlap in the specific bugs reported.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://projectzero.google/2026/10/fuzzing-v-AI.html&quot;&gt;Google Project Zero&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #kernel-os #agents&lt;/p&gt;</summary>
+    <title>Self-similar Inequality Dynamics in Biased Competition for a Conserved Resource</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-24-83-self-similar-inequality-dynamics-in"/>
+    <link rel="related" href="https://arxiv.org/abs/2611.31103v1"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-24-83-self-similar-inequality-dynamics-in</id>
+    <updated>2026-11-23T17:42:57+00:00</updated>
+    <summary type="html">&lt;p&gt;In many complex systems the redistribution of a conserved resource can generate strong inequality. Important examples are cities exchanging inhabitants, farms competing for farmland, or agents for wealth in saturated markets. Here we model such systems as agents competing for a fixed total resource, and show that coupling agent extinction to a bias favoring richer agents dynamically amplifies this inequality over time.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.31103v1&quot;&gt;arXiv Game Theory, Complex Systems &amp;amp; Soc-Phys (cs.GT, nlin.AO, physics.soc-ph)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #decision-theory #complex-systems #agents&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Network versus market information in coupled opinion-return dynamics. When making investment decisions, investors can use common signals from the market and local signals from their social networks.</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-23-86-network-versus-market-information-in"/>
-    <link rel="related" href="https://arxiv.org/abs/2611.27874v1"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-23-86-network-versus-market-information-in</id>
-    <updated>2026-11-20T17:18:07+00:00</updated>
-    <summary type="html">&lt;p&gt;When making investment decisions, investors can use common signals from the market and local signals from their social networks. We develop an agent-based opinion-return model in which agents follow fixed trading strategies and respond to either local network information or a common market signal. In our model, trend followers and contrarians select either a local network signal or a common market signal and then update their buy, hold, or sell opinions by following or opposing the signal, respectively.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.27874v1&quot;&gt;arXiv Game Theory, Complex Systems &amp;amp; Soc-Phys (cs.GT, nlin.AO, physics.soc-ph)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #decision-theory #complex-systems #agents&lt;/p&gt;</summary>
+    <title>Origins of City Reputation: Measuring Trust and Bias in Online Reviews Using Agentic AI and NLP</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-24-84-origins-of-city-reputation-measuring"/>
+    <link rel="related" href="https://arxiv.org/abs/2611.31009v1"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-24-84-origins-of-city-reputation-measuring</id>
+    <updated>2026-11-23T16:56:31+00:00</updated>
+    <summary type="html">&lt;p&gt;Online reviews aggregate millions of individual judgments into signals that shape where people eat, stay and travel to, and increasingly read them as evidence of the reputation of places. Nevertheless, whether such reputations really reflect the places or more the instruments used to measure them is unclear. Here we compare two instruments for measuring trust and bias in 100,000 Yelp reviews from ten US cities: a large language model based agentic system including an evaluator critic loop, and a corpus-based tool built on pretrained classifiers, lexicons and rule-based features.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.31009v1&quot;&gt;arXiv Game Theory, Complex Systems &amp;amp; Soc-Phys (cs.GT, nlin.AO, physics.soc-ph)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #decision-theory #complex-systems #rust #agents&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Epistemic Social Learning: Latent Behavioral Structure under Endogenous Multi-Agent Interaction</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-23-90-epistemic-social-learning-latent-behavioral"/>
-    <link rel="related" href="https://arxiv.org/abs/2611.27545v1"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-23-90-epistemic-social-learning-latent-behavioral</id>
-    <updated>2026-11-20T12:40:47+00:00</updated>
-    <summary type="html">&lt;p&gt;In multi-agent interaction, a learner&amp;apos;s actions shape the observations from which it infers other agents&amp;apos; behavior. A behavioral model may predict these observations well yet support poor adaptation when opponents change. We introduce Epistemic Social Learning (ESL), which couples fast, interaction-specific Bayesian beliefs with slower online learning of population-shared behavioral prototypes.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.27545v1&quot;&gt;arXiv Game Theory, Complex Systems &amp;amp; Soc-Phys (cs.GT, nlin.AO, physics.soc-ph)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #decision-theory #complex-systems #agents&lt;/p&gt;</summary>
+    <title>Proper and Optimal Scoring Rules for Risk-Averse Agents. Scoring rules are used to elicit probabilistic beliefs through payments that depend on reports and realised outcomes.</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-24-86-proper-and-optimal-scoring-rules"/>
+    <link rel="related" href="https://arxiv.org/abs/2611.30563v1"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-24-86-proper-and-optimal-scoring-rules</id>
+    <updated>2026-11-23T12:08:06+00:00</updated>
+    <summary type="html">&lt;p&gt;Scoring rules are used to elicit probabilistic beliefs through payments that depend on reports and realised outcomes. We ask how these rules should be designed to induce truthful reporting and incentivise costly information acquisition when the agent is risk averse. For agents with entropic risk preferences in finite state spaces, we characterise proper scoring rules through an exponential transformation, derive optimal structures for information acquisition under bounded payments, and obtain explicit optimal coefficients in the binary case.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.30563v1&quot;&gt;arXiv Game Theory, Complex Systems &amp;amp; Soc-Phys (cs.GT, nlin.AO, physics.soc-ph)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #decision-theory #complex-systems #optimization #agents&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Collective order from language models without communication, memory or shared context</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-24-87-collective-order-from-language-models"/>
+    <link rel="related" href="https://arxiv.org/abs/2611.30521v1"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-24-87-collective-order-from-language-models</id>
+    <updated>2026-11-23T11:38:18+00:00</updated>
+    <summary type="html">&lt;p&gt;Physical matter orders without a centre: units interact only with neighbours, and fluctuations carry them over energy barriers from a locally stable arrangement to the ordered state. We ask whether language-model agents can do the same, treating each memoryless query as a particle that sees its neighbours but cannot communicate, has no identifier or shared context and receives the same question as all others. Such a particle behaves as if at zero temperature: told a rule or a temperature, it returns the most probable state, and a collective can freeze in a local minimum.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.30521v1&quot;&gt;arXiv Game Theory, Complex Systems &amp;amp; Soc-Phys (cs.GT, nlin.AO, physics.soc-ph)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #decision-theory #complex-systems #post-quantum #agents&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>A Deterministic Polynomial-Query Protocol for Envy-Free Cake Cutting</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-24-89-a-deterministic-polynomial-query-protocol"/>
+    <link rel="related" href="https://arxiv.org/abs/2611.30002v1"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-24-89-a-deterministic-polynomial-query-protocol</id>
+    <updated>2026-11-23T04:08:21+00:00</updated>
+    <summary type="html">&lt;p&gt;We give a deterministic protocol that divides a heterogeneous cake completely and without envy among $n$ agents using $O(n^6\log n)$ Robertson--Webb queries in the worst case. Valuations may be arbitrary nonnegative, nonatomic measures, and bundles may be disconnected. The protocol makes $O(n)$ calls to certified trimming, which uses $O(n^5\log n)$ queries on $n$ pieces.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.30002v1&quot;&gt;arXiv Game Theory, Complex Systems &amp;amp; Soc-Phys (cs.GT, nlin.AO, physics.soc-ph)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #decision-theory #complex-systems #algorithms #agents&lt;/p&gt;</summary>
   </entry>
 </feed>

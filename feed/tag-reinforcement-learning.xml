@@ -5,5 +5,21 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-reinforcement-learning.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-reinforcement-learning.xml</id>
-  <updated>2026-11-23T15:28:39.189882291+00:00</updated>
+  <updated>2026-11-24T15:23:00.691838026+00:00</updated>
+  <entry>
+    <title>WeMM-Ecom: Advancing Multimodal Content Understanding for WeChat E-Commerce</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-24-10-wemm-ecom-advancing-multimodal-content"/>
+    <link rel="related" href="https://arxiv.org/abs/2611.30662"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-24-10-wemm-ecom-advancing-multimodal-content</id>
+    <updated>2026-11-22T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;We present WeMM-Ecom, a family of multimodal large language models that deliver frontier e-commerce capabilities while achieving state-of-the-art general-purpose performance at their respective scales. The family spans five sizes, from a 0.8B dense model to a 35B mixture-of-experts model with 3B active parameters. Our training pipeline begins with two-stage continued pre-training that progressively raises the proportion of e-commerce data within a diverse multimodal data mixture, followed by hybrid-thinking post-training that combines on-policy distillation and reinforcement learning to support both non-thinking and thinking modes.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.30662&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #reinforcement-learning&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Let the Fixer Decide: Training a Code Localizer from the Fixer&apos;s Likelihood</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-24-11-let-the-fixer-decide-training"/>
+    <link rel="related" href="https://arxiv.org/abs/2611.12164"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-24-11-let-the-fixer-decide-training</id>
+    <updated>2026-11-08T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;Code localizers are usually trained to predict the files a reference patch edits, but the code a fixer needs to read is not the same as the code it changes. We propose Fixer-Guided Localization (FGL): the localizer proposes several localizations, a frozen fixer scores each by how likely it makes a verified patch, and the localizer is trained on these scores with weighted supervised fine-tuning, without running tests and without reinforcement learning. We build the full pipeline on Gemma 4 E4B for the Kaggle Gemma-4 Developer Agent competition, from 1,629 test-verified Kimi K3 trajectories.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.12164&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #agents #reinforcement-learning&lt;/p&gt;</summary>
+  </entry>
 </feed>
