@@ -5,29 +5,21 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-computer-architecture.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-computer-architecture.xml</id>
-  <updated>2026-11-24T15:23:00.691838026+00:00</updated>
+  <updated>2026-11-25T15:04:23.406599450+00:00</updated>
   <entry>
     <title>Hot Chips 2026: Intel’s Crescent Island. All about making things affordable</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-24-38-hot-chips-2026-intel-s"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-25-38-hot-chips-2026-intel-s"/>
     <link rel="related" href="https://chipsandcheese.com/p/hot-chips-2026-intels-crescent-island"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-24-38-hot-chips-2026-intel-s</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-25-38-hot-chips-2026-intel-s</id>
     <updated>2026-08-27T05:12:31+00:00</updated>
     <summary type="html">&lt;p&gt;All about making things affordable&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://chipsandcheese.com/p/hot-chips-2026-intels-crescent-island&quot;&gt;Chips and Cheese (Microarchitecture Deep-Dives)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #semiconductors&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Queuing for Secrets: Model-Based Remote Timing Attacks. Remote timing attacks exploit variations in response times to infer sensitive information about remote systems.</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-24-40-queuing-for-secrets-model-based"/>
-    <link rel="related" href="https://arxiv.org/abs/2611.30513v1"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-24-40-queuing-for-secrets-model-based</id>
-    <updated>2026-11-23T11:30:29+00:00</updated>
-    <summary type="html">&lt;p&gt;Remote timing attacks exploit variations in response times to infer sensitive information about remote systems. Their effectiveness, however, is often limited by the difficulty of accurately modeling the stochastic nature of server-side response times, taking into account the intrinsic variability of the service time of a request and the impact of varying workloads on the observed response times. In this article, we propose a new stochastic framework for remote timing attacks based on queuing models and Bayesian statistics.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.30513v1&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #cryptography #infosec&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>WEPWAWET-CORE: A Hardware-Resident ML-DSA Architecture with Fabric-Generated, Fabric-Sealed Keys for Post-Quantum Avionics</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-24-41-wepwawet-core-a-hardware-resident"/>
-    <link rel="related" href="https://arxiv.org/abs/2611.30396v1"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-24-41-wepwawet-core-a-hardware-resident</id>
-    <updated>2026-11-23T09:57:47+00:00</updated>
-    <summary type="html">&lt;p&gt;Spacecraft that exchange commands over crosslinks need quantum-resistant signatures, for which the Module-Lattice-Based Digital Signature Algorithm (ML-DSA, FIPS 204) is the standard, yet a software signer runs its data-dependent rejection loop, and keeps its key, on cores and memory shared with attitude control and payload processing. This paper shows that for a hardware-assisted signer the cost that matters is not the arithmetic but the number of times the processor crosses into the fabric, and that the boundary which minimizes those crossings is also where the key can be sealed. A gem5-supported analysis of three control granularities over the same kernels shows that only one job per signature, with the whole rejection loop on chip, takes the processor off the critical path.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.30396v1&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #cryptography #post-quantum&lt;/p&gt;</summary>
+    <title>Power Side-Channel Evaluation using Multi-FPGA Systems. Complex out-of-order processors are difficult to evaluate for power side-channel leakage before tapeout.</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-25-41-power-side-channel-evaluation-using"/>
+    <link rel="related" href="https://arxiv.org/abs/2611.32652v1"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-25-41-power-side-channel-evaluation-using</id>
+    <updated>2026-11-24T14:09:36+00:00</updated>
+    <summary type="html">&lt;p&gt;Complex out-of-order processors are difficult to evaluate for power side-channel leakage before tapeout. A single FPGA often lacks sufficient capacity, whereas conventional CAD-based analysis is too slow to support the large numbers of traces required by practical attacks. Multi-FPGA emulation provides greater capacity, but existing partitioning schemes are not security-aware and thus results in poor attack performance.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.32652v1&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #cryptography #infosec&lt;/p&gt;</summary>
   </entry>
 </feed>

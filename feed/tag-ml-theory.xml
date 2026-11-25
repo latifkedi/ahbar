@@ -5,21 +5,29 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-ml-theory.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-ml-theory.xml</id>
-  <updated>2026-11-24T15:23:00.691838026+00:00</updated>
+  <updated>2026-11-25T15:04:23.406599450+00:00</updated>
   <entry>
     <title>Do Candlestick Charts Suffice? The Incremental Economic Value of Technical Indicators in Stock Return Prediction</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-24-65-do-candlestick-charts-suffice-the"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-25-64-do-candlestick-charts-suffice-the"/>
     <link rel="related" href="https://arxiv.org/abs/2611.30584v1"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-24-65-do-candlestick-charts-suffice-the</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-25-64-do-candlestick-charts-suffice-the</id>
     <updated>2026-11-23T12:26:04+00:00</updated>
     <summary type="html">&lt;p&gt;Although technical analysis remains widely used in practice, the need for manually constructed indicators is increasingly questioned as deep learning models can extract features directly from OHLC price data. This paper examines the standalone economic value of trading volume and manually constructed technical-indicator groups and whether adding these groups to OHLC candlestick charts provides incremental economic value. Using daily data for 1,707 Chinese A-share stocks from 2013 to 2025, we construct approximately 3.36 million stock-window samples and encode them as multi-channel images containing candlestick charts, trading volume, and seven widely used manually constructed technical indicators.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.30584v1&quot;&gt;arXiv Economics (econ.EM, econ.GN, econ.TH)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #econometrics #macroeconomics #ml-theory #quant-finance&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Optimal Regret Lower Bounds in Matrix Games</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-24-82-optimal-regret-lower-bounds-in"/>
-    <link rel="related" href="https://arxiv.org/abs/2611.31149v1"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-24-82-optimal-regret-lower-bounds-in</id>
-    <updated>2026-11-23T18:17:28+00:00</updated>
-    <summary type="html">&lt;p&gt;We study learning in two-player zero-sum games, also known as matrix games, in which two players with $m$ and $n$ actions repeatedly select mixed strategies for $T$ rounds. The learning dynamics based on optimistic Hedge guarantee regrets of $O(\log(mn))$, which improve to $O(\sqrt{\log m\log n})$ if each player knows the number of actions of the opponent, whereas matching regret lower bounds have been known only for specific learning dynamics. We prove that, for every deterministic learning dynamic, there exists a payoff matrix for which the maximum individual regret is $Ω(\sqrt{\log m\log n})$ for a wide range of $m$ and $n$.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.31149v1&quot;&gt;arXiv Game Theory, Complex Systems &amp;amp; Soc-Phys (cs.GT, nlin.AO, physics.soc-ph)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #decision-theory #complex-systems #ml-theory&lt;/p&gt;</summary>
+    <title>C3H: Compression-to-Consensus Criteria Hijacking in Multimodal LLM Recommender Systems</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-25-58-c3h-compression-to-consensus-criteria"/>
+    <link rel="related" href="https://arxiv.org/abs/2611.32780v1"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-25-58-c3h-compression-to-consensus-criteria</id>
+    <updated>2026-11-24T15:10:20+00:00</updated>
+    <summary type="html">&lt;p&gt;Multimodal large language models (MLLMs) are transforming recommender systems into content-aware decision systems. In these systems, multimodal compression and cross-modal fusion are often viewed as robustness-enhancing mechanisms against content manipulation, as compression can filter noisy signals and cross-modal consensus can suppress inconsistent anomalies. We challenge this assumption by showing that the same process can expose a compression-to-consensus (C2C) bias in ranking decisions.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.32780v1&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #ml-theory #consensus&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Alpha-Beta Pruning via Monadic Continuations</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-25-89-alpha-beta-pruning-via-monadic"/>
+    <link rel="related" href="https://arxiv.org/abs/2611.32320v1"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-25-89-alpha-beta-pruning-via-monadic</id>
+    <updated>2026-11-24T10:14:04+00:00</updated>
+    <summary type="html">&lt;p&gt;Alpha-beta pruning is a fundamental technique in game-playing AI, enabling efficient minimax search by avoiding the exploration of branches that cannot affect the optimal decision. We present a monadic formulation of alpha-beta pruning based on the combination of the continuation monad and the reader monad. Unlike previous approaches that encode alpha-beta bounds into the types of available moves, our construction records these bounds within monadic outcomes, leaving the move types unchanged.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.32320v1&quot;&gt;arXiv Game Theory, Complex Systems &amp;amp; Soc-Phys (cs.GT, nlin.AO, physics.soc-ph)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #decision-theory #complex-systems #ml-theory #logic&lt;/p&gt;</summary>
   </entry>
 </feed>

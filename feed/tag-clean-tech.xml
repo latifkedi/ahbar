@@ -5,29 +5,13 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-clean-tech.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-clean-tech.xml</id>
-  <updated>2026-11-24T15:23:00.691838026+00:00</updated>
+  <updated>2026-11-25T15:04:23.406599450+00:00</updated>
   <entry>
-    <title>ViDecide: Teaching Video Diffusion Models to Reason and Plan Step by Step</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-24-12-videcide-teaching-video-diffusion-models"/>
-    <link rel="related" href="https://arxiv.org/abs/2611.26389"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-24-12-videcide-teaching-video-diffusion-models</id>
-    <updated>2026-11-18T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Current leading video generation models can synthesize highly realistic videos, while still frequently violating physical and logical constraints in multi-step reasoning and planning, even after training with large-scale reasoning data or existing diffusion RL methods. We attribute these failures to the conventional video training paradigm, which treats a solution as a fixed-length clip rather than a chain of decisions. We present ViDecide, a decision-centric framework that trains video diffusion models to predict state transitions causally and decide when to stop, with a decision-focused training schedule.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.26389&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #clean-tech #computer-vision&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>ViDiHand2: Unifying Video Diffusion Priors and Hand Geometry for 3D Hand Motion Reconstruction in the Wild</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-24-15-vidihand2-unifying-video-diffusion-priors"/>
-    <link rel="related" href="https://arxiv.org/abs/2611.30597"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-24-15-vidihand2-unifying-video-diffusion-priors</id>
-    <updated>2026-11-22T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Learning robot manipulation from egocentric human videos requires accurate metric 3D hand motion. Recent methods leverage pretrained video diffusion model (VDM) priors to recover occluded hands directly from full-frame videos, but their appearance-based depth regression generalizes poorly to unseen cameras. In this work, we propose ViDiHand2, a geometry-driven framework that reformulates VDM-based hand depth estimation from direct regression into fine-grained geometric constraint solving.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.30597&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #clean-tech #computer-vision&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Open Vision Banana: An Open Framework for Unified Visual Perception through Generation in RGB Space</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-24-16-open-vision-banana-an-open"/>
-    <link rel="related" href="https://arxiv.org/abs/2611.28489"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-24-16-open-vision-banana-an-open</id>
-    <updated>2026-11-20T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Vision Banana showed that a closed image generator, instruction-tuned to paint perception outputs as RGB images, becomes a generalist vision model. Does this carry over to open generators, and if not, what fails? We answer with Open Vision Banana (OVB), an open framework that adapts the 7B diffusion generator of Qwen-Image-2.1 into one instruction-driven model for metric depth, semantic, instance, and referring segmentation, using a single shared low-rank adapter and public data.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.28489&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #clean-tech #computer-vision&lt;/p&gt;</summary>
+    <title>Reinforcing Diffusion Models by Instantaneous Trajectory Distribution Matching</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-25-17-reinforcing-diffusion-models-by-instantaneous"/>
+    <link rel="related" href="https://arxiv.org/abs/2611.30986"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-25-17-reinforcing-diffusion-models-by-instantaneous</id>
+    <updated>2026-11-23T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;Forward diffusion reinforcement learning (RL)---enabling deterministic ODE sampling without trajectory backpropagation---has grown increasingly popular for efficiently aligning diffusion models. However, we reveal that existing methods essentially rely on signed reward-weighted regression (RWR), regressing the trainable policy velocity onto rollouts from a behavior distribution. Unbiased baseline subtraction implicitly assumes that the policy velocity equals the behavior marginal velocity---an idealized assumption violated under classifier-free guidance (CFG) rollouts, offline/off-policy updates, and imperfect online self-consistency.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.30986&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #clean-tech #computer-vision&lt;/p&gt;</summary>
   </entry>
 </feed>

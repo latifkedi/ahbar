@@ -5,69 +5,69 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-open-weights.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-open-weights.xml</id>
-  <updated>2026-11-24T15:23:00.691838026+00:00</updated>
+  <updated>2026-11-25T15:04:23.406599450+00:00</updated>
   <entry>
-    <title>WeMM-Ecom: Advancing Multimodal Content Understanding for WeChat E-Commerce</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-24-10-wemm-ecom-advancing-multimodal-content"/>
-    <link rel="related" href="https://arxiv.org/abs/2611.30662"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-24-10-wemm-ecom-advancing-multimodal-content</id>
-    <updated>2026-11-22T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;We present WeMM-Ecom, a family of multimodal large language models that deliver frontier e-commerce capabilities while achieving state-of-the-art general-purpose performance at their respective scales. The family spans five sizes, from a 0.8B dense model to a 35B mixture-of-experts model with 3B active parameters. Our training pipeline begins with two-stage continued pre-training that progressively raises the proportion of e-commerce data within a diverse multimodal data mixture, followed by hybrid-thinking post-training that combines on-policy distillation and reinforcement learning to support both non-thinking and thinking modes.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.30662&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #reinforcement-learning&lt;/p&gt;</summary>
+    <title>Lazy Agents Answer Against Their Own Beliefs: Reinforcement Learning with Verifiable Beliefs Teaches Them to Act on What They Believe</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-25-10-lazy-agents-answer-against-their"/>
+    <link rel="related" href="https://arxiv.org/abs/2611.32884"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-25-10-lazy-agents-answer-against-their</id>
+    <updated>2026-11-23T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;AI agents working on long tasks often commit to an answer before they have enough evidence, a behavior called laziness. In our evaluations, they frequently commit even while their stated belief still names several possible answers. An outcome reward at the end of the episode scores only the final answer, so it cannot teach the agent when to commit, because a lucky guess receives the same reward as an answer backed by evidence.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.32884&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #agents #reinforcement-learning&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Let the Fixer Decide: Training a Code Localizer from the Fixer&apos;s Likelihood</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-24-11-let-the-fixer-decide-training"/>
-    <link rel="related" href="https://arxiv.org/abs/2611.12164"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-24-11-let-the-fixer-decide-training</id>
-    <updated>2026-11-08T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Code localizers are usually trained to predict the files a reference patch edits, but the code a fixer needs to read is not the same as the code it changes. We propose Fixer-Guided Localization (FGL): the localizer proposes several localizations, a frozen fixer scores each by how likely it makes a verified patch, and the localizer is trained on these scores with weighted supervised fine-tuning, without running tests and without reinforcement learning. We build the full pipeline on Gemma 4 E4B for the Kaggle Gemma-4 Developer Agent competition, from 1,629 test-verified Kimi K3 trajectories.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.12164&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #agents #reinforcement-learning&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>ViDecide: Teaching Video Diffusion Models to Reason and Plan Step by Step</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-24-12-videcide-teaching-video-diffusion-models"/>
-    <link rel="related" href="https://arxiv.org/abs/2611.26389"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-24-12-videcide-teaching-video-diffusion-models</id>
+    <title>LingSante MedGuard Technical Report</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-25-11-lingsante-medguard-technical-report"/>
+    <link rel="related" href="https://arxiv.org/abs/2611.25509"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-25-11-lingsante-medguard-technical-report</id>
     <updated>2026-11-18T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Current leading video generation models can synthesize highly realistic videos, while still frequently violating physical and logical constraints in multi-step reasoning and planning, even after training with large-scale reasoning data or existing diffusion RL methods. We attribute these failures to the conventional video training paradigm, which treats a solution as a fixed-length clip rather than a chain of decisions. We present ViDecide, a decision-centric framework that trains video diffusion models to predict state transitions causally and decide when to stop, with a decision-focused training schedule.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.26389&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #clean-tech #computer-vision&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;As medical AI is increasingly used for patient consultation and clinical decision support, identifying harmful, non-compliant, or ethically problematic responses is essential for responsible deployment. Assessing these risks requires checking clinical claims against relevant evidence, verifying calculations, and applying medical requirements under their intended conditions. We introduce LingSante MedGuard, a capability-enhanced guardrail that integrates supervision from a medical guardrail teacher model and six specialized medical capability experts into a unified model.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.25509&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #agents #rag&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>ToolSmith: An Automatic Tool-Generation Framework for Multimodal Search Agents</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-24-13-toolsmith-an-automatic-tool-generation"/>
-    <link rel="related" href="https://arxiv.org/abs/2611.31198"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-24-13-toolsmith-an-automatic-tool-generation</id>
+    <title>Embodied AI Fails the Mirror Test: How a Simple Mirror Breaks Robot Policies</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-25-12-embodied-ai-fails-the-mirror"/>
+    <link rel="related" href="https://arxiv.org/abs/2611.33010"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-25-12-embodied-ai-fails-the-mirror</id>
+    <updated>2026-11-23T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;Can a simple mirror expose the limitations of today&amp;apos;s robotic manipulation policies? Inspired by the mirror self-recognition test in animal cognition, we investigate whether robot policies can reliably manipulate physical objects in scenes containing their reflections. We introduce RoboDojo-Mirror, a benchmark built on RoboDojo that preserves task objectives, success criteria, and policy checkpoints while comparing a mirror-free baseline with single-mirror, dual-mirror, and mirrored-tabletop conditions.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.33010&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #infosec #agents&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>ThinkMorph-SSL: Scaling Interleaved Multimodal Reasoning with Pretext Tasks</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-25-13-thinkmorph-ssl-scaling-interleaved-multimodal"/>
+    <link rel="related" href="https://arxiv.org/abs/2611.32183"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-25-13-thinkmorph-ssl-scaling-interleaved-multimodal</id>
+    <updated>2026-11-23T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;People reason with pictures as well as words. Interleaved multimodal reasoning gives models a similar way to solve problems by creating intermediate images and using them to guide further reasoning. Training models with this ability usually relies on task-specific demonstrations, which are difficult to collect.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.32183&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>ICLWorld: Benchmarking In-Context Learning of Agents from Digital to Physical Worlds</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-25-14-iclworld-benchmarking-in-context-learning"/>
+    <link rel="related" href="https://arxiv.org/abs/2611.32649"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-25-14-iclworld-benchmarking-in-context-learning</id>
+    <updated>2026-11-23T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;In-context learning (ICL) lets agents acquire new rules from context and adapt to user-specific requirements at inference time. The same frontier agents now operate both computers and robots, yet their ICL remains insufficiently assessed: existing benchmarks are largely offline, rely on text or static images, and risk training-data contamination, while robot evaluations are limited to method-level ablations. We present ICLWorld, an online benchmark that evaluates the ICL of agents from digital to physical worlds, covering computer use and robot use, together with UIverse, a unified harness that turns every environment into a user interface.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.32649&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #agents #robotics&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Nemotron-Labs-VisualCreation: Pixel as Code for Agentic Visual Creation. Visual creation demands expressive imagery together with precise control over text, layout, and structure.</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-25-15-nemotron-labs-visualcreation-pixel-as"/>
+    <link rel="related" href="https://arxiv.org/abs/2611.31358"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-25-15-nemotron-labs-visualcreation-pixel-as</id>
     <updated>2026-11-22T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Recent multimodal search agents use reasoning, vision, and live web search across many turns to answer questions beyond parametric knowledge by orchestrating a small library of hand-crafted search and visual tools. However, the library is laborious to create and maintain, and frozen when new query types, evidence formats, and failure modes are encountered in the wild. Human practitioners, by contrast, cope with insufficient tools by fashioning new ones from familiar parts and reusing them across tasks.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.31198&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #agents&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;Visual creation demands expressive imagery together with precise control over text, layout, and structure. We introduce Nemotron-Labs-VisualCreation, an agentic framework that connects these capabilities through Pixel as Code. Raster images are represented by learned discrete visual tokens, while structured artifacts use explicit programs.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.31358&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #combinatorics #agents&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>SynthDCB: World Distillation for Scalable Device Control Benchmarking. Scaling device-control evaluation requires scaling both interactive worlds and the tasks agents must solve.</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-24-14-synthdcb-world-distillation-for-scalable"/>
-    <link rel="related" href="https://arxiv.org/abs/2611.18639"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-24-14-synthdcb-world-distillation-for-scalable</id>
-    <updated>2026-11-18T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Scaling device-control evaluation requires scaling both interactive worlds and the tasks agents must solve. We introduce SynthDCB, a benchmark for environment awareness and device control built through world distillation (WD). World distillation transforms knowledge of device behaviors, constraints, and environmental effects into modular executable components.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.18639&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #agents #robotics&lt;/p&gt;</summary>
+    <title>CoT-Proxy: Cross-Format Transfer for Distilling Long-Horizon Policies</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-25-16-cot-proxy-cross-format-transfer"/>
+    <link rel="related" href="https://arxiv.org/abs/2611.33148"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-25-16-cot-proxy-cross-format-transfer</id>
+    <updated>2026-11-23T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;Reasoning models become long-horizon agents through reinforcement learning or, more cheaply, through fine-tuning on a stronger teacher&amp;apos;s trajectories, which contain the teacher&amp;apos;s chain-of-thought as well as its actions. The standard fine-tuning approach imitates both, yet the strongest teachers are closed models whose chain-of-thought is hidden behind an API. We show that the chain-of-thought can be left out altogether and that the long-horizon policy can be distilled from the teacher&amp;apos;s actions alone.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.33148&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #agents #reinforcement-learning&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>ViDiHand2: Unifying Video Diffusion Priors and Hand Geometry for 3D Hand Motion Reconstruction in the Wild</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-24-15-vidihand2-unifying-video-diffusion-priors"/>
-    <link rel="related" href="https://arxiv.org/abs/2611.30597"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-24-15-vidihand2-unifying-video-diffusion-priors</id>
-    <updated>2026-11-22T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Learning robot manipulation from egocentric human videos requires accurate metric 3D hand motion. Recent methods leverage pretrained video diffusion model (VDM) priors to recover occluded hands directly from full-frame videos, but their appearance-based depth regression generalizes poorly to unseen cameras. In this work, we propose ViDiHand2, a geometry-driven framework that reformulates VDM-based hand depth estimation from direct regression into fine-grained geometric constraint solving.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.30597&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #clean-tech #computer-vision&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Open Vision Banana: An Open Framework for Unified Visual Perception through Generation in RGB Space</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-24-16-open-vision-banana-an-open"/>
-    <link rel="related" href="https://arxiv.org/abs/2611.28489"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-24-16-open-vision-banana-an-open</id>
-    <updated>2026-11-20T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Vision Banana showed that a closed image generator, instruction-tuned to paint perception outputs as RGB images, becomes a generalist vision model. Does this carry over to open generators, and if not, what fails? We answer with Open Vision Banana (OVB), an open framework that adapts the 7B diffusion generator of Qwen-Image-2.1 into one instruction-driven model for metric depth, semantic, instance, and referring segmentation, using a single shared low-rank adapter and public data.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.28489&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #clean-tech #computer-vision&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>DexDuet: Learning Contact-Preserving Bimanual Dexterity from Human Demonstrations</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-24-18-dexduet-learning-contact-preserving-bimanual"/>
-    <link rel="related" href="https://arxiv.org/abs/2611.30495"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-24-18-dexduet-learning-contact-preserving-bimanual</id>
-    <updated>2026-11-22T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Human demonstrations provide a rich source of bimanual dexterous skills, yet transferring them to robot hands remains challenging. Existing methods primarily optimize object trajectory tracking, often overlooking how human hands interact with the object. Even with accurate tracking, robots may contact incorrect object parts or slide their fingers, resulting in unstable manipulation.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.30495&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #robotics&lt;/p&gt;</summary>
+    <title>Reinforcing Diffusion Models by Instantaneous Trajectory Distribution Matching</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-25-17-reinforcing-diffusion-models-by-instantaneous"/>
+    <link rel="related" href="https://arxiv.org/abs/2611.30986"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-25-17-reinforcing-diffusion-models-by-instantaneous</id>
+    <updated>2026-11-23T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;Forward diffusion reinforcement learning (RL)---enabling deterministic ODE sampling without trajectory backpropagation---has grown increasingly popular for efficiently aligning diffusion models. However, we reveal that existing methods essentially rely on signed reward-weighted regression (RWR), regressing the trainable policy velocity onto rollouts from a behavior distribution. Unbiased baseline subtraction implicitly assumes that the policy velocity equals the behavior marginal velocity---an idealized assumption violated under classifier-free guidance (CFG) rollouts, offline/off-policy updates, and imperfect online self-consistency.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.30986&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #clean-tech #computer-vision&lt;/p&gt;</summary>
   </entry>
 </feed>
