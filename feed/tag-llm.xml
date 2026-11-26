@@ -5,85 +5,77 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-llm.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-llm.xml</id>
-  <updated>2026-11-25T15:04:23.406599450+00:00</updated>
+  <updated>2026-11-26T14:34:06.814319903+00:00</updated>
   <entry>
-    <title>Lazy Agents Answer Against Their Own Beliefs: Reinforcement Learning with Verifiable Beliefs Teaches Them to Act on What They Believe</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-25-10-lazy-agents-answer-against-their"/>
-    <link rel="related" href="https://arxiv.org/abs/2611.32884"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-25-10-lazy-agents-answer-against-their</id>
-    <updated>2026-11-23T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;AI agents working on long tasks often commit to an answer before they have enough evidence, a behavior called laziness. In our evaluations, they frequently commit even while their stated belief still names several possible answers. An outcome reward at the end of the episode scores only the final answer, so it cannot teach the agent when to commit, because a lucky guess receives the same reward as an answer backed by evidence.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.32884&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #agents #reinforcement-learning&lt;/p&gt;</summary>
+    <title>Mixture-of-Loops Transformer. Looped Transformers boost expressivity by reusing shared layers across loops, yet at the cost of efficiency.</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-26-10-mixture-of-loops-transformer"/>
+    <link rel="related" href="https://arxiv.org/abs/2611.34923"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-26-10-mixture-of-loops-transformer</id>
+    <updated>2026-11-24T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;Looped Transformers boost expressivity by reusing shared layers across loops, yet at the cost of efficiency. Pushing their expressivity-efficiency frontier requires rethinking the core mechanism connecting adjacent loops: What should be passed as a Transformer loops? We introduce Mixture-of-Loops Transformer (MoLT), whose Mixture-of-Loops Attention (MoLA) uses keys and values (KV) as memory for selective reuse across depths and loops.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.34923&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>LingSante MedGuard Technical Report</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-25-11-lingsante-medguard-technical-report"/>
-    <link rel="related" href="https://arxiv.org/abs/2611.25509"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-25-11-lingsante-medguard-technical-report</id>
-    <updated>2026-11-18T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;As medical AI is increasingly used for patient consultation and clinical decision support, identifying harmful, non-compliant, or ethically problematic responses is essential for responsible deployment. Assessing these risks requires checking clinical claims against relevant evidence, verifying calculations, and applying medical requirements under their intended conditions. We introduce LingSante MedGuard, a capability-enhanced guardrail that integrates supervision from a medical guardrail teacher model and six specialized medical capability experts into a unified model.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.25509&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #agents #rag&lt;/p&gt;</summary>
+    <title>DocSEAM: Bidirectional Cross-Page Encoding for Multi-Page Document Understanding</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-26-12-docseam-bidirectional-cross-page-encoding"/>
+    <link rel="related" href="https://arxiv.org/abs/2611.34420"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-26-12-docseam-bidirectional-cross-page-encoding</id>
+    <updated>2026-11-24T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;Multi-page document vision-language models encode each page independently, creating a feature-level discontinuity at page boundaries: visual tokens are formed without access to content on adjacent pages, and the language model must reason over these page representations formed in isolation. We introduce DocSEAM (Document Selective Enrichment via Anchored Masking), a lightweight module inserted between a pretrained vision encoder and the language model that injects the inductive bias of local cross-page context into visual representations. For each page, DocSEAM forms a local triplet with its two neighbors, applies center-anchored masked self-attention with directional salience gates to fuse information from neighbor pages, and returns only the enriched center-page tokens, leaving the visual token count unchanged.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.34420&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Embodied AI Fails the Mirror Test: How a Simple Mirror Breaks Robot Policies</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-25-12-embodied-ai-fails-the-mirror"/>
-    <link rel="related" href="https://arxiv.org/abs/2611.33010"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-25-12-embodied-ai-fails-the-mirror</id>
-    <updated>2026-11-23T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Can a simple mirror expose the limitations of today&amp;apos;s robotic manipulation policies? Inspired by the mirror self-recognition test in animal cognition, we investigate whether robot policies can reliably manipulate physical objects in scenes containing their reflections. We introduce RoboDojo-Mirror, a benchmark built on RoboDojo that preserves task objectives, success criteria, and policy checkpoints while comparing a mirror-free baseline with single-mirror, dual-mirror, and mirrored-tabletop conditions.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.33010&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #infosec #agents&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>ThinkMorph-SSL: Scaling Interleaved Multimodal Reasoning with Pretext Tasks</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-25-13-thinkmorph-ssl-scaling-interleaved-multimodal"/>
-    <link rel="related" href="https://arxiv.org/abs/2611.32183"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-25-13-thinkmorph-ssl-scaling-interleaved-multimodal</id>
-    <updated>2026-11-23T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;People reason with pictures as well as words. Interleaved multimodal reasoning gives models a similar way to solve problems by creating intermediate images and using them to guide further reasoning. Training models with this ability usually relies on task-specific demonstrations, which are difficult to collect.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.32183&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>ICLWorld: Benchmarking In-Context Learning of Agents from Digital to Physical Worlds</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-25-14-iclworld-benchmarking-in-context-learning"/>
-    <link rel="related" href="https://arxiv.org/abs/2611.32649"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-25-14-iclworld-benchmarking-in-context-learning</id>
-    <updated>2026-11-23T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;In-context learning (ICL) lets agents acquire new rules from context and adapt to user-specific requirements at inference time. The same frontier agents now operate both computers and robots, yet their ICL remains insufficiently assessed: existing benchmarks are largely offline, rely on text or static images, and risk training-data contamination, while robot evaluations are limited to method-level ablations. We present ICLWorld, an online benchmark that evaluates the ICL of agents from digital to physical worlds, covering computer use and robot use, together with UIverse, a unified harness that turns every environment into a user interface.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.32649&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #agents #robotics&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Nemotron-Labs-VisualCreation: Pixel as Code for Agentic Visual Creation. Visual creation demands expressive imagery together with precise control over text, layout, and structure.</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-25-15-nemotron-labs-visualcreation-pixel-as"/>
-    <link rel="related" href="https://arxiv.org/abs/2611.31358"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-25-15-nemotron-labs-visualcreation-pixel-as</id>
+    <title>Let Vision-Language Models Generate Images through Their Representations</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-26-13-let-vision-language-models-generate"/>
+    <link rel="related" href="https://arxiv.org/abs/2611.31237"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-26-13-let-vision-language-models-generate</id>
     <updated>2026-11-22T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Visual creation demands expressive imagery together with precise control over text, layout, and structure. We introduce Nemotron-Labs-VisualCreation, an agentic framework that connects these capabilities through Pixel as Code. Raster images are represented by learned discrete visual tokens, while structured artifacts use explicit programs.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.31358&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #combinatorics #agents&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;Recent unified multimodal models aim to combine visual understanding and generation within a single model, yet effectively integrating the two capabilities remains challenging. Leveraging pretrained vision-language models offers a way to build on already learned multimodal knowledge, but making this knowledge effectively accessible to visual generation remains nontrivial. We find that a central challenge lies in the heterogeneous visual representations used for understanding and generation.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.31237&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #clean-tech&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>CoT-Proxy: Cross-Format Transfer for Distilling Long-Horizon Policies</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-25-16-cot-proxy-cross-format-transfer"/>
-    <link rel="related" href="https://arxiv.org/abs/2611.33148"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-25-16-cot-proxy-cross-format-transfer</id>
+    <title>DexEngine: Scaling Human Demonstrations into Physically Executable Whole-Robot Data</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-26-14-dexengine-scaling-human-demonstrations-into"/>
+    <link rel="related" href="https://arxiv.org/abs/2611.33579"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-26-14-dexengine-scaling-human-demonstrations-into</id>
+    <updated>2026-11-24T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;A growing body of recent work addresses the retargeting of human hand-object demonstrations to robotic hands. To train whole-robot policies, however, the retargeted motions must be kinematically feasible and physically executable, and be produced efficiently at scale. We present DexEngine, a simulation pipeline that turns human manipulation data into train-ready, physically executable arm-hand trajectories.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.33579&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #robotics #reinforcement-learning&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Playfulness as Feedback for Agentic Game Development. Coding agents can generate runnable games from natural-language descriptions.</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-26-15-playfulness-as-feedback-for-agentic"/>
+    <link rel="related" href="https://arxiv.org/abs/2611.33457"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-26-15-playfulness-as-feedback-for-agentic</id>
     <updated>2026-11-23T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Reasoning models become long-horizon agents through reinforcement learning or, more cheaply, through fine-tuning on a stronger teacher&amp;apos;s trajectories, which contain the teacher&amp;apos;s chain-of-thought as well as its actions. The standard fine-tuning approach imitates both, yet the strongest teachers are closed models whose chain-of-thought is hidden behind an API. We show that the chain-of-thought can be left out altogether and that the long-horizon policy can be distilled from the teacher&amp;apos;s actions alone.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.33148&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #agents #reinforcement-learning&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;Coding agents can generate runnable games from natural-language descriptions. However, a runnable game does not guarantee an excellent gameplay experience for players. In our view, a playful game should provide 1) reliable core functionality, 2) appealing visual design and assets, and 3) rich gameplay that supports exploration and progression.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.33457&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #agents&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Reinforcing Diffusion Models by Instantaneous Trajectory Distribution Matching</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-25-17-reinforcing-diffusion-models-by-instantaneous"/>
-    <link rel="related" href="https://arxiv.org/abs/2611.30986"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-25-17-reinforcing-diffusion-models-by-instantaneous</id>
-    <updated>2026-11-23T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Forward diffusion reinforcement learning (RL)---enabling deterministic ODE sampling without trajectory backpropagation---has grown increasingly popular for efficiently aligning diffusion models. However, we reveal that existing methods essentially rely on signed reward-weighted regression (RWR), regressing the trainable policy velocity onto rollouts from a behavior distribution. Unbiased baseline subtraction implicitly assumes that the policy velocity equals the behavior marginal velocity---an idealized assumption violated under classifier-free guidance (CFG) rollouts, offline/off-policy updates, and imperfect online self-consistency.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.30986&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #clean-tech #computer-vision&lt;/p&gt;</summary>
+    <title>EgoUseBench: Benchmarking Computer-Use Agents under Evolving First-Person Contexts</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-26-16-egousebench-benchmarking-computer-use-agents"/>
+    <link rel="related" href="https://arxiv.org/abs/2611.34466"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-26-16-egousebench-benchmarking-computer-use-agents</id>
+    <updated>2026-11-24T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;AI wearables, such as smart glasses, extend the context available to agents beyond digital environments to users&amp;apos; physical surroundings. With these devices, computer tasks can originate from users&amp;apos; ongoing activities rather than solely from explicit instructions. Through first-person observations, agents can identify objects and activities relevant to user requests and ground digital tasks in the surrounding context.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.34466&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #agents&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Fresh Keys, Stale Secrets: Numeric Leakage across Linked LLM Prompts. Small businesses repeatedly ask cloud language models about the same confidential prices, unit costs and margins.</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-25-57-fresh-keys-stale-secrets-numeric"/>
-    <link rel="related" href="https://arxiv.org/abs/2611.32864v1"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-25-57-fresh-keys-stale-secrets-numeric</id>
-    <updated>2026-11-24T16:02:46+00:00</updated>
-    <summary type="html">&lt;p&gt;Small businesses repeatedly ask cloud language models about the same confidential prices, unit costs and margins. Numeric prompt disguises for such numbers are evaluated one prompt at a time, but a provider sees a firm&amp;apos;s history, in which each fresh secret gives a new, independent view of the same numbers. Since real costs are not public, we measure on synthetic firms with known values how much an honest-but-curious provider recovers when it knows the disguise algorithm, holds sector-level price and margin statistics, and links a firm&amp;apos;s queries.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.32864v1&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #llm&lt;/p&gt;</summary>
+    <title>LiveVAE: Causal Window Attention Makes Efficient Streaming Video VAE</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-26-17-livevae-causal-window-attention-makes"/>
+    <link rel="related" href="https://arxiv.org/abs/2611.34912"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-26-17-livevae-causal-window-attention-makes</id>
+    <updated>2026-11-24T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;While video diffusion models have grown faster and increasingly streamable, the video VAE remains a primary latency bottleneck across interactive generation and editing pipelines. Existing VAEs and their acceleration methods rely mainly on heavy convolutions or full frame attention, and most focus only on decoding, leaving encoding costly for streaming conditional generation and editing. This raises a natural question: Do video VAE encoding and decoding actually require such global spatiotemporal modeling?&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.34912&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #infosec #clean-tech&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Privacy Disclosure Control Benchmark (PDC-Bench): How Faithfully Do LLMs Keep Privacy Constraints on In-Context Disclosure Granularity?</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-25-59-privacy-disclosure-control-benchmark-pdc"/>
-    <link rel="related" href="https://arxiv.org/abs/2611.32610v1"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-25-59-privacy-disclosure-control-benchmark-pdc</id>
-    <updated>2026-11-24T13:43:03+00:00</updated>
-    <summary type="html">&lt;p&gt;In LLM task execution, a constraint on the permitted disclosure granularity of personal attributes is sometimes imposed on the output. For example, if a person&amp;apos;s private attribute is their location (San Francisco) and disclosure is permitted only at the country level, an output at the state level (California) violates the constraint. Detecting such violations requires capturing not only direct privacy leakage (San Francisco) but also semantic leakage (California).&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.32610v1&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #llm #combinatorics&lt;/p&gt;</summary>
+    <title>Beyond the Happy Path: Generalizing Robot World Models from Simulated Failures</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-26-18-beyond-the-happy-path-generalizing"/>
+    <link rel="related" href="https://arxiv.org/abs/2611.33925"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-26-18-beyond-the-happy-path-generalizing</id>
+    <updated>2026-11-24T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;Robot world models are increasingly used to evaluate and plan policies, yet robot training data are dominated by successful demonstrations. Off the happy path, when a grasp is misaligned or mistimed and the object is pushed, tilted, or slips, their predictions break down. Across five pretrained action-conditioned models, object-motion error is at most 10.4% lower than that of a static baseline that copies the first frame, and two models are worse than this baseline.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.33925&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #robotics&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Any-Rate: Half-Bit Multi-Precision LLM Quantization with Coded Bit-Planes</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-26-45-any-rate-half-bit-multi"/>
+    <link rel="related" href="https://arxiv.org/abs/2611.34402v1"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-26-45-any-rate-half-bit-multi</id>
+    <updated>2026-11-25T14:01:05+00:00</updated>
+    <summary type="html">&lt;p&gt;Nested multi-precision quantization derives multiple precisions from a single checkpoint by reading only the leading bits of each weight, which makes it attractive for on-device deployment under varying memory and energy budgets. However, existing methods offer only integer bits, leaving large accuracy gaps between adjacent precisions and severe degradation at 2 bits. To address this, we propose Any-Rate, which serves 2-8 bits from one checkpoint, in half-bit steps over 2-4 bits.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.34402v1&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #ml-theory #llm&lt;/p&gt;</summary>
   </entry>
 </feed>

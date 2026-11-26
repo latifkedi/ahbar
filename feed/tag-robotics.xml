@@ -5,13 +5,21 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-robotics.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-robotics.xml</id>
-  <updated>2026-11-25T15:04:23.406599450+00:00</updated>
+  <updated>2026-11-26T14:34:06.814319903+00:00</updated>
   <entry>
-    <title>ICLWorld: Benchmarking In-Context Learning of Agents from Digital to Physical Worlds</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-25-14-iclworld-benchmarking-in-context-learning"/>
-    <link rel="related" href="https://arxiv.org/abs/2611.32649"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-25-14-iclworld-benchmarking-in-context-learning</id>
-    <updated>2026-11-23T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;In-context learning (ICL) lets agents acquire new rules from context and adapt to user-specific requirements at inference time. The same frontier agents now operate both computers and robots, yet their ICL remains insufficiently assessed: existing benchmarks are largely offline, rely on text or static images, and risk training-data contamination, while robot evaluations are limited to method-level ablations. We present ICLWorld, an online benchmark that evaluates the ICL of agents from digital to physical worlds, covering computer use and robot use, together with UIverse, a unified harness that turns every environment into a user interface.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.32649&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #agents #robotics&lt;/p&gt;</summary>
+    <title>DexEngine: Scaling Human Demonstrations into Physically Executable Whole-Robot Data</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-26-14-dexengine-scaling-human-demonstrations-into"/>
+    <link rel="related" href="https://arxiv.org/abs/2611.33579"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-26-14-dexengine-scaling-human-demonstrations-into</id>
+    <updated>2026-11-24T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;A growing body of recent work addresses the retargeting of human hand-object demonstrations to robotic hands. To train whole-robot policies, however, the retargeted motions must be kinematically feasible and physically executable, and be produced efficiently at scale. We present DexEngine, a simulation pipeline that turns human manipulation data into train-ready, physically executable arm-hand trajectories.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.33579&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #robotics #reinforcement-learning&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Beyond the Happy Path: Generalizing Robot World Models from Simulated Failures</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-26-18-beyond-the-happy-path-generalizing"/>
+    <link rel="related" href="https://arxiv.org/abs/2611.33925"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-26-18-beyond-the-happy-path-generalizing</id>
+    <updated>2026-11-24T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;Robot world models are increasingly used to evaluate and plan policies, yet robot training data are dominated by successful demonstrations. Off the happy path, when a grasp is misaligned or mistimed and the object is pushed, tilted, or slips, their predictions break down. Across five pretrained action-conditioned models, object-motion error is at most 10.4% lower than that of a static baseline that copies the first frame, and two models are worse than this baseline.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.33925&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #robotics&lt;/p&gt;</summary>
   </entry>
 </feed>

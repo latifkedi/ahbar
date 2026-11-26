@@ -5,69 +5,69 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-cryptography.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-cryptography.xml</id>
-  <updated>2026-11-25T15:04:23.406599450+00:00</updated>
+  <updated>2026-11-26T14:34:06.814319903+00:00</updated>
   <entry>
-    <title>Power Side-Channel Evaluation using Multi-FPGA Systems. Complex out-of-order processors are difficult to evaluate for power side-channel leakage before tapeout.</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-25-41-power-side-channel-evaluation-using"/>
-    <link rel="related" href="https://arxiv.org/abs/2611.32652v1"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-25-41-power-side-channel-evaluation-using</id>
-    <updated>2026-11-24T14:09:36+00:00</updated>
-    <summary type="html">&lt;p&gt;Complex out-of-order processors are difficult to evaluate for power side-channel leakage before tapeout. A single FPGA often lacks sufficient capacity, whereas conventional CAD-based analysis is too slow to support the large numbers of traces required by practical attacks. Multi-FPGA emulation provides greater capacity, but existing partitioning schemes are not security-aware and thus results in poor attack performance.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.32652v1&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #cryptography #infosec&lt;/p&gt;</summary>
+    <title>Merkle Trees Minimize Verifier Complexity in the ROM. Nearly five decades after their introduction, Merkle trees remain the most efficient hash-based vector commitments.</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-26-55-merkle-trees-minimize-verifier-complexity"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/3015"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-26-55-merkle-trees-minimize-verifier-complexity</id>
+    <updated>2026-11-24T03:37:30+00:00</updated>
+    <summary type="html">&lt;p&gt;Nearly five decades after their introduction, Merkle trees remain the most efficient hash-based vector commitments. They compress a vector $x \in \{0,1\}^n$ into a commitment whose size is independent of $n$, such that a verifier can open any bit $x_i$ using $\log n$ hash evaluations. The security of the scheme (intractability of finding two distinct openings for a given bit using the same commitment) follows from the collision resistance of the hash function.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3015&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Fresh Keys, Stale Secrets: Numeric Leakage across Linked LLM Prompts. Small businesses repeatedly ask cloud language models about the same confidential prices, unit costs and margins.</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-25-57-fresh-keys-stale-secrets-numeric"/>
-    <link rel="related" href="https://arxiv.org/abs/2611.32864v1"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-25-57-fresh-keys-stale-secrets-numeric</id>
-    <updated>2026-11-24T16:02:46+00:00</updated>
-    <summary type="html">&lt;p&gt;Small businesses repeatedly ask cloud language models about the same confidential prices, unit costs and margins. Numeric prompt disguises for such numbers are evaluated one prompt at a time, but a provider sees a firm&amp;apos;s history, in which each fresh secret gives a new, independent view of the same numbers. Since real costs are not public, we measure on synthetic firms with known values how much an honest-but-curious provider recovers when it knows the disguise algorithm, holds sector-level price and margin statistics, and links a firm&amp;apos;s queries.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.32864v1&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #llm&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>C3H: Compression-to-Consensus Criteria Hijacking in Multimodal LLM Recommender Systems</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-25-58-c3h-compression-to-consensus-criteria"/>
-    <link rel="related" href="https://arxiv.org/abs/2611.32780v1"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-25-58-c3h-compression-to-consensus-criteria</id>
-    <updated>2026-11-24T15:10:20+00:00</updated>
-    <summary type="html">&lt;p&gt;Multimodal large language models (MLLMs) are transforming recommender systems into content-aware decision systems. In these systems, multimodal compression and cross-modal fusion are often viewed as robustness-enhancing mechanisms against content manipulation, as compression can filter noisy signals and cross-modal consensus can suppress inconsistent anomalies. We challenge this assumption by showing that the same process can expose a compression-to-consensus (C2C) bias in ranking decisions.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.32780v1&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #ml-theory #consensus&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Privacy Disclosure Control Benchmark (PDC-Bench): How Faithfully Do LLMs Keep Privacy Constraints on In-Context Disclosure Granularity?</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-25-59-privacy-disclosure-control-benchmark-pdc"/>
-    <link rel="related" href="https://arxiv.org/abs/2611.32610v1"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-25-59-privacy-disclosure-control-benchmark-pdc</id>
-    <updated>2026-11-24T13:43:03+00:00</updated>
-    <summary type="html">&lt;p&gt;In LLM task execution, a constraint on the permitted disclosure granularity of personal attributes is sometimes imposed on the output. For example, if a person&amp;apos;s private attribute is their location (San Francisco) and disclosure is permitted only at the country level, an output at the state level (California) violates the constraint. Detecting such violations requires capturing not only direct privacy leakage (San Francisco) but also semantic leakage (California).&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.32610v1&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #llm #combinatorics&lt;/p&gt;</summary>
+    <title>Full Structure Recovery of Linearized Reed-Solomon Codes</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-26-21-full-structure-recovery-of-linearized"/>
+    <link rel="related" href="https://arxiv.org/abs/2611.34835v1"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-26-21-full-structure-recovery-of-linearized</id>
+    <updated>2026-11-25T18:14:13+00:00</updated>
+    <summary type="html">&lt;p&gt;Linearized Reed-Solomon codes (LRS) are optimal sum-rank-metric codes that generalize both Reed-Solomon and Gabidulin codes, and benefit from excellent decoding capabilities, making them potentially interesting candidates for post-quantum code-based cryptography. Previous works have investigated the underlying geometric structure of LRS codes, identifying geometric invariants that distinguish them from random codes. Other works have proposed approaches to recovering the LRS structure from an arbitrary generator matrix, together with additional data.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.34835v1&quot;&gt;arXiv Mathematics (NT, CO, AG, LO, AT, GR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #number-theory #combinatorics #cryptography #post-quantum&lt;/p&gt;</summary>
   </entry>
   <entry>
     <title>Package managers have an integrity problem</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-25-43-package-managers-have-an-integrity"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-26-43-package-managers-have-an-integrity"/>
     <link rel="related" href="https://blog.trailofbits.com/2026/10/14/package-managers-have-an-integrity-problem/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-25-43-package-managers-have-an-integrity</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-26-43-package-managers-have-an-integrity</id>
     <updated>2026-10-14T11:00:00+00:00</updated>
     <summary type="html">&lt;p&gt;I tested 25 of the most popular package managers to check whether they detect a compromised package repository injecting malicious code into legitimate packages. This code integrity problem could be solved using cryptographic hashes or signatures, but many package managers are still vulnerable to this threat. Of the 25 package managers reviewed 1 , fewer than half used lockfiles that checked for tampering by default, and only two verified the integrity of every package they downloaded.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://blog.trailofbits.com/2026/10/14/package-managers-have-an-integrity-problem/&quot;&gt;Trail of Bits Security Research&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #cryptography #rust #databases&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>From $\textsf{TS-SUF-2}$ to $\textsf{TS-SUF-4}$: Practical Security Enhancements for $\textsf{FROST2}$ Threshold Signatures</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-25-61-from-textsf-ts-suf-2"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/075"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-25-61-from-textsf-ts-suf-2</id>
-    <updated>2026-01-17T06:11:54+00:00</updated>
-    <summary type="html">&lt;p&gt;Threshold signature schemes play a vital role in securing digital assets within blockchain and distributed systems. $\textsf{FROST2}$ stands out as a practical threshold Schnorr signature scheme, noted for its efficiency and compatibility with standard verification processes. However, under the one-more discrete logarithm assumption, with static corruption and centralized key generation settings, $\textsf{FROST2}$ has been shown by Bellare et al.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/075&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #distributed-systems #infosec&lt;/p&gt;</summary>
+    <title>How to Hash and Commit Real Values with Dynamic Precision</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-26-59-how-to-hash-and-commit"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/2962"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-26-59-how-to-hash-and-commit</id>
+    <updated>2026-11-20T09:26:54+00:00</updated>
+    <summary type="html">&lt;p&gt;When hashing or committing real values (represented by floating-point numbers), traditional cryptographic hash functions and commitment schemes have to first convert the real values to integers or finite ring elements. Such solutions suffer from several drawbacks. The schemes do not support dynamic choices of precisions.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/2962&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #post-quantum #combinatorics&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Meta-PBS: Compact High-Precision Programmable Bootstrapping</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-25-62-meta-pbs-compact-high-precision"/>
-    <link rel="related" href="https://eprint.iacr.org/2025/2284"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-25-62-meta-pbs-compact-high-precision</id>
-    <updated>2025-12-19T05:26:14+00:00</updated>
-    <summary type="html">&lt;p&gt;Programmable bootstrapping (PBS) in TFHE is a powerful primitive for homomorphic lookup-table (LUT) evaluation, but its practical precision is limited to $O(\sqrt{N})$ for RLWE dimension $N$. Existing solutions either enlarge the RLWE dimension or digit-decompose plaintexts before encryption, thus degrading either bootstrapping efficiency or the efficiency of downstream linear combinations. We propose Meta-PBS, a single-ciphertext high-precision PBS framework that supports plaintext modulus up to $2N$ without increasing the RLWE dimension.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2025/2284&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp&lt;/p&gt;</summary>
+    <title>Provable dual attack on LWE via lattice projection</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-26-60-provable-dual-attack-on-lwe"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/2117"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-26-60-provable-dual-attack-on-lwe</id>
+    <updated>2026-09-20T01:17:19+00:00</updated>
+    <summary type="html">&lt;p&gt;The Learning with Errors (LWE) problem is a cornerstone of post-quantum cryptography, and the dual attack is a central tool for evaluating its concrete hardness. In provable dual attacks, the computational cost is dominated by two main components: discrete Gaussian sampling and the guessing procedure. In this paper, we improve the efficiency of provable dual attacks through a refined distinguishing inequality and two complementary optimizations.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/2117&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #post-quantum #combinatorics&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Ultra short signatures with Dragon $HFE_{LL&apos;}$. We study HFE-based multivariate signatures with an $LL&apos;$ perturbation.</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-25-63-ultra-short-signatures-with-dragon"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/404"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-25-63-ultra-short-signatures-with-dragon</id>
-    <updated>2026-02-27T09:50:30+00:00</updated>
-    <summary type="html">&lt;p&gt;We study HFE-based multivariate signatures with an $LL&amp;apos;$ perturbation. The resulting scheme $HFE_{LL&amp;apos;}$ gives short signatures, and its Dragon variant $D\text{-}HFE_{LL&amp;apos;}$ gives ultra-short signatures by separating the hash length from the number of signature variables. We discuss the relation with $\mathrm{HFE}^{\widehat{+}}$, the applicability of known attacks, and propose explicit parameter sets.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/404&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp&lt;/p&gt;</summary>
+    <title>Panther: Robust Hybrid KEM Combiners via Structural Splicing</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-26-61-panther-robust-hybrid-kem-combiners"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/781"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-26-61-panther-robust-hybrid-kem-combiners</id>
+    <updated>2026-04-20T15:56:23+00:00</updated>
+    <summary type="html">&lt;p&gt;We present Panther, a family of six robust hybrid key encapsulation mechanism (KEM) combiners that pair FrodoKEM (unstructured LWE) with ML-KEM (module-LWE, FIPS 203) so that IND-CCA2 security holds whenever either assumption is hard. The family includes five hardened variants of the textbook combiners—parallel HKDF, SHAKE256 splitkey, sequential chaining, XOR, and nested—each made to satisfy a uniform robustness predicate (transcript binding, domain separation, implicit rejection, length normalisation, ∨-security), together with a novel structural-splicing construction Panther-SS that interleaves the constituent ciphertexts and binds the cut-positions via a structural tag. Every combiner admits a systematic Market-Theoretic Security Framework proof in which each bidding round is documented by its purpose, the scheme component it replaces, and its complexity cost; the framework extends cleanly to correctness, unbounded session security, QROM security, and quantitative side-channel resistance.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/781&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #post-quantum #number-theory&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Cobra: All-in-one for full-fledged defense — a hybrid nested KEM. The transition to post-quantum cryptography (PQC) is constrained by the limited cryptanalytic history of individual PQC algorithms.</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-26-62-cobra-all-in-one-for"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/778"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-26-62-cobra-all-in-one-for</id>
+    <updated>2026-04-20T11:47:19+00:00</updated>
+    <summary type="html">&lt;p&gt;The transition to post-quantum cryptography (PQC) is constrained by the limited cryptanalytic history of individual PQC algorithms. Hybrid constructions, which combine several primitives so that breaking the hybrid requires breaking each component, address this concern directly. This paper presents Cobra, a hybrid Key Encapsulation Mechanism (KEM) that integrates FrodoKEM (unstructured LWE), ML-KEM (FIPS 203 module-LWE), HQC (code-based), and a Dummy KEM for agility, and analyses all 15 mathematically distinct composition methods spanning parallel, cascading, multi-stage, and nested topologies.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/778&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #post-quantum #logic&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Linear Cryptanalysis of TFHE-Friendly Cipher FRAST in the Average Key Setting</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-26-63-linear-cryptanalysis-of-tfhe-friendly"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/2599"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-26-63-linear-cryptanalysis-of-tfhe-friendly</id>
+    <updated>2026-10-22T15:40:55+00:00</updated>
+    <summary type="html">&lt;p&gt;FRAST is a TFHE-friendly stream cipher proposed by Cho et al. (ToSC 2024), which generates new public random S-boxes for every keystream block. Bak et al. (ToSC 2026) gave a linear attack on FRAST in the average key setting, but wrong guesses passed its test, and they left the explanation as an open problem.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/2599&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp&lt;/p&gt;</summary>
   </entry>
 </feed>

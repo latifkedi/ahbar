@@ -5,29 +5,21 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-logic.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-logic.xml</id>
-  <updated>2026-11-25T15:04:23.406599450+00:00</updated>
+  <updated>2026-11-26T14:34:06.814319903+00:00</updated>
   <entry>
-    <title>On Presburger Arithmetic Expanded with Prime Numbers. We prove unconditionally that the first-order theory of Presburger arithmetic expanded by a predicate for the primes is undecidable.</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-25-22-on-presburger-arithmetic-expanded-with"/>
-    <link rel="related" href="https://arxiv.org/abs/2611.32977v1"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-25-22-on-presburger-arithmetic-expanded-with</id>
-    <updated>2026-11-24T17:12:03+00:00</updated>
-    <summary type="html">&lt;p&gt;We prove unconditionally that the first-order theory of Presburger arithmetic expanded by a predicate for the primes is undecidable. Bateman, Jockusch and Woods proved this in 1993 assuming Dickson&amp;apos;s conjecture. We use the counter-machine framework of Karimov, Nieuwveld and Ouaknine and their idea of using `arbitrary permutations&amp;apos;, and the number-theoretic input comes from Hildebrand and Maier&amp;apos;s 1988 proof that the limit points of $k$ consecutive normalised prime gaps have positive measure.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.32977v1&quot;&gt;arXiv CS (Formal Languages, Logic &amp;amp; Verification)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #formal-proofs #compilers #logic #number-theory&lt;/p&gt;</summary>
+    <title>Generalized Riemann Hypothesis proof in Lean 4, in 76k lines (down from 17M)</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-26-20-generalized-riemann-hypothesis-proof-in"/>
+    <link rel="related" href="https://leanprover.zulipchat.com/#narrow/channel/658556-Riemann-Hypothesis/topic/Cleaning.20up.20the.20proof/near/643702366"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-26-20-generalized-riemann-hypothesis-proof-in</id>
+    <updated>2026-11-25T22:26:56+00:00</updated>
+    <summary type="html">&lt;p&gt;This is a shortened version of Alpöge&amp;apos;s Lean proof of RH and GRH for Dirichlet L-functions ( https://alpo.ge/remark.pdf ), which was about 17 million lines. There are two editions proving the same five theorems: a readable one at about 300,000 lines (start at grh/GUIDE.md) and a compact one at about 76,000. Github repo: https://github.com/lsernau/grh-lean Comments&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://leanprover.zulipchat.com/#narrow/channel/658556-Riemann-Hypothesis/topic/Cleaning.20up.20the.20proof/near/643702366&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #rust #compilers #formal-proofs #logic&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Envy-Free Cake-Cutting for Five Agents</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-25-82-envy-free-cake-cutting-for"/>
-    <link rel="related" href="https://arxiv.org/abs/2611.33149v1"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-25-82-envy-free-cake-cutting-for</id>
-    <updated>2026-11-24T18:58:57+00:00</updated>
-    <summary type="html">&lt;p&gt;We study the envy-free cake-cutting problem, in which a divisible resource must be divided among a set of agents with heterogeneous preferences in a way that ensures that no agent envies the piece obtained by another. Remarkably, under some mild continuity assumptions on the agent valuations, it is known that an envy-free division where each agent receives a \emph{connected} piece of the cake is always guaranteed to exist. When the valuations are monotone, prior work has shown that a connected $\varepsilon$-envy-free division can be obtained using $\poly(\log(1/\varepsilon))$ queries for up to four agents, leaving the case of five or more agents open.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.33149v1&quot;&gt;arXiv Game Theory, Complex Systems &amp;amp; Soc-Phys (cs.GT, nlin.AO, physics.soc-ph)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #decision-theory #complex-systems #algorithms #logic&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Alpha-Beta Pruning via Monadic Continuations</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-25-89-alpha-beta-pruning-via-monadic"/>
-    <link rel="related" href="https://arxiv.org/abs/2611.32320v1"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-25-89-alpha-beta-pruning-via-monadic</id>
-    <updated>2026-11-24T10:14:04+00:00</updated>
-    <summary type="html">&lt;p&gt;Alpha-beta pruning is a fundamental technique in game-playing AI, enabling efficient minimax search by avoiding the exploration of branches that cannot affect the optimal decision. We present a monadic formulation of alpha-beta pruning based on the combination of the continuation monad and the reader monad. Unlike previous approaches that encode alpha-beta bounds into the types of available moves, our construction records these bounds within monadic outcomes, leaving the move types unchanged.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.32320v1&quot;&gt;arXiv Game Theory, Complex Systems &amp;amp; Soc-Phys (cs.GT, nlin.AO, physics.soc-ph)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #decision-theory #complex-systems #ml-theory #logic&lt;/p&gt;</summary>
+    <title>Cobra: All-in-one for full-fledged defense — a hybrid nested KEM. The transition to post-quantum cryptography (PQC) is constrained by the limited cryptanalytic history of individual PQC algorithms.</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-26-62-cobra-all-in-one-for"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/778"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-26-62-cobra-all-in-one-for</id>
+    <updated>2026-04-20T11:47:19+00:00</updated>
+    <summary type="html">&lt;p&gt;The transition to post-quantum cryptography (PQC) is constrained by the limited cryptanalytic history of individual PQC algorithms. Hybrid constructions, which combine several primitives so that breaking the hybrid requires breaking each component, address this concern directly. This paper presents Cobra, a hybrid Key Encapsulation Mechanism (KEM) that integrates FrodoKEM (unstructured LWE), ML-KEM (FIPS 203 module-LWE), HQC (code-based), and a Dummy KEM for agility, and analyses all 15 mathematically distinct composition methods spanning parallel, cascading, multi-stage, and nested topologies.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/778&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #post-quantum #logic&lt;/p&gt;</summary>
   </entry>
 </feed>

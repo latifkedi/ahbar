@@ -5,36 +5,36 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-rust.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-rust.xml</id>
-  <updated>2026-11-25T15:04:23.406599450+00:00</updated>
+  <updated>2026-11-26T14:34:06.814319903+00:00</updated>
   <entry>
     <title>Discord Update: November 19, 2026. Here&apos;s the Discord Changelog from September 25, 2026, so you can stay informed on what’s new in recent app updates!</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-25-03-discord-update-november-19-2026"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-26-03-discord-update-november-19-2026"/>
     <link rel="related" href="https://discord.com/blog/discord-update-november-19-2026"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-25-03-discord-update-november-19-2026</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-26-03-discord-update-november-19-2026</id>
     <updated>2026-11-19T00:00:00+00:00</updated>
     <summary type="html">&lt;p&gt;Here&amp;apos;s the Discord Changelog from September 25, 2026, so you can stay informed on what’s new in recent app updates!&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://discord.com/blog/discord-update-november-19-2026&quot;&gt;Discord Systems &amp;amp; Database Engineering&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #rust #databases&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Fast draft assemblies using locally consistent parsing</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-25-47-fast-draft-assemblies-using-locally"/>
-    <link rel="related" href="https://www.biorxiv.org/content/10.64898/2026.11.23.768163v1?rss=1"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-25-47-fast-draft-assemblies-using-locally</id>
-    <updated>2026-11-24T00:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;Recent improvements in long-read sequencing accuracy, particularly the introduction of PacBio HiFi reads, have created new opportunities for more efficient sequence representations in genome assembly. In particular, variations of de Bruijn graphs (dBG), such as sparse dBG and minimizer-space dBG, provide efficient representations of sequences and have enabled genome assemblers to leverage the high accuracy of long-read data while maintaining low memory usage and fast analysis times. Locally consistent parsing (LCP) is another technique for compact sequence representation that partitions a string into nearly uniform, highly distinctive substrings in a consistent manner.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.biorxiv.org/content/10.64898/2026.11.23.768163v1?rss=1&quot;&gt;bioRxiv Bioinformatics Preprints&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #bioinformatics #genomics-proteins #rust #combinatorics&lt;/p&gt;</summary>
+    <title>Generalized Riemann Hypothesis proof in Lean 4, in 76k lines (down from 17M)</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-26-20-generalized-riemann-hypothesis-proof-in"/>
+    <link rel="related" href="https://leanprover.zulipchat.com/#narrow/channel/658556-Riemann-Hypothesis/topic/Cleaning.20up.20the.20proof/near/643702366"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-26-20-generalized-riemann-hypothesis-proof-in</id>
+    <updated>2026-11-25T22:26:56+00:00</updated>
+    <summary type="html">&lt;p&gt;This is a shortened version of Alpöge&amp;apos;s Lean proof of RH and GRH for Dirichlet L-functions ( https://alpo.ge/remark.pdf ), which was about 17 million lines. There are two editions proving the same five theorems: a readable one at about 300,000 lines (start at grh/GUIDE.md) and a compact one at about 76,000. Github repo: https://github.com/lsernau/grh-lean Comments&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://leanprover.zulipchat.com/#narrow/channel/658556-Riemann-Hypothesis/topic/Cleaning.20up.20the.20proof/near/643702366&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #rust #compilers #formal-proofs #logic&lt;/p&gt;</summary>
   </entry>
   <entry>
     <title>Package managers have an integrity problem</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-25-43-package-managers-have-an-integrity"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-26-43-package-managers-have-an-integrity"/>
     <link rel="related" href="https://blog.trailofbits.com/2026/10/14/package-managers-have-an-integrity-problem/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-25-43-package-managers-have-an-integrity</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-26-43-package-managers-have-an-integrity</id>
     <updated>2026-10-14T11:00:00+00:00</updated>
     <summary type="html">&lt;p&gt;I tested 25 of the most popular package managers to check whether they detect a compromised package repository injecting malicious code into legitimate packages. This code integrity problem could be solved using cryptographic hashes or signatures, but many package managers are still vulnerable to this threat. Of the 25 package managers reviewed 1 , fewer than half used lockfiles that checked for tampering by default, and only two verified the integrity of every package they downloaded.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://blog.trailofbits.com/2026/10/14/package-managers-have-an-integrity-problem/&quot;&gt;Trail of Bits Security Research&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #cryptography #rust #databases&lt;/p&gt;</summary>
   </entry>
   <entry>
     <title>Isopolia: A Three-Tier Latency L1 Architecture for Autonomous AI Agents - Owned-Object FastPay (D4 Fencing), Day-1 X25519 + ML-KEM-768 Privacy, and Endogenous AMM Liquidation Bounds</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-25-60-isopolia-a-three-tier-latency"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-26-58-isopolia-a-three-tier-latency"/>
     <link rel="related" href="https://ethresear.ch/t/isopolia-a-three-tier-latency-l1-architecture-for-autonomous-ai-agents-owned-object-fastpay-d4-fencing-day-1-x25519-ml-kem-768-privacy-and-endogenous-amm-liquidation-bounds/26272"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-25-60-isopolia-a-three-tier-latency</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-26-58-isopolia-a-three-tier-latency</id>
     <updated>2026-11-19T19:10:12+00:00</updated>
     <summary type="html">&lt;p&gt;Overview: What We Are Building Isopolia is a sovereign Layer-1 protocol and deterministic execution stack built specifically for autonomous AI-agent economies (machine-to-machine micropayments via MCP / x402 / A2A, verifiable compute leasing, on-chain agent identity did:isop , and decentralized governance). Autonomous agents impose conflicting requirements on base-layer design: Sub-50 ms micropayments vs. shared-state safety : Tool calls and GPU streaming cannot wait for global BFT ordering, yet running a fast-path alongside BFT consensus without strict mutual exclusion creates cross-domain double-spend and state-divergence hazards.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/isopolia-a-three-tier-latency-l1-architecture-for-autonomous-ai-agents-owned-object-fastpay-d4-fencing-day-1-x25519-ml-kem-768-privacy-and-endogenous-amm-liquidation-bounds/26272&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #zkp #consensus #rust #post-quantum&lt;/p&gt;</summary>
   </entry>
