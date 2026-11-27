@@ -5,69 +5,61 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-open-weights.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-open-weights.xml</id>
-  <updated>2026-11-26T14:34:06.814319903+00:00</updated>
+  <updated>2026-11-27T14:28:23.158497579+00:00</updated>
   <entry>
-    <title>Mixture-of-Loops Transformer. Looped Transformers boost expressivity by reusing shared layers across loops, yet at the cost of efficiency.</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-26-10-mixture-of-loops-transformer"/>
-    <link rel="related" href="https://arxiv.org/abs/2611.34923"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-26-10-mixture-of-loops-transformer</id>
+    <title>OS-Omni: Benchmarking Generalist Computer-Using Agents on Long-Horizon Workflows Across Platforms</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-27-10-os-omni-benchmarking-generalist-computer"/>
+    <link rel="related" href="https://arxiv.org/abs/2611.34232"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-27-10-os-omni-benchmarking-generalist-computer</id>
     <updated>2026-11-24T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Looped Transformers boost expressivity by reusing shared layers across loops, yet at the cost of efficiency. Pushing their expressivity-efficiency frontier requires rethinking the core mechanism connecting adjacent loops: What should be passed as a Transformer loops? We introduce Mixture-of-Loops Transformer (MoLT), whose Mixture-of-Loops Attention (MoLA) uses keys and values (KV) as memory for selective reuse across depths and loops.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.34923&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;Computer-using agents are increasingly expected to complete realistic user goals rather than isolated GUI actions. However, existing benchmarks typically isolate web, mobile, or desktop environments, leaving it unclear whether a single generalist agent can execute long-horizon workflows that span multiple operating systems and persistent application states. We introduce OS-Omni, a live cross-platform benchmark and execution environment for evaluating computer-using agents across Windows, Ubuntu, macOS, iOS, Android, and Web environments.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.34232&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #agents&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>DocSEAM: Bidirectional Cross-Page Encoding for Multi-Page Document Understanding</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-26-12-docseam-bidirectional-cross-page-encoding"/>
-    <link rel="related" href="https://arxiv.org/abs/2611.34420"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-26-12-docseam-bidirectional-cross-page-encoding</id>
-    <updated>2026-11-24T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Multi-page document vision-language models encode each page independently, creating a feature-level discontinuity at page boundaries: visual tokens are formed without access to content on adjacent pages, and the language model must reason over these page representations formed in isolation. We introduce DocSEAM (Document Selective Enrichment via Anchored Masking), a lightweight module inserted between a pretrained vision encoder and the language model that injects the inductive bias of local cross-page context into visual representations. For each page, DocSEAM forms a local triplet with its two neighbors, applies center-anchored masked self-attention with directional salience gates to fuse information from neighbor pages, and returns only the enriched center-page tokens, leaving the visual token count unchanged.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.34420&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Let Vision-Language Models Generate Images through Their Representations</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-26-13-let-vision-language-models-generate"/>
-    <link rel="related" href="https://arxiv.org/abs/2611.31237"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-26-13-let-vision-language-models-generate</id>
+    <title>What a Forecasting Leaderboard Can Establish: Resolution Reporting for Zero-Shot Time-Series Models</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-27-11-what-a-forecasting-leaderboard-can"/>
+    <link rel="related" href="https://arxiv.org/abs/2611.31619"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-27-11-what-a-forecasting-leaderboard-can</id>
     <updated>2026-11-22T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Recent unified multimodal models aim to combine visual understanding and generation within a single model, yet effectively integrating the two capabilities remains challenging. Leveraging pretrained vision-language models offers a way to build on already learned multimodal knowledge, but making this knowledge effectively accessible to visual generation remains nontrivial. We find that a central challenge lies in the heterogeneous visual representations used for understanding and generation.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.31237&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #clean-tech&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;A foundation model for time series is pretrained once and then asked to forecast series it has never seen, so the evidence for it is its score on held-out datasets. Such datasets are scarce, and a few public leaderboards carry most comparisons, yet none of them states how small a difference its datasets can detect. We call that quantity the resolution of a board and introduce Vernier, a tool that computes it from the files a board already publishes.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.31619&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>DexEngine: Scaling Human Demonstrations into Physically Executable Whole-Robot Data</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-26-14-dexengine-scaling-human-demonstrations-into"/>
-    <link rel="related" href="https://arxiv.org/abs/2611.33579"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-26-14-dexengine-scaling-human-demonstrations-into</id>
+    <title>ProxyGenBench: Benchmarking Proxy-Guided Video Generation. Recent video generators produce realistic videos, yet controlling how scenes unfold remains challenging.</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-27-12-proxygenbench-benchmarking-proxy-guided-video"/>
+    <link rel="related" href="https://arxiv.org/abs/2611.34457"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-27-12-proxygenbench-benchmarking-proxy-guided-video</id>
     <updated>2026-11-24T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;A growing body of recent work addresses the retargeting of human hand-object demonstrations to robotic hands. To train whole-robot policies, however, the retargeted motions must be kinematically feasible and physically executable, and be produced efficiently at scale. We present DexEngine, a simulation pipeline that turns human manipulation data into train-ready, physically executable arm-hand trajectories.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.33579&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #robotics #reinforcement-learning&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;Recent video generators produce realistic videos, yet controlling how scenes unfold remains challenging. Structural proxies, such as animated 3D blockouts, guide generation by specifying scene layout, motion, camera behavior, and event order. However, these coarse inputs leave details unspecified and may contain artifacts that should not be reproduced.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.34457&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Playfulness as Feedback for Agentic Game Development. Coding agents can generate runnable games from natural-language descriptions.</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-26-15-playfulness-as-feedback-for-agentic"/>
-    <link rel="related" href="https://arxiv.org/abs/2611.33457"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-26-15-playfulness-as-feedback-for-agentic</id>
-    <updated>2026-11-23T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Coding agents can generate runnable games from natural-language descriptions. However, a runnable game does not guarantee an excellent gameplay experience for players. In our view, a playful game should provide 1) reliable core functionality, 2) appealing visual design and assets, and 3) rich gameplay that supports exploration and progression.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.33457&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #agents&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>EgoUseBench: Benchmarking Computer-Use Agents under Evolving First-Person Contexts</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-26-16-egousebench-benchmarking-computer-use-agents"/>
-    <link rel="related" href="https://arxiv.org/abs/2611.34466"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-26-16-egousebench-benchmarking-computer-use-agents</id>
+    <title>Stable Gated DeltaNet-2: Understanding and Mitigating Recurrent State Instability</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-27-13-stable-gated-deltanet-2-understanding"/>
+    <link rel="related" href="https://arxiv.org/abs/2611.34051"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-27-13-stable-gated-deltanet-2-understanding</id>
     <updated>2026-11-24T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;AI wearables, such as smart glasses, extend the context available to agents beyond digital environments to users&amp;apos; physical surroundings. With these devices, computer tasks can originate from users&amp;apos; ongoing activities rather than solely from explicit instructions. Through first-person observations, agents can identify objects and activities relevant to user requests and ground digital tasks in the surrounding context.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.34466&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #agents&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;Linear attention offers an efficient solution for long-sequence modeling via linear complexity and fixed-size recurrent states. Gated DeltaNet-2 (GDN-2) introduces independent channel-wise control over erasure and writing, enhancing state-update expressiveness and in-context retrieval, yet it suffers from training failures during long-context training. We trace these failures to the asymmetry between reading and modification directions during erasure, which yields non-normal erase operators whose directional gains accumulate across tokens, triggering exponential state growth even without new writes.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.34051&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #rag&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>LiveVAE: Causal Window Attention Makes Efficient Streaming Video VAE</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-26-17-livevae-causal-window-attention-makes"/>
-    <link rel="related" href="https://arxiv.org/abs/2611.34912"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-26-17-livevae-causal-window-attention-makes</id>
+    <title>DRBench Pro: A Knowledge-Centric Benchmark for Professional Deep Research Agents</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-27-14-drbench-pro-a-knowledge-centric"/>
+    <link rel="related" href="https://arxiv.org/abs/2611.34852"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-27-14-drbench-pro-a-knowledge-centric</id>
     <updated>2026-11-24T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;While video diffusion models have grown faster and increasingly streamable, the video VAE remains a primary latency bottleneck across interactive generation and editing pipelines. Existing VAEs and their acceleration methods rely mainly on heavy convolutions or full frame attention, and most focus only on decoding, leaving encoding costly for streaming conditional generation and editing. This raises a natural question: Do video VAE encoding and decoding actually require such global spatiotemporal modeling?&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.34912&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #infosec #clean-tech&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;Deep research agents gather information from multiple sources and synthesize it into reports on complex, open-ended questions. Existing benchmarks assess report quality along several dimensions, but lack a dedicated knowledge-centric evaluation of which research directions a report covers and how deeply it explores them. We introduce DRBench Pro, a benchmark that makes structured knowledge coverage the primary evaluation target.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.34852&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #combinatorics #agents&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Beyond the Happy Path: Generalizing Robot World Models from Simulated Failures</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-26-18-beyond-the-happy-path-generalizing"/>
-    <link rel="related" href="https://arxiv.org/abs/2611.33925"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-26-18-beyond-the-happy-path-generalizing</id>
+    <title>StateWeaver: Multi-Agent Coordination of Story-State Transitions for Long-Horizon Video Generation</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-27-15-stateweaver-multi-agent-coordination-of"/>
+    <link rel="related" href="https://arxiv.org/abs/2611.34290"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-27-15-stateweaver-multi-agent-coordination-of</id>
     <updated>2026-11-24T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Robot world models are increasingly used to evaluate and plan policies, yet robot training data are dominated by successful demonstrations. Off the happy path, when a grasp is misaligned or mistimed and the object is pushed, tilted, or slips, their predictions break down. Across five pretrained action-conditioned models, object-motion error is at most 10.4% lower than that of a static baseline that copies the first frame, and two models are worse than this baseline.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.33925&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #robotics&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;Modern video foundation models generate high-quality short clips, but preserving long-video consistency and correctly depicting event-driven state changes remain challenging. Existing agentic workflows face these challenges because continual planning and repair accumulate context, while reference updates remain limited. We introduce StateWeaver, which combines Active States and Hierarchical Collaboration to connect review-driven visual reference updates with cross-shot state inheritance.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.34290&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #agents&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>ShowNow: Fine-Grained Speculative Streaming for Responsive World Models. Interactive world models must generate video continuously while responding promptly to user actions.</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-27-16-shownow-fine-grained-speculative-streaming"/>
+    <link rel="related" href="https://arxiv.org/abs/2611.34693"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-27-16-shownow-fine-grained-speculative-streaming</id>
+    <updated>2026-11-24T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;Interactive world models must generate video continuously while responding promptly to user actions. Real-time throughput alone leaves input latency unresolved: coarse generation blocks delay action updates, and generation after input adds work to the response path. We introduce ShowNow, a fine-grained speculative streaming framework that uses computation available during playback to prepare action-conditioned futures before input arrives.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.34693&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights&lt;/p&gt;</summary>
   </entry>
 </feed>

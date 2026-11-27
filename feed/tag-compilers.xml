@@ -5,28 +5,36 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-compilers.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-compilers.xml</id>
-  <updated>2026-11-26T14:34:06.814319903+00:00</updated>
+  <updated>2026-11-27T14:28:23.158497579+00:00</updated>
+  <entry>
+    <title>Single-Database Rewards Are Hackable: Counterfactual Execution for Trustworthy Text-to-SQL RL</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-27-17-single-database-rewards-are-hackable"/>
+    <link rel="related" href="https://arxiv.org/abs/2611.34363v1"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-27-17-single-database-rewards-are-hackable</id>
+    <updated>2026-11-25T13:30:26+00:00</updated>
+    <summary type="html">&lt;p&gt;Reinforcement learning (RL) for text-to-SQL agents pays a query when its result matches the reference on one database. However, a wrong query can match by luck when the data lack the rows that expose its bug. We study a counterfactual-database (CF) reward that also runs the final query on a few hidden, code-generated copies of the database and pays only if all results match (strict form) or by the share matched (mean form).&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.34363v1&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #ml-theory #llm&lt;/p&gt;</summary>
+  </entry>
   <entry>
     <title>Generalized Riemann Hypothesis proof in Lean 4, in 76k lines (down from 17M)</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-26-20-generalized-riemann-hypothesis-proof-in"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-27-19-generalized-riemann-hypothesis-proof-in"/>
     <link rel="related" href="https://leanprover.zulipchat.com/#narrow/channel/658556-Riemann-Hypothesis/topic/Cleaning.20up.20the.20proof/near/643702366"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-26-20-generalized-riemann-hypothesis-proof-in</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-27-19-generalized-riemann-hypothesis-proof-in</id>
     <updated>2026-11-25T22:26:56+00:00</updated>
     <summary type="html">&lt;p&gt;This is a shortened version of Alpöge&amp;apos;s Lean proof of RH and GRH for Dirichlet L-functions ( https://alpo.ge/remark.pdf ), which was about 17 million lines. There are two editions proving the same five theorems: a readable one at about 300,000 lines (start at grh/GUIDE.md) and a compact one at about 76,000. Github repo: https://github.com/lsernau/grh-lean Comments&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://leanprover.zulipchat.com/#narrow/channel/658556-Riemann-Hypothesis/topic/Cleaning.20up.20the.20proof/near/643702366&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #rust #compilers #formal-proofs #logic&lt;/p&gt;</summary>
   </entry>
   <entry>
     <title>Doom GPU Flame Graphs</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-26-40-doom-gpu-flame-graphs"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-27-39-doom-gpu-flame-graphs"/>
     <link rel="related" href="http://www.brendangregg.com/blog//2025-05-01/doom-gpu-flame-graphs.html"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-26-40-doom-gpu-flame-graphs</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-27-39-doom-gpu-flame-graphs</id>
     <updated>2025-04-30T14:00:00+00:00</updated>
     <summary type="html">&lt;p&gt;Imagine halving the resource costs of AI and what that could mean for the planet and the industry -- based on extreme estimates such savings could reduce the total US power usage by over 10% by 2030 1 . At Intel we&amp;apos;ve been creating a new analyzer tool to help reduce AI costs called AI Flame Graphs : a visualization that shows an AI accelerator or GPU hardware profile along with the full software stack, based on my CPU flame graphs . Our first version is available to customers in the Intel Tiber AI Cloud as a preview for the Intel Data Center GPU Max Series (previously called Ponte Vecchio).&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;http://www.brendangregg.com/blog//2025-05-01/doom-gpu-flame-graphs.html&quot;&gt;Brendan Gregg (Systems Performance &amp;amp; eBPF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance #compilers #combinatorics&lt;/p&gt;</summary>
   </entry>
   <entry>
     <title>Toward a human-friendly proof of a polynomial bound for the Directed Grid Theorem</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-26-24-toward-a-human-friendly-proof"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-27-23-toward-a-human-friendly-proof"/>
     <link rel="related" href="https://arxiv.org/abs/2611.34710v1"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-26-24-toward-a-human-friendly-proof</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-27-23-toward-a-human-friendly-proof</id>
     <updated>2026-11-25T17:04:08+00:00</updated>
     <summary type="html">&lt;p&gt;The Directed Grid Theorem of Kawarabayashi and Kreutzer [STOC 2015] states that there is a function $f : \mathbb{N} \to \mathbb{N}$ such that every digraph of directed treewidth at least $f(k)$ contains a cylindrical grid of order $k$ as a butterfly minor. Their function is not elementary, and Hatzel, Kreutzer, Garlet Milani, and Muzi [FOCS 2024] improved it to a tower of exponentials of height $22$, by a proof in three stages through paths and cycles of well-linked sets. In this paper we prove each stage with a polynomial bound, so that $f$ can be chosen to be a polynomial of degree $20\,031\,568$.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.34710v1&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #combinatorics #algorithms&lt;/p&gt;</summary>
   </entry>

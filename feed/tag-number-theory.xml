@@ -5,37 +5,37 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-number-theory.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-number-theory.xml</id>
-  <updated>2026-11-26T14:34:06.814319903+00:00</updated>
+  <updated>2026-11-27T14:28:23.158497579+00:00</updated>
   <entry>
     <title>Full Structure Recovery of Linearized Reed-Solomon Codes</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-26-21-full-structure-recovery-of-linearized"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-27-20-full-structure-recovery-of-linearized"/>
     <link rel="related" href="https://arxiv.org/abs/2611.34835v1"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-26-21-full-structure-recovery-of-linearized</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-27-20-full-structure-recovery-of-linearized</id>
     <updated>2026-11-25T18:14:13+00:00</updated>
     <summary type="html">&lt;p&gt;Linearized Reed-Solomon codes (LRS) are optimal sum-rank-metric codes that generalize both Reed-Solomon and Gabidulin codes, and benefit from excellent decoding capabilities, making them potentially interesting candidates for post-quantum code-based cryptography. Previous works have investigated the underlying geometric structure of LRS codes, identifying geometric invariants that distinguish them from random codes. Other works have proposed approaches to recovering the LRS structure from an arbitrary generator matrix, together with additional data.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.34835v1&quot;&gt;arXiv Mathematics (NT, CO, AG, LO, AT, GR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #number-theory #combinatorics #cryptography #post-quantum&lt;/p&gt;</summary>
   </entry>
   <entry>
     <title>Spectral reciprocity for reductive groups</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-26-22-spectral-reciprocity-for-reductive-groups"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-27-21-spectral-reciprocity-for-reductive-groups"/>
     <link rel="related" href="https://arxiv.org/abs/2611.34633v1"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-26-22-spectral-reciprocity-for-reductive-groups</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-27-21-spectral-reciprocity-for-reductive-groups</id>
     <updated>2026-11-25T16:18:59+00:00</updated>
     <summary type="html">&lt;p&gt;For every finite subgroup $Γ\subset\operatorname{SU}(2)$, every connected compact or connected complex reductive group $G$, and every finite central subgroup $B\subset Z(G)$, we construct a degree-preserving linear Fourier isomorphism between the polynomial class modules of $(G,B)$ and $((G/B)^\vee,\widehat B)$. The transform exchanges central twists with characters of the actual grades and preserves the invariant polynomial contributions of the full centralizers. In degree zero it yields central-coefficient reciprocity under the Poincaré pairing on $S^3/Γ$.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.34633v1&quot;&gt;arXiv Mathematics (NT, CO, AG, LO, AT, GR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #number-theory #combinatorics #algebra-geometry #high-energy&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Panther: Robust Hybrid KEM Combiners via Structural Splicing</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-26-61-panther-robust-hybrid-kem-combiners"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/781"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-26-61-panther-robust-hybrid-kem-combiners</id>
-    <updated>2026-04-20T15:56:23+00:00</updated>
-    <summary type="html">&lt;p&gt;We present Panther, a family of six robust hybrid key encapsulation mechanism (KEM) combiners that pair FrodoKEM (unstructured LWE) with ML-KEM (module-LWE, FIPS 203) so that IND-CCA2 security holds whenever either assumption is hard. The family includes five hardened variants of the textbook combiners—parallel HKDF, SHAKE256 splitkey, sequential chaining, XOR, and nested—each made to satisfy a uniform robustness predicate (transcript binding, domain separation, implicit rejection, length normalisation, ∨-security), together with a novel structural-splicing construction Panther-SS that interleaves the constituent ciphertexts and binds the cut-positions via a structural tag. Every combiner admits a systematic Market-Theoretic Security Framework proof in which each bidding round is documented by its purpose, the scheme component it replaces, and its complexity cost; the framework extends cleanly to correctness, unbounded session security, QROM security, and quantitative side-channel resistance.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/781&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #post-quantum #number-theory&lt;/p&gt;</summary>
+    <title>BitZ: proofs and commitments in arbitrary rings through binary fields</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-27-61-bitz-proofs-and-commitments-in"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/2141"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-27-61-bitz-proofs-and-commitments-in</id>
+    <updated>2026-09-21T15:16:27+00:00</updated>
+    <summary type="html">&lt;p&gt;We introduce BitZ, a hash-based Polynomial Commitment Scheme (PCS) for committing to multilinear polynomials $\mathbf{f}$ with coefficients in an arbitrary finitely generated ring $S$, e.g.\ a finite field $\mathbb{F}$, the integers $\mathbb{Z}$, a cyclotomic ring, etc. Moreover, given another arbitrary ring $R$ and a ring homomorphism $\psi:S\to R$, BitZ then proves evaluation claims over $R$ for the polynomial $\psi(\mathbf{f})$. BitZ&amp;apos;s costs depend almost exclusively on the number of bits in the coefficients of $\mathbf{f}$, and not on $S$, $R$ or $\psi$.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/2141&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #number-theory&lt;/p&gt;</summary>
   </entry>
   <entry>
     <title>G.R.H. Polymath</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-26-25-g-r-h-polymath"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-27-24-g-r-h-polymath"/>
     <link rel="related" href="https://terrytao.wordpress.com/2026/11/24/g-r-h-polymath/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-26-25-g-r-h-polymath</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-27-24-g-r-h-polymath</id>
     <updated>2026-11-25T05:29:41+00:00</updated>
-    <summary type="html">&lt;p&gt;[This is a guest post by Anurag Sahay, Will Sawin, and Lior Silberman – T.] Last Friday Levent Alpöge announced a Lean certicate containing a proof of the Generalized Riemann hypothesis. Since then there has been a flurry of activity in validating the certificate, and toward extracting a human-understnable proof and simplifying the Lean certificate […]&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://terrytao.wordpress.com/2026/11/24/g-r-h-polymath/&quot;&gt;What&amp;apos;s New (Terence Tao)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #analysis-pde #formal-proofs #number-theory&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;[This is a guest post by Anurag Sahay, Will Sawin, and Lior Silberman – T.] Last Friday Levent Alpöge announced a Lean certicate containing a proof of the Generalized Riemann hypothesis. Since then there has been a flurry of activity in validating the certificate, and toward extracting a human-understandable proof and simplifying the Lean certificate […]&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://terrytao.wordpress.com/2026/11/24/g-r-h-polymath/&quot;&gt;What&amp;apos;s New (Terence Tao)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #analysis-pde #formal-proofs #number-theory&lt;/p&gt;</summary>
   </entry>
 </feed>
