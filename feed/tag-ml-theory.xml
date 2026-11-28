@@ -5,44 +5,36 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-ml-theory.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-ml-theory.xml</id>
-  <updated>2026-11-27T14:28:23.158497579+00:00</updated>
-  <entry>
-    <title>Single-Database Rewards Are Hackable: Counterfactual Execution for Trustworthy Text-to-SQL RL</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-27-17-single-database-rewards-are-hackable"/>
-    <link rel="related" href="https://arxiv.org/abs/2611.34363v1"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-27-17-single-database-rewards-are-hackable</id>
-    <updated>2026-11-25T13:30:26+00:00</updated>
-    <summary type="html">&lt;p&gt;Reinforcement learning (RL) for text-to-SQL agents pays a query when its result matches the reference on one database. However, a wrong query can match by luck when the data lack the rows that expose its bug. We study a counterfactual-database (CF) reward that also runs the final query on a few hidden, code-generated copies of the database and pays only if all results match (strict form) or by the share matched (mean form).&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.34363v1&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #ml-theory #llm&lt;/p&gt;</summary>
-  </entry>
+  <updated>2026-11-28T13:45:58.701316190+00:00</updated>
   <entry>
     <title>DiversePlace: Diversity-Seeking Curriculum Reinforcement Learning for Macro Placement</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-27-43-diverseplace-diversity-seeking-curriculum-reinforcement"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-28-44-diverseplace-diversity-seeking-curriculum-reinforcement"/>
     <link rel="related" href="https://arxiv.org/abs/2611.34472v1"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-27-43-diverseplace-diversity-seeking-curriculum-reinforcement</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-28-44-diverseplace-diversity-seeking-curriculum-reinforcement</id>
     <updated>2026-11-25T14:39:59+00:00</updated>
     <summary type="html">&lt;p&gt;Macro placement is a critical early-stage decision in physical design because macro locations strongly constrain subsequent implementation stages. The task is difficult because these high-impact discrete decisions must be made before downstream quality can be measured accurately, forcing training to rely on fast but imperfect training-time oracles such as half-perimeter wirelength (HPWL). Existing RL-based placers therefore mostly optimize single HPWL-driven solutions, and their long sequential horizons often require heavy search assistance or offline expert data while leaving little room to preserve multiple competitive layouts.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.34472v1&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #ml-theory #reinforcement-learning&lt;/p&gt;</summary>
   </entry>
   <entry>
     <title>Any-Rate: Half-Bit Multi-Precision LLM Quantization with Coded Bit-Planes</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-27-44-any-rate-half-bit-multi"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-28-45-any-rate-half-bit-multi"/>
     <link rel="related" href="https://arxiv.org/abs/2611.34402v1"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-27-44-any-rate-half-bit-multi</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-28-45-any-rate-half-bit-multi</id>
     <updated>2026-11-25T14:01:05+00:00</updated>
     <summary type="html">&lt;p&gt;Nested multi-precision quantization derives multiple precisions from a single checkpoint by reading only the leading bits of each weight, which makes it attractive for on-device deployment under varying memory and energy budgets. However, existing methods offer only integer bits, leaving large accuracy gaps between adjacent precisions and severe degradation at 2 bits. To address this, we propose Any-Rate, which serves 2-8 bits from one checkpoint, in half-bit steps over 2-4 bits.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.34402v1&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #ml-theory #llm&lt;/p&gt;</summary>
   </entry>
   <entry>
     <title>Kant-Q: A Q-Learning Algorithm for Kantian Equilibrium in Symmetric Markov Games</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-27-85-kant-q-a-q-learning"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-28-85-kant-q-a-q-learning"/>
     <link rel="related" href="https://arxiv.org/abs/2611.34536v1"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-27-85-kant-q-a-q-learning</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-28-85-kant-q-a-q-learning</id>
     <updated>2026-11-25T15:19:10+00:00</updated>
     <summary type="html">&lt;p&gt;AI agents increasingly interact with one another, and many of these interactions are mixed-motive games, which have posed a persistent challenge for learning algorithms. Most multi-agent reinforcement learning (MARL) algorithms are designed to reach Nash equilibria, yet in many such games these equilibria are Pareto-inefficient. We instead study Kantian equilibria, an economic solution concept in which each agent plays the action it would want all agents to adopt.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.34536v1&quot;&gt;arXiv Game Theory, Complex Systems &amp;amp; Soc-Phys (cs.GT, nlin.AO, physics.soc-ph)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #decision-theory #complex-systems #ml-theory #agents&lt;/p&gt;</summary>
   </entry>
   <entry>
     <title>Physics-Informed Learning for Multiplayer Differential Games</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-27-89-physics-informed-learning-for-multiplayer"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-28-89-physics-informed-learning-for-multiplayer"/>
     <link rel="related" href="https://arxiv.org/abs/2611.33644v1"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-27-89-physics-informed-learning-for-multiplayer</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-28-89-physics-informed-learning-for-multiplayer</id>
     <updated>2026-11-25T02:11:54+00:00</updated>
     <summary type="html">&lt;p&gt;Computing per-player feedback strategies in $N$-player adversarial differential games is challenging as the associated coupled Hamilton-Jacobi-Bellman system is high-dimensional and generally lacks classical solutions. We address this by approximating viscosity solutions using physics-informed neural networks within a policy iteration scheme with a vanishing-viscosity annealing schedule. Theoretically, we establish an explicit $\varepsilon$-Nash guarantee by bounding per-player regret via computable residuals and prove our method reaches this stopping criterion in finite time.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.33644v1&quot;&gt;arXiv Game Theory, Complex Systems &amp;amp; Soc-Phys (cs.GT, nlin.AO, physics.soc-ph)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #decision-theory #complex-systems #ml-theory #optimization&lt;/p&gt;</summary>
   </entry>
