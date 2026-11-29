@@ -2,6 +2,12 @@ name = "ahbar-edge-api"
 main = "index.js"
 compatibility_date = "2025-01-01"
 
+# Required secret (set via `wrangler secret put AHBAR_HMAC_SECRET`, >= 16 chars, non-default):
+#   AHBAR_HMAC_SECRET
+# Optional secrets/vars for sending double opt-in confirmation emails directly from Worker:
+#   AHBAR_FROM_EMAIL
+#   BREVO_API_KEY or RESEND_API_KEY
+
 [[d1_databases]]
 binding = "DB"
 database_name = "ahbar_db"
