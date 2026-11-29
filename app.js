@@ -131,7 +131,7 @@
       sideHead: "Index",
       saved: "Saved",
       emailPrev: "Email (10×3) ↗",
-      emailHref: "data/sample-email.html",
+      emailHref: "data/sample-email-en.html",
       staticHref: "k/en/",
       staticLbl: "Plain-text index (k/)",
       subscribe: "Subscribe",
@@ -1434,18 +1434,33 @@
     if (live) live.textContent = msg;
   }
 
-  // Front-page selection: one pick per area (top pick, else first), ranked by score.
+  // Weak lead: changelog / release / security-update / version-number headlines and Show HN posts.
+  // Mirrored by `is_weak_lead` in crates/engine/src/emit.rs.
+  var WEAK_LEAD_RE = /(changelog|\breleases?\b|\breleased\b|release notes|security updates? for|^\s*show hn\b|\bv\d+(\.\d+)+\b|\b\d+\.\d+\.\d+\b)/i;
+  function isWeakLead(it) {
+    return WEAK_LEAD_RE.test(it.headline || "") || WEAK_LEAD_RE.test(it.original_title || "") ||
+           /^show hn/i.test(it.source_name || "");
+  }
+
+  // Front-page selection: one pick per area (top pick, else first; weak leads only as a last
+  // resort), then non-weak, LLM summaries and papers first, then by score.
   // Mirrored exactly by `front_page_picks` in crates/engine/src/emit.rs (prerender).
   function frontPagePicks(items) {
     var picks = [];
     AREAS.forEach(function (a) {
-      var it = items.find(function (i) { return i.area === a.slug && i.is_top_pick; }) ||
-               items.find(function (i) { return i.area === a.slug; });
+      var inArea = items.filter(function (i) { return i.area === a.slug; });
+      var it = inArea.find(function (i) { return i.is_top_pick && !isWeakLead(i); }) ||
+               inArea.find(function (i) { return !isWeakLead(i); }) ||
+               inArea.find(function (i) { return i.is_top_pick; }) ||
+               inArea[0];
       if (it) picks.push(it);
     });
+    function rank(it) {
+      return (isWeakLead(it) ? 4 : 0) + (it.summary_quality === "extractive" ? 2 : 0) + (it.is_paper ? 0 : 1);
+    }
     return picks
       .map(function (it, idx) { return { it: it, idx: idx }; })
-      .sort(function (x, y) { return score(y.it) - score(x.it) || x.idx - y.idx; })
+      .sort(function (x, y) { return rank(x.it) - rank(y.it) || score(y.it) - score(x.it) || x.idx - y.idx; })
       .map(function (x) { return x.it; });
   }
 

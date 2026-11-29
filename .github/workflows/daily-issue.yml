@@ -72,6 +72,7 @@ jobs:
           AHBAR_FROM_EMAIL: ${{ secrets.AHBAR_FROM_EMAIL }}
           AHBAR_HMAC_SECRET: ${{ secrets.AHBAR_HMAC_SECRET }}
           AHBAR_SITE_URL: "https://latifkedi.github.io/ahbar"
+          AHBAR_API_URL: ${{ secrets.AHBAR_API_URL }}
         run: |
           SEND_EMAIL_FLAG=""
           if [ "${{ github.event.inputs.send_emails }}" != "false" ]; then
@@ -85,7 +86,7 @@ jobs:
           git config user.name "ahbar-bot"
           git config user.email "actions@github.com"
           # data/subscribers.json is gitignored (personal data) and must never be staged.
-          git add data/ feed.xml feed/ k/ index.html
+          git add data/ feed.xml feed/ k/ index.html sw.js
           git rm --cached --ignore-unmatch -q data/subscribers.json
           if git diff --cached --quiet; then
             echo "No changes in issue artifacts."

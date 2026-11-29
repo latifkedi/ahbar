@@ -15,6 +15,7 @@ use std::time::{Duration, Instant};
 use url::{Host, Url};
 
 const MAX_FEED_BYTES: usize = 5 * 1024 * 1024;
+const BOT_USER_AGENT: &str = "Ahbar/1.0 (+https://github.com/latifkedi/ahbar)";
 const BROWSER_USER_AGENT: &str = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
 const FEED_ACCEPT_HEADER: &str = "application/rss+xml, application/atom+xml, application/xml;q=0.9, text/xml;q=0.8, application/json;q=0.8, text/html;q=0.7, */*;q=0.5";
 
@@ -193,6 +194,15 @@ impl Resolve for SafeDnsResolver {
     }
 }
 
+/// The other User-Agent to try once after a 403 (some hosts block bots, others block browsers).
+fn alternate_user_agent(current: &str) -> &'static str {
+    if current == BOT_USER_AGENT {
+        BROWSER_USER_AGENT
+    } else {
+        BOT_USER_AGENT
+    }
+}
+
 pub fn build_default_headers() -> HeaderMap {
     let mut headers = HeaderMap::new();
     headers.insert(USER_AGENT, HeaderValue::from_static(BROWSER_USER_AGENT));
@@ -328,15 +338,33 @@ async fn fetch_single_source(
         );
     }
 
-    let mut req = client.get(parsed_url);
-    if matches!(
-        src.kind,
-        SourceKind::HackerNewsApi | SourceKind::HuggingFacePapersApi
-    ) {
-        req = req.header(ACCEPT, HeaderValue::from_static("application/json, */*;q=0.5"));
-    }
+    let build_req = |user_agent: Option<&'static str>| {
+        let mut req = client.get(parsed_url.clone());
+        if matches!(
+            src.kind,
+            SourceKind::HackerNewsApi | SourceKind::HuggingFacePapersApi
+        ) {
+            req = req.header(ACCEPT, HeaderValue::from_static("application/json, */*;q=0.5"));
+        }
+        if let Some(ua) = user_agent {
+            req = req.header(USER_AGENT, HeaderValue::from_static(ua));
+        }
+        req
+    };
 
-    let mut resp = match req.send().await {
+    let first = build_req(None).send().await;
+    // One retry with the alternate User-Agent when the host answers 403.
+    let result = match first {
+        Ok(r) if r.status() == reqwest::StatusCode::FORBIDDEN => {
+            match build_req(Some(alternate_user_agent(BROWSER_USER_AGENT))).send().await {
+                Ok(r2) => Ok(r2),
+                Err(_) => Ok(r),
+            }
+        }
+        other => other,
+    };
+
+    let mut resp = match result {
         Ok(r) => r,
         Err(e) => {
             return (
@@ -915,6 +943,13 @@ fn infer_area_override(
 mod tests {
     use super::*;
     use std::str::FromStr;
+
+    #[test]
+    fn test_alternate_user_agent_swaps_browser_and_bot() {
+        assert_eq!(alternate_user_agent(BROWSER_USER_AGENT), BOT_USER_AGENT);
+        assert_eq!(alternate_user_agent(BOT_USER_AGENT), BROWSER_USER_AGENT);
+        assert!(BOT_USER_AGENT.starts_with("Ahbar/1.0"));
+    }
 
     #[test]
     fn test_http_client_init_and_browser_headers() {

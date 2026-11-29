@@ -267,6 +267,9 @@ pub struct NewsItem {
     pub tags: Vec<String>,
     pub metrics: ItemMetrics,
     pub published_at: String,
+    /// `"llm"` when the summary was synthesized by an LLM, `"extractive"` for the deterministic fallback.
+    #[serde(default)]
+    pub summary_quality: crate::guardrails::SummaryQuality,
 }
 
 impl NewsItem {

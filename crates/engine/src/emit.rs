@@ -1,6 +1,6 @@
 use ahbar_shared::{
     latex_to_html_math, sanitize_http_url, ArchiveEntry, Area, DailyIssue, NewsItem,
-    SourceHealthRecord, TechnicalDetail, CANON_TAGS,
+    SourceHealthRecord, SummaryQuality, TechnicalDetail, CANON_TAGS,
 };
 use chrono::{Datelike, NaiveDate, Weekday};
 use regex::Regex;
@@ -369,24 +369,50 @@ pub fn long_date(iso: &str, is_tr: bool) -> (String, String) {
     }
 }
 
-/// Front-page selection: one pick per area (first top pick, else first item), ranked by
+/// True for changelog / release-note / security-update / version-number headlines and Show HN
+/// posts: low-signal as a front-page lead. Mirrored by `isWeakLead` in app.js.
+fn is_weak_lead(item: &NewsItem) -> bool {
+    static RE: OnceLock<Regex> = OnceLock::new();
+    let re = RE.get_or_init(|| {
+        Regex::new(
+            r"(?i)(changelog|\breleases?\b|\breleased\b|release notes|security updates? for|^\s*show hn\b|\bv\d+(\.\d+)+\b|\b\d+\.\d+\.\d+\b)",
+        )
+        .expect("weak lead regex")
+    });
+    re.is_match(&item.headline)
+        || re.is_match(&item.original_title)
+        || item.source_name.to_ascii_lowercase().starts_with("show hn")
+}
+
+/// Front-page selection: one pick per area (first top pick, else first item; weak leads only as a
+/// last resort), then ordered: non-weak leads first, LLM summaries first, papers first, then by
 /// final score (stable). Mirrors `frontPagePicks` in app.js.
 fn front_page_picks(issue: &DailyIssue) -> Vec<&NewsItem> {
     let mut picks: Vec<&NewsItem> = Area::ALL
         .iter()
         .filter_map(|area| {
-            issue
-                .items
-                .iter()
-                .find(|i| i.area == *area && i.is_top_pick)
-                .or_else(|| issue.items.iter().find(|i| i.area == *area))
+            let in_area = || issue.items.iter().filter(|i| i.area == *area);
+            in_area()
+                .find(|i| i.is_top_pick && !is_weak_lead(i))
+                .or_else(|| in_area().find(|i| !is_weak_lead(i)))
+                .or_else(|| in_area().find(|i| i.is_top_pick))
+                .or_else(|| in_area().next())
         })
         .collect();
     picks.sort_by(|a, b| {
-        b.metrics
-            .final_score
-            .partial_cmp(&a.metrics.final_score)
-            .unwrap_or(std::cmp::Ordering::Equal)
+        let key = |i: &NewsItem| {
+            (
+                is_weak_lead(i),
+                i.summary_quality != SummaryQuality::Llm,
+                !i.is_paper,
+            )
+        };
+        key(a).cmp(&key(b)).then_with(|| {
+            b.metrics
+                .final_score
+                .partial_cmp(&a.metrics.final_score)
+                .unwrap_or(std::cmp::Ordering::Equal)
+        })
     });
     picks
 }
@@ -409,17 +435,8 @@ fn area_desc_tr(area: Area) -> &'static str {
 const XQ_TR: &str = "<span class=\"xq\" title=\"Bu özet yapay zekâ ile yazılmadı; kaynağın ilk cümlelerinden otomatik çıkarıldı.\">otomatik çıkarım</span>";
 
 fn is_extractive_flag(item: &NewsItem, stripped: bool) -> bool {
-    // Honours `summary_quality` when the engine provides it; otherwise detects boilerplate.
-    match serde_json::to_value(item)
-        .ok()
-        .as_ref()
-        .and_then(|v| v.get("summary_quality"))
-        .and_then(|q| q.as_str())
-    {
-        Some("extractive") => true,
-        Some("llm") => false,
-        _ => stripped,
-    }
+    // `summary_quality` from the engine wins; `stripped` still flags boilerplate in legacy issues.
+    item.summary_quality == SummaryQuality::Extractive || stripped
 }
 
 fn story_html(item: &NewsItem, cls: &str, clamp_head: &str, clamp_dek: &str) -> String {
@@ -1203,6 +1220,63 @@ mod tests {
         assert_eq!(long_date("2026-11-28", true), ("28 Kasım 2026".to_string(), "Cumartesi".to_string()));
         assert_eq!(long_date("2026-11-28T05:00:00Z", false), ("28 November 2026".to_string(), "Saturday".to_string()));
         assert_eq!(long_date("not-a-date", true).0, "not-a-date");
+    }
+
+    #[test]
+    fn summary_quality_flows_into_json_and_flags() {
+        let mut issue = sample_issue();
+        assert_eq!(issue.items[0].summary_quality, SummaryQuality::Llm, "missing field defaults to llm");
+        issue.items[0].summary_quality = SummaryQuality::Extractive;
+        let lite = build_lite_value(&issue).expect("lite");
+        assert_eq!(lite["items"][0]["summary_quality"], "extractive");
+        assert_eq!(lite["items"][1]["summary_quality"], "llm");
+        assert!(is_extractive_flag(&issue.items[0], false));
+        assert!(!is_extractive_flag(&issue.items[1], false));
+        assert!(is_extractive_flag(&issue.items[1], true), "boilerplate-stripped legacy text is still flagged");
+    }
+
+    #[test]
+    fn weak_leads_are_demoted_from_front_page() {
+        let mut issue = sample_issue();
+        // ai-1 becomes a changelog with the best score; ai-2 is a normal story in the same area.
+        issue.items[1].headline = "Discord Changelog November 25".to_string();
+        issue.items[1].original_title = "Discord Changelog November 25".to_string();
+        issue.items[1].metrics.final_score = 99.0;
+        let ids: Vec<&str> = front_page_picks(&issue).iter().map(|i| i.id.as_str()).collect();
+        assert_eq!(ids, vec!["ai-2", "cs-1"], "weak top pick must not lead; got {ids:?}");
+
+        // Only a weak item in the area: it stays on the page but sorts after non-weak picks.
+        issue.items.remove(2);
+        let ids: Vec<&str> = front_page_picks(&issue).iter().map(|i| i.id.as_str()).collect();
+        assert_eq!(ids, vec!["cs-1", "ai-1"]);
+
+        for h in ["Security updates for Debian", "Foo v2.3.1 released", "Show HN: tiny db", "Release notes 4.0", "Tool 1.2.3"] {
+            let mut it = issue.items[0].clone();
+            it.headline = h.to_string();
+            it.original_title = h.to_string();
+            assert!(is_weak_lead(&it), "{h}");
+        }
+        let mut ok = issue.items[0].clone();
+        ok.headline = "Verified JIT compilation for Rust".to_string();
+        ok.original_title = "Verified JIT compilation for Rust".to_string();
+        assert!(!is_weak_lead(&ok));
+    }
+
+    #[test]
+    fn llm_summaries_and_papers_lead_the_front_page() {
+        let mut issue = sample_issue();
+        // cs-1: extractive but top score; ai-1: LLM paper; math-1: LLM non-paper, high score.
+        issue.items[0].summary_quality = SummaryQuality::Extractive;
+        issue.items[0].metrics.final_score = 50.0;
+        issue.items.remove(2);
+        let mut m = issue.items[1].clone();
+        m.id = "math-1".to_string();
+        m.area = Area::Math;
+        m.is_paper = false;
+        m.metrics.final_score = 40.0;
+        issue.items.push(m);
+        let ids: Vec<&str> = front_page_picks(&issue).iter().map(|i| i.id.as_str()).collect();
+        assert_eq!(ids, vec!["ai-1", "math-1", "cs-1"]);
     }
 
     #[test]

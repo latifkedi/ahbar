@@ -164,7 +164,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             verified: true,
         };
         let selected_for_preview = mailer::select_items_for_subscriber(&issue, &default_prefs);
-        let preview_html_en = mailer::render_digest_email_html_with_lang(
+        let preview_en = mailer::render_digest_email_bundle(
             &issue,
             &selected_for_preview,
             &default_prefs.email,
@@ -172,7 +172,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             &hmac_secret,
             "en",
         );
-        let preview_html_tr = mailer::render_digest_email_html_with_lang(
+        let preview_tr = mailer::render_digest_email_bundle(
             &issue,
             &selected_for_preview,
             &default_prefs.email,
@@ -180,8 +180,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             &hmac_secret,
             "tr",
         );
-        fs::write(root_dir.join("data").join("sample-email.html"), &preview_html_en)?;
-        fs::write(root_dir.join("data").join("sample-email-tr.html"), &preview_html_tr)?;
+        fs::write(root_dir.join("data").join("sample-email-en.html"), &preview_en.html)?;
+        fs::write(root_dir.join("data").join("sample-email-tr.html"), &preview_tr.html)?;
             let n = selected_for_preview.len();
             (issue, Some(n))
         }
@@ -236,7 +236,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 if selected.is_empty() {
                     continue;
                 }
-                let html = mailer::render_digest_email_html_with_lang(
+                let bundle = mailer::render_digest_email_bundle(
                     &issue,
                     &selected,
                     &norm_email,
@@ -250,11 +250,13 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                     format!("Ahbar Issue #{} — {}", issue.issue_number, issue.date)
                 };
 
-                match mailer::dispatch_email_via_provider(
+                match mailer::dispatch_email_multipart(
                     &client,
                     &norm_email,
                     &subject,
-                    &html,
+                    &bundle.text,
+                    &bundle.html,
+                    Some(&bundle.unsubscribe_url),
                 )
                 .await
                 {

@@ -1276,6 +1276,7 @@ fn validate_unsubscribe_url(raw: &str) -> Option<String> {
 }
 
 /// Extracts the unsubscribe URL embedded in an Ahbar HTML email (for backwards-compatible callers).
+#[cfg(test)]
 pub fn extract_unsubscribe_url(html: &str) -> Option<String> {
     let mut search_from = 0usize;
     while let Some(rel_href) = html[search_from..].find("href=\"") {
@@ -1483,28 +1484,6 @@ pub fn build_resend_payload(
         });
     }
     payload
-}
-
-/// Dispatches an email via direct SMTP, Brevo, or Resend (legacy 4-arg entrypoint).
-/// Automatically derives a plain-text alternative and extracts the RFC 8058 unsubscribe URL
-/// from the HTML body before delegating to `dispatch_email_multipart`.
-pub async fn dispatch_email_via_provider(
-    client: &Client,
-    to_email: &str,
-    subject: &str,
-    html_body: &str,
-) -> Result<String, String> {
-    let text_fallback = html_to_plain_text(html_body);
-    let unsub_url = extract_unsubscribe_url(html_body);
-    dispatch_email_multipart(
-        client,
-        to_email,
-        subject,
-        &text_fallback,
-        html_body,
-        unsub_url.as_deref(),
-    )
-    .await
 }
 
 /// Dispatches a `multipart/alternative` (plain text + HTML) email with RFC 8058
@@ -1833,6 +1812,7 @@ mod tests {
                 influential_citations: None,
             },
             published_at: "2026-11-28T05:00:00Z".to_string(),
+            summary_quality: Default::default(),
         }
     }
 

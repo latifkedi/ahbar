@@ -522,6 +522,7 @@ pub async fn stage2_evaluate_with_quality(
                 influential_citations: academic_meta.influential_citations,
             },
             published_at: cluster.primary.published_at,
+            summary_quality,
         };
 
         evaluated.push(EvaluatedItem {
