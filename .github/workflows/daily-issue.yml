@@ -2,8 +2,12 @@ name: Daily Issue & Digest Pipeline
 
 on:
   schedule:
-    # Runs every day at 05:00 UTC (08:00 Turkey Time / TSİ), right after arXiv's daily batch
-    - cron: "0 5 * * *"
+    # GitHub delays top-of-the-hour triggers by hours, so use off-peak minutes.
+    # 04:23 UTC = 07:23 TSİ (primary) + 06:53 UTC = 09:53 TSİ (backup).
+    # The engine is idempotent: if today's issue is already published the backup run is a no-op
+    # (it only delivers e-mail to subscribers not yet recorded in the dispatch ledger).
+    - cron: "23 4 * * *"
+    - cron: "53 6 * * *"
   workflow_dispatch:
     inputs:
       send_emails:
@@ -13,6 +17,11 @@ on:
 
 permissions:
   contents: write
+
+# One run at a time; never cancel a run that may be mid-delivery.
+concurrency:
+  group: ahbar-daily-issue
+  cancel-in-progress: false
 
 jobs:
   publish-daily-issue:
@@ -75,12 +84,15 @@ jobs:
         run: |
           git config user.name "ahbar-bot"
           git config user.email "actions@github.com"
+          # data/subscribers.json is gitignored (personal data) and must never be staged.
           git add data/ feed.xml feed/ k/ index.html
+          git rm --cached --ignore-unmatch -q data/subscribers.json
           if git diff --cached --quiet; then
             echo "No changes in issue artifacts."
           else
-            ISSUE_DATE=$(date -u +"%Y-%m-%d")
+            ISSUE_DATE=$(TZ=Europe/Istanbul date +"%Y-%m-%d")
             git commit -m "chore(issue): publish daily dispatch for ${ISSUE_DATE}"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
             git push origin HEAD
           fi
 
