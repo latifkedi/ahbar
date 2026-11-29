@@ -49,7 +49,15 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let site_base_url = env::var("AHBAR_BASE_URL")
         .unwrap_or_else(|_| "https://latifkedi.github.io/ahbar".to_string());
     let in_ci = env::var("GITHUB_ACTIONS").is_ok() || env::var("CI").is_ok();
-    let hmac_secret = resolve_hmac_secret(env::var("AHBAR_HMAC_SECRET").ok(), in_ci && !offline_mode)?;
+    let (hmac_secret, secret_weak) = resolve_hmac_secret(env::var("AHBAR_HMAC_SECRET").ok());
+    if in_ci && !offline_mode {
+        if secret_weak {
+            println!("::warning::AHBAR_HMAC_SECRET tanımsız veya varsayılan; geliştirme anahtarı kullanılıyor. Gerçek bir secret tanımlayın (eklenince o günün defteri atlanır, çift gönderim olmaz).");
+        }
+        if !has_llm_key() {
+            println!("::warning::Hiç LLM API anahtarı tanımlı değil; özetler çıkarımsal moda düşecek.");
+        }
+    }
 
     println!(
         "[Ahbar Engine] Building {:?} Issue for {} (offline={})",
@@ -185,6 +193,9 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         let subscribers = collect_active_subscribers(&client, &root_dir, &default_lang).await;
 
         if subscribers.is_empty() {
+            if env::var("AHBAR_TO_EMAIL").map_or(true, |v| v.trim().is_empty()) {
+                println!("::warning::Abone kaynağı yok — AHBAR_TO_EMAIL secret'ı tanımlayın");
+            }
             println!("[Ahbar Engine] Notice: --send-emails specified but no active subscribers found (check AHBAR_SUBSCRIBERS_URL, RESEND_AUDIENCE_ID, AHBAR_SHEET_CSV_URL, or AHBAR_TO_EMAIL)");
         } else {
             let force_resend = args.iter().any(|a| a == "--force-send-emails" || a == "--force-resend");
@@ -193,6 +204,11 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             if migrate_ledger(&mut ledger, &hmac_secret) {
                 save_dispatch_ledger(&ledger_path, &ledger);
             }
+            let fp = ledger_fingerprint(&hmac_secret);
+            let key_mismatch = !force_resend && fingerprint_conflict(&ledger, &issue.date, &fp);
+            if key_mismatch {
+                println!("::warning::Defter anahtarı değişmiş (parmak izi uyuşmuyor); {} günü için kimlere gönderildiği bilinmiyor, çift gönderimi önlemek için bugünkü gönderim atlandı.", issue.date);
+            }
             let mut dispatched_count = 0;
 
             println!(
@@ -200,7 +216,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 subscribers.len()
             );
 
-            for sub in &subscribers {
+            for sub in subscribers.iter().filter(|_| !key_mismatch) {
                 let norm_email = normalize_email(&sub.email);
                 let key = ledger_key(&hmac_secret, &norm_email);
                 let tag = &key[LEDGER_PREFIX.len()..LEDGER_PREFIX.len() + 8];
@@ -248,7 +264,9 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                             tag, provider
                         );
                         // Persist after EVERY success so a crash mid-run never causes a re-send.
-                        ledger.entry(issue.date.clone()).or_default().insert(key);
+                        let day = ledger.entry(issue.date.clone()).or_default();
+                        day.insert(key);
+                        day.insert(fp.clone());
                         save_dispatch_ledger(&ledger_path, &ledger);
                         dispatched_count += 1;
                     }
@@ -310,17 +328,34 @@ fn istanbul_date(now: DateTime<Utc>) -> NaiveDate {
     now.with_timezone(&Istanbul).date_naive()
 }
 
-/// Production (CI send/publish run) refuses a missing, blank or well-known dev secret.
-/// Local runs and unit tests fall back to the dev key.
-fn resolve_hmac_secret(raw: Option<String>, require_real: bool) -> Result<String, String> {
+/// Returns (secret, is_weak). A missing/blank/dev-default secret is weak: callers warn, never abort.
+fn resolve_hmac_secret(raw: Option<String>) -> (String, bool) {
     let secret = raw.map(|s| s.trim().to_string()).unwrap_or_default();
     let weak = secret.is_empty() || secret == DEV_HMAC_SECRET;
-    if weak && require_real {
-        return Err(
-            "AHBAR_HMAC_SECRET is missing or is the public dev default; refusing to run in CI".to_string(),
-        );
-    }
-    Ok(if secret.is_empty() { DEV_HMAC_SECRET.to_string() } else { secret })
+    (if secret.is_empty() { DEV_HMAC_SECRET.to_string() } else { secret }, weak)
+}
+
+fn has_llm_key() -> bool {
+    [
+        "FREELLMAPI_KEY", "OPENAI_API_KEY", "GEMINI_API_KEY", "GROQ_API_KEY", "CEREBRAS_API_KEY",
+        "OPENROUTER_API_KEY", "MISTRAL_API_KEY", "GITHUB_MODELS_TOKEN",
+    ]
+    .iter()
+    .any(|k| env::var(k).is_ok_and(|v| !v.trim().is_empty()))
+}
+
+/// Short key fingerprint (first 8 hex of an HMAC), stored in each day's ledger set as `fp:<hex>`.
+fn ledger_fingerprint(secret: &str) -> String {
+    let mut mac = Hmac::<Sha256>::new_from_slice(secret.as_bytes()).expect("HMAC accepts any key length");
+    mac.update(b"ahbar-ledger-fingerprint-v1");
+    format!("fp:{}", &hex::encode(mac.finalize().into_bytes())[..8])
+}
+
+/// True when the day's ledger was written with a different key (its hashes are unreadable now).
+fn fingerprint_conflict(ledger: &Ledger, date: &str, fp: &str) -> bool {
+    ledger
+        .get(date)
+        .is_some_and(|d| d.iter().any(|e| e.starts_with("fp:") && e != fp))
 }
 
 /// Salted (keyed) HMAC-SHA256 of the normalized address; the ledger never stores plain e-mail.
@@ -341,6 +376,7 @@ fn migrate_ledger(ledger: &mut Ledger, secret: &str) -> bool {
                 .map(|e| if e.contains('@') { ledger_key(secret, e) } else { e.clone() })
                 .collect();
             *sent = migrated;
+            sent.insert(ledger_fingerprint(secret));
             changed = true;
         }
     }
@@ -693,11 +729,22 @@ mod tests {
 
     #[test]
     fn test_hmac_secret_policy() {
-        assert!(resolve_hmac_secret(None, true).is_err());
-        assert!(resolve_hmac_secret(Some("  ".into()), true).is_err());
-        assert!(resolve_hmac_secret(Some(DEV_HMAC_SECRET.into()), true).is_err());
-        assert_eq!(resolve_hmac_secret(Some(" real ".into()), true).unwrap(), "real");
-        assert_eq!(resolve_hmac_secret(None, false).unwrap(), DEV_HMAC_SECRET);
+        assert_eq!(resolve_hmac_secret(None), (DEV_HMAC_SECRET.to_string(), true));
+        assert!(resolve_hmac_secret(Some("  ".into())).1);
+        assert!(resolve_hmac_secret(Some(DEV_HMAC_SECRET.into())).1);
+        assert_eq!(resolve_hmac_secret(Some(" real ".into())), ("real".to_string(), false));
+    }
+
+    #[test]
+    fn test_fingerprint_detects_key_change() {
+        let mut ledger = Ledger::new();
+        let day = ledger.entry("d".into()).or_default();
+        day.insert(ledger_key("old", "a@example.org"));
+        day.insert(ledger_fingerprint("old"));
+        assert!(!fingerprint_conflict(&ledger, "d", &ledger_fingerprint("old")));
+        assert!(fingerprint_conflict(&ledger, "d", &ledger_fingerprint("new")));
+        assert!(!fingerprint_conflict(&ledger, "other-day", &ledger_fingerprint("new")));
+        assert_eq!(ledger_fingerprint("old").len(), 11);
     }
 
     #[test]
