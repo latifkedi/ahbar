@@ -202,6 +202,7 @@ enum ProviderKind {
 
 #[derive(Debug, Clone)]
 struct LlmProvider {
+    name: &'static str,
     kind: ProviderKind,
     endpoint: String,
     api_key: String,
@@ -246,6 +247,7 @@ impl FreeLlmRouter {
                 .unwrap_or_else(|| "freellmapi".to_string());
             let model = env_nonempty("FREELLMAPI_MODEL").unwrap_or_else(|| "auto".to_string());
             providers.push(LlmProvider {
+                name: "freellmapi",
                 kind: ProviderKind::OpenAiCompatible,
                 endpoint,
                 api_key,
@@ -254,19 +256,20 @@ impl FreeLlmRouter {
         }
 
         if let Some(key) = env_nonempty("GEMINI_API_KEY") {
+            let model = gemini_model_from(env_nonempty("GEMINI_MODEL"));
             providers.push(LlmProvider {
+                name: "gemini",
                 kind: ProviderKind::Gemini,
-                endpoint: format!(
-                    "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={}",
-                    key
-                ),
+                // The key travels in the `x-goog-api-key` header, never in the URL.
+                endpoint: gemini_endpoint(&model),
                 api_key: key,
-                model: "gemini-2.5-flash".to_string(),
+                model,
             });
         }
 
         if let Some(key) = env_nonempty("GROQ_API_KEY") {
             providers.push(LlmProvider {
+                name: "groq",
                 kind: ProviderKind::OpenAiCompatible,
                 endpoint: "https://api.groq.com/openai/v1/chat/completions".to_string(),
                 api_key: key,
@@ -276,6 +279,7 @@ impl FreeLlmRouter {
 
         if let Some(key) = env_nonempty("CEREBRAS_API_KEY") {
             providers.push(LlmProvider {
+                name: "cerebras",
                 kind: ProviderKind::OpenAiCompatible,
                 endpoint: "https://api.cerebras.ai/v1/chat/completions".to_string(),
                 api_key: key,
@@ -285,6 +289,7 @@ impl FreeLlmRouter {
 
         if let Some(key) = env_nonempty("OPENROUTER_API_KEY") {
             providers.push(LlmProvider {
+                name: "openrouter",
                 kind: ProviderKind::OpenAiCompatible,
                 endpoint: "https://openrouter.ai/api/v1/chat/completions".to_string(),
                 api_key: key,
@@ -294,6 +299,7 @@ impl FreeLlmRouter {
 
         if let Some(key) = env_nonempty("MISTRAL_API_KEY") {
             providers.push(LlmProvider {
+                name: "mistral",
                 kind: ProviderKind::OpenAiCompatible,
                 endpoint: "https://api.mistral.ai/v1/chat/completions".to_string(),
                 api_key: key,
@@ -303,6 +309,7 @@ impl FreeLlmRouter {
 
         if let Some(key) = env_nonempty("GITHUB_MODELS_TOKEN") {
             providers.push(LlmProvider {
+                name: "github-models",
                 kind: ProviderKind::OpenAiCompatible,
                 endpoint: "https://models.inference.ai.azure.com/chat/completions".to_string(),
                 api_key: key,
@@ -322,7 +329,8 @@ impl FreeLlmRouter {
             for attempt in 0..=self.max_retries {
                 let outcome = match provider.kind {
                     ProviderKind::Gemini => {
-                        call_gemini_eval(client, &provider.endpoint, cluster).await
+                        call_gemini_eval(client, &provider.endpoint, &provider.api_key, cluster)
+                            .await
                     }
                     ProviderKind::OpenAiCompatible => {
                         call_openai_compatible_eval(
@@ -335,6 +343,17 @@ impl FreeLlmRouter {
                         .await
                     }
                 };
+                if let Err((failure, detail)) = &outcome {
+                    eprintln!(
+                        "[Ahbar Engine] LLM provider {} failed ({:?}, attempt {}/{}): {}",
+                        provider.name,
+                        failure,
+                        attempt + 1,
+                        self.max_retries + 1,
+                        detail
+                    );
+                }
+                let outcome = outcome.map_err(|(failure, _)| failure);
 
                 match outcome {
                     Ok(mut eval) => {
@@ -626,11 +645,69 @@ fn parse_llm_json_payload(raw_text: &str) -> Result<LlmEvalOutput, ProviderFailu
     Ok(parsed)
 }
 
+const GEMINI_DEFAULT_MODEL: &str = "gemini-3.6-flash";
+
+/// Resolves the Gemini model: `GEMINI_MODEL` when set and non-blank, otherwise the default.
+fn gemini_model_from(env_value: Option<String>) -> String {
+    env_value
+        .map(|v| v.trim().to_string())
+        .filter(|v| !v.is_empty())
+        .unwrap_or_else(|| GEMINI_DEFAULT_MODEL.to_string())
+}
+
+fn gemini_endpoint(model: &str) -> String {
+    format!(
+        "https://generativelanguage.googleapis.com/v1beta/models/{}:generateContent",
+        model
+    )
+}
+
+/// Short, secret-free description of a provider failure: status code plus a trimmed body
+/// excerpt with the API key (and any `key=` query value) removed.
+fn describe_http_failure(status: StatusCode, body: &str, api_key: &str) -> String {
+    format!("HTTP {} {}", status.as_u16(), sanitize_snippet(body, api_key))
+}
+
+fn sanitize_snippet(text: &str, api_key: &str) -> String {
+    let mut out = text.split_whitespace().collect::<Vec<_>>().join(" ");
+    if !api_key.is_empty() {
+        out = out.replace(api_key, "[redacted]");
+    }
+    // Strip `key=<value>` query fragments that might be echoed back inside a URL.
+    let mut cleaned = String::with_capacity(out.len());
+    let mut rest = out.as_str();
+    while let Some(pos) = rest.find("key=") {
+        cleaned.push_str(&rest[..pos]);
+        cleaned.push_str("key=[redacted]");
+        let tail = &rest[pos + 4..];
+        let end = tail
+            .find(|c: char| !(c.is_ascii_alphanumeric() || c == '-' || c == '_'))
+            .unwrap_or(tail.len());
+        rest = &tail[end..];
+    }
+    cleaned.push_str(rest);
+    cleaned.chars().take(200).collect()
+}
+
+type EvalError = (ProviderFailure, String);
+
+fn transport_error(e: reqwest::Error) -> EvalError {
+    // `without_url` guarantees no request URL (and thus no query secret) is printed.
+    (ProviderFailure::Transient, format!("transport error: {}", e.without_url()))
+}
+
+async fn http_failure(resp: reqwest::Response, api_key: &str) -> EvalError {
+    let status = resp.status();
+    let body = resp.text().await.unwrap_or_default();
+    (classify_http_failure(status), describe_http_failure(status, &body, api_key))
+}
+
 async fn call_gemini_eval(
     client: &Client,
     endpoint: &str,
+    api_key: &str,
     cluster: &ClusteredCandidate,
-) -> Result<LlmEvalOutput, ProviderFailure> {
+) -> Result<LlmEvalOutput, EvalError> {
     let prompt = build_llm_prompt(cluster);
     let payload = serde_json::json!({
         "contents": [{ "parts": [{ "text": prompt }] }],
@@ -642,18 +719,22 @@ async fn call_gemini_eval(
 
     let resp = client
         .post(endpoint)
+        .header("x-goog-api-key", api_key)
         .json(&payload)
         .send()
         .await
-        .map_err(|_| ProviderFailure::Transient)?;
+        .map_err(transport_error)?;
     if !resp.status().is_success() {
-        return Err(classify_http_failure(resp.status()));
+        return Err(http_failure(resp, api_key).await);
     }
-    let body: serde_json::Value = resp.json().await.map_err(|_| ProviderFailure::Transient)?;
+    let body: serde_json::Value = resp
+        .json()
+        .await
+        .map_err(|_| (ProviderFailure::Transient, "unreadable JSON response".to_string()))?;
     let text = body["candidates"][0]["content"]["parts"][0]["text"]
         .as_str()
-        .ok_or(ProviderFailure::Transient)?;
-    parse_llm_json_payload(text)
+        .ok_or((ProviderFailure::Transient, "no candidate text in response".to_string()))?;
+    parse_llm_json_payload(text).map_err(|f| (f, "malformed model JSON".to_string()))
 }
 
 async fn call_openai_compatible_eval(
@@ -662,7 +743,7 @@ async fn call_openai_compatible_eval(
     api_key: &str,
     model: &str,
     cluster: &ClusteredCandidate,
-) -> Result<LlmEvalOutput, ProviderFailure> {
+) -> Result<LlmEvalOutput, EvalError> {
     let prompt = build_llm_prompt(cluster);
     let payload = serde_json::json!({
         "model": model,
@@ -686,15 +767,18 @@ async fn call_openai_compatible_eval(
         .json(&payload)
         .send()
         .await
-        .map_err(|_| ProviderFailure::Transient)?;
+        .map_err(transport_error)?;
     if !resp.status().is_success() {
-        return Err(classify_http_failure(resp.status()));
+        return Err(http_failure(resp, api_key).await);
     }
-    let body: serde_json::Value = resp.json().await.map_err(|_| ProviderFailure::Transient)?;
+    let body: serde_json::Value = resp
+        .json()
+        .await
+        .map_err(|_| (ProviderFailure::Transient, "unreadable JSON response".to_string()))?;
     let text = body["choices"][0]["message"]["content"]
         .as_str()
-        .ok_or(ProviderFailure::Transient)?;
-    parse_llm_json_payload(text)
+        .ok_or((ProviderFailure::Transient, "no message content in response".to_string()))?;
+    parse_llm_json_payload(text).map_err(|f| (f, "malformed model JSON".to_string()))
 }
 
 fn build_llm_prompt(cluster: &ClusteredCandidate) -> String {
@@ -1596,6 +1680,30 @@ fn generate_bibtex(
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn gemini_model_env_override_and_default() {
+        assert_eq!(gemini_model_from(None), GEMINI_DEFAULT_MODEL);
+        assert_eq!(gemini_model_from(Some("  ".into())), GEMINI_DEFAULT_MODEL);
+        assert_eq!(gemini_model_from(Some(" gemini-x-test ".into())), "gemini-x-test");
+        assert!(gemini_endpoint("m1").contains("/models/m1:generateContent"));
+        assert!(!gemini_endpoint("m1").contains("key="));
+    }
+
+    #[test]
+    fn failure_log_text_never_contains_api_key() {
+        let key = "AIzaSyFAKEKEY1234567890";
+        let body = format!(
+            "{{\"error\":{{\"message\":\"bad url https://x/y?key={k}&a=1 token {k}\"}}}}",
+            k = key
+        );
+        let msg = describe_http_failure(StatusCode::NOT_FOUND, &body, key);
+        assert!(msg.starts_with("HTTP 404"));
+        assert!(!msg.contains(key), "key leaked: {msg}");
+        assert!(!msg.contains("FAKEKEY"));
+        assert!(msg.chars().count() <= 210);
+        assert!(sanitize_snippet("?key=abcDEF123&x=1", "").contains("key=[redacted]&x=1"));
+    }
+
     use super::*;
     use std::sync::atomic::{AtomicUsize, Ordering};
     use std::sync::Arc;
@@ -1888,12 +1996,14 @@ mod tests {
         let router = FreeLlmRouter {
             providers: vec![
                 LlmProvider {
+                    name: "test",
                     kind: ProviderKind::OpenAiCompatible,
                     endpoint: ep1,
                     api_key: "k1".to_string(),
                     model: "m1".to_string(),
                 },
                 LlmProvider {
+                    name: "test",
                     kind: ProviderKind::OpenAiCompatible,
                     endpoint: ep2,
                     api_key: "k2".to_string(),
@@ -1941,6 +2051,7 @@ mod tests {
 
         let router = FreeLlmRouter {
             providers: vec![LlmProvider {
+                name: "test",
                 kind: ProviderKind::OpenAiCompatible,
                 endpoint: ep1,
                 api_key: "k1".to_string(),
@@ -1995,12 +2106,14 @@ mod tests {
         let router = FreeLlmRouter {
             providers: vec![
                 LlmProvider {
+                    name: "test",
                     kind: ProviderKind::OpenAiCompatible,
                     endpoint: ep1,
                     api_key: "k1".to_string(),
                     model: "m1".to_string(),
                 },
                 LlmProvider {
+                    name: "test",
                     kind: ProviderKind::OpenAiCompatible,
                     endpoint: ep2,
                     api_key: "k2".to_string(),
@@ -2043,12 +2156,14 @@ mod tests {
         let router = FreeLlmRouter {
             providers: vec![
                 LlmProvider {
+                    name: "test",
                     kind: ProviderKind::OpenAiCompatible,
                     endpoint: ep1,
                     api_key: "bad".to_string(),
                     model: "m1".to_string(),
                 },
                 LlmProvider {
+                    name: "test",
                     kind: ProviderKind::OpenAiCompatible,
                     endpoint: ep2,
                     api_key: "good".to_string(),
