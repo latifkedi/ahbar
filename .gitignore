@@ -22,3 +22,8 @@ node_modules/
 .agents/
 .omc/
 .claude/
+
+# Subscriber PII: never commit (public repo)
+data/subscribers.json
+data/*.tmp
+data/dispatch-log.json.tmp
