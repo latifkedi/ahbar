@@ -2,62 +2,60 @@
 
 The project was created using AI.
 
-**Ahbar** ([latifkedi.github.io/ahbar](https://latifkedi.github.io/ahbar/)) is an autonomous daily technical, scientific, economic, geopolitical, and philosophical news/preprint aggregator, web archive, and passwordless email digest built with **Rust** (`ahbar-shared`, `ahbar-engine`, `ahbar-api`) and a zero-framework, zero-CDN editorial frontend (`index.html`, `boot.js`, `style.css`, `app.js`) modeled after [`useful-sites`](https://github.com/latifkedi/useful-sites).
-
-Every morning at **`05:00 UTC` (`08:00 TSİ`)**—immediately following arXiv's daily announcement batch—Ahbar ingests **86 primary academic, engineering, economic, and strategic feeds**, clusters cross-source duplicates via 64-bit SimHash (`≤ 3` bits) and Jaccard title similarity, synthesizes bilingual (`TR` + `EN`) Layer-1 hooks and Layer-2 breakdowns via a multi-provider Free LLM Router (`FreeLlmRouter`), and emits split per-language JSON issues (`latest.tr.json`, `latest.en.json`), zero-JS plain-text directories (`k/index.html`, `k/en/index.html`), Atom XML feeds, and `10 × 3 = 30` dispatch HTML email digests.
+**Ahbar** ([latifkedi.github.io/ahbar](https://latifkedi.github.io/ahbar/)) is a noise-free daily science, engineering, economics, and strategy broadsheet for researchers, engineers, and analysts. Every morning, it scans **90 verified primary sources** across 10 disciplines, deduplicates overlapping coverage, synthesizes bilingual (**TR + EN**) two-layer summaries, and publishes a zero-framework static web archive alongside a passwordless email digest.
 
 ---
 
-## I. Ten Scientific, Technical & Strategic Areas (`I` – `X`)
+## I. Ten Disciplines (`I` – `X`) — 90 Verified Sources
 
-| Numeral | Slug | Area (EN / TR) | Primary Coverage |
-| :--- | :--- | :--- | :--- |
-| **I** | `cs` | **Computer Science & Software** / *Bilgisayar Bilimi ve Yazılım* | Programming languages, compilers, distributed systems, databases, formal verification, open-source software |
-| **II** | `ai` | **AI & Machine Learning** / *Yapay Zekâ ve Makine Öğrenmesi* | Large language models, autonomous agents, statistical learning theory, computer vision, robotics, inference systems |
-| **III** | `math` | **Mathematics** / *Matematik* | Number theory, combinatorics, logic, formal proof assistants (`Lean 4` / `Rocq`), algebra, geometry, analysis |
-| **IV** | `physics` | **Physics & Quantum** / *Fizik ve Kuantum* | Quantum computing & fault tolerance, condensed matter, astrophysics, high-energy theory, optics & photonics |
-| **V** | `systems` | **Systems, Hardware & Security** / *Sistemler, Donanım ve Güvenlik* | Operating systems, kernels, semiconductors (`RISC-V`, ASICs), computer architecture, networking, offensive/defensive InfoSec |
-| **VI** | `bio` | **Computational Science & Bio** / *Hesaplamalı Bilim ve Biyoloji* | Bioinformatics, protein design, genomics, computational neuroscience, materials science, climate & fusion tech |
-| **VII** | `crypto` | **Cryptography, Web3 & Blockchain** / *Kriptografi, Web3 ve Blokzincir* | Zero-knowledge proof systems (`SNARKs`/`STARKs`), post-quantum cryptography, consensus protocols, smart contract security, MEV |
-| **VIII** | `econ` | **Economics, Markets & Quantitative Finance** / *Ekonomi, Piyasalar ve Kantitatif Finans* | Macroeconomics, monetary policy, econometrics, market microstructure, quantitative finance (`NBER`, `BIS`, `VoxEU`, `TCMB`, `TEPAV`) |
-| **IX** | `geopolitics` | **International Relations, Geopolitics & Strategy** / *Uluslararası İlişkiler, Jeopolitik ve Strateji* | Grand strategy, defense & deterrence, tech & cyber policy, energy & supply chains (`Foreign Affairs`, `Carnegie`, `CSIS`, `War on the Rocks`, `EDAM`) |
-| **X** | `philosophy` | **Philosophy of Science, Decision Theory & Cognition** / *Bilim Felsefesi, Karar Teorisi ve Biliş* | Philosophy of science & physics, epistemology, decision & game theory, ethics of technology, complex systems (`PhilSci-Archive`, `Aeon`, `Daily Nous`, `SFI`) |
-
----
-
-## II. Key Architectural Features
-
-1. **`useful-sites` Editorial Discipline & 0ms First Paint:**
-   - **Zero External CDNs & Strict CSP:** No third-party scripts or stylesheets (`default-src 'self'`). All mathematical formulas (`$...$` and `$$...$$`) are compiled directly into native HTML5 **MathML (`<math class="m">`)** at build time (`latex_to_html_math`) and client time.
-   - **Build-Time Pre-Rendered Home (`<div class="home" data-pre="1">`):** `ahbar-engine` inlines `style.css` and pre-renders the Turkish Home page (Hero + Enso watermark + 3-column Top Picks `ol.hpicks` + 2-column Roman-numeral Fihrist `ol.fx` `I`–`X` with dotted leaders + 30 categorized preview dispatches) directly into `index.html`.
-   - **Split Language Payloads (`latest.tr.json` / `latest.en.json`):** `boot.js` detects the active language (`TR` or `EN`) in `<head>` and pre-fetches only that language's JSON payload.
-2. **All 4 `useful-sites` Craft Utilities:**
-   - **Compare Tray (`?cmp=id1,id2`):** Select up to 3 dispatches (`karşılaştır` / `compare`) to inspect their hooks, methods, benchmarks, and metadata side-by-side in `table.cmp`.
-   - **Shareable Saved Shelf (`?s=id1,id2,...`):** Stateless shareable URL for bookmarked dispatches.
-   - **Wayback Machine Archive Links (`arşiv` / `archive`):** Direct `web.archive.org` preservation links on every card, detail page, static directory entry, and email item.
-   - **Plain-Text Static Edition (`k/index.html` & `k/en/index.html`):** Zero-JavaScript archival edition (`body.static`) for terminal browsers (`lynx`, `w3m`) and crawlers.
-3. **Multi-Provider Free LLM Router (`FreeLlmRouter`) + Zero-Key Neural Turkish Translator:**
-   - Compatible with [`tashfeenahmed/freellmapi`](https://github.com/tashfeenahmed/freellmapi) and supports automatic waterfall failover across `FREELLMAPI_URL` -> `GEMINI_API_KEY` (`gemini-2.0-flash`) -> `GROQ_API_KEY` (`llama-3.3-70b-versatile`) -> `CEREBRAS_API_KEY` -> `OPENROUTER_API_KEY` (`meta-llama/llama-3.3-70b-instruct:free`) -> `MISTRAL_API_KEY` -> `GITHUB_MODELS_TOKEN`.
-   - Even with zero API keys configured, `ahbar-engine` automatically translates live English dispatches into natural Turkish while preserving `$math$` expressions intact.
-4. **Daily Email Digest (`10 Categories × 3 Dispatches = 30 Dispatches`):**
-   - Features a clickable Roman-numeral quick-jump bar (`I` – `X`) beneath the masthead and 3 top-ranked dispatches per category (`data/sample-email-tr.html` and `data/sample-email.html`).
+| Numeral | Slug | Area (EN / TR) | Sources | Flagship Coverage |
+| :--- | :--- | :--- | :---: | :--- |
+| **I** | `cs` | **Computer Science & Software** / *Bilgisayar Bilimi & Yazılım* | 12 | `arXiv CS`, `Hacker News`, `Show HN`, `GitHub Blog`, `Lobste.rs`, `Rust`, `Go`, `Jepsen`, `Martin Kleppmann`, `Stripe`, `Discord` |
+| **II** | `ai` | **AI & Machine Learning** / *Yapay Zekâ & Makine Öğrenmesi* | 13 | `Hugging Face Papers & Blog`, `Ollama`, `arXiv AI/ML/stat.ML`, `JMLR`, `BAIR`, `Lilian Weng`, `Simon Willison`, `The Gradient`, `Nature MI`, `DeepMind`, `OpenAI` |
+| **III** | `math` | **Mathematics & Formal Sciences** / *Matematik & Biçimsel Bilimler* | 8 | `arXiv Math`, `Quanta Math`, `Terence Tao`, `Lean/Mathlib`, `Timothy Gowers`, `Gil Kalai`, `AMS` |
+| **IV** | `physics` | **Physics, Quantum & Space** / *Fizik, Kuantum & Uzay* | 9 | `arXiv quant-ph/cond-mat/hep-th/astro-ph`, `Quanta Physics`, `APS Physics`, `Nature Physics`, `Quantum Journal`, `Scott Aaronson`, `CERN Courier`, `Phys.org` |
+| **V** | `systems` | **Systems, Hardware & Applied Tech** / *Sistem, Donanım & Tüketici Teknolojisi* | 12 | `arXiv Systems`, `LWN.net`, `Project Zero`, `Trail of Bits`, `Chips and Cheese`, `Phoronix`, `Cloudflare`, `Brendan Gregg`, `Krebs`, `IEEE Spectrum`, `Ars Technica`, `MIT Tech Review` |
+| **VI** | `bio` | **Biotech, Medicine & Materials** / *Biyoteknoloji, Tıp & Malzeme Bilimi* | 6 | `arXiv q-bio/mtrl-sci`, `Nature Computational Science`, `Nature Biotechnology`, `Quanta Biology`, `In the Pipeline`, `bioRxiv` |
+| **VII** | `crypto` | **Cryptography, Web3 & Protocols** / *Kriptografi, Web3 & Dağıtık Protokoller* | 6 | `IACR ePrint`, `arXiv cs.CR`, `Cryptography Engineering`, `ethresear.ch`, `Vitalik Buterin`, `a16z Crypto` |
+| **VIII** | `econ` | **Economics, Markets & Quantitative Finance** / *Ekonomi, Finans & Makro Analiz* | 9 | `arXiv econ/q-fin`, `NBER`, `VoxEU / CEPR`, `BIS`, `ECB`, `NY Fed Liberty Street`, `PIIE`, `Mahfi Eğilmez` |
+| **IX** | `geopolitics` | **International Relations, Geopolitics & Strategy** / *Uluslararası İlişkiler, Jeopolitik & Strateji* | 8 | `Foreign Affairs`, `Atlantic Council`, `War on the Rocks`, `ECFR`, `SIPRI`, `Chatham House`, `Meduza EN`, `UIK Panorama` |
+| **X** | `philosophy` | **Philosophy of Science, Decision Theory & Cognition** / *Bilim Felsefesi, Karar Kuramı & Bilişsel Bilimler* | 7 | `arXiv cs.GT/nlin.AO/soc-ph`, `Stanford Encyclopedia of Philosophy`, `Aeon`, `Daily Nous`, `MIT Press Reader`, `Santa Fe Institute`, `Bilim Akademisi — Sarkaç` |
 
 ---
 
-## III. Local Development & Running the Rust Engine
+## II. Architecture
 
-### 1. Run Unit Tests
+The repository is a **Rust workspace** paired with a **Cloudflare Edge Worker** and a **zero-framework static frontend**:
+
+- **`crates/shared` (`ahbar-shared`)**: Canonical 10-area taxonomy (`Area`), tag normalization (`CANON_TAGS`), 90 verified source descriptors (`SOURCES`), data models, LaTeX-to-MathML sanitizer/compiler, sponsor/URL guardrails, and HMAC-SHA256 token signing.
+- **`crates/engine` (`ahbar-engine`)**: Tokio async pipeline that ingests all 90 feeds in parallel, deduplicates cross-source items via 64-bit SimHash and title Jaccard similarity, produces bilingual Layer-1/Layer-2 summaries via a multi-provider free LLM router (`FreeLlmRouter`) with extractive fallback, emits static site assets + Atom feeds + plain-text editions (`k/`), and dispatches daily email digests.
+- **`crates/api` (`ahbar-api`)**: Local development HTTP server for testing subscription/API flows.
+- **`worker/`**: Cloudflare Worker + D1 edge endpoints for passwordless subscription management, RFC 8058 one-click unsubscribe, custom filtered Atom feeds (`/feed/custom`), and Signal/Noise voting.
+- **Static Frontend (`index.html`, `boot.js`, `style.css`, `app.js`, `sw.js`)**:
+  - **Zero frameworks, zero external CDNs, strict CSP (`default-src 'self'`)**: All formulas (`$...$`, `$$...$$`) compile to native HTML5 **MathML** without external JS libraries.
+  - **Pre-rendered Home & Split Language Payloads**: Serves Turkish (`TR`) and English (`EN`) editions (`latest.tr.json` / `latest.en.json`), a zero-JS archival edition (`k/index.html`, `k/en/index.html`), Compare Tray (`?cmp=...`), Shareable Saved Shelf (`?s=...`), and Wayback Machine links.
+
+---
+
+## III. Local Development & Verification
+
+### Prerequisites
+- Rust toolchain (`cargo`, `rustc`, `clippy`)
+- Optional for local static preview: Python 3 (or any static file server)
+
+### 1. Run Workspace Tests & Lints
 ```bash
 cargo test --workspace
+cargo clippy --workspace -- -D warnings
 ```
 
-### 2. Generate Today's Issue, Split Payloads, Static Edition & Emails
+### 2. Generate Today's Issue, Static Edition & Email Previews
 ```bash
 cargo run -p ahbar-engine -- --root .
 ```
 
-### 3. Preview the Web App
+### 3. Preview Locally
 ```bash
 python -m http.server 8080
 ```
-Then open `http://localhost:8080`.
+Open `http://localhost:8080` in your browser.
