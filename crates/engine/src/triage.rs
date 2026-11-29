@@ -1,14 +1,26 @@
-use crate::ingest::RawCandidate;
+use crate::ingest::{clean_html_text, normalize_whitespace, RawCandidate};
 use ahbar_shared::{
-    compute_base_score, hamming_distance, is_sponsored_or_clickbait, normalize_tags,
-    sanitize_and_validate_latex, simhash_64, token_jaccard_similarity, Area, ClusteredSource,
-    ItemLinks, ItemMetrics, NewsItem, TechnicalDetail,
+    canonicalize_url, compute_base_score, extract_canonical_arxiv_id, hamming_distance,
+    is_sponsored_or_clickbait, normalize_tags, sanitize_and_validate_latex, simhash_64,
+    token_jaccard_similarity, Area, ClusteredSource, ItemLinks, ItemMetrics, NewsItem,
+    SummaryQuality, TechnicalDetail,
 };
-use reqwest::Client;
+use regex::Regex;
+use reqwest::{Client, StatusCode};
 use serde::{Deserialize, Serialize};
 use std::collections::{HashMap, HashSet};
 use std::env;
+use std::sync::OnceLock;
 use std::time::Duration;
+
+/// Calibrated title Jaccard threshold (0.60–0.70 range): merges genuine phrasing/prefix
+/// duplicates within the same area while keeping distinct sub-topic papers separate.
+pub const TITLE_JACCARD_THRESHOLD: f64 = 0.62;
+const SIMHASH_MAX_HAMMING: u32 = 6;
+const SIMHASH_MIN_JACCARD: f64 = 0.55;
+const DEFAULT_MAX_RETRIES_PER_PROVIDER: usize = 2;
+const DEFAULT_BACKOFF_BASE: Duration = Duration::from_millis(200);
+const MAX_BACKOFF: Duration = Duration::from_secs(2);
 
 #[derive(Debug, Clone)]
 pub struct ClusteredCandidate {
@@ -20,10 +32,35 @@ pub struct ClusteredCandidate {
     pub base_score: f64,
 }
 
+/// Output of Stage 2 evaluation paired with `summary_quality` (`"llm"` | `"extractive"`).
+#[derive(Debug, Clone)]
+pub struct EvaluatedItem {
+    pub item: NewsItem,
+    #[allow(dead_code)]
+    pub summary_quality: SummaryQuality,
+}
+
+impl EvaluatedItem {
+    /// Serializes `item` to a JSON object with the `summary_quality` (`"llm"` | `"extractive"`)
+    /// field attached at top level, ready for frontend / emit integration.
+    #[allow(dead_code)]
+    pub fn to_json_with_quality(&self) -> Result<serde_json::Value, serde_json::Error> {
+        let mut val = serde_json::to_value(&self.item)?;
+        if let Some(obj) = val.as_object_mut() {
+            obj.insert(
+                "summary_quality".to_string(),
+                serde_json::to_value(self.summary_quality)?,
+            );
+        }
+        Ok(val)
+    }
+}
+
 /// Stage 1: Filters out sponsored/clickbait noise, clusters duplicate stories
-/// via URL canonicalization + SimHash/Jaccard similarity, and computes BaseScore.
+/// via URL canonicalization + same-area SimHash/Jaccard similarity, and computes BaseScore.
 pub fn stage1_cluster_and_rank(candidates: Vec<RawCandidate>) -> Vec<ClusteredCandidate> {
     let mut clusters: Vec<ClusteredCandidate> = Vec::new();
+    let mut cluster_urls: Vec<String> = Vec::new();
 
     for cand in candidates {
         if is_sponsored_or_clickbait(&cand.title, &cand.summary, &cand.url) {
@@ -38,12 +75,18 @@ pub fn stage1_cluster_and_rank(candidates: Vec<RawCandidate>) -> Vec<ClusteredCa
 
         let mut matched_idx = None;
         for (idx, existing) in clusters.iter().enumerate() {
-            let existing_url = normalize_url(&existing.primary.url);
-            let same_url = !norm_url.is_empty() && norm_url == existing_url;
-            let sim_title = token_jaccard_similarity(&cand.title, &existing.primary.title) >= 0.45
-                || (fp != 0
-                    && existing.fingerprint != 0
-                    && hamming_distance(fp, existing.fingerprint) <= 10);
+            let same_url = !norm_url.is_empty() && norm_url == cluster_urls[idx];
+            let same_area = cand.area == existing.primary.area;
+            let sim_title = if same_area {
+                let jaccard = token_jaccard_similarity(&cand.title, &existing.primary.title);
+                jaccard >= TITLE_JACCARD_THRESHOLD
+                    || (fp != 0
+                        && existing.fingerprint != 0
+                        && hamming_distance(fp, existing.fingerprint) <= SIMHASH_MAX_HAMMING
+                        && jaccard >= SIMHASH_MIN_JACCARD)
+            } else {
+                false
+            };
 
             if same_url || sim_title {
                 matched_idx = Some(idx);
@@ -121,6 +164,7 @@ pub fn stage1_cluster_and_rank(candidates: Vec<RawCandidate>) -> Vec<ClusteredCa
                 });
             }
 
+            cluster_urls.push(norm_url);
             clusters.push(ClusteredCandidate {
                 total_community_points: cand.community_points,
                 primary: cand,
@@ -151,132 +195,170 @@ pub fn stage1_cluster_and_rank(candidates: Vec<RawCandidate>) -> Vec<ClusteredCa
     clusters
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum ProviderKind {
+    Gemini,
+    OpenAiCompatible,
+}
+
+#[derive(Debug, Clone)]
+struct LlmProvider {
+    kind: ProviderKind,
+    endpoint: String,
+    api_key: String,
+    model: String,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum ProviderFailure {
+    /// HTTP 429: immediately fail over to the next provider without sleeping/retrying.
+    RateLimited,
+    /// Permanent client/auth error (400/401/403/404): move directly to next provider.
+    Permanent,
+    /// Transient transport/5xx/408/malformed-response error: eligible for exponential backoff retry.
+    Transient,
+}
+
 /// Multi-provider Free LLM Router configuration (inspired by `tashfeenahmed/freellmapi`).
 /// Stacks free tiers across FreeLLMAPI proxy, Google Gemini, Groq, Cerebras, OpenRouter `:free`,
-/// Mistral La Plateforme, and GitHub Models with automatic failover on rate-limit (`429`) or error.
+/// Mistral La Plateforme, and GitHub Models with exponential backoff on transient failures
+/// and immediate failover on rate-limit (`429`).
 #[derive(Debug, Clone)]
 struct FreeLlmRouter {
-    freellmapi_url: Option<String>,
-    freellmapi_key: Option<String>,
-    gemini_key: Option<String>,
-    groq_key: Option<String>,
-    cerebras_key: Option<String>,
-    openrouter_key: Option<String>,
-    mistral_key: Option<String>,
-    github_models_key: Option<String>,
+    providers: Vec<LlmProvider>,
+    max_retries: usize,
+    backoff_base: Duration,
 }
 
 impl FreeLlmRouter {
     fn from_env() -> Self {
         let non_empty = |k: &str| env::var(k).ok().filter(|v| !v.trim().is_empty());
+        let mut providers = Vec::new();
+
+        if let Some(base_url) = non_empty("FREELLMAPI_URL").or_else(|| non_empty("OPENAI_BASE_URL"))
+        {
+            let endpoint = if base_url.ends_with("/chat/completions") {
+                base_url
+            } else {
+                format!("{}/v1/chat/completions", base_url.trim_end_matches('/'))
+            };
+            let api_key = non_empty("FREELLMAPI_KEY")
+                .or_else(|| non_empty("OPENAI_API_KEY"))
+                .unwrap_or_else(|| "freellmapi".to_string());
+            let model = env::var("FREELLMAPI_MODEL").unwrap_or_else(|_| "auto".to_string());
+            providers.push(LlmProvider {
+                kind: ProviderKind::OpenAiCompatible,
+                endpoint,
+                api_key,
+                model,
+            });
+        }
+
+        if let Some(key) = non_empty("GEMINI_API_KEY") {
+            providers.push(LlmProvider {
+                kind: ProviderKind::Gemini,
+                endpoint: format!(
+                    "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={}",
+                    key
+                ),
+                api_key: key,
+                model: "gemini-2.5-flash".to_string(),
+            });
+        }
+
+        if let Some(key) = non_empty("GROQ_API_KEY") {
+            providers.push(LlmProvider {
+                kind: ProviderKind::OpenAiCompatible,
+                endpoint: "https://api.groq.com/openai/v1/chat/completions".to_string(),
+                api_key: key,
+                model: "llama-3.3-70b-versatile".to_string(),
+            });
+        }
+
+        if let Some(key) = non_empty("CEREBRAS_API_KEY") {
+            providers.push(LlmProvider {
+                kind: ProviderKind::OpenAiCompatible,
+                endpoint: "https://api.cerebras.ai/v1/chat/completions".to_string(),
+                api_key: key,
+                model: "llama-3.3-70b".to_string(),
+            });
+        }
+
+        if let Some(key) = non_empty("OPENROUTER_API_KEY") {
+            providers.push(LlmProvider {
+                kind: ProviderKind::OpenAiCompatible,
+                endpoint: "https://openrouter.ai/api/v1/chat/completions".to_string(),
+                api_key: key,
+                model: "meta-llama/llama-3.3-70b-instruct:free".to_string(),
+            });
+        }
+
+        if let Some(key) = non_empty("MISTRAL_API_KEY") {
+            providers.push(LlmProvider {
+                kind: ProviderKind::OpenAiCompatible,
+                endpoint: "https://api.mistral.ai/v1/chat/completions".to_string(),
+                api_key: key,
+                model: "mistral-small-latest".to_string(),
+            });
+        }
+
+        if let Some(key) = non_empty("GITHUB_MODELS_TOKEN") {
+            providers.push(LlmProvider {
+                kind: ProviderKind::OpenAiCompatible,
+                endpoint: "https://models.inference.ai.azure.com/chat/completions".to_string(),
+                api_key: key,
+                model: "gpt-4o-mini".to_string(),
+            });
+        }
+
         Self {
-            freellmapi_url: non_empty("FREELLMAPI_URL").or_else(|| non_empty("OPENAI_BASE_URL")),
-            freellmapi_key: non_empty("FREELLMAPI_KEY").or_else(|| non_empty("OPENAI_API_KEY")),
-            gemini_key: non_empty("GEMINI_API_KEY"),
-            groq_key: non_empty("GROQ_API_KEY"),
-            cerebras_key: non_empty("CEREBRAS_API_KEY"),
-            openrouter_key: non_empty("OPENROUTER_API_KEY"),
-            mistral_key: non_empty("MISTRAL_API_KEY"),
-            github_models_key: non_empty("GITHUB_MODELS_TOKEN"),
+            providers,
+            max_retries: DEFAULT_MAX_RETRIES_PER_PROVIDER,
+            backoff_base: DEFAULT_BACKOFF_BASE,
         }
     }
 
     async fn evaluate(&self, client: &Client, cluster: &ClusteredCandidate) -> Option<LlmEvalOutput> {
-        // 1. Unified FreeLLMAPI / OpenAI-compatible router endpoint (if configured)
-        if let Some(ref base_url) = self.freellmapi_url {
-            let endpoint = if base_url.ends_with("/chat/completions") {
-                base_url.clone()
-            } else {
-                format!("{}/v1/chat/completions", base_url.trim_end_matches('/'))
-            };
-            let key = self.freellmapi_key.as_deref().unwrap_or("freellmapi");
-            let model = env::var("FREELLMAPI_MODEL").unwrap_or_else(|_| "auto".to_string());
-            if let Some(res) =
-                call_openai_compatible_eval(client, &endpoint, key, &model, cluster).await
-            {
-                return Some(res);
-            }
-        }
+        for provider in &self.providers {
+            for attempt in 0..=self.max_retries {
+                let outcome = match provider.kind {
+                    ProviderKind::Gemini => {
+                        call_gemini_eval(client, &provider.endpoint, cluster).await
+                    }
+                    ProviderKind::OpenAiCompatible => {
+                        call_openai_compatible_eval(
+                            client,
+                            &provider.endpoint,
+                            &provider.api_key,
+                            &provider.model,
+                            cluster,
+                        )
+                        .await
+                    }
+                };
 
-        // 2. Google Gemini Free Tier (`gemini-2.5-flash`)
-        if let Some(ref key) = self.gemini_key {
-            if let Some(res) = call_gemini_eval(client, key, cluster).await {
-                return Some(res);
-            }
-        }
-
-        // 3. Groq Free Tier (`llama-3.3-70b-versatile`)
-        if let Some(ref key) = self.groq_key {
-            if let Some(res) = call_openai_compatible_eval(
-                client,
-                "https://api.groq.com/openai/v1/chat/completions",
-                key,
-                "llama-3.3-70b-versatile",
-                cluster,
-            )
-            .await
-            {
-                return Some(res);
-            }
-        }
-
-        // 4. Cerebras Free Tier (`llama-3.3-70b`)
-        if let Some(ref key) = self.cerebras_key {
-            if let Some(res) = call_openai_compatible_eval(
-                client,
-                "https://api.cerebras.ai/v1/chat/completions",
-                key,
-                "llama-3.3-70b",
-                cluster,
-            )
-            .await
-            {
-                return Some(res);
-            }
-        }
-
-        // 5. OpenRouter Free Tier (`meta-llama/llama-3.3-70b-instruct:free`)
-        if let Some(ref key) = self.openrouter_key {
-            if let Some(res) = call_openai_compatible_eval(
-                client,
-                "https://openrouter.ai/api/v1/chat/completions",
-                key,
-                "meta-llama/llama-3.3-70b-instruct:free",
-                cluster,
-            )
-            .await
-            {
-                return Some(res);
-            }
-        }
-
-        // 6. Mistral Free Tier (`mistral-small-latest`)
-        if let Some(ref key) = self.mistral_key {
-            if let Some(res) = call_openai_compatible_eval(
-                client,
-                "https://api.mistral.ai/v1/chat/completions",
-                key,
-                "mistral-small-latest",
-                cluster,
-            )
-            .await
-            {
-                return Some(res);
-            }
-        }
-
-        // 7. GitHub Models Free Tier (`gpt-4o-mini`)
-        if let Some(ref key) = self.github_models_key {
-            if let Some(res) = call_openai_compatible_eval(
-                client,
-                "https://models.inference.ai.azure.com/chat/completions",
-                key,
-                "gpt-4o-mini",
-                cluster,
-            )
-            .await
-            {
-                return Some(res);
+                match outcome {
+                    Ok(mut eval) => {
+                        eval.quality = SummaryQuality::Llm;
+                        return Some(eval);
+                    }
+                    Err(ProviderFailure::RateLimited) | Err(ProviderFailure::Permanent) => {
+                        // Immediately fail over to the next provider without sleeping or retrying.
+                        break;
+                    }
+                    Err(ProviderFailure::Transient) => {
+                        if attempt < self.max_retries {
+                            let shift = attempt.min(6) as u32;
+                            let delay = self
+                                .backoff_base
+                                .saturating_mul(1u32 << shift)
+                                .min(MAX_BACKOFF);
+                            if !delay.is_zero() {
+                                tokio::time::sleep(delay).await;
+                            }
+                        }
+                    }
+                }
             }
         }
 
@@ -285,14 +367,14 @@ impl FreeLlmRouter {
 }
 
 /// Stage 2: Selects top candidates per Area across all 10 areas (`I` – `X`),
-/// runs bilingual LLM technical evaluation & synthesis via `FreeLlmRouter` with fallback
-/// to our bilingual technical synthesis + zero-key neural Turkish translation,
-/// validates canonical tags & LaTeX, and marks top 3 items per area (30 total) as Top Picks.
-pub async fn stage2_evaluate_and_summarize(
+/// runs bilingual LLM technical evaluation & synthesis via `FreeLlmRouter` with clean
+/// extractive fallback (zero template filler), validates canonical tags & LaTeX,
+/// tracks `SummaryQuality` (`"llm"` | `"extractive"`), and marks top 3 items per area as Top Picks.
+pub async fn stage2_evaluate_with_quality(
     clusters: Vec<ClusteredCandidate>,
     issue_date: &str,
     issue_number: u32,
-) -> Vec<NewsItem> {
+) -> Vec<EvaluatedItem> {
     // Group by area and take up to 9 top candidates per area (~90 items total max across 10 areas)
     let mut by_area: HashMap<Area, Vec<ClusteredCandidate>> = HashMap::new();
     for c in clusters {
@@ -319,7 +401,7 @@ pub async fn stage2_evaluate_and_summarize(
         .build()
         .ok();
 
-    let mut items = Vec::new();
+    let mut evaluated = Vec::new();
     for (idx, cluster) in selected_clusters.into_iter().enumerate() {
         let item_id = make_item_id(issue_date, idx + 1, &cluster.primary.title);
 
@@ -327,11 +409,13 @@ pub async fn stage2_evaluate_and_summarize(
             if let Some(eval) = router.evaluate(client, &cluster).await {
                 eval
             } else {
-                deterministic_technical_synthesis(Some(client), &cluster).await
+                extractive_summary_synthesis(Some(client), &cluster).await
             }
         } else {
-            deterministic_technical_synthesis(None, &cluster).await
+            extractive_summary_synthesis(None, &cluster).await
         };
+
+        let summary_quality = llm_eval.quality;
 
         let mut merged_raw_tags = cluster.primary.raw_tags.clone();
         merged_raw_tags.extend(llm_eval.tags);
@@ -370,7 +454,7 @@ pub async fn stage2_evaluate_and_summarize(
             }
         }
 
-        items.push(NewsItem {
+        let item = NewsItem {
             id: item_id,
             issue_date: issue_date.to_string(),
             issue_number,
@@ -438,28 +522,47 @@ pub async fn stage2_evaluate_and_summarize(
                 influential_citations: academic_meta.influential_citations,
             },
             published_at: cluster.primary.published_at,
+        };
+
+        evaluated.push(EvaluatedItem {
+            item,
+            summary_quality,
         });
     }
 
     // Sort all items descending by final_score
-    items.sort_by(|a, b| {
-        b.metrics
+    evaluated.sort_by(|a, b| {
+        b.item
+            .metrics
             .final_score
-            .partial_cmp(&a.metrics.final_score)
+            .partial_cmp(&a.item.metrics.final_score)
             .unwrap_or(std::cmp::Ordering::Equal)
     });
 
     // Select Top Picks: top 3 items from each of the 10 areas (30 Top Picks total)
     let mut area_top_counts: HashMap<Area, usize> = HashMap::new();
-    for item in &mut items {
-        let count = area_top_counts.entry(item.area).or_insert(0);
+    for entry in &mut evaluated {
+        let count = area_top_counts.entry(entry.item.area).or_insert(0);
         if *count < 3 {
-            item.is_top_pick = true;
+            entry.item.is_top_pick = true;
             *count += 1;
         }
     }
 
-    items
+    evaluated
+}
+
+/// Stage 2 wrapper returning `Vec<NewsItem>` for callers that do not yet consume `EvaluatedItem`.
+pub async fn stage2_evaluate_and_summarize(
+    clusters: Vec<ClusteredCandidate>,
+    issue_date: &str,
+    issue_number: u32,
+) -> Vec<NewsItem> {
+    stage2_evaluate_with_quality(clusters, issue_date, issue_number)
+        .await
+        .into_iter()
+        .map(|e| e.item)
+        .collect()
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -478,8 +581,11 @@ struct LlmEvalOutput {
     summary_technical: Option<String>,
     #[serde(default)]
     summary_technical_tr: Option<String>,
+    #[serde(default)]
     problem_context: String,
+    #[serde(default)]
     method_architecture: String,
+    #[serde(default)]
     findings_tradeoffs: String,
     #[serde(default)]
     problem_context_tr: Option<String>,
@@ -491,17 +597,40 @@ struct LlmEvalOutput {
     rigor: f64,
     #[serde(default)]
     tags: Vec<String>,
+    #[serde(skip)]
+    quality: SummaryQuality,
+}
+
+fn classify_http_failure(status: StatusCode) -> ProviderFailure {
+    if status == StatusCode::TOO_MANY_REQUESTS {
+        ProviderFailure::RateLimited
+    } else if status.is_server_error() || status == StatusCode::REQUEST_TIMEOUT {
+        ProviderFailure::Transient
+    } else {
+        ProviderFailure::Permanent
+    }
+}
+
+fn parse_llm_json_payload(raw_text: &str) -> Result<LlmEvalOutput, ProviderFailure> {
+    let cleaned = raw_text
+        .trim()
+        .trim_start_matches("```json")
+        .trim_start_matches("```")
+        .trim_end_matches("```")
+        .trim();
+    let parsed: LlmEvalOutput =
+        serde_json::from_str(cleaned).map_err(|_| ProviderFailure::Transient)?;
+    if parsed.headline.trim().is_empty() || parsed.summary.trim().is_empty() {
+        return Err(ProviderFailure::Transient);
+    }
+    Ok(parsed)
 }
 
 async fn call_gemini_eval(
     client: &Client,
-    api_key: &str,
+    endpoint: &str,
     cluster: &ClusteredCandidate,
-) -> Option<LlmEvalOutput> {
-    let endpoint = format!(
-        "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={}",
-        api_key
-    );
+) -> Result<LlmEvalOutput, ProviderFailure> {
     let prompt = build_llm_prompt(cluster);
     let payload = serde_json::json!({
         "contents": [{ "parts": [{ "text": prompt }] }],
@@ -511,13 +640,20 @@ async fn call_gemini_eval(
         }
     });
 
-    let resp = client.post(&endpoint).json(&payload).send().await.ok()?;
+    let resp = client
+        .post(endpoint)
+        .json(&payload)
+        .send()
+        .await
+        .map_err(|_| ProviderFailure::Transient)?;
     if !resp.status().is_success() {
-        return None;
+        return Err(classify_http_failure(resp.status()));
     }
-    let body: serde_json::Value = resp.json().await.ok()?;
-    let text = body["candidates"][0]["content"]["parts"][0]["text"].as_str()?;
-    serde_json::from_str::<LlmEvalOutput>(text).ok()
+    let body: serde_json::Value = resp.json().await.map_err(|_| ProviderFailure::Transient)?;
+    let text = body["candidates"][0]["content"]["parts"][0]["text"]
+        .as_str()
+        .ok_or(ProviderFailure::Transient)?;
+    parse_llm_json_payload(text)
 }
 
 async fn call_openai_compatible_eval(
@@ -526,7 +662,7 @@ async fn call_openai_compatible_eval(
     api_key: &str,
     model: &str,
     cluster: &ClusteredCandidate,
-) -> Option<LlmEvalOutput> {
+) -> Result<LlmEvalOutput, ProviderFailure> {
     let prompt = build_llm_prompt(cluster);
     let payload = serde_json::json!({
         "model": model,
@@ -550,19 +686,15 @@ async fn call_openai_compatible_eval(
         .json(&payload)
         .send()
         .await
-        .ok()?;
+        .map_err(|_| ProviderFailure::Transient)?;
     if !resp.status().is_success() {
-        return None;
+        return Err(classify_http_failure(resp.status()));
     }
-    let body: serde_json::Value = resp.json().await.ok()?;
-    let text = body["choices"][0]["message"]["content"].as_str()?;
-    let cleaned = text
-        .trim()
-        .trim_start_matches("```json")
-        .trim_start_matches("```")
-        .trim_end_matches("```")
-        .trim();
-    serde_json::from_str::<LlmEvalOutput>(cleaned).ok()
+    let body: serde_json::Value = resp.json().await.map_err(|_| ProviderFailure::Transient)?;
+    let text = body["choices"][0]["message"]["content"]
+        .as_str()
+        .ok_or(ProviderFailure::Transient)?;
+    parse_llm_json_payload(text)
 }
 
 fn build_llm_prompt(cluster: &ClusteredCandidate) -> String {
@@ -598,98 +730,69 @@ URL: {}"#,
     )
 }
 
-async fn deterministic_technical_synthesis(
+/// Clean extractive fallback used only when every LLM provider fails or is unconfigured.
+/// Extracts the first 1–2 meaningful sentences with HTML/boilerplate removed and
+/// NEVER emits canned mechanical template filler.
+async fn extractive_summary_synthesis(
     client: Option<&Client>,
     cluster: &ClusteredCandidate,
 ) -> LlmEvalOutput {
-    let raw_title = cluster.primary.title.trim();
-    let raw_summary = cluster.primary.summary.trim();
+    let raw_title = clean_extractive_text(&cluster.primary.title);
+    let cleaned_summary = clean_extractive_text(&cluster.primary.summary);
 
-    let sentences = split_sentences(raw_summary);
+    let all_sentences = extract_clean_sentences(&cleaned_summary, 4);
+    let lead_sentences: Vec<String> = all_sentences.iter().take(2).cloned().collect();
 
-    let headline = if raw_title.ends_with('.') {
-        raw_title.to_string()
-    } else if let Some(first_sent) = sentences.first() {
-        if raw_title.len() < 75 && first_sent.len() < 140 {
-            format!("{}. {}", raw_title, first_sent)
-        } else {
-            raw_title.to_string()
-        }
+    let headline = raw_title.clone();
+
+    let summary = if !lead_sentences.is_empty() {
+        truncate_at_word(&lead_sentences.join(" "), 420)
+    } else if !cleaned_summary.is_empty() {
+        truncate_at_word(&cleaned_summary, 320)
     } else {
-        raw_title.to_string()
+        raw_title.clone()
     };
 
-    let summary = if sentences.len() >= 3 {
-        sentences.iter().take(3).cloned().collect::<Vec<_>>().join(" ")
-    } else if !raw_summary.is_empty() {
-        truncate_at_word(raw_summary, 420)
-    } else {
-        format!(
-            "Published via {} in {}. Primary discussion and technical specification available at the linked source.",
-            cluster.primary.source_name,
-            cluster.primary.area.title()
-        )
-    };
+    let summary_simple = lead_sentences
+        .first()
+        .cloned()
+        .unwrap_or_else(|| summary.clone());
+    let summary_technical = lead_sentences.get(1).cloned();
 
-    let problem_context = if let Some(s0) = sentences.first() {
-        s0.clone()
-    } else {
-        format!(
-            "Addresses core design, modeling, and scalability constraints in {}.",
-            cluster.primary.area.title()
-        )
-    };
+    let problem_context = all_sentences.first().cloned().unwrap_or_default();
+    let method_architecture = all_sentences.get(1).cloned().unwrap_or_default();
+    let findings_tradeoffs = all_sentences.get(2).cloned().unwrap_or_default();
 
-    let method_architecture = if sentences.len() >= 2 {
-        sentences
-            .iter()
-            .skip(1)
-            .take(2)
-            .cloned()
-            .collect::<Vec<_>>()
-            .join(" ")
-    } else {
-        format!(
-            "Introduces a formal mechanism, empirical framework, and analysis published via {}.",
-            cluster.primary.source_name
-        )
-    };
+    let tr_bundle = synthesize_turkish_companion(
+        client,
+        cluster,
+        &headline,
+        &summary,
+        &problem_context,
+        &method_architecture,
+        &findings_tradeoffs,
+    )
+    .await;
 
-    let findings_tradeoffs = if sentences.len() >= 4 {
-        sentences.iter().skip(3).cloned().collect::<Vec<_>>().join(" ")
-    } else if cluster.primary.code_url.is_some() {
-        "Includes open-source reference code and reproducible artifacts alongside the primary publication; trade-offs depend on deployment workload and hardware target.".to_string()
-    } else {
-        "Provides formal derivations and empirical comparisons against prior baselines in the primary text.".to_string()
-    };
-
-    let (headline_tr, summary_tr, problem_tr, method_tr, findings_tr) =
-        synthesize_turkish_companion(
-            client,
-            cluster,
-            &headline,
-            &summary,
-            &problem_context,
-            &method_architecture,
-            &findings_tradeoffs,
-        )
-        .await;
-
-    let summary_simple = if let Some(s0) = sentences.first() {
-        s0.clone()
-    } else {
-        summary.clone()
-    };
-    let summary_technical = if sentences.len() >= 2 {
-        sentences
-            .iter()
-            .skip(1)
-            .take(2)
-            .cloned()
-            .collect::<Vec<_>>()
-            .join(" ")
-    } else {
-        summary.clone()
+    let (
+        headline_tr,
+        summary_tr,
+        summary_simple_tr,
+        summary_technical_tr,
+        problem_context_tr,
+        method_architecture_tr,
+        findings_tradeoffs_tr,
+    ) = match tr_bundle {
+        Some((h_tr, s_tr, p_tr, m_tr, f_tr)) => (
+            Some(h_tr),
+            Some(s_tr.clone()),
+            Some(s_tr),
+            if m_tr.is_empty() { None } else { Some(m_tr.clone()) },
+            if p_tr.is_empty() { None } else { Some(p_tr) },
+            if m_tr.is_empty() { None } else { Some(m_tr) },
+            if f_tr.is_empty() { None } else { Some(f_tr) },
+        ),
+        None => (None, None, None, None, None, None, None),
     };
 
     let novelty = (7.4 + (cluster.cross_source_count as f64 * 0.4)).min(9.8);
@@ -698,21 +801,22 @@ async fn deterministic_technical_synthesis(
     LlmEvalOutput {
         headline,
         summary,
-        headline_tr: Some(headline_tr),
-        summary_tr: Some(summary_tr.clone()),
+        headline_tr,
+        summary_tr,
         summary_simple: Some(summary_simple),
-        summary_simple_tr: Some(summary_tr),
-        summary_technical: Some(summary_technical),
-        summary_technical_tr: Some(method_tr.clone()),
+        summary_simple_tr,
+        summary_technical,
+        summary_technical_tr,
         problem_context,
         method_architecture,
         findings_tradeoffs,
-        problem_context_tr: Some(problem_tr),
-        method_architecture_tr: Some(method_tr),
-        findings_tradeoffs_tr: Some(findings_tr),
+        problem_context_tr,
+        method_architecture_tr,
+        findings_tradeoffs_tr,
         novelty,
         rigor,
         tags: cluster.primary.raw_tags.clone(),
+        quality: SummaryQuality::Extractive,
     }
 }
 
@@ -724,34 +828,47 @@ async fn synthesize_turkish_companion(
     problem_en: &str,
     method_en: &str,
     findings_en: &str,
-) -> (String, String, String, String, String) {
+) -> Option<(String, String, String, String, String)> {
     let title = cluster.primary.title.trim();
 
-    // 1. Check curated 30 baseline dispatches with hand-crafted Turkish technical summaries
+    // 1. Check curated baseline dispatches with hand-crafted Turkish technical summaries
     if let Some(curated) = curated_baseline_turkish(title) {
-        return curated;
+        return Some(curated);
     }
 
     // 2. If source text is already Turkish (e.g. TCMB, TEPAV, EDAM, Sarkaç), keep native Turkish
     if is_likely_turkish(headline_en) || is_likely_turkish(summary_en) {
-        return (
+        return Some((
             headline_en.to_string(),
             summary_en.to_string(),
             problem_en.to_string(),
             method_en.to_string(),
             findings_en.to_string(),
-        );
+        ));
     }
 
     // 3. Zero-key Free Neural Translation (GTX endpoint) with math formula preservation
-    // Pack all 5 single-line fields separated by `\n` (total < 1,100 chars) into 1 request with 50ms pacing.
     if let Some(c) = client {
         let h_clean = headline_en.replace('\n', " ");
         let s_clean = truncate_chars(&summary_en.replace('\n', " "), 360);
         let p_clean = truncate_chars(&problem_en.replace('\n', " "), 220);
         let m_clean = truncate_chars(&method_en.replace('\n', " "), 220);
         let f_clean = truncate_chars(&findings_en.replace('\n', " "), 200);
-        let combined = format!("{}\n{}\n{}\n{}\n{}", h_clean, s_clean, p_clean, m_clean, f_clean);
+
+        let mut fields = vec![h_clean.as_str(), s_clean.as_str()];
+        let has_p = !p_clean.is_empty();
+        let has_m = !m_clean.is_empty();
+        let has_f = !f_clean.is_empty();
+        if has_p {
+            fields.push(p_clean.as_str());
+        }
+        if has_m {
+            fields.push(m_clean.as_str());
+        }
+        if has_f {
+            fields.push(f_clean.as_str());
+        }
+        let combined = fields.join("\n");
 
         tokio::time::sleep(Duration::from_millis(55)).await;
         if let Some(translated) = translate_en_to_tr_gtx(c, &combined).await {
@@ -763,41 +880,33 @@ async fn synthesize_turkish_companion(
             if lines.len() >= 2 {
                 let head_tr = lines[0].to_string();
                 let sum_tr = lines[1].to_string();
-                let prob_tr = lines.get(2).copied().unwrap_or(lines[1]).to_string();
-                let meth_tr = lines.get(3).copied().unwrap_or(lines[1]).to_string();
-                let find_tr = lines.get(4).copied().unwrap_or(lines[1]).to_string();
-                return (head_tr, sum_tr, prob_tr, meth_tr, find_tr);
+                let mut cursor = 2usize;
+                let prob_tr = if has_p {
+                    let v = lines.get(cursor).copied().unwrap_or("").to_string();
+                    cursor += 1;
+                    v
+                } else {
+                    String::new()
+                };
+                let meth_tr = if has_m {
+                    let v = lines.get(cursor).copied().unwrap_or("").to_string();
+                    cursor += 1;
+                    v
+                } else {
+                    String::new()
+                };
+                let find_tr = if has_f {
+                    lines.get(cursor).copied().unwrap_or("").to_string()
+                } else {
+                    String::new()
+                };
+                return Some((head_tr, sum_tr, prob_tr, meth_tr, find_tr));
             }
         }
     }
 
-    // 4. Offline deterministic fallback
-    let area_tr = cluster.primary.area.title_tr();
-    let kind_tr = if cluster.primary.is_paper {
-        "hakemli/ön-baskı araştırma makalesi"
-    } else {
-        "teknik araştırma ve analiz raporu"
-    };
-    let head_tr = format!("{} — {} ({})", headline_en, cluster.primary.source_name, area_tr);
-    let sum_tr = format!(
-        "{} alanında {} tarafından yayımlanan {}: {}",
-        area_tr, cluster.primary.source_name, kind_tr, summary_en
-    );
-    let prob_tr = format!(
-        "{} alanındaki temel ölçeklenebilirlik, modelleme ve tasarım darboğazlarını inceler: {}",
-        area_tr, problem_en
-    );
-    let meth_tr = format!(
-        "{} kaynağında sunulan biçimsel yöntem ve mimari: {}",
-        cluster.primary.source_name, method_en
-    );
-    let find_tr = if cluster.primary.code_url.is_some() {
-        "Birincil yayınla birlikte açık kaynaklı referans kod ve tekrarlanabilir kıyaslama (benchmark) çıktıları sunulmaktadır.".to_string()
-    } else {
-        "Birincil metinde önceki temel çizgilere (baseline) karşı biçimsel türetmeler ve ampirik karşılaştırmalar yer almaktadır.".to_string()
-    };
-
-    (head_tr, sum_tr, prob_tr, meth_tr, find_tr)
+    // 4. Offline / translation unavailable: NEVER emit mechanical template filler.
+    None
 }
 
 fn truncate_chars(s: &str, max_chars: usize) -> String {
@@ -1206,26 +1315,150 @@ fn curated_baseline_turkish(title: &str) -> Option<(String, String, String, Stri
     None
 }
 
-fn split_sentences(text: &str) -> Vec<String> {
-    let mut out = Vec::new();
+/// Removes HTML tags, scripts/styles, and common RSS/arXiv/HN/WordPress boilerplate
+/// so extractive summaries contain only genuine source prose.
+pub fn clean_extractive_text(raw: &str) -> String {
+    let mut text = clean_html_text(raw);
+    if text.is_empty() {
+        return text;
+    }
+
+    static ARXIV_PREFIX_RE: OnceLock<Option<Regex>> = OnceLock::new();
+    if let Some(re) = ARXIV_PREFIX_RE.get_or_init(|| {
+        Regex::new(r"(?i)^arXiv:[A-Za-z0-9./_-]+\s+(?:Announce\s+Type:\s*\S+\s+)?(?:Abstract:\s*)?")
+            .ok()
+    }) {
+        text = re.replace(&text, "").into_owned();
+    }
+
+    static LEAD_LABEL_RE: OnceLock<Option<Regex>> = OnceLock::new();
+    if let Some(re) = LEAD_LABEL_RE.get_or_init(|| {
+        Regex::new(r"(?i)^(?:Abstract|Summary|TL;DR)\s*:\s*").ok()
+    }) {
+        text = re.replace(&text, "").into_owned();
+    }
+
+    static HN_BOILERPLATE_RE: OnceLock<Option<Regex>> = OnceLock::new();
+    if let Some(re) = HN_BOILERPLATE_RE.get_or_init(|| {
+        Regex::new(r"(?i)(?:Article URL|Comments URL):\s*\S+|Points:\s*\d+|#\s*Comments:\s*\d+")
+            .ok()
+    }) {
+        text = re.replace_all(&text, " ").into_owned();
+    }
+
+    static WP_BOILERPLATE_RE: OnceLock<Option<Regex>> = OnceLock::new();
+    if let Some(re) = WP_BOILERPLATE_RE.get_or_init(|| {
+        Regex::new(r"(?i)\bThe post\b.+\bappeared first on\b.*$").ok()
+    }) {
+        text = re.replace(&text, "").into_owned();
+    }
+
+    static CTA_SUFFIX_RE: OnceLock<Option<Regex>> = OnceLock::new();
+    if let Some(re) = CTA_SUFFIX_RE.get_or_init(|| {
+        Regex::new(
+            r"(?i)(?:\[\s*(?:\.\.\.|…)\s*\]|\b(?:Continue reading|Read more|Click here to read|Subscribe to our newsletter)\b[^.!?]*\.?)\s*$",
+        )
+        .ok()
+    }) {
+        text = re.replace(&text, "").into_owned();
+    }
+
+    normalize_whitespace(&text)
+}
+
+fn ends_with_abbreviation(s: &str) -> bool {
+    let trimmed = s.trim_end();
+    let lower = trimmed.to_ascii_lowercase();
+    const ABBREVS: &[&str] = &[
+        "e.g.", "i.e.", "et al.", "dr.", "prof.", "mr.", "mrs.", "ms.", "fig.", "eq.", "vs.",
+        "u.s.", "u.k.", "no.", "vol.", "sec.", "ch.", "ref.", "approx.", "inc.", "ltd.",
+    ];
+    ABBREVS.iter().any(|abbr| {
+        if let Some(prefix) = lower.strip_suffix(abbr) {
+            prefix.is_empty()
+                || prefix
+                    .chars()
+                    .last()
+                    .map(|c| !c.is_ascii_alphanumeric())
+                    .unwrap_or(true)
+        } else {
+            false
+        }
+    })
+}
+
+fn is_meaningful_sentence(s: &str) -> bool {
+    let t = s.trim();
+    if t.len() < 16 {
+        return false;
+    }
+    let low = t.to_ascii_lowercase();
+    if low.starts_with("http://") || low.starts_with("https://") {
+        return false;
+    }
+    if matches!(
+        low.as_str(),
+        "comments" | "read more" | "continue reading" | "discussion"
+    ) {
+        return false;
+    }
+    t.chars().filter(|c| c.is_alphabetic()).count() >= 10
+}
+
+/// Extracts up to `max_sentences` meaningful sentences from cleaned text,
+/// preserving common abbreviations, decimals/versions, and `$...$` math spans.
+pub fn extract_clean_sentences(cleaned: &str, max_sentences: usize) -> Vec<String> {
+    if cleaned.trim().is_empty() || max_sentences == 0 {
+        return Vec::new();
+    }
+
+    let mut raw_sentences = Vec::new();
     let mut current = String::new();
-    let chars: Vec<char> = text.chars().collect();
+    let chars: Vec<char> = cleaned.chars().collect();
+    let mut in_math = false;
     let mut i = 0;
+
     while i < chars.len() {
-        current.push(chars[i]);
-        if matches!(chars[i], '.' | '!' | '?') {
+        let ch = chars[i];
+        if ch == '$' && (i == 0 || chars[i - 1] != '\\') {
+            in_math = !in_math;
+        }
+        current.push(ch);
+
+        if !in_math && matches!(ch, '.' | '!' | '?') {
             let next_is_space_or_end = i + 1 == chars.len() || chars[i + 1].is_whitespace();
-            if next_is_space_or_end && current.trim().len() > 28 {
-                out.push(current.trim().to_string());
+            let prev_is_digit = i > 0 && chars[i - 1].is_ascii_digit();
+            let next_is_digit = i + 1 < chars.len() && chars[i + 1].is_ascii_digit();
+            let is_decimal = ch == '.' && prev_is_digit && next_is_digit;
+            if next_is_space_or_end
+                && !is_decimal
+                && !(ch == '.' && ends_with_abbreviation(&current))
+                && current.trim().len() >= 20
+            {
+                raw_sentences.push(current.trim().to_string());
                 current.clear();
             }
         }
         i += 1;
     }
     if !current.trim().is_empty() {
-        out.push(current.trim().to_string());
+        raw_sentences.push(current.trim().to_string());
     }
-    out
+
+    let mut meaningful: Vec<String> = raw_sentences
+        .iter()
+        .filter(|s| is_meaningful_sentence(s))
+        .take(max_sentences)
+        .map(|s| truncate_at_word(s, 260))
+        .collect();
+
+    if meaningful.is_empty() {
+        if let Some(first) = raw_sentences.into_iter().find(|s| !s.trim().is_empty()) {
+            meaningful.push(truncate_at_word(&first, 260));
+        }
+    }
+
+    meaningful
 }
 
 fn truncate_at_word(s: &str, max_len: usize) -> String {
@@ -1252,13 +1485,7 @@ fn truncate_utf8_safe(s: &str, max_bytes: usize) -> &str {
 }
 
 fn normalize_url(u: &str) -> String {
-    u.trim()
-        .to_ascii_lowercase()
-        .trim_start_matches("https://")
-        .trim_start_matches("http://")
-        .trim_start_matches("www.")
-        .trim_end_matches('/')
-        .to_string()
+    canonicalize_url(u)
 }
 
 fn make_item_id(issue_date: &str, seq: usize, title: &str) -> String {
@@ -1284,34 +1511,7 @@ pub struct AcademicGraphData {
 }
 
 pub fn extract_arxiv_id(url: &str) -> Option<String> {
-    if !url.contains("arxiv.org") {
-        return None;
-    }
-    let parts: Vec<&str> = url.split("/abs/").collect();
-    let id_part = if parts.len() > 1 {
-        parts[1]
-    } else {
-        let pdf_parts: Vec<&str> = url.split("/pdf/").collect();
-        if pdf_parts.len() > 1 {
-            pdf_parts[1]
-        } else {
-            return None;
-        }
-    };
-    let clean = id_part.trim_end_matches(".pdf").trim();
-    if clean.is_empty() {
-        return None;
-    }
-    let no_v = if let Some(v_idx) = clean.rfind('v') {
-        if v_idx > 0 && clean[v_idx + 1..].chars().all(|ch| ch.is_ascii_digit()) {
-            &clean[..v_idx]
-        } else {
-            clean
-        }
-    } else {
-        clean
-    };
-    Some(no_v.to_string())
+    extract_canonical_arxiv_id(url)
 }
 
 pub async fn fetch_academic_graph_metadata(
@@ -1392,4 +1592,511 @@ fn generate_bibtex(
         "@article{{{},\n  title = {{{}}},\n  author = {{{}}},\n  year = {{{}}},\n  journal = {{{}}},\n  url = {{{}}}\n}}",
         cite_key, title, author_str, year, source_name, url
     )
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::sync::atomic::{AtomicUsize, Ordering};
+    use std::sync::Arc;
+    use tokio::io::{AsyncReadExt, AsyncWriteExt};
+    use tokio::net::TcpListener;
+
+    fn make_candidate(area: Area, title: &str, summary: &str, url: &str) -> RawCandidate {
+        RawCandidate {
+            source_id: "test-src".to_string(),
+            source_name: "Test Source".to_string(),
+            area,
+            is_paper: false,
+            authority_weight: 2.0,
+            title: title.to_string(),
+            summary: summary.to_string(),
+            url: url.to_string(),
+            authors: Vec::new(),
+            pdf_url: None,
+            html_ar5iv_url: None,
+            code_url: None,
+            discussion_url: None,
+            discussion_label: None,
+            community_points: 10,
+            raw_tags: Vec::new(),
+            published_at: "2026-11-29T00:00:00Z".to_string(),
+        }
+    }
+
+    async fn spawn_mock_http_server(
+        responses: Vec<(&'static str, String)>,
+    ) -> (String, Arc<AtomicUsize>) {
+        let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let addr = listener.local_addr().unwrap();
+        let hits = Arc::new(AtomicUsize::new(0));
+        let hits_clone = Arc::clone(&hits);
+
+        tokio::spawn(async move {
+            for (status_line, body) in responses {
+                if let Ok((mut stream, _)) = listener.accept().await {
+                    hits_clone.fetch_add(1, Ordering::SeqCst);
+                    let mut buf = [0u8; 4096];
+                    let _ = stream.read(&mut buf).await;
+                    let resp = format!(
+                        "HTTP/1.1 {}\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{}",
+                        status_line,
+                        body.len(),
+                        body
+                    );
+                    let _ = stream.write_all(resp.as_bytes()).await;
+                    let _ = stream.shutdown().await;
+                }
+            }
+        });
+
+        (format!("http://127.0.0.1:{}", addr.port()), hits)
+    }
+
+    fn valid_openai_eval_body() -> String {
+        let eval_json = serde_json::json!({
+            "headline": "Linear-time verifier cuts ZK prover memory by 4x.",
+            "summary": "A binary-field polynomial commitment reduces prover RAM usage by 4x on ARM64.",
+            "headline_tr": "Doğrusal zamanlı doğrulayıcı ZK bellek kullanımını 4 kat düşürdü.",
+            "summary_tr": "İkili cisim polinom taahhüdü ARM64 üzerinde bellek kullanımını 4 kat azaltır.",
+            "summary_simple": "Zero-knowledge proofs now run with 4x less memory on phones.",
+            "summary_simple_tr": "Sıfır-bilgi kanıtları artık telefonlarda 4 kat daha az bellekle çalışıyor.",
+            "summary_technical": "Binary-field sumcheck replaces FRI folding with 2.3x ARM64 speedup.",
+            "summary_technical_tr": "İkili cisim toplam kontrolü FRI katlamasının yerini alarak 2.3 kat hızlanma sağlar.",
+            "problem_context": "High prover memory blocks client-side ZK.",
+            "method_architecture": "Uses binary tower fields and linear-time encoding.",
+            "findings_tradeoffs": "4x lower RAM with 2.3x faster proving; slightly larger proofs.",
+            "novelty": 8.9,
+            "rigor": 9.1,
+            "tags": ["zkp", "cryptography"]
+        });
+        serde_json::json!({
+            "choices": [{
+                "message": { "content": eval_json.to_string() }
+            }]
+        })
+        .to_string()
+    }
+
+    #[test]
+    fn test_clustering_area_isolation_and_jaccard_calibration() {
+        // 1. Cross-area identical/near-identical titles with different URLs must NOT merge
+        let cross_area = vec![
+            make_candidate(
+                Area::Physics,
+                "Quantum Error Correction Thresholds in Surface Codes",
+                "Physics paper",
+                "https://physics.example.org/qec-1",
+            ),
+            make_candidate(
+                Area::Crypto,
+                "Quantum Error Correction Thresholds in Surface Codes",
+                "Crypto commentary",
+                "https://crypto.example.org/qec-2",
+            ),
+        ];
+        assert_eq!(
+            stage1_cluster_and_rank(cross_area).len(),
+            2,
+            "different areas with distinct URLs must never cluster by title"
+        );
+
+        // 2. Same-area distinct papers sharing several buzzwords (Jaccard ~0.556) must NOT merge
+        let distinct_same_area = vec![
+            make_candidate(
+                Area::Ai,
+                "Scaling Laws for Sparse Attention in Large Language Models",
+                "Paper A",
+                "https://arxiv.org/abs/2611.10001",
+            ),
+            make_candidate(
+                Area::Ai,
+                "FlashAttention-3: Fast Sparse Attention in Large Language Models",
+                "Paper B",
+                "https://arxiv.org/abs/2611.10002",
+            ),
+        ];
+        let j_distinct = token_jaccard_similarity(
+            &distinct_same_area[0].title,
+            &distinct_same_area[1].title,
+        );
+        assert!(
+            j_distinct < TITLE_JACCARD_THRESHOLD,
+            "expected distinct Jaccard ({}) < threshold ({})",
+            j_distinct,
+            TITLE_JACCARD_THRESHOLD
+        );
+        assert_eq!(
+            stage1_cluster_and_rank(distinct_same_area).len(),
+            2,
+            "distinct papers in same area must stay separate"
+        );
+
+        // 3. Same-area genuine phrasing/plural duplicate (Jaccard 0.625) MUST merge
+        let duplicate_same_area = vec![
+            make_candidate(
+                Area::Ai,
+                "BitNet b1.58: 1-bit LLMs with Ternary Weights on CPU",
+                "Short",
+                "https://example.org/bitnet-a",
+            ),
+            make_candidate(
+                Area::Ai,
+                "BitNet b1.58 — Running 1-bit LLMs with Ternary Weights on CPUs",
+                "Longer abstract description here",
+                "https://another.org/bitnet-b",
+            ),
+        ];
+        let clusters = stage1_cluster_and_rank(duplicate_same_area);
+        assert_eq!(clusters.len(), 1);
+        assert_eq!(clusters[0].cross_source_count, 2);
+
+        // 4. Same canonical URL (arXiv abs vs pdf vs vN, and tracking params) MUST merge
+        let url_dups = vec![
+            make_candidate(
+                Area::Ai,
+                "Original Paper Title on Sub-Quadratic Decoding",
+                "Full abstract text.",
+                "https://arxiv.org/abs/2611.99999v1?utm_source=rss#top",
+            ),
+            make_candidate(
+                Area::Cs,
+                "Discussion Thread on HN About New Decoding Paper",
+                "",
+                "http://export.arxiv.org/pdf/2611.99999v3.pdf?ref=hn&fbclid=xyz",
+            ),
+        ];
+        let url_clusters = stage1_cluster_and_rank(url_dups);
+        assert_eq!(url_clusters.len(), 1);
+        assert_eq!(url_clusters[0].cross_source_count, 2);
+
+        // 5. Malformed/empty URLs must NOT falsely merge unrelated titles
+        let empty_url_items = vec![
+            make_candidate(
+                Area::Cs,
+                "Formal Verification of Rust Async State Machines",
+                "First",
+                "javascript:alert(1)",
+            ),
+            make_candidate(
+                Area::Cs,
+                "PostgreSQL B-Tree Vacuum Concurrency Analysis",
+                "Second",
+                "javascript:alert(2)",
+            ),
+        ];
+        assert_eq!(stage1_cluster_and_rank(empty_url_items).len(), 2);
+    }
+
+    #[tokio::test]
+    async fn test_extractive_summary_clean_and_zero_template_filler() {
+        let noisy_html = "<style>.ad{display:none}</style><script>track()</script>\
+            arXiv:2611.12345v1 Announce Type: new Abstract: \
+            We introduce a linear-time verifier (e.g. for $O(n)$ circuits) running at 3.14x speed. \
+            Our benchmarks on ARM64 cut prover RAM by 4x compared to FRI. \
+            A third detail sentence discusses hardware trade-offs. \
+            The post Linear Verifier appeared first on Example Blog. Read more";
+
+        let cluster = ClusteredCandidate {
+            primary: make_candidate(
+                Area::Crypto,
+                "<b>Linear-Time ZK Verifier v1.2</b>",
+                noisy_html,
+                "https://arxiv.org/abs/2611.12345",
+            ),
+            fingerprint: 0,
+            cross_source_count: 1,
+            total_community_points: 0,
+            clustered_sources: Vec::new(),
+            base_score: 5.0,
+        };
+
+        let eval = extractive_summary_synthesis(None, &cluster).await;
+        assert_eq!(eval.quality, SummaryQuality::Extractive);
+        assert_eq!(eval.headline, "Linear-Time ZK Verifier v1.2");
+        assert!(eval.summary.contains("We introduce a linear-time verifier (e.g. for $O(n)$ circuits) running at 3.14x speed."));
+        assert!(eval.summary.contains("Our benchmarks on ARM64 cut prover RAM by 4x compared to FRI."));
+        assert!(!eval.summary.contains("arXiv:2611.12345"));
+        assert!(!eval.summary.contains("appeared first on"));
+        assert!(!eval.summary.contains("Read more"));
+        assert!(!eval.summary.contains("track()"));
+        assert!(!eval.summary.contains(".ad{"));
+        assert!(eval.headline_tr.is_none());
+        assert!(eval.summary_tr.is_none());
+
+        // Empty-summary HN item must NEVER produce any canned template filler
+        let empty_cluster = ClusteredCandidate {
+            primary: make_candidate(
+                Area::Systems,
+                "datasette-charts 0.4a0",
+                "Article URL: https://simonwillison.net/2026/charts Comments URL: https://news.ycombinator.com/item?id=1 Points: 85 # Comments: 12",
+                "https://simonwillison.net/2026/charts",
+            ),
+            fingerprint: 0,
+            cross_source_count: 1,
+            total_community_points: 85,
+            clustered_sources: Vec::new(),
+            base_score: 6.0,
+        };
+
+        let empty_eval = extractive_summary_synthesis(None, &empty_cluster).await;
+        assert_eq!(empty_eval.quality, SummaryQuality::Extractive);
+        assert_eq!(empty_eval.summary, "datasette-charts 0.4a0");
+
+        let banned_fillers = [
+            "tarafından yayımlanan",
+            "teknik araştırma ve analiz raporu",
+            "hakemli/ön-baskı araştırma makalesi",
+            "Published via",
+            "Addresses core design",
+            "Introduces a formal mechanism",
+            "Provides formal derivations",
+            "Birincil metinde",
+            "ölçeklenebilirlik, modelleme ve tasarım darboğazlarını",
+        ];
+        let all_fields = [
+            empty_eval.headline.as_str(),
+            empty_eval.summary.as_str(),
+            empty_eval.problem_context.as_str(),
+            empty_eval.method_architecture.as_str(),
+            empty_eval.findings_tradeoffs.as_str(),
+            empty_eval.headline_tr.as_deref().unwrap_or(""),
+            empty_eval.summary_tr.as_deref().unwrap_or(""),
+        ];
+        for field in all_fields {
+            for filler in banned_fillers {
+                assert!(
+                    !field.contains(filler),
+                    "banned filler '{}' leaked into field: '{}'",
+                    filler,
+                    field
+                );
+            }
+        }
+    }
+
+    #[tokio::test]
+    async fn test_llm_router_429_immediate_failover() {
+        let (ep1, hits1) = spawn_mock_http_server(vec![
+            ("429 Too Many Requests", r#"{"error":"rate_limit"}"#.to_string()),
+            ("200 OK", valid_openai_eval_body()),
+        ])
+        .await;
+        let (ep2, hits2) =
+            spawn_mock_http_server(vec![("200 OK", valid_openai_eval_body())]).await;
+
+        let router = FreeLlmRouter {
+            providers: vec![
+                LlmProvider {
+                    kind: ProviderKind::OpenAiCompatible,
+                    endpoint: ep1,
+                    api_key: "k1".to_string(),
+                    model: "m1".to_string(),
+                },
+                LlmProvider {
+                    kind: ProviderKind::OpenAiCompatible,
+                    endpoint: ep2,
+                    api_key: "k2".to_string(),
+                    model: "m2".to_string(),
+                },
+            ],
+            max_retries: 2,
+            backoff_base: Duration::from_millis(200),
+        };
+
+        let cluster = ClusteredCandidate {
+            primary: make_candidate(
+                Area::Crypto,
+                "Linear-Time ZK Verifier",
+                "We introduce a linear-time verifier.",
+                "https://arxiv.org/abs/2611.12345",
+            ),
+            fingerprint: 0,
+            cross_source_count: 1,
+            total_community_points: 0,
+            clustered_sources: Vec::new(),
+            base_score: 5.0,
+        };
+
+        let client = Client::builder().timeout(Duration::from_secs(5)).build().unwrap();
+        let res = router.evaluate(&client, &cluster).await;
+        let eval = res.expect("second provider should succeed after 429 failover");
+        assert_eq!(eval.quality, SummaryQuality::Llm);
+        assert_eq!(
+            hits1.load(Ordering::SeqCst),
+            1,
+            "429 must immediately advance to next provider without retrying"
+        );
+        assert_eq!(hits2.load(Ordering::SeqCst), 1);
+    }
+
+    #[tokio::test]
+    async fn test_llm_router_5xx_exponential_backoff_retry() {
+        let (ep1, hits1) = spawn_mock_http_server(vec![
+            ("503 Service Unavailable", r#"{"error":"overloaded"}"#.to_string()),
+            ("502 Bad Gateway", r#"{"error":"bad_gateway"}"#.to_string()),
+            ("200 OK", valid_openai_eval_body()),
+        ])
+        .await;
+
+        let router = FreeLlmRouter {
+            providers: vec![LlmProvider {
+                kind: ProviderKind::OpenAiCompatible,
+                endpoint: ep1,
+                api_key: "k1".to_string(),
+                model: "m1".to_string(),
+            }],
+            max_retries: 2,
+            backoff_base: Duration::from_millis(15),
+        };
+
+        let cluster = ClusteredCandidate {
+            primary: make_candidate(
+                Area::Crypto,
+                "Linear-Time ZK Verifier",
+                "We introduce a linear-time verifier.",
+                "https://arxiv.org/abs/2611.12345",
+            ),
+            fingerprint: 0,
+            cross_source_count: 1,
+            total_community_points: 0,
+            clustered_sources: Vec::new(),
+            base_score: 5.0,
+        };
+
+        let start = std::time::Instant::now();
+        let client = Client::builder().timeout(Duration::from_secs(5)).build().unwrap();
+        let eval = router
+            .evaluate(&client, &cluster)
+            .await
+            .expect("provider should recover on 3rd attempt");
+        let elapsed = start.elapsed();
+
+        assert_eq!(eval.quality, SummaryQuality::Llm);
+        assert_eq!(hits1.load(Ordering::SeqCst), 3);
+        // Backoff: 15ms + 30ms = 45ms minimum
+        assert!(
+            elapsed >= Duration::from_millis(40),
+            "expected exponential backoff >= 40ms, got {:?}",
+            elapsed
+        );
+    }
+
+    #[tokio::test]
+    async fn test_llm_router_all_fail_returns_none_for_extractive_fallback() {
+        let (ep1, _) =
+            spawn_mock_http_server(vec![("429 Too Many Requests", "{}".to_string())]).await;
+        let (ep2, _) = spawn_mock_http_server(vec![
+            ("200 OK", r#"{"choices":[{"message":{"content":"{\"headline\":\"\",\"summary\":\"\"}"}}]}"#.to_string()),
+            ("500 Internal Server Error", "{}".to_string()),
+        ])
+        .await;
+
+        let router = FreeLlmRouter {
+            providers: vec![
+                LlmProvider {
+                    kind: ProviderKind::OpenAiCompatible,
+                    endpoint: ep1,
+                    api_key: "k1".to_string(),
+                    model: "m1".to_string(),
+                },
+                LlmProvider {
+                    kind: ProviderKind::OpenAiCompatible,
+                    endpoint: ep2,
+                    api_key: "k2".to_string(),
+                    model: "m2".to_string(),
+                },
+            ],
+            max_retries: 1,
+            backoff_base: Duration::from_millis(1),
+        };
+
+        let cluster = ClusteredCandidate {
+            primary: make_candidate(
+                Area::Ai,
+                "Sparse Attention Benchmarks on ARM64",
+                "We benchmark sparse attention kernels across three ARM64 server chips. Memory bandwidth drops by 42% with no perplexity loss.",
+                "https://example.org/sparse",
+            ),
+            fingerprint: 0,
+            cross_source_count: 1,
+            total_community_points: 0,
+            clustered_sources: Vec::new(),
+            base_score: 5.0,
+        };
+
+        let client = Client::builder().timeout(Duration::from_secs(5)).build().unwrap();
+        assert!(router.evaluate(&client, &cluster).await.is_none());
+
+        let fallback = extractive_summary_synthesis(None, &cluster).await;
+        assert_eq!(fallback.quality, SummaryQuality::Extractive);
+        assert!(fallback.summary.contains("Memory bandwidth drops by 42%"));
+    }
+
+    #[tokio::test]
+    async fn test_llm_router_401_skips_retries_and_turkish_extractive_preserves_utf8() {
+        let (ep1, hits1) =
+            spawn_mock_http_server(vec![("401 Unauthorized", "{}".to_string())]).await;
+        let (ep2, hits2) =
+            spawn_mock_http_server(vec![("200 OK", valid_openai_eval_body())]).await;
+
+        let router = FreeLlmRouter {
+            providers: vec![
+                LlmProvider {
+                    kind: ProviderKind::OpenAiCompatible,
+                    endpoint: ep1,
+                    api_key: "bad".to_string(),
+                    model: "m1".to_string(),
+                },
+                LlmProvider {
+                    kind: ProviderKind::OpenAiCompatible,
+                    endpoint: ep2,
+                    api_key: "good".to_string(),
+                    model: "m2".to_string(),
+                },
+            ],
+            max_retries: 2,
+            backoff_base: Duration::from_millis(100),
+        };
+
+        let tr_cluster = ClusteredCandidate {
+            primary: make_candidate(
+                Area::Econ,
+                "Merkez Bankası Enflasyon Raporu ve Para Politikası Analizi",
+                "<p>Türkiye ekonomisinde çekirdek enflasyon eğilimi üçüncü çeyrekte belirgin biçimde yavaşladı. Sıkı para politikası ve makro ihtiyati adımlar talep dengelenmesini destekliyor.</p>",
+                "https://example.org/tr-rapor",
+            ),
+            fingerprint: 0,
+            cross_source_count: 1,
+            total_community_points: 0,
+            clustered_sources: Vec::new(),
+            base_score: 5.0,
+        };
+
+        let client = Client::builder().timeout(Duration::from_secs(5)).build().unwrap();
+        let eval = router.evaluate(&client, &tr_cluster).await.unwrap();
+        assert_eq!(eval.quality, SummaryQuality::Llm);
+        assert_eq!(hits1.load(Ordering::SeqCst), 1, "401 must not retry");
+        assert_eq!(hits2.load(Ordering::SeqCst), 1);
+
+        // Native Turkish extractive fallback keeps clean Turkish without template filler
+        let tr_fallback = extractive_summary_synthesis(None, &tr_cluster).await;
+        assert_eq!(tr_fallback.quality, SummaryQuality::Extractive);
+        assert_eq!(
+            tr_fallback.headline_tr.as_deref(),
+            Some("Merkez Bankası Enflasyon Raporu ve Para Politikası Analizi")
+        );
+        let tr_sum = tr_fallback.summary_tr.as_deref().unwrap_or("");
+        assert!(tr_sum.contains("çekirdek enflasyon eğilimi"));
+        assert!(!tr_sum.contains("tarafından yayımlanan"));
+
+        // Verify EvaluatedItem JSON serialization includes summary_quality
+        let evaluated = stage2_evaluate_with_quality(vec![tr_cluster], "2026-11-29", 42).await;
+        assert_eq!(evaluated.len(), 1);
+        let json = evaluated[0].to_json_with_quality().unwrap();
+        assert!(matches!(
+            json["summary_quality"].as_str(),
+            Some("llm") | Some("extractive")
+        ));
+    }
 }
