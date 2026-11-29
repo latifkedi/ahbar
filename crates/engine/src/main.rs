@@ -186,7 +186,12 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
     };
 
-    if args.iter().any(|a| a == "--send-emails") {
+    let wants_send = args.iter().any(|a| a == "--send-emails");
+    let skip_send = wants_send && should_skip_send(in_ci, secret_weak);
+    if skip_send {
+        println!("::error::AHBAR_HMAC_SECRET tanımsız; e-posta gönderimi atlandı (abonelikten çıkma bağlantıları sahtelenebilirdi)");
+    }
+    if wants_send && !skip_send {
         let client = reqwest::Client::new();
         let default_lang = env_nonempty("AHBAR_EMAIL_LANG").unwrap_or_else(|| "tr".to_string());
         let ledger_path = root_dir.join("data").join("dispatch-log.json");
@@ -268,10 +273,10 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                     save_dispatch_ledger(&ledger_path, &ledger);
                     dispatched_count += 1;
                 }
-                Err(e) => eprintln!(
-                    "[Ahbar Engine] Delivery failed for subscriber {}: {}",
+                Err(e) => println!(
+                    "::warning::Delivery failed for subscriber {}: {}",
                     tag,
-                    e.replace(&norm_email, "<redacted>")
+                    e.replace(&norm_email, "<redacted>").replace(char::is_control, " ")
                 ),
             }
         }
@@ -363,6 +368,11 @@ fn resolve_hmac_secret(raw: Option<String>) -> (String, bool) {
     let secret = raw.map(|s| s.trim().to_string()).unwrap_or_default();
     let weak = secret.is_empty() || secret == DEV_HMAC_SECRET;
     (if secret.is_empty() { DEV_HMAC_SECRET.to_string() } else { secret }, weak)
+}
+
+/// In CI a weak/default HMAC secret would make unsubscribe links forgeable: never send mail then.
+fn should_skip_send(in_ci: bool, secret_weak: bool) -> bool {
+    in_ci && secret_weak
 }
 
 fn has_llm_key() -> bool {
@@ -781,6 +791,14 @@ mod tests {
         assert!(resolve_hmac_secret(Some("  ".into())).1);
         assert!(resolve_hmac_secret(Some(DEV_HMAC_SECRET.into())).1);
         assert_eq!(resolve_hmac_secret(Some(" real ".into())), ("real".to_string(), false));
+    }
+
+    #[test]
+    fn test_skip_send_only_in_ci_with_weak_secret() {
+        assert!(should_skip_send(true, true));
+        assert!(!should_skip_send(true, false));
+        assert!(!should_skip_send(false, true));
+        assert!(!should_skip_send(false, false));
     }
 
     #[test]
