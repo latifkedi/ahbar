@@ -5,44 +5,92 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-infosec.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-infosec.xml</id>
-  <updated>2026-11-28T13:45:58.701316190+00:00</updated>
+  <updated>2026-11-29T12:23:00.502699116+00:00</updated>
   <entry>
-    <title>Vulnerability that lets hackers SSH into Linux devices is under active exploitation</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-28-42-vulnerability-that-lets-hackers-ssh"/>
-    <link rel="related" href="https://arstechnica.com/security/2026/11/vulnerability-that-lets-hackers-ssh-into-linux-devices-is-under-active-exploitation/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-28-42-vulnerability-that-lets-hackers-ssh</id>
-    <updated>2026-11-09T19:41:34+00:00</updated>
-    <summary type="html">&lt;p&gt;Certain configurations of Alpine are affected. Other distros may be as well.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arstechnica.com/security/2026/11/vulnerability-that-lets-hackers-ssh-into-linux-devices-is-under-active-exploitation/&quot;&gt;Ars Technica (Applied Tech &amp;amp; Hardware)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consumer-tech #hardware #semiconductors #infosec&lt;/p&gt;</summary>
+    <title>Anonymous credentials: an illustrated primer (Part 2)</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-29-56-anonymous-credentials-an-illustrated-primer"/>
+    <link rel="related" href="https://blog.cryptographyengineering.com/2026/04/17/anonymous-credentials-an-illustrated-primer-part-2/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-29-56-anonymous-credentials-an-illustrated-primer</id>
+    <updated>2026-04-17T17:19:15+00:00</updated>
+    <summary type="html">&lt;p&gt;This is the second in a series of posts about anonymous credentials. You can find the first part here.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://blog.cryptographyengineering.com/2026/04/17/anonymous-credentials-an-illustrated-primer-part-2/&quot;&gt;Cryptography Engineering (Matthew Green)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #post-quantum #infosec #number-theory&lt;/p&gt;</summary>
   </entry>
   <entry>
     <title>Package managers have an integrity problem</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-28-43-package-managers-have-an-integrity"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-29-38-package-managers-have-an-integrity"/>
     <link rel="related" href="https://blog.trailofbits.com/2026/10/14/package-managers-have-an-integrity-problem/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-28-43-package-managers-have-an-integrity</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-29-38-package-managers-have-an-integrity</id>
     <updated>2026-10-14T11:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;I tested 25 of the most popular package managers to check whether they detect a compromised package repository injecting malicious code into legitimate packages. This code integrity problem could be solved using cryptographic hashes or signatures, but many package managers are still vulnerable to this threat. Of the 25 package managers reviewed 1 , fewer than half used lockfiles that checked for tampering by default, and only two verified the integrity of every package they downloaded.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://blog.trailofbits.com/2026/10/14/package-managers-have-an-integrity-problem/&quot;&gt;Trail of Bits Security Research&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #cryptography #rust #databases&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;I tested 25 of the most popular package managers to check whether they detect a compromised package repository injecting malicious code into legitimate packages. This code integrity problem could be solved using cryptographic hashes or signatures, but many package managers are still vulnerable to this threat.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://blog.trailofbits.com/2026/10/14/package-managers-have-an-integrity-problem/&quot;&gt;Trail of Bits Security Research&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #cryptography #rust #databases&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>An Index-Based Number Field Sieve for Integer Factorization</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-29-58-an-index-based-number-field"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/3085"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-29-58-an-index-based-number-field</id>
+    <updated>2026-11-27T19:13:11+00:00</updated>
+    <summary type="html">&lt;p&gt;We present a one-sided Number Field Sieve (NFS) for factoring composite integers $n$ by exploiting the equation-order index $[\mathcal{O}_K : \mathbb{Z}[\alpha]]$ inside a single algebraic number field $K = \mathbb{Q}(\alpha) \cong \mathbb{Q}[x]/(f)$,… Smooth linear elements $a - b\alpha \in \mathbb{Z}[\alpha]$ are combined via $\mathbb{F}_2$ linear algebra into a global square $\beta = \gamma^2 \in…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3085&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #number-theory #infosec&lt;/p&gt;</summary>
   </entry>
   <entry>
     <title>Does Treating Addiction Rebuild Lives? Evidence from Buprenorphine -- by Sarah Eichmeyer, Aljoscha Janssen, Jonathan Zhang</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-28-68-does-treating-addiction-rebuild-lives"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-29-69-does-treating-addiction-rebuild-lives"/>
     <link rel="related" href="https://www.nber.org/papers/w36041#fromrss"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-28-68-does-treating-addiction-rebuild-lives</id>
-    <updated>2026-11-28T13:45:59.097017210+00:00</updated>
-    <summary type="html">&lt;p&gt;Does treating addiction improve economic circumstances as well as health? Using two decades of Veterans Health Administration records on over 140,000 patients with opioid use disorder and consumer credit data, we exploit staggered facility-level buprenorphine adoption and quasi-random emergency physician assignment. A five-percentage-point increase in the share of clinicians with buprenorphine prescribing experience doubles overdose survivors’ long-term medication use and reduces two-year mortality by an estimated 3.7 percentage points.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.nber.org/papers/w36041#fromrss&quot;&gt;NBER Working Papers (National Bureau of Economic Research)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #macroeconomics #econometrics #infosec&lt;/p&gt;</summary>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-29-69-does-treating-addiction-rebuild-lives</id>
+    <updated>2026-11-29T12:23:06.761506934+00:00</updated>
+    <summary type="html">&lt;p&gt;Does treating addiction improve economic circumstances as well as health? Using two decades of Veterans Health Administration records on over 140,000 patients with opioid use disorder and consumer credit data, we exploit staggered facility-level buprenorphine adoption and quasi-random emergency physician assignment.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.nber.org/papers/w36041#fromrss&quot;&gt;NBER Working Papers (National Bureau of Economic Research)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #macroeconomics #econometrics #infosec&lt;/p&gt;</summary>
   </entry>
   <entry>
     <title>Generative molecular design needs oracle grounding</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-28-54-generative-molecular-design-needs-oracle"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-29-53-generative-molecular-design-needs-oracle"/>
     <link rel="related" href="https://www.nature.com/articles/s43588-026-01082-x"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-28-54-generative-molecular-design-needs-oracle</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-29-53-generative-molecular-design-needs-oracle</id>
     <updated>2026-11-19T00:00:00+00:00</updated>
     <summary type="html">&lt;p&gt;Nature Computational Science, Published online: 19 November 2026; doi:10.1038/s43588-026-01082-x Generative molecular design is guided by oracles, computational proxies of experimental goals that models can exploit. We argue that oracle grounding, in which experiments diagnose and correct oracle failures, will allow generative models to discover not only new molecules but also new chemistry.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.nature.com/articles/s43588-026-01082-x&quot;&gt;Nature Computational Science&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #bioinformatics #materials-science #infosec&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>The Real Nvidia Scandal. How China exploited a massive loophole in U.S.</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-28-77-the-real-nvidia-scandal"/>
+    <title>VirtualBox Process Hardening on Windows 2026 Edition: What’s a Single Bit Between Friends?</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-29-41-virtualbox-process-hardening-on-windows"/>
+    <link rel="related" href="https://projectzero.google/2026/11/virtualbox-process-hardening.html"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-29-41-virtualbox-process-hardening-on-windows</id>
+    <updated>2026-11-23T08:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;Back in 2017 I did some research into Oracle VirtualBox on Windows. Specifically I focussed on their mechanism to protect their VM processes from the user on the host.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://projectzero.google/2026/11/virtualbox-process-hardening.html&quot;&gt;Google Project Zero&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #kernel-os&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Policy and Disclosure: 2026 Edition</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-29-42-policy-and-disclosure-2026-edition"/>
+    <link rel="related" href="https://projectzero.google/2026/11/disclosure-policy.html"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-29-42-policy-and-disclosure-2026-edition</id>
+    <updated>2026-11-13T08:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;Since 2021, Project Zero has followed a “90 + 30” vulnerability disclosure policy, allowing vendors up to 90 days to remediate a vulnerability plus an extra 30 days “soak time” for patch rollout. Our goal was to encourage faster patching and give vendors time to deliver patches to users.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://projectzero.google/2026/11/disclosure-policy.html&quot;&gt;Google Project Zero&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #kernel-os&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Fuzzers vs. AI: Comparing Fuzzilli and BigSleep on JavaScript Engines</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-29-43-fuzzers-vs-ai-comparing-fuzzilli"/>
+    <link rel="related" href="https://projectzero.google/2026/10/fuzzing-v-AI.html"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-29-43-fuzzers-vs-ai-comparing-fuzzilli</id>
+    <updated>2026-10-27T07:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;Summary Project Zero compared two automated tools used by Google to find vulnerabilities in Chrome’s JavaScript engine, V8, on a regular basis. Fuzzilli is a generative JavaScript engine fuzzer and BigSleep is an LLM-based bug finding system.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://projectzero.google/2026/10/fuzzing-v-AI.html&quot;&gt;Google Project Zero&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #kernel-os #agents&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>How to fix a bug in a fix</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-29-44-how-to-fix-a-bug"/>
+    <link rel="related" href="https://projectzero.google/2026/10/emergency-patching.html"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-29-44-how-to-fix-a-bug</id>
+    <updated>2026-10-06T07:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;Project Zero often works with software vendors to remediate the vulnerabilities we report and provide broader guidance on making software more secure. Some vendors express concern about potential scenarios in which they are unable to fix vulnerabilities that are causing immediate user harm, due to limitations in their patch delivery systems.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://projectzero.google/2026/10/emergency-patching.html&quot;&gt;Google Project Zero&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #kernel-os&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Windows Exploitation Techniques: Dangling COM Object Registrations</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-29-45-windows-exploitation-techniques-dangling-com"/>
+    <link rel="related" href="https://projectzero.google/2026/09/windows-dangling-com.html"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-29-45-windows-exploitation-techniques-dangling-com</id>
+    <updated>2026-09-21T07:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;This short blog post is about abusing a privilege escalation bug that Microsoft recently fixed in Windows, CVE-2026-66804, that I and 14 others reported. This issue is an incomplete fix for CVE-2026-50343, a bug dubbed “Dark Elevator” by Calif.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://projectzero.google/2026/09/windows-dangling-com.html&quot;&gt;Google Project Zero&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #kernel-os&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>The Real Nvidia Scandal</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-29-78-the-real-nvidia-scandal"/>
     <link rel="related" href="https://www.foreignaffairs.com/china/real-nvidia-scandal-kilcrease-chilukuri"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-28-77-the-real-nvidia-scandal</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-29-78-the-real-nvidia-scandal</id>
     <updated>2026-11-24T09:00:00+00:00</updated>
     <summary type="html">&lt;p&gt;How China exploited a massive loophole in U.S. national security—and how Congress can close it.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.foreignaffairs.com/china/real-nvidia-scandal-kilcrease-chilukuri&quot;&gt;Foreign Affairs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #geopolitics #defense-strategy #infosec&lt;/p&gt;</summary>
   </entry>

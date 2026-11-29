@@ -5,53 +5,69 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-kernel-os.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-kernel-os.xml</id>
-  <updated>2026-11-28T13:45:58.701316190+00:00</updated>
-  <entry>
-    <title>Security updates for Friday</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-28-37-security-updates-for-friday"/>
-    <link rel="related" href="https://lwn.net/Articles/1110189/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-28-37-security-updates-for-friday</id>
-    <updated>2026-11-27T14:22:47+00:00</updated>
-    <summary type="html">&lt;p&gt;Security updates have been issued by AlmaLinux (buildah, cifs-utils, cockpit-files, cockpit-machines, container-tools:rhel8, curl, expat, fence-agents, flatpak, fltk, gfs2-utils, gimp:2.8, gnome-remote-desktop, grafana, gstreamer1-plugins-bad-free, java-1.8.0-openjdk, kernel, libgsf, libpcap, librabbitmq, libreoffice, mingw-expat, nginx, nginx:1.24, nginx:1.26, openssh, php8.4, php:7.4, php:8.2, podman,…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1110189/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance #rust #agents&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Unkernel: Real Linux kernel, compiled to WebAssembly</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-28-38-unkernel-real-linux-kernel-compiled"/>
-    <link rel="related" href="https://unkernel.dev"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-28-38-unkernel-real-linux-kernel-compiled</id>
-    <updated>2026-11-28T03:19:20Z</updated>
-    <summary type="html">&lt;p&gt;Published via Hacker News in Systems, Hardware &amp;amp; Applied Tech. Primary discussion and technical specification available at the linked source.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://unkernel.dev&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #software-architecture #open-source #typescript #kernel-os&lt;/p&gt;</summary>
-  </entry>
+  <updated>2026-11-29T12:23:00.502699116+00:00</updated>
   <entry>
     <title>Doom GPU Flame Graphs</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-28-40-doom-gpu-flame-graphs"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-29-37-doom-gpu-flame-graphs"/>
     <link rel="related" href="http://www.brendangregg.com/blog//2025-05-01/doom-gpu-flame-graphs.html"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-28-40-doom-gpu-flame-graphs</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-29-37-doom-gpu-flame-graphs</id>
     <updated>2025-04-30T14:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;Imagine halving the resource costs of AI and what that could mean for the planet and the industry -- based on extreme estimates such savings could reduce the total US power usage by over 10% by 2030 1 . At Intel we&amp;apos;ve been creating a new analyzer tool to help reduce AI costs called AI Flame Graphs : a visualization that shows an AI accelerator or GPU hardware profile along with the full software stack, based on my CPU flame graphs . Our first version is available to customers in the Intel Tiber AI Cloud as a preview for the Intel Data Center GPU Max Series (previously called Ponte Vecchio).&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;http://www.brendangregg.com/blog//2025-05-01/doom-gpu-flame-graphs.html&quot;&gt;Brendan Gregg (Systems Performance &amp;amp; eBPF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance #compilers #combinatorics&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Pop!_OS 26.04 LTS released</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-28-41-pop-os-26-04-lts"/>
-    <link rel="related" href="https://lwn.net/Articles/1109662/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-28-41-pop-os-26-04-lts</id>
-    <updated>2026-11-25T14:34:00+00:00</updated>
-    <summary type="html">&lt;p&gt;System76 released Pop!_OS 26.04 LTS yesterday as the newest version of their Ubuntu-derived Linux distribution featuring their in-house COSMIC desktop environment. For those curious about any performance differences out of Pop!_OS 26.04 LTS, I already have some benchmarks comparing it to the former 24.04 release since the new System76 Thelio Prime SFF PC has been shipping with 26.04 LTS since last week.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1109662/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;AI Flame Graphs are now open source and include Intel Battlemage GPU support, which means it can also generate full-stack GPU flame graphs for providing new insights into gaming performance, especially when coupled with FlameScope (an older open source… Here&amp;apos;s an example of GZDoom, and I&amp;apos;ll start with flame scopes for both CPU and GPU utilization, with details annotated: (Here are the raw CPU and GPU versions.)…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;http://www.brendangregg.com/blog//2025-05-01/doom-gpu-flame-graphs.html&quot;&gt;Brendan Gregg (Systems Performance &amp;amp; eBPF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance #compilers #combinatorics&lt;/p&gt;</summary>
   </entry>
   <entry>
     <title>DiversePlace: Diversity-Seeking Curriculum Reinforcement Learning for Macro Placement</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-28-44-diverseplace-diversity-seeking-curriculum-reinforcement"/>
-    <link rel="related" href="https://arxiv.org/abs/2611.34472v1"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-28-44-diverseplace-diversity-seeking-curriculum-reinforcement</id>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-29-39-diverseplace-diversity-seeking-curriculum-reinforcement"/>
+    <link rel="related" href="https://arxiv.org/abs/2611.34472"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-29-39-diverseplace-diversity-seeking-curriculum-reinforcement</id>
     <updated>2026-11-25T14:39:59+00:00</updated>
-    <summary type="html">&lt;p&gt;Macro placement is a critical early-stage decision in physical design because macro locations strongly constrain subsequent implementation stages. The task is difficult because these high-impact discrete decisions must be made before downstream quality can be measured accurately, forcing training to rely on fast but imperfect training-time oracles such as half-perimeter wirelength (HPWL). Existing RL-based placers therefore mostly optimize single HPWL-driven solutions, and their long sequential horizons often require heavy search assistance or offline expert data while leaving little room to preserve multiple competitive layouts.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.34472v1&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #ml-theory #reinforcement-learning&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;Macro placement is a critical early-stage decision in physical design because macro locations strongly constrain subsequent implementation stages. The task is difficult because these high-impact discrete decisions must be made before downstream quality can be measured accurately, forcing training to rely on fast but imperfect training-time oracles such as half-perimeter wirelength (HPWL).&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.34472&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #ml-theory #reinforcement-learning&lt;/p&gt;</summary>
   </entry>
   <entry>
     <title>Any-Rate: Half-Bit Multi-Precision LLM Quantization with Coded Bit-Planes</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-28-45-any-rate-half-bit-multi"/>
-    <link rel="related" href="https://arxiv.org/abs/2611.34402v1"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-28-45-any-rate-half-bit-multi</id>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-29-40-any-rate-half-bit-multi"/>
+    <link rel="related" href="https://arxiv.org/abs/2611.34402"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-29-40-any-rate-half-bit-multi</id>
     <updated>2026-11-25T14:01:05+00:00</updated>
-    <summary type="html">&lt;p&gt;Nested multi-precision quantization derives multiple precisions from a single checkpoint by reading only the leading bits of each weight, which makes it attractive for on-device deployment under varying memory and energy budgets. However, existing methods offer only integer bits, leaving large accuracy gaps between adjacent precisions and severe degradation at 2 bits. To address this, we propose Any-Rate, which serves 2-8 bits from one checkpoint, in half-bit steps over 2-4 bits.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.34402v1&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #ml-theory #llm&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;Nested multi-precision quantization derives multiple precisions from a single checkpoint by reading only the leading bits of each weight, which makes it attractive for on-device deployment under varying memory and energy budgets. However, existing methods offer only integer bits, leaving large accuracy gaps between adjacent precisions and severe degradation at 2 bits.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.34402&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #ml-theory #llm&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>VirtualBox Process Hardening on Windows 2026 Edition: What’s a Single Bit Between Friends?</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-29-41-virtualbox-process-hardening-on-windows"/>
+    <link rel="related" href="https://projectzero.google/2026/11/virtualbox-process-hardening.html"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-29-41-virtualbox-process-hardening-on-windows</id>
+    <updated>2026-11-23T08:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;Back in 2017 I did some research into Oracle VirtualBox on Windows. Specifically I focussed on their mechanism to protect their VM processes from the user on the host.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://projectzero.google/2026/11/virtualbox-process-hardening.html&quot;&gt;Google Project Zero&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #kernel-os&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Policy and Disclosure: 2026 Edition</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-29-42-policy-and-disclosure-2026-edition"/>
+    <link rel="related" href="https://projectzero.google/2026/11/disclosure-policy.html"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-29-42-policy-and-disclosure-2026-edition</id>
+    <updated>2026-11-13T08:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;Since 2021, Project Zero has followed a “90 + 30” vulnerability disclosure policy, allowing vendors up to 90 days to remediate a vulnerability plus an extra 30 days “soak time” for patch rollout. Our goal was to encourage faster patching and give vendors time to deliver patches to users.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://projectzero.google/2026/11/disclosure-policy.html&quot;&gt;Google Project Zero&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #kernel-os&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Fuzzers vs. AI: Comparing Fuzzilli and BigSleep on JavaScript Engines</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-29-43-fuzzers-vs-ai-comparing-fuzzilli"/>
+    <link rel="related" href="https://projectzero.google/2026/10/fuzzing-v-AI.html"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-29-43-fuzzers-vs-ai-comparing-fuzzilli</id>
+    <updated>2026-10-27T07:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;Summary Project Zero compared two automated tools used by Google to find vulnerabilities in Chrome’s JavaScript engine, V8, on a regular basis. Fuzzilli is a generative JavaScript engine fuzzer and BigSleep is an LLM-based bug finding system.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://projectzero.google/2026/10/fuzzing-v-AI.html&quot;&gt;Google Project Zero&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #kernel-os #agents&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>How to fix a bug in a fix</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-29-44-how-to-fix-a-bug"/>
+    <link rel="related" href="https://projectzero.google/2026/10/emergency-patching.html"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-29-44-how-to-fix-a-bug</id>
+    <updated>2026-10-06T07:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;Project Zero often works with software vendors to remediate the vulnerabilities we report and provide broader guidance on making software more secure. Some vendors express concern about potential scenarios in which they are unable to fix vulnerabilities that are causing immediate user harm, due to limitations in their patch delivery systems.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://projectzero.google/2026/10/emergency-patching.html&quot;&gt;Google Project Zero&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #kernel-os&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Windows Exploitation Techniques: Dangling COM Object Registrations</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-29-45-windows-exploitation-techniques-dangling-com"/>
+    <link rel="related" href="https://projectzero.google/2026/09/windows-dangling-com.html"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-29-45-windows-exploitation-techniques-dangling-com</id>
+    <updated>2026-09-21T07:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;This short blog post is about abusing a privilege escalation bug that Microsoft recently fixed in Windows, CVE-2026-66804, that I and 14 others reported. This issue is an incomplete fix for CVE-2026-50343, a bug dubbed “Dark Elevator” by Calif.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://projectzero.google/2026/09/windows-dangling-com.html&quot;&gt;Google Project Zero&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #kernel-os&lt;/p&gt;</summary>
   </entry>
 </feed>
