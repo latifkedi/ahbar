@@ -113,7 +113,22 @@ pub const CANON_TAGS: &[CanonicalTag] = &[
 
 /// Maps raw/free-form tags or arXiv categories into canonical Ahbar tag slugs.
 pub fn resolve_canonical_tag(raw: &str) -> Option<&'static str> {
-    let cleaned = raw.trim().to_ascii_lowercase().replace(['_', ' '], "-");
+    let mut cleaned = String::with_capacity(raw.len());
+    let mut prev_dash = false;
+    for ch in raw.trim().chars() {
+        if ch.is_whitespace() || ch == '_' || ch == '-' {
+            if !cleaned.is_empty() && !prev_dash {
+                cleaned.push('-');
+                prev_dash = true;
+            }
+        } else {
+            cleaned.push(ch.to_ascii_lowercase());
+            prev_dash = false;
+        }
+    }
+    while cleaned.ends_with('-') {
+        cleaned.pop();
+    }
     let s = cleaned.as_str();
 
     // Direct match against CANON_TAGS
@@ -316,4 +331,73 @@ pub fn normalize_tags(raw_tags: &[String], fallback_area_slug: &str) -> Vec<Stri
     }
 
     out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::models::Area;
+
+    #[test]
+    fn test_canon_tags_are_unique_and_cover_all_areas() {
+        let mut slugs = HashSet::new();
+        let mut covered_areas = HashSet::new();
+        for tag in CANON_TAGS {
+            assert!(!tag.slug.is_empty(), "tag slug must not be empty");
+            assert!(!tag.label.trim().is_empty(), "tag label must not be empty");
+            assert!(
+                slugs.insert(tag.slug),
+                "duplicate canonical tag slug: {}",
+                tag.slug
+            );
+            let area = Area::from_slug(tag.area_slug)
+                .unwrap_or_else(|| panic!("invalid area_slug {:?} on tag {}", tag.area_slug, tag.slug));
+            covered_areas.insert(area);
+        }
+        for area in Area::ALL {
+            assert!(
+                covered_areas.contains(&area),
+                "area {:?} has no canonical tags",
+                area
+            );
+        }
+    }
+
+    #[test]
+    fn test_resolve_canonical_tag_edge_cases() {
+        assert_eq!(resolve_canonical_tag("  Zero   Knowledge  "), Some("zkp"));
+        assert_eq!(resolve_canonical_tag("formal__verification"), Some("formal-proofs"));
+        assert_eq!(resolve_canonical_tag("C++"), Some("c-cpp"));
+        assert_eq!(resolve_canonical_tag("cs.PL"), Some("compilers"));
+        assert_eq!(resolve_canonical_tag("cond-mat.mtrl-sci"), Some("materials-science"));
+        assert_eq!(resolve_canonical_tag("   "), None);
+        assert_eq!(resolve_canonical_tag("completely-unknown-tag-xyz"), None);
+    }
+
+    #[test]
+    fn test_normalize_tags_dedup_cap_and_fallbacks() {
+        let raw = vec![
+            "LLMs".to_string(),
+            "gpt".to_string(),
+            "nlp".to_string(),
+            "rust".to_string(),
+            "zk".to_string(),
+            "lean4".to_string(),
+            "ebpf".to_string(),
+        ];
+        let norm = normalize_tags(&raw, "ai");
+        assert_eq!(norm, vec!["llm", "rust", "zkp", "formal-proofs"]);
+
+        for area in Area::ALL {
+            let fallback = normalize_tags(&[], area.slug());
+            assert_eq!(fallback.len(), 1);
+            assert!(
+                CANON_TAGS.iter().any(|t| t.slug == fallback[0]),
+                "fallback tag {:?} for area {} is not canonical",
+                fallback[0],
+                area.slug()
+            );
+        }
+        assert_eq!(normalize_tags(&["unknown".to_string()], "other"), vec!["open-source"]);
+    }
 }

@@ -2,8 +2,12 @@ name: Daily Issue & Digest Pipeline
 
 on:
   schedule:
-    # Runs every day at 05:00 UTC (08:00 Turkey Time / TSİ), right after arXiv's daily batch
-    - cron: "0 5 * * *"
+    # GitHub delays top-of-the-hour triggers by hours, so use off-peak minutes.
+    # 04:23 UTC = 07:23 TSİ (primary) + 06:53 UTC = 09:53 TSİ (backup).
+    # The engine is idempotent: if today's issue is already published the backup run is a no-op
+    # (it only delivers e-mail to subscribers not yet recorded in the dispatch ledger).
+    - cron: "23 4 * * *"
+    - cron: "53 6 * * *"
   workflow_dispatch:
     inputs:
       send_emails:
@@ -13,6 +17,11 @@ on:
 
 permissions:
   contents: write
+
+# One run at a time; never cancel a run that may be mid-delivery.
+concurrency:
+  group: ahbar-daily-issue
+  cancel-in-progress: false
 
 jobs:
   publish-daily-issue:
@@ -63,6 +72,7 @@ jobs:
           AHBAR_FROM_EMAIL: ${{ secrets.AHBAR_FROM_EMAIL }}
           AHBAR_HMAC_SECRET: ${{ secrets.AHBAR_HMAC_SECRET }}
           AHBAR_SITE_URL: "https://latifkedi.github.io/ahbar"
+          AHBAR_API_URL: ${{ secrets.AHBAR_API_URL }}
         run: |
           SEND_EMAIL_FLAG=""
           if [ "${{ github.event.inputs.send_emails }}" != "false" ]; then
@@ -75,12 +85,59 @@ jobs:
         run: |
           git config user.name "ahbar-bot"
           git config user.email "actions@github.com"
-          git add data/ feed.xml feed/ k/ index.html
+          # data/subscribers.json is gitignored (personal data) and must never be staged.
+          git add data/ feed.xml feed/ k/ index.html sw.js
+          git rm --cached --ignore-unmatch -q data/subscribers.json
           if git diff --cached --quiet; then
             echo "No changes in issue artifacts."
           else
-            ISSUE_DATE=$(date -u +"%Y-%m-%d")
+            ISSUE_DATE=$(TZ=Europe/Istanbul date +"%Y-%m-%d")
             git commit -m "chore(issue): publish daily dispatch for ${ISSUE_DATE}"
-            git push origin HEAD
+            PUSHED=0
+            for ATTEMPT in 1 2 3; do
+              echo "Sync & push attempt ${ATTEMPT}/3..."
+              if ! git fetch origin "${GITHUB_REF_NAME}"; then
+                echo "::warning::git fetch failed on attempt ${ATTEMPT}/3"
+                sleep 2
+                continue
+              fi
+              # During rebase, 'theirs' is our freshly generated commit while 'ours' is upstream.
+              if ! git rebase -X theirs "origin/${GITHUB_REF_NAME}"; then
+                CONFLICTS=$(git diff --name-only --diff-filter=U)
+                SAFE_ONLY=1
+                if [ -n "$CONFLICTS" ]; then
+                  while IFS= read -r f; do
+                    case "$f" in
+                      data/*|feed.xml|feed/*|k/*|index.html|sw.js)
+                        git checkout --theirs -- "$f" && git add -- "$f"
+                        ;;
+                      *)
+                        SAFE_ONLY=0
+                        ;;
+                    esac
+                  done <<< "$CONFLICTS"
+                else
+                  SAFE_ONLY=0
+                fi
+                if [ "$SAFE_ONLY" -eq 1 ] && GIT_EDITOR=true git rebase --continue; then
+                  echo "Resolved generated artifact conflict in favor of current dispatch."
+                else
+                  echo "::warning::Unresolvable rebase conflict on attempt ${ATTEMPT}/3"
+                  git rebase --abort || true
+                  sleep 2
+                  continue
+                fi
+              fi
+              if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+                PUSHED=1
+                break
+              fi
+              echo "::warning::git push rejected on attempt ${ATTEMPT}/3; retrying..."
+              sleep 2
+            done
+            if [ "$PUSHED" -ne 1 ]; then
+              echo "::error::Failed to push daily issue artifacts after 3 attempts."
+              exit 1
+            fi
           fi
 

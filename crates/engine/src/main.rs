@@ -5,14 +5,22 @@ mod seed;
 mod triage;
 
 use ahbar_shared::{
-    Area, ContentFilter, DailyIssue, DigestDensity, DigestFrequency, DigestMode, EditionType,
-    IssueStats, SourceHealthRecord, SubscriptionPreferences, SOURCES,
+    env_nonempty, Area, ContentFilter, DailyIssue, DigestDensity, DigestFrequency, DigestMode,
+    EditionType, IssueStats, SourceHealthRecord, SubscriptionPreferences, SOURCES,
 };
-use chrono::{Datelike, NaiveDate, Utc, Weekday};
-use std::collections::{HashMap, HashSet};
+use chrono::{DateTime, Datelike, NaiveDate, Utc, Weekday};
+use chrono_tz::Europe::Istanbul;
+use hmac::{Hmac, Mac};
+use sha2::Sha256;
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::env;
 use std::fs;
 use std::path::{Path, PathBuf};
+
+const DEV_HMAC_SECRET: &str = "ahbar-default-dev-hmac-secret-key";
+const LEDGER_PREFIX: &str = "h1:";
+
+type Ledger = BTreeMap<String, BTreeSet<String>>;
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -29,213 +37,274 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .windows(2)
         .find(|w| w[0] == "--date")
         .map(|w| w[1].clone())
-        .unwrap_or_else(|| now.format("%Y-%m-%d").to_string());
+        .unwrap_or_else(|| istanbul_date(now).format("%Y-%m-%d").to_string());
 
     let parsed_date = NaiveDate::parse_from_str(&date_str, "%Y-%m-%d")
-        .unwrap_or_else(|_| now.date_naive());
+        .unwrap_or_else(|_| istanbul_date(now));
     let edition_type = match parsed_date.weekday() {
         Weekday::Sat | Weekday::Sun => EditionType::Weekend,
         _ => EditionType::Daily,
     };
 
-    let site_base_url = env::var("AHBAR_BASE_URL")
-        .unwrap_or_else(|_| "https://latifkedi.github.io/ahbar".to_string());
-    let hmac_secret = env::var("AHBAR_HMAC_SECRET")
-        .unwrap_or_else(|_| "ahbar-default-dev-hmac-secret-key".to_string());
+    let site_base_url = resolve_site_base_url_with(env_nonempty);
+    let in_ci = env_nonempty("GITHUB_ACTIONS").is_some() || env_nonempty("CI").is_some();
+    let (hmac_secret, secret_weak) = resolve_hmac_secret(env_nonempty("AHBAR_HMAC_SECRET"));
+    if in_ci && !offline_mode {
+        if secret_weak {
+            println!("::warning::AHBAR_HMAC_SECRET tanımsız veya varsayılan; geliştirme anahtarı kullanılıyor. Gerçek bir secret tanımlayın (eklenince o günün defteri atlanır, çift gönderim olmaz).");
+        }
+        if !has_llm_key() {
+            println!("::warning::Hiç LLM API anahtarı tanımlı değil; özetler çıkarımsal moda düşecek.");
+        }
+    }
 
     println!(
         "[Ahbar Engine] Building {:?} Issue for {} (offline={})",
         edition_type, date_str, offline_mode
     );
 
-    let now_iso = now.to_rfc3339();
-    let mut raw_candidates = Vec::new();
-    let mut health_records = Vec::new();
-
-    if !offline_mode {
-        let fetched = ingest::fetch_all_sources().await;
-        raw_candidates = fetched.candidates;
-        health_records = fetched.health;
+    let force_regen = args.iter().any(|a| a == "--force-regenerate");
+    let existing_issue = if force_regen {
+        None
     } else {
-        for src in SOURCES {
-            health_records.push(SourceHealthRecord {
-                id: src.id.to_string(),
-                name: src.name.to_string(),
-                area: src.area,
-                url: src.url.to_string(),
-                status: "offline_seed".to_string(),
-                items_fetched: 3,
-                latency_ms: 0,
-                last_checked: now_iso.clone(),
-                error: None,
-            });
-        }
-    }
-
-    // Ensure every one of the 7 areas has at least 3 high-rigor dispatches
-    let baseline = seed::baseline_candidates(&now_iso);
-    let mut area_counts: HashMap<Area, usize> = HashMap::new();
-    for c in &raw_candidates {
-        *area_counts.entry(c.area).or_insert(0) += 1;
-    }
-    for base_cand in baseline {
-        if *area_counts.get(&base_cand.area).unwrap_or(&0) < 3 {
-            *area_counts.entry(base_cand.area).or_insert(0) += 1;
-            raw_candidates.push(base_cand);
-        }
-    }
-
-    let raw_items_scanned = raw_candidates.len();
-    let clusters = triage::stage1_cluster_and_rank(raw_candidates);
-    let clusters_formed = clusters.len();
-
-    let next_issue_number = compute_issue_number(&root_dir, &date_str);
-    let items =
-        triage::stage2_evaluate_and_summarize(clusters, &date_str, next_issue_number).await;
-
-    let top_picks_count = items.iter().filter(|i| i.is_top_pick).count();
-    let sources_healthy = health_records
-        .iter()
-        .filter(|h| h.status == "ok" || h.status == "offline_seed")
-        .count();
-
-    let issue = DailyIssue {
-        issue_number: next_issue_number,
-        date: date_str.clone(),
-        edition_type,
-        generated_at: now_iso,
-        stats: IssueStats {
-            sources_checked: SOURCES.len(),
-            sources_healthy,
-            raw_items_scanned,
-            clusters_formed,
-            qualified_items: items.len(),
-            top_picks_count,
-        },
-        items,
+        load_existing_issue(&root_dir, &date_str)
     };
 
-    emit::emit_all(&root_dir, &issue, &health_records, &site_base_url)?;
+    // Idempotent: a second trigger (cron + backup cron) for an already-published day must not
+    // re-ingest or re-summarize; it only resumes delivery to subscribers not yet served.
+    let (issue, preview_count) = match existing_issue {
+        Some(issue) => {
+            println!(
+                "[Ahbar Engine] Issue #{} for {} already published; skipping generation (no-op). Use --force-regenerate to rebuild.",
+                issue.issue_number, issue.date
+            );
+            (issue, None)
+        }
+        None => {
+        let now_iso = now.to_rfc3339();
+        let mut raw_candidates = Vec::new();
+        let mut health_records = Vec::new();
 
-    // Render sample email previews (10 areas × 3 items = 30 items) in both English and Turkish
-    let default_prefs = SubscriptionPreferences {
-        email: "reader@example.org".to_string(),
-        mode: DigestMode::Standard,
-        density: DigestDensity::ThreePerArea,
-        frequency: DigestFrequency::Daily,
-        content_filter: ContentFilter::All,
-        areas: Area::ALL.to_vec(),
-        tags: Vec::new(),
-        lang: "en".to_string(),
-        verified: true,
+        if !offline_mode {
+            let fetched = ingest::fetch_all_sources().await;
+            raw_candidates = fetched.candidates;
+            health_records = fetched.health;
+        } else {
+            for src in SOURCES {
+                health_records.push(SourceHealthRecord {
+                    id: src.id.to_string(),
+                    name: src.name.to_string(),
+                    area: src.area,
+                    url: src.url.to_string(),
+                    status: "offline_seed".to_string(),
+                    items_fetched: 3,
+                    latency_ms: 0,
+                    last_checked: now_iso.clone(),
+                    error: None,
+                });
+            }
+        }
+
+        // Ensure every one of the 7 areas has at least 3 high-rigor dispatches
+        let baseline = seed::baseline_candidates(&now_iso);
+        let mut area_counts: HashMap<Area, usize> = HashMap::new();
+        for c in &raw_candidates {
+            *area_counts.entry(c.area).or_insert(0) += 1;
+        }
+        for base_cand in baseline {
+            if *area_counts.get(&base_cand.area).unwrap_or(&0) < 3 {
+                *area_counts.entry(base_cand.area).or_insert(0) += 1;
+                raw_candidates.push(base_cand);
+            }
+        }
+
+        let raw_items_scanned = raw_candidates.len();
+        let clusters = triage::stage1_cluster_and_rank(raw_candidates);
+        let clusters_formed = clusters.len();
+
+        let next_issue_number = compute_issue_number(&root_dir, &date_str);
+        let items =
+            triage::stage2_evaluate_and_summarize(clusters, &date_str, next_issue_number).await;
+
+        let top_picks_count = items.iter().filter(|i| i.is_top_pick).count();
+        let sources_healthy = health_records
+            .iter()
+            .filter(|h| h.status == "ok" || h.status == "offline_seed")
+            .count();
+
+        let issue = DailyIssue {
+            issue_number: next_issue_number,
+            date: date_str.clone(),
+            edition_type,
+            generated_at: now_iso,
+            stats: IssueStats {
+                sources_checked: SOURCES.len(),
+                sources_healthy,
+                raw_items_scanned,
+                clusters_formed,
+                qualified_items: items.len(),
+                top_picks_count,
+            },
+            items,
+        };
+
+        emit::emit_all(&root_dir, &issue, &health_records, &site_base_url)?;
+
+        // Render sample email previews (10 areas × 3 items = 30 items) in both English and Turkish
+        let default_prefs = SubscriptionPreferences {
+            email: "reader@example.org".to_string(),
+            mode: DigestMode::Standard,
+            density: DigestDensity::ThreePerArea,
+            frequency: DigestFrequency::Daily,
+            content_filter: ContentFilter::All,
+            areas: Area::ALL.to_vec(),
+            tags: Vec::new(),
+            lang: "en".to_string(),
+            verified: true,
+        };
+        let selected_for_preview = mailer::select_items_for_subscriber(&issue, &default_prefs);
+        let preview_en = mailer::render_digest_email_bundle(
+            &issue,
+            &selected_for_preview,
+            &default_prefs.email,
+            &site_base_url,
+            &hmac_secret,
+            "en",
+        );
+        let preview_tr = mailer::render_digest_email_bundle(
+            &issue,
+            &selected_for_preview,
+            &default_prefs.email,
+            &site_base_url,
+            &hmac_secret,
+            "tr",
+        );
+        fs::write(root_dir.join("data").join("sample-email-en.html"), &preview_en.html)?;
+        fs::write(root_dir.join("data").join("sample-email-tr.html"), &preview_tr.html)?;
+            let n = selected_for_preview.len();
+            (issue, Some(n))
+        }
     };
-    let selected_for_preview = mailer::select_items_for_subscriber(&issue, &default_prefs);
-    let preview_html_en = mailer::render_digest_email_html_with_lang(
-        &issue,
-        &selected_for_preview,
-        &default_prefs.email,
-        &site_base_url,
-        &hmac_secret,
-        "en",
-    );
-    let preview_html_tr = mailer::render_digest_email_html_with_lang(
-        &issue,
-        &selected_for_preview,
-        &default_prefs.email,
-        &site_base_url,
-        &hmac_secret,
-        "tr",
-    );
-    fs::write(root_dir.join("data").join("sample-email.html"), &preview_html_en)?;
-    fs::write(root_dir.join("data").join("sample-email-tr.html"), &preview_html_tr)?;
 
-    if args.iter().any(|a| a == "--send-emails") {
+    let wants_send = args.iter().any(|a| a == "--send-emails");
+    let skip_send = wants_send && should_skip_send(in_ci, secret_weak);
+    if skip_send {
+        println!("::error::AHBAR_HMAC_SECRET tanımsız; e-posta gönderimi atlandı (abonelikten çıkma bağlantıları sahtelenebilirdi)");
+    }
+    if wants_send && !skip_send {
         let client = reqwest::Client::new();
-        let default_lang = env::var("AHBAR_EMAIL_LANG").unwrap_or_else(|_| "tr".to_string());
+        let default_lang = env_nonempty("AHBAR_EMAIL_LANG").unwrap_or_else(|| "tr".to_string());
+        let ledger_path = root_dir.join("data").join("dispatch-log.json");
         let subscribers = collect_active_subscribers(&client, &root_dir, &default_lang).await;
 
-        if subscribers.is_empty() {
-            println!("[Ahbar Engine] Notice: --send-emails specified but no active subscribers found (check AHBAR_SUBSCRIBERS_URL, RESEND_AUDIENCE_ID, data/subscribers.json, or AHBAR_TO_EMAIL)");
-        } else {
-            let force_resend = args.iter().any(|a| a == "--force-send-emails" || a == "--force-resend");
-            let ledger_path = root_dir.join("data").join("dispatch-log.json");
-            let mut ledger = load_dispatch_ledger(&ledger_path);
-            let today_sent = ledger.entry(issue.date.clone()).or_default();
-            let mut dispatched_count = 0;
+        let Some(mut ledger) = prepare_dispatch_session(&ledger_path, &hmac_secret, &subscribers) else {
+            if env_nonempty("AHBAR_TO_EMAIL").is_none() {
+                println!("::warning::Abone kaynağı yok — AHBAR_TO_EMAIL secret'ı tanımlayın");
+            }
+            println!("[Ahbar Engine] Notice: --send-emails specified but no active subscribers found (check AHBAR_SUBSCRIBERS_URL, RESEND_AUDIENCE_ID, AHBAR_SHEET_CSV_URL, or AHBAR_TO_EMAIL)");
+            return finalize_run(&args, &root_dir, &issue, preview_count, &site_base_url).await;
+        };
+        let force_resend = args.iter().any(|a| a == "--force-send-emails" || a == "--force-resend");
+        let fp = ledger_fingerprint(&hmac_secret);
+        let key_mismatch = !force_resend && fingerprint_conflict(&ledger, &issue.date, &fp);
+        if key_mismatch {
+            println!("::warning::Defter anahtarı değişmiş (parmak izi uyuşmuyor); {} günü için kimlere gönderildiği bilinmiyor, çift gönderimi önlemek için bugünkü gönderim atlandı.", issue.date);
+        }
+        let mut dispatched_count = 0;
 
-            println!(
-                "[Ahbar Engine] Starting automated daily dispatch to {} unique subscriber(s)...",
-                subscribers.len()
-            );
+        println!(
+            "[Ahbar Engine] Starting automated daily dispatch to {} unique subscriber(s)...",
+            subscribers.len()
+        );
 
-            for sub in &subscribers {
-                let norm_email = normalize_email(&sub.email);
-                if !force_resend && today_sent.contains(&norm_email) {
-                    println!(
-                        "[Ahbar Engine] Skipping '{}': already received today's issue ({}). Use --force-resend to override.",
-                        norm_email, issue.date
-                    );
-                    continue;
-                }
-
-                let selected = mailer::select_items_for_subscriber(&issue, sub);
-                if selected.is_empty() {
-                    continue;
-                }
-                let html = mailer::render_digest_email_html_with_lang(
-                    &issue,
-                    &selected,
-                    &norm_email,
-                    &site_base_url,
-                    &hmac_secret,
-                    &sub.lang,
+        for sub in subscribers.iter().filter(|_| !key_mismatch) {
+            let norm_email = normalize_email(&sub.email);
+            let key = ledger_key(&hmac_secret, &norm_email);
+            let tag = &key[LEDGER_PREFIX.len()..LEDGER_PREFIX.len() + 8];
+            if !force_resend
+                && ledger
+                    .get(&issue.date)
+                    .is_some_and(|sent| sent.contains(&key))
+            {
+                println!(
+                    "[Ahbar Engine] Skipping subscriber {}: already received today's issue ({}). Use --force-resend to override.",
+                    tag, issue.date
                 );
-                let subject = if sub.lang == "tr" {
-                    format!("Ahbar Sayı #{} — {}", issue.issue_number, issue.date)
-                } else {
-                    format!("Ahbar Issue #{} — {}", issue.issue_number, issue.date)
-                };
-
-                match mailer::dispatch_email_via_provider(
-                    &client,
-                    &norm_email,
-                    &subject,
-                    &html,
-                )
-                .await
-                {
-                    Ok(provider) => {
-                        println!(
-                            "[Ahbar Engine] Successfully delivered issue to {} via {}",
-                            norm_email, provider
-                        );
-                        today_sent.insert(norm_email);
-                        dispatched_count += 1;
-                    }
-                    Err(e) => eprintln!(
-                        "[Ahbar Engine] Delivery failed for {}: {}",
-                        norm_email, e
-                    ),
-                }
+                continue;
             }
 
-            if dispatched_count > 0 {
-                save_dispatch_ledger(&ledger_path, &ledger);
+            let selected = mailer::select_items_for_subscriber(&issue, sub);
+            if selected.is_empty() {
+                continue;
+            }
+            let bundle = mailer::render_digest_email_bundle(
+                &issue,
+                &selected,
+                &norm_email,
+                &site_base_url,
+                &hmac_secret,
+                &sub.lang,
+            );
+            let subject = if sub.lang == "tr" {
+                format!("Ahbar Sayı #{} — {}", issue.issue_number, issue.date)
+            } else {
+                format!("Ahbar Issue #{} — {}", issue.issue_number, issue.date)
+            };
+
+            match mailer::dispatch_email_multipart(
+                &client,
+                &norm_email,
+                &subject,
+                &bundle.text,
+                &bundle.html,
+                Some(&bundle.unsubscribe_url),
+            )
+            .await
+            {
+                Ok(provider) => {
+                    println!(
+                        "[Ahbar Engine] Successfully delivered issue to subscriber {} via {}",
+                        tag, provider
+                    );
+                    // Persist after EVERY success so a crash mid-run never causes a re-send.
+                    let day = ledger.entry(issue.date.clone()).or_default();
+                    day.insert(key);
+                    day.insert(fp.clone());
+                    save_dispatch_ledger(&ledger_path, &ledger);
+                    dispatched_count += 1;
+                }
+                Err(e) => println!(
+                    "::warning::Delivery failed for subscriber {}: {}",
+                    tag,
+                    e.replace(&norm_email, "<redacted>").replace(char::is_control, " ")
+                ),
             }
         }
+        println!("[Ahbar Engine] Dispatch complete: {} new delivery(ies).", dispatched_count);
     }
 
-    if args.iter().any(|a| a == "--send-telegram") || env::var("TELEGRAM_BOT_TOKEN").is_ok() {
-        if let (Ok(token), Ok(chat_id)) =
-            (env::var("TELEGRAM_BOT_TOKEN"), env::var("TELEGRAM_CHAT_ID"))
-        {
+    finalize_run(&args, &root_dir, &issue, preview_count, &site_base_url).await
+}
+
+async fn finalize_run(
+    args: &[String],
+    _root_dir: &Path,
+    issue: &DailyIssue,
+    preview_count: Option<usize>,
+    site_base_url: &str,
+) -> Result<(), Box<dyn std::error::Error>> {
+    if preview_count.is_some()
+        && (args.iter().any(|a| a == "--send-telegram")
+            || env_nonempty("TELEGRAM_BOT_TOKEN").is_some())
+    {
+        if let Some((token, chat_id)) = resolve_telegram_credentials_with(env_nonempty) {
             let client = reqwest::Client::new();
             match mailer::dispatch_telegram_digest(
                 &client,
-                &issue,
+                issue,
                 &token,
                 &chat_id,
-                &site_base_url,
+                site_base_url,
             )
             .await
             {
@@ -254,7 +323,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         issue.date,
         issue.stats.qualified_items,
         issue.stats.top_picks_count,
-        selected_for_preview.len()
+        preview_count.unwrap_or(0)
     );
 
     Ok(())
@@ -266,21 +335,177 @@ fn normalize_email(raw: &str) -> String {
     raw.trim().to_lowercase()
 }
 
-fn load_dispatch_ledger(path: &Path) -> HashMap<String, HashSet<String>> {
+fn istanbul_date(now: DateTime<Utc>) -> NaiveDate {
+    now.with_timezone(&Istanbul).date_naive()
+}
+
+/// Resolves the canonical site URL, preferring `AHBAR_SITE_URL` over legacy `AHBAR_BASE_URL`.
+fn resolve_site_base_url_with<F>(lookup: F) -> String
+where
+    F: Fn(&str) -> Option<String>,
+{
+    lookup("AHBAR_SITE_URL")
+        .or_else(|| lookup("AHBAR_BASE_URL"))
+        .unwrap_or_else(|| "https://latifkedi.github.io/ahbar".to_string())
+}
+
+fn resolve_telegram_credentials_with<F>(lookup: F) -> Option<(String, String)>
+where
+    F: Fn(&str) -> Option<String>,
+{
+    lookup("TELEGRAM_BOT_TOKEN").zip(lookup("TELEGRAM_CHAT_ID"))
+}
+
+fn resolve_resend_audience_with<F>(lookup: F) -> Option<(String, String)>
+where
+    F: Fn(&str) -> Option<String>,
+{
+    lookup("RESEND_API_KEY").zip(lookup("RESEND_AUDIENCE_ID"))
+}
+
+/// Returns (secret, is_weak). A missing/blank/dev-default secret is weak: callers warn, never abort.
+fn resolve_hmac_secret(raw: Option<String>) -> (String, bool) {
+    let secret = raw.map(|s| s.trim().to_string()).unwrap_or_default();
+    let weak = secret.is_empty() || secret == DEV_HMAC_SECRET;
+    (if secret.is_empty() { DEV_HMAC_SECRET.to_string() } else { secret }, weak)
+}
+
+/// In CI a weak/default HMAC secret would make unsubscribe links forgeable: never send mail then.
+fn should_skip_send(in_ci: bool, secret_weak: bool) -> bool {
+    in_ci && secret_weak
+}
+
+fn has_llm_key() -> bool {
+    [
+        "FREELLMAPI_KEY", "OPENAI_API_KEY", "GEMINI_API_KEY", "GROQ_API_KEY", "CEREBRAS_API_KEY",
+        "OPENROUTER_API_KEY", "MISTRAL_API_KEY", "GITHUB_MODELS_TOKEN",
+    ]
+    .iter()
+    .any(|k| env_nonempty(k).is_some())
+}
+
+/// Short key fingerprint (first 8 hex of an HMAC), stored in each day's ledger set as `fp:<hex>`.
+fn ledger_fingerprint(secret: &str) -> String {
+    let mut mac = Hmac::<Sha256>::new_from_slice(secret.as_bytes()).expect("HMAC accepts any key length");
+    mac.update(b"ahbar-ledger-fingerprint-v1");
+    format!("fp:{}", &hex::encode(mac.finalize().into_bytes())[..8])
+}
+
+/// True when the day's ledger was written with a different key (its hashes are unreadable now).
+fn fingerprint_conflict(ledger: &Ledger, date: &str, fp: &str) -> bool {
+    ledger
+        .get(date)
+        .is_some_and(|d| d.iter().any(|e| e.starts_with("fp:") && e != fp))
+}
+
+/// Salted (keyed) HMAC-SHA256 of the normalized address; the ledger never stores plain e-mail.
+fn ledger_key(secret: &str, email: &str) -> String {
+    let mut mac = Hmac::<Sha256>::new_from_slice(secret.as_bytes()).expect("HMAC accepts any key length");
+    mac.update(b"ahbar-dispatch-ledger-v1:");
+    mac.update(normalize_email(email).as_bytes());
+    format!("{}{}", LEDGER_PREFIX, hex::encode(mac.finalize().into_bytes()))
+}
+
+/// Rewrites legacy plain-address entries as hashes. Returns true if anything changed.
+fn migrate_ledger(ledger: &mut Ledger, secret: &str) -> bool {
+    let mut changed = false;
+    for sent in ledger.values_mut() {
+        if sent.iter().any(|e| e.contains('@')) {
+            let migrated: BTreeSet<String> = sent
+                .iter()
+                .map(|e| if e.contains('@') { ledger_key(secret, e) } else { e.clone() })
+                .collect();
+            *sent = migrated;
+            sent.insert(ledger_fingerprint(secret));
+            changed = true;
+        }
+    }
+    changed
+}
+
+fn load_existing_issue(root_dir: &Path, date: &str) -> Option<DailyIssue> {
+    let raw = fs::read_to_string(root_dir.join("data").join("issues").join(format!("{}.json", date))).ok()?;
+    serde_json::from_str::<DailyIssue>(&raw).ok().filter(|i| i.date == date)
+}
+
+fn load_dispatch_ledger(path: &Path) -> Ledger {
     if path.exists() {
         if let Ok(raw) = fs::read_to_string(path) {
-            if let Ok(map) = serde_json::from_str::<HashMap<String, HashSet<String>>>(&raw) {
+            if let Ok(map) = serde_json::from_str::<Ledger>(&raw) {
                 return map;
             }
         }
     }
-    HashMap::new()
+    Ledger::new()
 }
 
-fn save_dispatch_ledger(path: &Path, ledger: &HashMap<String, HashSet<String>>) {
-    // Write atomically / safely
+/// Atomic write: temp file in the same directory, then rename over the ledger.
+fn save_dispatch_ledger(path: &Path, ledger: &Ledger) {
     if let Ok(json) = serde_json::to_string_pretty(ledger) {
-        let _ = fs::write(path, json);
+        let tmp = path.with_extension("json.tmp");
+        if fs::write(&tmp, json).is_ok() && fs::rename(&tmp, path).is_err() {
+            let _ = fs::remove_file(&tmp);
+            eprintln!("[Ahbar Engine] Warning: could not persist dispatch ledger");
+        }
+    }
+}
+
+/// Always loads and migrates any legacy plaintext entries in `dispatch-log.json`
+/// BEFORE checking whether there are active subscribers (even when subscriber count is 0).
+fn prepare_dispatch_session(
+    ledger_path: &Path,
+    hmac_secret: &str,
+    subscribers: &[SubscriptionPreferences],
+) -> Option<Ledger> {
+    let mut ledger = load_dispatch_ledger(ledger_path);
+    if migrate_ledger(&mut ledger, hmac_secret) {
+        save_dispatch_ledger(ledger_path, &ledger);
+    }
+    if subscribers.is_empty() {
+        None
+    } else {
+        Some(ledger)
+    }
+}
+
+fn is_valid_email(e: &str) -> bool {
+    if e.chars().any(|c| "<>(),;:\\\"[]".contains(c)) {
+        return false;
+    }
+    ahbar_shared::is_valid_email(e)
+}
+
+fn parse_subscribers_from_worker_json(
+    json: &serde_json::Value,
+    default_lang: &str,
+    seen_emails: &mut HashSet<String>,
+    subscribers: &mut Vec<SubscriptionPreferences>,
+) {
+    if let Some(list) = json.get("subscribers").and_then(|v| v.as_array()) {
+        for item in list {
+            if let Some(email) = item.get("email").and_then(|v| v.as_str()) {
+                let norm = normalize_email(email);
+                if !norm.is_empty() && seen_emails.insert(norm.clone()) {
+                    let lang = item
+                        .get("lang")
+                        .and_then(|v| v.as_str())
+                        .map(|s| s.trim().to_ascii_lowercase())
+                        .filter(|s| s == "tr" || s == "en")
+                        .unwrap_or_else(|| default_lang.to_string());
+                    subscribers.push(SubscriptionPreferences {
+                        email: norm,
+                        mode: DigestMode::Standard,
+                        density: DigestDensity::ThreePerArea,
+                        frequency: DigestFrequency::Daily,
+                        content_filter: ContentFilter::All,
+                        areas: Area::ALL.to_vec(),
+                        tags: Vec::new(),
+                        lang,
+                        verified: true,
+                    });
+                }
+            }
+        }
     }
 }
 
@@ -309,53 +534,30 @@ async fn collect_active_subscribers(
     }
 
     // 2. From Google Sheets published CSV (AHBAR_SHEET_CSV_URL)
-    if let Ok(sheet_url) = env::var("AHBAR_SHEET_CSV_URL") {
-        let trimmed = sheet_url.trim();
-        if !trimmed.is_empty() {
-            if let Ok(resp) = client.get(trimmed).send().await {
-                if resp.status().is_success() {
-                    if let Ok(csv_text) = resp.text().await {
-                        parse_subscribers_from_csv(&csv_text, default_lang, &mut seen_emails, &mut subscribers);
-                    }
+    if let Some(sheet_url) = env_nonempty("AHBAR_SHEET_CSV_URL") {
+        if let Ok(resp) = client.get(&sheet_url).send().await {
+            if resp.status().is_success() {
+                if let Ok(csv_text) = resp.text().await {
+                    parse_subscribers_from_csv(&csv_text, default_lang, &mut seen_emails, &mut subscribers);
                 }
             }
         }
     }
 
     // 3. From Cloudflare Worker API (AHBAR_SUBSCRIBERS_URL)
-    if let Ok(worker_url) = env::var("AHBAR_SUBSCRIBERS_URL") {
-        let secret = env::var("AHBAR_HMAC_SECRET").unwrap_or_else(|_| "ahbar-default-dev-hmac-secret-key".to_string());
+    if let Some(worker_url) = env_nonempty("AHBAR_SUBSCRIBERS_URL") {
+        let secret = env_nonempty("AHBAR_HMAC_SECRET").unwrap_or_else(|| DEV_HMAC_SECRET.to_string());
         if let Ok(resp) = client.get(&worker_url).bearer_auth(&secret).send().await {
             if resp.status().is_success() {
                 if let Ok(json) = resp.json::<serde_json::Value>().await {
-                    if let Some(list) = json.get("subscribers").and_then(|v| v.as_array()) {
-                        for item in list {
-                            if let Some(email) = item.get("email").and_then(|v| v.as_str()) {
-                                let norm = normalize_email(email);
-                                if !norm.is_empty() && seen_emails.insert(norm.clone()) {
-                                    let lang = item.get("lang").and_then(|v| v.as_str()).unwrap_or(default_lang).to_string();
-                                    subscribers.push(SubscriptionPreferences {
-                                        email: norm,
-                                        mode: DigestMode::Standard,
-                                        density: DigestDensity::ThreePerArea,
-                                        frequency: DigestFrequency::Daily,
-                                        content_filter: ContentFilter::All,
-                                        areas: Area::ALL.to_vec(),
-                                        tags: Vec::new(),
-                                        lang,
-                                        verified: true,
-                                    });
-                                }
-                            }
-                        }
-                    }
+                    parse_subscribers_from_worker_json(&json, default_lang, &mut seen_emails, &mut subscribers);
                 }
             }
         }
     }
 
-    // 3. From Resend Audience API (if RESEND_AUDIENCE_ID and RESEND_API_KEY are configured)
-    if let (Ok(resend_key), Ok(aud_id)) = (env::var("RESEND_API_KEY"), env::var("RESEND_AUDIENCE_ID")) {
+    // 4. From Resend Audience API (if RESEND_AUDIENCE_ID and RESEND_API_KEY are configured)
+    if let Some((resend_key, aud_id)) = resolve_resend_audience_with(env_nonempty) {
         let url = format!("https://api.resend.com/audiences/{}/contacts", aud_id);
         if let Ok(resp) = client.get(&url).bearer_auth(&resend_key).send().await {
             if resp.status().is_success() {
@@ -388,36 +590,34 @@ async fn collect_active_subscribers(
         }
     }
 
-    // 4. From Brevo Contacts API (if BREVO_API_KEY is configured)
-    if let Ok(brevo_key) = env::var("BREVO_API_KEY") {
-        if !brevo_key.is_empty() {
-            let url = if let Ok(list_id) = env::var("BREVO_LIST_ID") {
-                format!("https://api.brevo.com/v3/contacts/lists/{}/contacts?limit=500", list_id)
-            } else {
-                "https://api.brevo.com/v3/contacts?limit=500".to_string()
-            };
-            if let Ok(resp) = client.get(&url).header("api-key", &brevo_key).send().await {
-                if resp.status().is_success() {
-                    if let Ok(json) = resp.json::<serde_json::Value>().await {
-                        if let Some(contacts) = json.get("contacts").and_then(|v| v.as_array()) {
-                            for c in contacts {
-                                let blacklisted = c.get("emailBlacklisted").and_then(|v| v.as_bool()).unwrap_or(false);
-                                if !blacklisted {
-                                    if let Some(em) = c.get("email").and_then(|v| v.as_str()) {
-                                        let norm = normalize_email(em);
-                                        if !norm.is_empty() && seen_emails.insert(norm.clone()) {
-                                            subscribers.push(SubscriptionPreferences {
-                                                email: norm,
-                                                mode: DigestMode::Standard,
-                                                density: DigestDensity::ThreePerArea,
-                                                frequency: DigestFrequency::Daily,
-                                                content_filter: ContentFilter::All,
-                                                areas: Area::ALL.to_vec(),
-                                                tags: Vec::new(),
-                                                lang: default_lang.to_string(),
-                                                verified: true,
-                                            });
-                                        }
+    // 5. From Brevo Contacts API (if BREVO_API_KEY is configured)
+    if let Some(brevo_key) = env_nonempty("BREVO_API_KEY") {
+        let url = if let Some(list_id) = env_nonempty("BREVO_LIST_ID") {
+            format!("https://api.brevo.com/v3/contacts/lists/{}/contacts?limit=500", list_id)
+        } else {
+            "https://api.brevo.com/v3/contacts?limit=500".to_string()
+        };
+        if let Ok(resp) = client.get(&url).header("api-key", &brevo_key).send().await {
+            if resp.status().is_success() {
+                if let Ok(json) = resp.json::<serde_json::Value>().await {
+                    if let Some(contacts) = json.get("contacts").and_then(|v| v.as_array()) {
+                        for c in contacts {
+                            let blacklisted = c.get("emailBlacklisted").and_then(|v| v.as_bool()).unwrap_or(false);
+                            if !blacklisted {
+                                if let Some(em) = c.get("email").and_then(|v| v.as_str()) {
+                                    let norm = normalize_email(em);
+                                    if !norm.is_empty() && seen_emails.insert(norm.clone()) {
+                                        subscribers.push(SubscriptionPreferences {
+                                            email: norm,
+                                            mode: DigestMode::Standard,
+                                            density: DigestDensity::ThreePerArea,
+                                            frequency: DigestFrequency::Daily,
+                                            content_filter: ContentFilter::All,
+                                            areas: Area::ALL.to_vec(),
+                                            tags: Vec::new(),
+                                            lang: default_lang.to_string(),
+                                            verified: true,
+                                        });
                                     }
                                 }
                             }
@@ -428,8 +628,8 @@ async fn collect_active_subscribers(
         }
     }
 
-    // 5. From AHBAR_TO_EMAIL environment fallback
-    if let Ok(direct_emails) = env::var("AHBAR_TO_EMAIL") {
+    // 6. From AHBAR_TO_EMAIL environment fallback
+    if let Some(direct_emails) = env_nonempty("AHBAR_TO_EMAIL") {
         for em in direct_emails.split(',').map(normalize_email).filter(|s| !s.is_empty()) {
             if seen_emails.insert(em.clone()) {
                 subscribers.push(SubscriptionPreferences {
@@ -447,6 +647,7 @@ async fn collect_active_subscribers(
         }
     }
 
+    subscribers.retain(|s| is_valid_email(&s.email));
     subscribers
 }
 
@@ -469,21 +670,24 @@ fn parse_subscribers_from_csv(
     seen_emails: &mut HashSet<String>,
     subscribers: &mut Vec<SubscriptionPreferences>,
 ) {
-    for line in csv_text.lines().skip(1) {
-        let cols: Vec<&str> = line
-            .split(',')
-            .map(|s| s.trim().trim_matches('"').trim())
-            .collect();
-        let email_candidate = cols
+    let text = csv_text.trim_start_matches('\u{feff}');
+    let mut reader = csv::ReaderBuilder::new()
+        .has_headers(false)
+        .flexible(true)
+        .trim(csv::Trim::All)
+        .from_reader(text.as_bytes());
+    // A header row (or any junk row) simply has no valid e-mail field and is skipped.
+    for record in reader.records().flatten() {
+        let email_candidate = record
             .iter()
-            .find(|col| col.contains('@') && !col.starts_with("http"));
+            .map(|f| f.trim().trim_matches('"').trim())
+            .find(|f| f.contains('@') && !f.starts_with("http") && is_valid_email(&normalize_email(f)));
         if let Some(em) = email_candidate {
             let norm = normalize_email(em);
-            if !norm.is_empty() && seen_emails.insert(norm.clone()) {
-                let lang_col = cols
+            if seen_emails.insert(norm.clone()) {
+                let sub_lang = record
                     .iter()
-                    .find(|col| col.eq_ignore_ascii_case("tr") || col.eq_ignore_ascii_case("en"));
-                let sub_lang = lang_col
+                    .find(|f| f.eq_ignore_ascii_case("tr") || f.eq_ignore_ascii_case("en"))
                     .map(|l| l.to_lowercase())
                     .unwrap_or_else(|| default_lang.to_string());
                 subscribers.push(SubscriptionPreferences {
@@ -529,26 +733,307 @@ mod tests {
         assert_eq!(normalize_email("test.email+tag@gmail.com"), "test.email+tag@gmail.com");
     }
 
+    fn tmp_dir(tag: &str) -> PathBuf {
+        let d = std::env::temp_dir().join(format!("ahbar-test-{}-{}", tag, std::process::id()));
+        let _ = fs::create_dir_all(&d);
+        d
+    }
+
     #[test]
-    fn test_dispatch_ledger_prevents_duplicate_sends() {
-        let temp_dir = std::env::temp_dir().join(format!("ahbar-test-ledger-{}", std::process::id()));
-        let _ = fs::create_dir_all(&temp_dir);
-        let ledger_path = temp_dir.join("dispatch-log.json");
+    fn test_ledger_is_hashed_atomic_and_persistent() {
+        let dir = tmp_dir("ledger");
+        let path = dir.join("dispatch-log.json");
+        let mut ledger = load_dispatch_ledger(&path);
+        let key = ledger_key("s3cret", "Reader@Example.org ");
+        assert_eq!(key, ledger_key("s3cret", "reader@example.org"));
+        assert_ne!(key, ledger_key("other", "reader@example.org"));
+        ledger.entry("2026-10-20".into()).or_default().insert(key.clone());
+        save_dispatch_ledger(&path, &ledger);
+        assert!(!path.with_extension("json.tmp").exists());
+        let raw = fs::read_to_string(&path).unwrap();
+        assert!(!raw.contains('@'));
+        assert!(load_dispatch_ledger(&path)["2026-10-20"].contains(&key));
+        let _ = fs::remove_dir_all(&dir);
+    }
 
-        let mut ledger = load_dispatch_ledger(&ledger_path);
-        let today = "2026-10-20".to_string();
-        let email = "reader@example.org".to_string();
+    #[test]
+    fn test_legacy_plain_ledger_migrates_to_sent() {
+        let mut ledger = Ledger::new();
+        ledger.entry("2026-10-20".into()).or_default().insert("Old@Example.org".into());
+        assert!(migrate_ledger(&mut ledger, "k"));
+        assert!(ledger["2026-10-20"].contains(&ledger_key("k", "old@example.org")));
+        assert!(!migrate_ledger(&mut ledger, "k"));
+        assert!(!ledger["2026-10-20"].iter().any(|e| e.contains('@')));
+    }
 
-        let today_sent = ledger.entry(today.clone()).or_default();
-        assert!(!today_sent.contains(&email));
+    #[test]
+    fn test_partial_ledger_only_unsent_remain() {
+        let mut ledger = Ledger::new();
+        ledger.entry("d".into()).or_default().insert(ledger_key("k", "a@example.org"));
+        let todo: Vec<_> = ["a@example.org", "b@example.org"]
+            .into_iter()
+            .filter(|e| !ledger["d"].contains(&ledger_key("k", e)))
+            .collect();
+        assert_eq!(todo, vec!["b@example.org"]);
+    }
 
-        today_sent.insert(email.clone());
-        save_dispatch_ledger(&ledger_path, &ledger);
+    #[test]
+    fn test_istanbul_midnight_boundary() {
+        let t = |s: &str| istanbul_date(DateTime::parse_from_rfc3339(s).unwrap().with_timezone(&Utc));
+        assert_eq!(t("2026-11-28T20:59:59Z").to_string(), "2026-11-28");
+        assert_eq!(t("2026-11-28T21:00:00Z").to_string(), "2026-11-29");
+        assert_eq!(t("2026-11-28T23:59:59Z").to_string(), "2026-11-29");
+    }
 
-        // Reload and verify persistence
-        let reloaded = load_dispatch_ledger(&ledger_path);
-        assert!(reloaded.get(&today).unwrap().contains(&email));
+    #[test]
+    fn test_hmac_secret_policy() {
+        assert_eq!(resolve_hmac_secret(None), (DEV_HMAC_SECRET.to_string(), true));
+        assert!(resolve_hmac_secret(Some("  ".into())).1);
+        assert!(resolve_hmac_secret(Some(DEV_HMAC_SECRET.into())).1);
+        assert_eq!(resolve_hmac_secret(Some(" real ".into())), ("real".to_string(), false));
+    }
 
-        let _ = fs::remove_dir_all(&temp_dir);
+    #[test]
+    fn test_skip_send_only_in_ci_with_weak_secret() {
+        assert!(should_skip_send(true, true));
+        assert!(!should_skip_send(true, false));
+        assert!(!should_skip_send(false, true));
+        assert!(!should_skip_send(false, false));
+    }
+
+    #[test]
+    fn test_fingerprint_detects_key_change() {
+        let mut ledger = Ledger::new();
+        let day = ledger.entry("d".into()).or_default();
+        day.insert(ledger_key("old", "a@example.org"));
+        day.insert(ledger_fingerprint("old"));
+        assert!(!fingerprint_conflict(&ledger, "d", &ledger_fingerprint("old")));
+        assert!(fingerprint_conflict(&ledger, "d", &ledger_fingerprint("new")));
+        assert!(!fingerprint_conflict(&ledger, "other-day", &ledger_fingerprint("new")));
+        assert_eq!(ledger_fingerprint("old").len(), 11);
+    }
+
+    #[test]
+    fn test_csv_variants_bom_crlf_quotes_blank_header() {
+        let csv = "\u{feff}\"Zaman, damgası\",E-posta,Dil\r\n\r\n\"2026/10/20, 18:30\",\"a@example.com\",tr\r\n,,\r\n\"x, y\",not-an-email,en\r\n2026/10/20,B@Example.com,EN\r\n";
+        let (mut seen, mut subs) = (HashSet::new(), Vec::new());
+        parse_subscribers_from_csv(csv, "tr", &mut seen, &mut subs);
+        let got: Vec<_> = subs.iter().map(|s| (s.email.as_str(), s.lang.as_str())).collect();
+        assert_eq!(got, vec![("a@example.com", "tr"), ("b@example.com", "en")]);
+    }
+
+    #[test]
+    fn test_csv_no_header_first_row_kept() {
+        let (mut seen, mut subs) = (HashSet::new(), Vec::new());
+        parse_subscribers_from_csv("first@example.com,tr\nsecond@example.com,en", "tr", &mut seen, &mut subs);
+        assert_eq!(subs.len(), 2);
+    }
+
+    #[test]
+    fn test_email_validation() {
+        assert!(is_valid_email("a.b+c@example.co.uk"));
+        for bad in ["", "a@b", "a@@b.com", "@b.com", "a b@c.com", "a@-b.com", "a@b..com", "a\r\nBcc: x@y.com@z.com"] {
+            assert!(!is_valid_email(bad), "{bad}");
+        }
+    }
+
+    #[test]
+    fn test_existing_issue_detected_for_noop() {
+        let dir = tmp_dir("noop");
+        assert!(load_existing_issue(&dir, "2026-10-20").is_none());
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn test_prepare_dispatch_migrates_plaintext_ledger_even_with_zero_subscribers() {
+        let dir = tmp_dir("migrate-zero-subs");
+        let path = dir.join("dispatch-log.json");
+        fs::write(&path, r#"{"2026-10-20":["legacy@example.org"]}"#).unwrap();
+
+        let session = prepare_dispatch_session(&path, "test-secret-1234", &[]);
+        assert!(session.is_none(), "0 subscribers returns None for dispatch");
+
+        let raw = fs::read_to_string(&path).unwrap();
+        assert!(!raw.contains('@'), "plaintext address must not remain on disk");
+        let parsed: Ledger = serde_json::from_str(&raw).unwrap();
+        assert!(
+            parsed["2026-10-20"].contains(&ledger_key("test-secret-1234", "legacy@example.org"))
+        );
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn test_committed_dispatch_log_has_no_plaintext_emails() {
+        let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+            .join("../..")
+            .join("data")
+            .join("dispatch-log.json");
+        let raw = fs::read_to_string(&path).expect("read data/dispatch-log.json");
+        assert!(
+            !raw.contains('@'),
+            "committed data/dispatch-log.json must never contain plaintext emails"
+        );
+        let _parsed: Ledger = serde_json::from_str(&raw).expect("valid ledger JSON");
+    }
+
+    #[test]
+    fn test_site_url_unification_and_blank_env_guards() {
+        let both = |k: &str| match k {
+            "AHBAR_SITE_URL" => Some("https://site.example".to_string()),
+            "AHBAR_BASE_URL" => Some("https://base.example".to_string()),
+            _ => None,
+        };
+        assert_eq!(resolve_site_base_url_with(both), "https://site.example");
+
+        let base_only = |k: &str| match k {
+            "AHBAR_BASE_URL" => Some("https://base.example".to_string()),
+            _ => None,
+        };
+        assert_eq!(resolve_site_base_url_with(base_only), "https://base.example");
+
+        let none = |_: &str| None;
+        assert_eq!(
+            resolve_site_base_url_with(none),
+            "https://latifkedi.github.io/ahbar"
+        );
+
+        // Blank/missing Telegram or Resend audience values yield None
+        let partial_tg = |k: &str| match k {
+            "TELEGRAM_CHAT_ID" => Some("12345".to_string()),
+            _ => None,
+        };
+        assert_eq!(resolve_telegram_credentials_with(partial_tg), None);
+
+        let partial_resend = |k: &str| match k {
+            "RESEND_API_KEY" => Some("re_test".to_string()),
+            _ => None,
+        };
+        assert_eq!(resolve_resend_audience_with(partial_resend), None);
+    }
+
+    #[test]
+    fn test_parse_subscribers_from_worker_json_reads_lang() {
+        let payload = serde_json::json!({
+            "ok": true,
+            "subscribers": [
+                { "email": "Alice@Example.org", "lang": "en", "verified": 1 },
+                { "email": "bob@example.org", "lang": "TR", "verified": 1 },
+                { "email": "carol@example.org", "verified": 1 },
+                { "email": "dave@example.org", "lang": "de", "verified": 1 }
+            ]
+        });
+        let mut seen = HashSet::new();
+        let mut subs = Vec::new();
+        parse_subscribers_from_worker_json(&payload, "tr", &mut seen, &mut subs);
+
+        let got: Vec<_> = subs
+            .iter()
+            .map(|s| (s.email.as_str(), s.lang.as_str()))
+            .collect();
+        assert_eq!(
+            got,
+            vec![
+                ("alice@example.org", "en"),
+                ("bob@example.org", "tr"),
+                ("carol@example.org", "tr"),
+                ("dave@example.org", "tr"),
+            ]
+        );
+    }
+
+    #[test]
+    fn test_workflow_push_strategy_and_rebase_conflict_prefers_generated_artifacts() {
+        let repo_root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let wf = fs::read_to_string(repo_root.join(".github/workflows/daily-issue.yml"))
+            .expect("read daily-issue.yml");
+        assert!(wf.contains("for ATTEMPT in 1 2 3;"));
+        assert!(wf.contains("git rebase -X theirs"));
+        assert!(wf.contains("data/*|feed.xml|feed/*|k/*|index.html|sw.js"));
+        assert!(wf.contains("exit 1"));
+
+        // Exercise the real `git rebase -X theirs` strategy against a conflicting upstream commit.
+        let nanos = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|d| d.as_nanos())
+            .unwrap_or(0);
+        let base = std::env::temp_dir().join(format!(
+            "ahbar-rebase-test-{}-{nanos}",
+            std::process::id()
+        ));
+        let origin = base.join("origin.git");
+        let upstream = base.join("upstream");
+        let bot = base.join("bot");
+        fs::create_dir_all(&base).unwrap();
+
+        let git = |cwd: &Path, args: &[&str]| {
+            let out = std::process::Command::new("git")
+                .current_dir(cwd)
+                .args(args)
+                .output()
+                .expect("spawn git");
+            assert!(
+                out.status.success(),
+                "git {:?} failed: {}",
+                args,
+                String::from_utf8_lossy(&out.stderr)
+            );
+        };
+
+        git(&base, &["init", "--bare", origin.to_str().unwrap()]);
+        git(&base, &["clone", origin.to_str().unwrap(), upstream.to_str().unwrap()]);
+        git(&upstream, &["checkout", "-B", "main"]);
+        git(&upstream, &["config", "user.name", "test"]);
+        git(&upstream, &["config", "user.email", "test@example.org"]);
+        fs::create_dir_all(upstream.join("data")).unwrap();
+        fs::write(upstream.join("data/dispatch-log.json"), "{}\n").unwrap();
+        fs::write(upstream.join("index.html"), "v0\n").unwrap();
+        fs::write(upstream.join("app.js"), "code-v0\n").unwrap();
+        git(&upstream, &["add", "."]);
+        git(&upstream, &["commit", "-m", "init"]);
+        git(&upstream, &["push", "-u", "origin", "main"]);
+
+        // Bot checks out main before upstream advances
+        git(&base, &["clone", "-b", "main", origin.to_str().unwrap(), bot.to_str().unwrap()]);
+        git(&bot, &["config", "user.name", "ahbar-bot"]);
+        git(&bot, &["config", "user.email", "actions@github.com"]);
+
+        // Upstream pushes a concurrent commit touching app.js AND colliding index.html + dispatch-log.json
+        fs::write(upstream.join("app.js"), "code-v1-from-upstream\n").unwrap();
+        fs::write(upstream.join("index.html"), "v-upstream\n").unwrap();
+        fs::write(upstream.join("data/dispatch-log.json"), "{\"old\":[]}\n").unwrap();
+        git(&upstream, &["add", "."]);
+        git(&upstream, &["commit", "-m", "upstream change"]);
+        git(&upstream, &["push", "origin", "main"]);
+
+        // Bot commits freshly generated dispatch artifacts
+        fs::write(bot.join("index.html"), "v-bot-generated\n").unwrap();
+        fs::write(bot.join("data/dispatch-log.json"), "{\"2026-11-29\":[\"h1:abc\"]}\n").unwrap();
+        git(&bot, &["add", "index.html", "data/dispatch-log.json"]);
+        git(&bot, &["commit", "-m", "chore(issue): publish daily dispatch"]);
+
+        // Bot runs the workflow's fetch + rebase -X theirs + push
+        git(&bot, &["fetch", "origin", "main"]);
+        git(&bot, &["rebase", "-X", "theirs", "origin/main"]);
+        git(&bot, &["push", "origin", "HEAD:main"]);
+
+        assert_eq!(
+            fs::read_to_string(bot.join("app.js")).unwrap().trim(),
+            "code-v1-from-upstream",
+            "upstream code changes must be preserved"
+        );
+        assert_eq!(
+            fs::read_to_string(bot.join("index.html")).unwrap().trim(),
+            "v-bot-generated",
+            "bot generated index.html must win over colliding upstream hunk"
+        );
+        assert_eq!(
+            fs::read_to_string(bot.join("data/dispatch-log.json"))
+                .unwrap()
+                .trim(),
+            "{\"2026-11-29\":[\"h1:abc\"]}",
+            "bot dispatch-log.json must win over colliding upstream hunk"
+        );
+
+        let _ = fs::remove_dir_all(&base);
     }
 }

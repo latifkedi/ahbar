@@ -1,17 +1,42 @@
+//! Ahbar API — LOCAL DEVELOPMENT SERVER ONLY.
+//!
+//! Production deployments use the Cloudflare Worker in `worker/index.js`.
+//! This binary exists only for local development and offline integration testing:
+//! - Refuses non-loopback bind addresses unless `AHBAR_API_ALLOW_NON_LOOPBACK=1`
+//! - Refuses missing/default `AHBAR_HMAC_SECRET` unless `AHBAR_ALLOW_DEV_SECRET=1`
+//! - Implements a bounded, Content-Length-aware HTTP/1.1 request reader with timeouts
+
 use ahbar_shared::{
-    is_valid_email, verify_subscriber_token, SignalVote, SubscriptionPreferences,
+    env_nonempty, is_valid_email, verify_subscriber_token, SignalVote, SubscriptionPreferences,
 };
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
-use std::env;
 use std::fs;
+use std::net::SocketAddr;
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
-use tokio::io::{AsyncReadExt, AsyncWriteExt};
+use std::time::Duration;
+use tokio::io::{AsyncRead, AsyncReadExt, AsyncWriteExt};
 use tokio::net::TcpListener;
 
 const MAX_SUBSCRIBERS: usize = 50_000;
 const MAX_VOTE_ITEMS: usize = 50_000;
+const MAX_HEADER_BYTES: usize = 8 * 1024;
+const MAX_BODY_BYTES: usize = 64 * 1024;
+const READ_TIMEOUT: Duration = Duration::from_secs(5);
+const MIN_SECRET_LEN: usize = 16;
+
+const FORBIDDEN_DEFAULT_SECRETS: &[&str] = &[
+    "ahbar-default-dev-hmac-secret-key",
+    "changeme",
+    "change-me",
+    "secret",
+    "default",
+    "dev",
+    "test",
+    "password",
+    "example",
+];
 
 #[derive(Debug, Default, Serialize, Deserialize)]
 struct StoreData {
@@ -31,6 +56,14 @@ struct SubscribeRequest {
     prefs: SubscriptionPreferences,
     #[serde(default)]
     token: Option<String>,
+    #[serde(default)]
+    website: Option<String>,
+    #[serde(default)]
+    company: Option<String>,
+    #[serde(default)]
+    hp: Option<String>,
+    #[serde(default)]
+    _gotcha: Option<String>,
 }
 
 #[derive(Deserialize)]
@@ -39,11 +72,279 @@ struct VoteRequest {
     vote: SignalVote,
 }
 
+#[derive(Debug, PartialEq, Eq)]
+struct RawHttpRequest {
+    method: String,
+    path: String,
+    content_type: String,
+    body: String,
+}
+
+#[derive(Debug, PartialEq, Eq)]
+enum HttpReadError {
+    Empty,
+    Malformed(&'static str),
+    HeadersTooLarge,
+    BodyTooLarge,
+    IncompleteBody,
+    UnsupportedTransferEncoding,
+    Timeout,
+    Io,
+}
+
+impl HttpReadError {
+    fn to_http_response(&self) -> (&'static str, &'static str) {
+        match self {
+            HttpReadError::Empty | HttpReadError::Io => {
+                ("400 Bad Request", r#"{"error":"Empty or unreadable request"}"#)
+            }
+            HttpReadError::Malformed(_) | HttpReadError::IncompleteBody => {
+                ("400 Bad Request", r#"{"error":"Malformed HTTP request"}"#)
+            }
+            HttpReadError::HeadersTooLarge => (
+                "431 Request Header Fields Too Large",
+                r#"{"error":"Headers too large"}"#,
+            ),
+            HttpReadError::BodyTooLarge => (
+                "413 Payload Too Large",
+                r#"{"error":"Request body too large"}"#,
+            ),
+            HttpReadError::UnsupportedTransferEncoding => (
+                "501 Not Implemented",
+                r#"{"error":"Transfer-Encoding is not supported on local dev server"}"#,
+            ),
+            HttpReadError::Timeout => ("408 Request Timeout", r#"{"error":"Request timed out"}"#),
+        }
+    }
+}
+
+#[derive(Debug, PartialEq, Eq)]
+struct HttpResponse {
+    status: &'static str,
+    content_type: &'static str,
+    extra_headers: &'static str,
+    body: String,
+}
+
+impl HttpResponse {
+    fn json(status: &'static str, body: impl Into<String>) -> Self {
+        Self {
+            status,
+            content_type: "application/json",
+            extra_headers: "",
+            body: body.into(),
+        }
+    }
+
+    fn html(status: &'static str, body: impl Into<String>) -> Self {
+        Self {
+            status,
+            content_type: "text/html; charset=utf-8",
+            extra_headers: "Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'\r\n",
+            body: body.into(),
+        }
+    }
+}
+
+fn validate_bind_addr(bind_addr: &str, allow_non_loopback: bool) -> Result<SocketAddr, String> {
+    let addr: SocketAddr = bind_addr
+        .parse()
+        .map_err(|_| format!("Invalid AHBAR_API_ADDR: {bind_addr}"))?;
+    if !addr.ip().is_loopback() && !allow_non_loopback {
+        return Err(format!(
+            "Refusing to bind local-dev ahbar-api to non-loopback address {addr}. \
+             Use worker/ for production or set AHBAR_API_ALLOW_NON_LOOPBACK=1 explicitly."
+        ));
+    }
+    Ok(addr)
+}
+
+fn resolve_hmac_secret(raw: Option<&str>, allow_dev_secret: bool) -> Result<String, String> {
+    let value = raw.unwrap_or("").trim();
+    if value.chars().any(|c| c.is_control()) {
+        return Err("AHBAR_HMAC_SECRET must not contain control characters".to_string());
+    }
+    let is_forbidden = value.len() < MIN_SECRET_LEN
+        || FORBIDDEN_DEFAULT_SECRETS
+            .iter()
+            .any(|s| value.eq_ignore_ascii_case(s));
+    if is_forbidden {
+        if allow_dev_secret {
+            return Ok("ahbar-local-dev-only-insecure-secret".to_string());
+        }
+        return Err(
+            "AHBAR_HMAC_SECRET must be set to a strong (>=16 char) non-default secret \
+             (or set AHBAR_ALLOW_DEV_SECRET=1 for local testing)."
+                .to_string(),
+        );
+    }
+    Ok(value.to_string())
+}
+
+fn has_control_chars(raw: &str) -> bool {
+    raw.chars()
+        .any(|c| c.is_control() || matches!(c, '\u{2028}' | '\u{2029}'))
+}
+
+fn is_safe_email(raw: &str) -> bool {
+    if has_control_chars(raw) {
+        return false;
+    }
+    let normalized = raw.trim().to_ascii_lowercase();
+    is_valid_email(&normalized)
+}
+
+fn is_honeypot_triggered(req: &SubscribeRequest) -> bool {
+    [&req.website, &req.company, &req.hp, &req._gotcha]
+        .iter()
+        .any(|opt| opt.as_deref().map(|s| !s.trim().is_empty()).unwrap_or(false))
+}
+
+fn find_header_end(buf: &[u8]) -> Option<usize> {
+    buf.windows(4).position(|w| w == b"\r\n\r\n")
+}
+
+async fn read_http_request<R: AsyncRead + Unpin>(
+    reader: &mut R,
+) -> Result<RawHttpRequest, HttpReadError> {
+    read_http_request_with_timeout(reader, READ_TIMEOUT).await
+}
+
+async fn read_http_request_with_timeout<R: AsyncRead + Unpin>(
+    reader: &mut R,
+    timeout: Duration,
+) -> Result<RawHttpRequest, HttpReadError> {
+    tokio::time::timeout(timeout, read_http_request_inner(reader))
+        .await
+        .map_err(|_| HttpReadError::Timeout)?
+}
+
+async fn read_http_request_inner<R: AsyncRead + Unpin>(
+    reader: &mut R,
+) -> Result<RawHttpRequest, HttpReadError> {
+    let mut header_buf: Vec<u8> = Vec::with_capacity(1024);
+    let mut chunk = [0u8; 2048];
+    let header_end = loop {
+        if let Some(pos) = find_header_end(&header_buf) {
+            break pos;
+        }
+        if header_buf.len() > MAX_HEADER_BYTES {
+            return Err(HttpReadError::HeadersTooLarge);
+        }
+        let n = reader
+            .read(&mut chunk)
+            .await
+            .map_err(|_| HttpReadError::Io)?;
+        if n == 0 {
+            if header_buf.is_empty() {
+                return Err(HttpReadError::Empty);
+            }
+            return Err(HttpReadError::Malformed("EOF before end of HTTP headers"));
+        }
+        header_buf.extend_from_slice(&chunk[..n]);
+        if find_header_end(&header_buf).is_none() && header_buf.len() > MAX_HEADER_BYTES {
+            return Err(HttpReadError::HeadersTooLarge);
+        }
+    };
+
+    if header_end > MAX_HEADER_BYTES {
+        return Err(HttpReadError::HeadersTooLarge);
+    }
+
+    let header_str = std::str::from_utf8(&header_buf[..header_end])
+        .map_err(|_| HttpReadError::Malformed("Non-UTF8 HTTP headers"))?;
+    let mut lines = header_str.split("\r\n");
+    let request_line = lines
+        .next()
+        .ok_or(HttpReadError::Malformed("Missing request line"))?;
+    let parts: Vec<&str> = request_line.split_whitespace().collect();
+    if parts.len() < 2 {
+        return Err(HttpReadError::Malformed("Malformed request line"));
+    }
+    let method = parts[0].to_string();
+    let path = parts[1].to_string();
+
+    let mut content_length: Option<usize> = None;
+    let mut content_type = String::new();
+
+    for line in lines {
+        if line.is_empty() {
+            continue;
+        }
+        let Some((name, val)) = line.split_once(':') else {
+            return Err(HttpReadError::Malformed("Malformed header line"));
+        };
+        let name_trim = name.trim();
+        let val_trim = val.trim();
+
+        if name_trim.eq_ignore_ascii_case("transfer-encoding") {
+            return Err(HttpReadError::UnsupportedTransferEncoding);
+        }
+        if name_trim.eq_ignore_ascii_case("content-length") {
+            if content_length.is_some() {
+                return Err(HttpReadError::Malformed("Duplicate Content-Length header"));
+            }
+            let parsed = val_trim
+                .parse::<usize>()
+                .map_err(|_| HttpReadError::Malformed("Invalid Content-Length"))?;
+            if parsed > MAX_BODY_BYTES {
+                return Err(HttpReadError::BodyTooLarge);
+            }
+            content_length = Some(parsed);
+        } else if name_trim.eq_ignore_ascii_case("content-type") {
+            content_type = val_trim.to_string();
+        }
+    }
+
+    let expected_len = content_length.unwrap_or(0);
+    let body_start = header_end + 4;
+    let mut body_bytes = Vec::with_capacity(expected_len);
+
+    if body_start < header_buf.len() {
+        let already = &header_buf[body_start..];
+        let take = already.len().min(expected_len);
+        body_bytes.extend_from_slice(&already[..take]);
+    }
+
+    while body_bytes.len() < expected_len {
+        let remaining = expected_len - body_bytes.len();
+        let to_read = remaining.min(chunk.len());
+        let n = reader
+            .read(&mut chunk[..to_read])
+            .await
+            .map_err(|_| HttpReadError::Io)?;
+        if n == 0 {
+            return Err(HttpReadError::IncompleteBody);
+        }
+        body_bytes.extend_from_slice(&chunk[..n]);
+    }
+
+    let body = String::from_utf8(body_bytes)
+        .map_err(|_| HttpReadError::Malformed("Non-UTF8 request body"))?;
+
+    Ok(RawHttpRequest {
+        method,
+        path,
+        content_type,
+        body,
+    })
+}
+
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let bind_addr = env::var("AHBAR_API_ADDR").unwrap_or_else(|_| "127.0.0.1:8787".to_string());
-    let secret = env::var("AHBAR_HMAC_SECRET")
-        .unwrap_or_else(|_| "ahbar-default-dev-hmac-secret-key".to_string());
+    let bind_addr_raw =
+        env_nonempty("AHBAR_API_ADDR").unwrap_or_else(|| "127.0.0.1:8787".to_string());
+    let allow_non_loopback = env_nonempty("AHBAR_API_ALLOW_NON_LOOPBACK")
+        .is_some_and(|v| v == "1" || v.eq_ignore_ascii_case("true"));
+    let bind_addr = validate_bind_addr(&bind_addr_raw, allow_non_loopback)?;
+
+    let allow_dev_secret = env_nonempty("AHBAR_ALLOW_DEV_SECRET")
+        .is_some_and(|v| v == "1" || v.eq_ignore_ascii_case("true"));
+    let secret = resolve_hmac_secret(
+        env_nonempty("AHBAR_HMAC_SECRET").as_deref(),
+        allow_dev_secret,
+    )?;
+
     let store_path = PathBuf::from("data/subscribers_store.json");
 
     let initial_store = if store_path.exists() {
@@ -54,8 +355,11 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     };
 
     let state = Arc::new(Mutex::new(initial_store));
-    let listener = TcpListener::bind(&bind_addr).await?;
-    println!("[Ahbar API] Listening on http://{}", bind_addr);
+    let listener = TcpListener::bind(bind_addr).await?;
+    println!(
+        "[Ahbar API — LOCAL DEV ONLY] Listening on http://{} (production uses worker/)",
+        bind_addr
+    );
 
     loop {
         let (mut socket, _) = listener.accept().await?;
@@ -64,59 +368,65 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         let store_path_clone = store_path.clone();
 
         tokio::spawn(async move {
-            let mut buf = vec![0u8; 16384];
-            let n = match socket.read(&mut buf).await {
-                Ok(n) if n > 0 => n,
-                _ => return,
+            let resp = match read_http_request(&mut socket).await {
+                Ok(req) => handle_parsed_request(&req, &state_clone, &secret_clone, &store_path_clone),
+                Err(HttpReadError::Empty) => return,
+                Err(err) => {
+                    let (status, body) = err.to_http_response();
+                    HttpResponse::json(status, body)
+                }
             };
-            let req_str = String::from_utf8_lossy(&buf[..n]);
-            let (status, body) =
-                handle_http_request(&req_str, &state_clone, &secret_clone, &store_path_clone);
 
-            let response = format!(
-                "HTTP/1.1 {}\r\nContent-Type: application/json\r\nX-Content-Type-Options: nosniff\r\nAccess-Control-Allow-Origin: *\r\nAccess-Control-Allow-Methods: GET, POST, OPTIONS\r\nAccess-Control-Allow-Headers: Content-Type\r\nContent-Length: {}\r\n\r\n{}",
-                status,
-                body.len(),
-                body
+            let wire = format!(
+                "HTTP/1.1 {}\r\nContent-Type: {}\r\n{}X-Content-Type-Options: nosniff\r\nReferrer-Policy: no-referrer\r\nCache-Control: no-store\r\nAccess-Control-Allow-Origin: *\r\nAccess-Control-Allow-Methods: GET, POST, OPTIONS\r\nAccess-Control-Allow-Headers: Content-Type\r\nConnection: close\r\nContent-Length: {}\r\n\r\n{}",
+                resp.status,
+                resp.content_type,
+                resp.extra_headers,
+                resp.body.len(),
+                resp.body
             );
-            let _ = socket.write_all(response.as_bytes()).await;
+            let _ = socket.write_all(wire.as_bytes()).await;
         });
     }
 }
 
-fn handle_http_request(
-    raw_req: &str,
+fn escape_html(s: &str) -> String {
+    s.replace('&', "&amp;")
+        .replace('<', "&lt;")
+        .replace('>', "&gt;")
+        .replace('"', "&quot;")
+        .replace('\'', "&#39;")
+}
+
+fn handle_parsed_request(
+    req: &RawHttpRequest,
     state: &Arc<Mutex<StoreData>>,
     secret: &str,
     store_path: &Path,
-) -> (&'static str, String) {
-    let mut lines = raw_req.lines();
-    let first_line = lines.next().unwrap_or("");
-    let parts: Vec<&str> = first_line.split_whitespace().collect();
-    if parts.len() < 2 {
-        return ("400 Bad Request", r#"{"error":"Malformed request"}"#.to_string());
-    }
-    let method = parts[0];
-    let path = parts[1];
+) -> HttpResponse {
+    let method = req.method.as_str();
+    let path = req.path.as_str();
+    let body = req.body.as_str();
 
     if method == "OPTIONS" {
-        return ("200 OK", r#"{"ok":true}"#.to_string());
+        return HttpResponse::json("200 OK", r#"{"ok":true}"#);
     }
-
-    let body = raw_req
-        .split("\r\n\r\n")
-        .nth(1)
-        .unwrap_or("")
-        .trim_matches(char::from(0));
 
     if method == "POST" && path.starts_with("/api/subscribe") {
         match serde_json::from_str::<SubscribeRequest>(body) {
-            Ok(req) => {
-                let mut prefs = req.prefs;
-                let email = prefs.email.trim().to_ascii_lowercase();
-                if !is_valid_email(&email) {
-                    return ("400 Bad Request", r#"{"error":"Invalid email"}"#.to_string());
+            Ok(sub_req) => {
+                if is_honeypot_triggered(&sub_req) {
+                    return HttpResponse::json(
+                        "202 Accepted",
+                        r#"{"ok":true,"pending_confirmation":true}"#,
+                    );
                 }
+
+                let mut prefs = sub_req.prefs;
+                if !is_safe_email(&prefs.email) {
+                    return HttpResponse::json("400 Bad Request", r#"{"error":"Invalid email"}"#);
+                }
+                let email = prefs.email.trim().to_ascii_lowercase();
                 prefs.email = email.clone();
                 prefs.areas.truncate(10);
                 prefs.tags.truncate(30);
@@ -132,16 +442,16 @@ fn handle_http_request(
                     "tr".to_string()
                 };
 
-                let has_valid_token = req
+                let has_valid_token = sub_req
                     .token
                     .as_deref()
+                    .filter(|t| !has_control_chars(t))
                     .map(|t| verify_subscriber_token(&email, t, secret))
                     .unwrap_or(false);
 
                 if let Ok(mut guard) = state.lock() {
                     if guard.subscribers.contains_key(&email) && !has_valid_token {
-                        // Do not allow unauthenticated callers to overwrite an existing subscriber's preferences
-                        return (
+                        return HttpResponse::json(
                             "200 OK",
                             serde_json::json!({
                                 "ok": true,
@@ -155,9 +465,9 @@ fn handle_http_request(
                     if !guard.subscribers.contains_key(&email)
                         && guard.subscribers.len() >= MAX_SUBSCRIBERS
                     {
-                        return (
+                        return HttpResponse::json(
                             "429 Too Many Requests",
-                            r#"{"error":"Subscriber capacity reached"}"#.to_string(),
+                            r#"{"error":"Subscriber capacity reached"}"#,
                         );
                     }
                     prefs.verified = has_valid_token;
@@ -169,12 +479,12 @@ fn handle_http_request(
                     "email": email,
                     "preferences": prefs
                 });
-                return ("200 OK", resp.to_string());
+                return HttpResponse::json("200 OK", resp.to_string());
             }
             Err(_) => {
-                return (
+                return HttpResponse::json(
                     "400 Bad Request",
-                    r#"{"error":"Invalid subscription payload"}"#.to_string(),
+                    r#"{"error":"Invalid subscription payload"}"#,
                 );
             }
         }
@@ -186,51 +496,77 @@ fn handle_http_request(
             email: String,
             token: String,
         }
-        let parsed_unsub = if method == "POST" && !body.trim().is_empty() {
-            serde_json::from_str::<UnsubReq>(body).ok()
-        } else {
+
+        let parsed_unsub = if method == "GET" {
             parse_query_unsub(path).map(|(email, token)| UnsubReq { email, token })
+        } else {
+            // POST: support RFC 8058 query params, form-urlencoded body, or JSON body
+            parse_query_unsub(path)
+                .map(|(email, token)| UnsubReq { email, token })
+                .or_else(|| {
+                    if req
+                        .content_type
+                        .to_ascii_lowercase()
+                        .contains("application/x-www-form-urlencoded")
+                    {
+                        parse_form_unsub(body).map(|(email, token)| UnsubReq { email, token })
+                    } else if !body.trim().is_empty() {
+                        serde_json::from_str::<UnsubReq>(body).ok()
+                    } else {
+                        None
+                    }
+                })
         };
 
-        if let Some(req) = parsed_unsub {
-            let email = req.email.trim().to_ascii_lowercase();
-            if is_valid_email(&email) && verify_subscriber_token(&email, &req.token, secret) {
+        if let Some(unsub) = parsed_unsub {
+            if !is_safe_email(&unsub.email) || has_control_chars(&unsub.token) {
+                return HttpResponse::json(
+                    "403 Forbidden",
+                    r#"{"error":"Invalid magic link token"}"#,
+                );
+            }
+            let email = unsub.email.trim().to_ascii_lowercase();
+            let token = unsub.token.trim().to_ascii_lowercase();
+            if verify_subscriber_token(&email, &token, secret) {
+                if method == "GET" {
+                    // Never mutate state on GET — render HTML confirmation form that submits POST
+                    let html = format!(
+                        "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>Ahbar — Unsubscribe</title></head><body><h1>Unsubscribe from Ahbar</h1><p>Confirm unsubscribe for {}.</p><form method=\"POST\" action=\"/api/unsubscribe\"><input type=\"hidden\" name=\"email\" value=\"{}\"><input type=\"hidden\" name=\"token\" value=\"{}\"><button type=\"submit\">Confirm Unsubscribe</button></form></body></html>",
+                        escape_html(&email),
+                        escape_html(&email),
+                        escape_html(&token)
+                    );
+                    return HttpResponse::html("200 OK", html);
+                }
+
                 if let Ok(mut guard) = state.lock() {
                     guard.subscribers.remove(&email);
                     let _ = persist_store(&guard, store_path);
                 }
-                return ("200 OK", r#"{"ok":true,"unsubscribed":true}"#.to_string());
+                return HttpResponse::json("200 OK", r#"{"ok":true,"unsubscribed":true}"#);
             }
-            return (
-                "403 Forbidden",
-                r#"{"error":"Invalid magic link token"}"#.to_string(),
-            );
+            return HttpResponse::json("403 Forbidden", r#"{"error":"Invalid magic link token"}"#);
         }
-        return (
-            "400 Bad Request",
-            r#"{"error":"Missing email or token"}"#.to_string(),
-        );
+        return HttpResponse::json("400 Bad Request", r#"{"error":"Missing email or token"}"#);
     }
 
     if method == "POST" && path.starts_with("/api/vote") {
         if let Ok(v) = serde_json::from_str::<VoteRequest>(body) {
             let item_id = v.item_id.trim();
-            if item_id.is_empty()
+            if has_control_chars(&v.item_id)
+                || item_id.is_empty()
                 || item_id.len() > 120
                 || !item_id
                     .chars()
                     .all(|c| c.is_ascii_alphanumeric() || matches!(c, '-' | '_'))
             {
-                return (
-                    "400 Bad Request",
-                    r#"{"error":"Invalid item_id"}"#.to_string(),
-                );
+                return HttpResponse::json("400 Bad Request", r#"{"error":"Invalid item_id"}"#);
             }
             if let Ok(mut guard) = state.lock() {
                 if !guard.votes.contains_key(item_id) && guard.votes.len() >= MAX_VOTE_ITEMS {
-                    return (
+                    return HttpResponse::json(
                         "429 Too Many Requests",
-                        r#"{"error":"Vote store capacity reached"}"#.to_string(),
+                        r#"{"error":"Vote store capacity reached"}"#,
                     );
                 }
                 let entry = guard.votes.entry(item_id.to_string()).or_default();
@@ -240,7 +576,7 @@ fn handle_http_request(
                 }
                 let snapshot = entry.clone();
                 let _ = persist_store(&guard, store_path);
-                return (
+                return HttpResponse::json(
                     "200 OK",
                     serde_json::json!({
                         "ok": true,
@@ -252,17 +588,21 @@ fn handle_http_request(
                 );
             }
         }
-        return ("400 Bad Request", r#"{"error":"Invalid vote payload"}"#.to_string());
+        return HttpResponse::json("400 Bad Request", r#"{"error":"Invalid vote payload"}"#);
     }
 
-    ("404 Not Found", r#"{"error":"Not found"}"#.to_string())
+    HttpResponse::json("404 Not Found", r#"{"error":"Not found"}"#)
 }
 
 fn parse_query_unsub(path: &str) -> Option<(String, String)> {
     let query = path.split_once('?')?.1;
+    parse_form_unsub(query)
+}
+
+fn parse_form_unsub(encoded: &str) -> Option<(String, String)> {
     let mut email = None;
     let mut token = None;
-    for pair in query.split('&') {
+    for pair in encoded.split('&') {
         if let Some((k, v)) = pair.split_once('=') {
             match k {
                 "email" => email = Some(percent_decode(v)),
@@ -312,28 +652,41 @@ mod tests {
     use super::*;
     use ahbar_shared::sign_subscriber_token;
 
+    fn make_req(method: &str, path: &str, content_type: &str, body: &str) -> RawHttpRequest {
+        RawHttpRequest {
+            method: method.to_string(),
+            path: path.to_string(),
+            content_type: content_type.to_string(),
+            body: body.to_string(),
+        }
+    }
+
     #[test]
     fn test_subscribe_does_not_leak_token_or_allow_unauthenticated_overwrite() {
         let state = Arc::new(Mutex::new(StoreData::default()));
-        let secret = "unit-test-secret";
+        let secret = "unit-test-strong-secret-2026";
         let dummy_path = PathBuf::from("target/test_subscribers_store.json");
 
-        let req1 = concat!(
-            "POST /api/subscribe HTTP/1.1\r\n\r\n",
-            r#"{"email":"alice@example.org","mode":"standard","density":"three_per_area","frequency":"daily","content_filter":"all","areas":["cs"],"tags":["rust"],"lang":"tr","verified":false}"#
+        let req1 = make_req(
+            "POST",
+            "/api/subscribe",
+            "application/json",
+            r#"{"email":"alice@example.org","mode":"standard","density":"three_per_area","frequency":"daily","content_filter":"all","areas":["cs"],"tags":["rust"],"lang":"tr","verified":false}"#,
         );
-        let (status1, body1) = handle_http_request(req1, &state, secret, &dummy_path);
-        assert_eq!(status1, "200 OK");
-        assert!(!body1.contains("\"token\""));
+        let resp1 = handle_parsed_request(&req1, &state, secret, &dummy_path);
+        assert_eq!(resp1.status, "200 OK");
+        assert!(!resp1.body.contains("\"token\""));
 
         // Attempt unauthenticated overwrite with different areas/tags
-        let req2 = concat!(
-            "POST /api/subscribe HTTP/1.1\r\n\r\n",
-            r#"{"email":"alice@example.org","mode":"personalized","density":"compact","frequency":"weekend_only","content_filter":"papers_only","areas":["econ"],"tags":[],"lang":"en","verified":false}"#
+        let req2 = make_req(
+            "POST",
+            "/api/subscribe",
+            "application/json",
+            r#"{"email":"alice@example.org","mode":"personalized","density":"compact","frequency":"weekend_only","content_filter":"papers_only","areas":["econ"],"tags":[],"lang":"en","verified":false}"#,
         );
-        let (status2, body2) = handle_http_request(req2, &state, secret, &dummy_path);
-        assert_eq!(status2, "200 OK");
-        assert!(body2.contains("\"requires_magic_link\":true"));
+        let resp2 = handle_parsed_request(&req2, &state, secret, &dummy_path);
+        assert_eq!(resp2.status, "200 OK");
+        assert!(resp2.body.contains("\"requires_magic_link\":true"));
 
         // Verify original preferences were preserved
         {
@@ -341,16 +694,18 @@ mod tests {
             let saved = guard.subscribers.get("alice@example.org").unwrap();
             assert_eq!(saved.lang, "tr");
             assert_eq!(saved.tags, vec!["rust".to_string()]);
+            assert!(!saved.verified);
         }
 
         // Authenticated update using valid magic link token succeeds
         let valid_token = sign_subscriber_token("alice@example.org", secret);
-        let req3 = format!(
-            "POST /api/subscribe HTTP/1.1\r\n\r\n{{\"email\":\"alice@example.org\",\"token\":\"{}\",\"mode\":\"personalized\",\"density\":\"compact\",\"frequency\":\"daily\",\"content_filter\":\"papers_only\",\"areas\":[\"math\"],\"tags\":[\"logic\"],\"lang\":\"en\",\"verified\":true}}",
+        let body3 = format!(
+            r#"{{"email":"alice@example.org","token":"{}","mode":"personalized","density":"compact","frequency":"daily","content_filter":"papers_only","areas":["math"],"tags":["logic"],"lang":"en","verified":true}}"#,
             valid_token
         );
-        let (status3, _) = handle_http_request(&req3, &state, secret, &dummy_path);
-        assert_eq!(status3, "200 OK");
+        let req3 = make_req("POST", "/api/subscribe", "application/json", &body3);
+        let resp3 = handle_parsed_request(&req3, &state, secret, &dummy_path);
+        assert_eq!(resp3.status, "200 OK");
         {
             let guard = state.lock().unwrap();
             let saved = guard.subscribers.get("alice@example.org").unwrap();
@@ -360,5 +715,186 @@ mod tests {
         }
 
         let _ = fs::remove_file(&dummy_path);
+    }
+
+    #[tokio::test]
+    async fn test_read_http_request_loops_until_content_length_on_fragmented_tcp() {
+        let body = r#"{"email":"fragmented@example.org","payload":"0123456789abcdef"}"#;
+        let full = format!(
+            "POST /api/subscribe HTTP/1.1\r\nHost: localhost\r\nContent-Type: application/json\r\nContent-Length: {}\r\n\r\n{}EXTRA_PIPELINED",
+            body.len(),
+            body
+        );
+
+        let (mut client, mut server) = tokio::io::duplex(64);
+        let writer = tokio::spawn(async move {
+            // Drip 3 bytes at a time to simulate fragmented TCP segments
+            for chunk in full.as_bytes().chunks(3) {
+                client.write_all(chunk).await.unwrap();
+                client.flush().await.unwrap();
+                tokio::task::yield_now().await;
+            }
+        });
+
+        let parsed = read_http_request(&mut server).await.unwrap();
+        writer.await.unwrap();
+
+        assert_eq!(parsed.method, "POST");
+        assert_eq!(parsed.path, "/api/subscribe");
+        assert_eq!(parsed.content_type, "application/json");
+        assert_eq!(parsed.body, body);
+    }
+
+    #[tokio::test]
+    async fn test_read_http_request_rejects_smuggling_oversize_incomplete_and_timeout() {
+        // 1. Incomplete body (EOF before Content-Length)
+        {
+            let (mut client, mut server) = tokio::io::duplex(128);
+            client
+                .write_all(b"POST /api/subscribe HTTP/1.1\r\nContent-Length: 50\r\n\r\nshort")
+                .await
+                .unwrap();
+            drop(client);
+            assert_eq!(
+                read_http_request(&mut server).await,
+                Err(HttpReadError::IncompleteBody)
+            );
+        }
+
+        // 2. Duplicate Content-Length (request smuggling)
+        {
+            let (mut client, mut server) = tokio::io::duplex(256);
+            client
+                .write_all(
+                    b"POST /api/subscribe HTTP/1.1\r\nContent-Length: 2\r\nContent-Length: 5\r\n\r\n{}",
+                )
+                .await
+                .unwrap();
+            drop(client);
+            assert!(matches!(
+                read_http_request(&mut server).await,
+                Err(HttpReadError::Malformed(_))
+            ));
+        }
+
+        // 3. Transfer-Encoding rejected (CL/TE smuggling prevention)
+        {
+            let (mut client, mut server) = tokio::io::duplex(256);
+            client
+                .write_all(b"POST /api/subscribe HTTP/1.1\r\nTransfer-Encoding: chunked\r\n\r\n0\r\n\r\n")
+                .await
+                .unwrap();
+            drop(client);
+            assert_eq!(
+                read_http_request(&mut server).await,
+                Err(HttpReadError::UnsupportedTransferEncoding)
+            );
+        }
+
+        // 4. Oversized Content-Length (> MAX_BODY_BYTES)
+        {
+            let (mut client, mut server) = tokio::io::duplex(256);
+            let req = format!(
+                "POST /api/subscribe HTTP/1.1\r\nContent-Length: {}\r\n\r\n",
+                MAX_BODY_BYTES + 1
+            );
+            client.write_all(req.as_bytes()).await.unwrap();
+            drop(client);
+            assert_eq!(
+                read_http_request(&mut server).await,
+                Err(HttpReadError::BodyTooLarge)
+            );
+        }
+
+        // 5. Slowloris timeout
+        {
+            let (mut client, mut server) = tokio::io::duplex(128);
+            client
+                .write_all(b"POST /api/subscribe HTTP/1.1\r\nContent-Length: 10\r\n\r\nhi")
+                .await
+                .unwrap();
+            let res = read_http_request_with_timeout(&mut server, Duration::from_millis(40)).await;
+            assert_eq!(res, Err(HttpReadError::Timeout));
+            drop(client);
+        }
+    }
+
+    #[test]
+    fn test_email_control_chars_honeypot_and_rfc8058_unsubscribe() {
+        let state = Arc::new(Mutex::new(StoreData::default()));
+        let secret = "unit-test-strong-secret-2026";
+        let dummy_path = PathBuf::from("target/test_security_store.json");
+
+        // Control char injection rejected before trim()
+        let crlf_req = make_req(
+            "POST",
+            "/api/subscribe",
+            "application/json",
+            r#"{"email":"alice@example.org\r\n","mode":"standard","density":"three_per_area","frequency":"daily","content_filter":"all","areas":["cs"],"tags":[],"lang":"tr","verified":false}"#,
+        );
+        assert_eq!(
+            handle_parsed_request(&crlf_req, &state, secret, &dummy_path).status,
+            "400 Bad Request"
+        );
+
+        // Honeypot silently dropped without saving
+        let hp_req = make_req(
+            "POST",
+            "/api/subscribe",
+            "application/json",
+            r#"{"email":"bot@example.org","website":"https://spam.invalid","mode":"standard","density":"three_per_area","frequency":"daily","content_filter":"all","areas":["cs"],"tags":[],"lang":"tr","verified":false}"#,
+        );
+        assert_eq!(
+            handle_parsed_request(&hp_req, &state, secret, &dummy_path).status,
+            "202 Accepted"
+        );
+        assert!(state.lock().unwrap().subscribers.is_empty());
+
+        // Seed subscriber
+        let sub_req = make_req(
+            "POST",
+            "/api/subscribe",
+            "application/json",
+            r#"{"email":"reader@example.org","mode":"standard","density":"three_per_area","frequency":"daily","content_filter":"all","areas":["cs"],"tags":[],"lang":"tr","verified":false}"#,
+        );
+        assert_eq!(
+            handle_parsed_request(&sub_req, &state, secret, &dummy_path).status,
+            "200 OK"
+        );
+
+        // GET /api/unsubscribe MUST NOT delete subscriber
+        let token = sign_subscriber_token("reader@example.org", secret);
+        let unsub_path = format!("/api/unsubscribe?email=reader%40example.org&token={token}");
+        let get_unsub = make_req("GET", &unsub_path, "", "");
+        let get_resp = handle_parsed_request(&get_unsub, &state, secret, &dummy_path);
+        assert_eq!(get_resp.status, "200 OK");
+        assert!(get_resp.body.contains("method=\"POST\""));
+        assert!(state.lock().unwrap().subscribers.contains_key("reader@example.org"));
+
+        // POST /api/unsubscribe RFC 8058 One-Click deletes subscriber
+        let post_unsub = make_req(
+            "POST",
+            &unsub_path,
+            "application/x-www-form-urlencoded",
+            "List-Unsubscribe=One-Click",
+        );
+        let post_resp = handle_parsed_request(&post_unsub, &state, secret, &dummy_path);
+        assert_eq!(post_resp.status, "200 OK");
+        assert!(!state.lock().unwrap().subscribers.contains_key("reader@example.org"));
+
+        let _ = fs::remove_file(&dummy_path);
+    }
+
+    #[test]
+    fn test_local_dev_guards_reject_default_secret_and_non_loopback() {
+        assert!(validate_bind_addr("127.0.0.1:8787", false).is_ok());
+        assert!(validate_bind_addr("0.0.0.0:8787", false).is_err());
+        assert!(validate_bind_addr("0.0.0.0:8787", true).is_ok());
+
+        assert!(resolve_hmac_secret(None, false).is_err());
+        assert!(resolve_hmac_secret(Some("ahbar-default-dev-hmac-secret-key"), false).is_err());
+        assert!(resolve_hmac_secret(Some("short"), false).is_err());
+        assert!(resolve_hmac_secret(Some("strong-non-default-secret-2026"), false).is_ok());
+        assert!(resolve_hmac_secret(None, true).is_ok());
     }
 }

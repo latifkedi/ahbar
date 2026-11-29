@@ -22,8 +22,8 @@ pub struct SourceDescriptor {
     pub default_tags: &'static [&'static str],
 }
 
-/// 86 curated primary scientific, mathematical, systems engineering, economic, geopolitical,
-/// and philosophical sources across the 10 areas of Ahbar.
+/// 90 verified primary scientific, mathematical, systems engineering, economic, geopolitical,
+/// and philosophical sources balanced across the 10 areas of Ahbar.
 pub const SOURCES: &[SourceDescriptor] = &[
     // =========================================================================
     // I. Computer Science & Software Engineering (12 sources)
@@ -89,26 +89,6 @@ pub const SOURCES: &[SourceDescriptor] = &[
         default_tags: &["rust", "compilers"],
     },
     SourceDescriptor {
-        id: "acm-cacm",
-        name: "Communications of the ACM",
-        area: Area::Cs,
-        kind: SourceKind::RssAtom,
-        url: "https://cacm.acm.org/feed/",
-        authority_weight: 8.8,
-        is_academic_paper: false,
-        default_tags: &["algorithms", "software-architecture"],
-    },
-    SourceDescriptor {
-        id: "acm-queue",
-        name: "ACM Queue",
-        area: Area::Cs,
-        kind: SourceKind::RssAtom,
-        url: "https://queue.acm.org/rss/feeds/queuecontent.xml",
-        authority_weight: 8.9,
-        is_academic_paper: false,
-        default_tags: &["distributed-systems", "software-architecture"],
-    },
-    SourceDescriptor {
         id: "rust-blog",
         name: "Rust Programming Language Blog",
         area: Area::Cs,
@@ -133,7 +113,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         name: "Jepsen Distributed Systems Research",
         area: Area::Cs,
         kind: SourceKind::RssAtom,
-        url: "https://jepsen.io/atom.xml",
+        url: "https://jepsen.io/blog.rss",
         authority_weight: 9.4,
         is_academic_paper: false,
         default_tags: &["distributed-systems", "databases"],
@@ -143,7 +123,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         name: "Martin Kleppmann's Research Blog",
         area: Area::Cs,
         kind: SourceKind::RssAtom,
-        url: "https://martin.kleppmann.com/feed.xml",
+        url: "https://feeds.feedburner.com/martinkl?format=xml",
         authority_weight: 9.2,
         is_academic_paper: false,
         default_tags: &["distributed-systems", "databases"],
@@ -170,7 +150,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
     },
 
     // =========================================================================
-    // II. AI & Machine Learning (11 sources)
+    // II. AI & Machine Learning (13 sources)
     // =========================================================================
     SourceDescriptor {
         id: "hf-daily-papers",
@@ -184,7 +164,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
     },
     SourceDescriptor {
         id: "hf-blog",
-        name: "Hugging Face Blog & Open Models",
+        name: "Hugging Face Engineering & Open Models Blog",
         area: Area::Ai,
         kind: SourceKind::RssAtom,
         url: "https://huggingface.co/blog/feed.xml",
@@ -197,7 +177,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         name: "Ollama Blog & Local Models",
         area: Area::Ai,
         kind: SourceKind::RssAtom,
-        url: "https://ollama.com/blog/feed.xml",
+        url: "https://ollama.com/blog/rss.xml",
         authority_weight: 9.0,
         is_academic_paper: false,
         default_tags: &["open-weights", "ai-models", "inference"],
@@ -257,20 +237,20 @@ pub const SOURCES: &[SourceDescriptor] = &[
         name: "Simon Willison's Weblog",
         area: Area::Ai,
         kind: SourceKind::RssAtom,
-        url: "https://simonwillison.net/atom/everything/",
+        url: "https://simonwillison.net/atom/entries/",
         authority_weight: 8.7,
         is_academic_paper: false,
         default_tags: &["llm", "agents"],
     },
     SourceDescriptor {
-        id: "hf-blog",
-        name: "Hugging Face Engineering & Research Blog",
+        id: "the-gradient",
+        name: "The Gradient (AI Research & Perspectives)",
         area: Area::Ai,
         kind: SourceKind::RssAtom,
-        url: "https://huggingface.co/blog/feed.xml",
-        authority_weight: 8.8,
+        url: "https://thegradient.pub/rss/",
+        authority_weight: 9.0,
         is_academic_paper: false,
-        default_tags: &["open-weights", "llm"],
+        default_tags: &["ml-theory", "llm", "ai-ethics"],
     },
     SourceDescriptor {
         id: "nature-mach-intell",
@@ -304,7 +284,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
     },
 
     // =========================================================================
-    // III. Mathematics & Formal Sciences (9 sources)
+    // III. Mathematics & Formal Sciences (8 sources)
     // =========================================================================
     SourceDescriptor {
         id: "arxiv-math-pure",
@@ -331,7 +311,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         name: "Quanta Magazine (Mathematics)",
         area: Area::Math,
         kind: SourceKind::RssAtom,
-        url: "https://api.quantamagazine.org/v1/izar/feed/?section=mathematics",
+        url: "https://www.quantamagazine.org/mathematics/feed/",
         authority_weight: 9.4,
         is_academic_paper: false,
         default_tags: &["number-theory", "combinatorics"],
@@ -351,7 +331,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         name: "Lean Prover Community & Mathlib Blog",
         area: Area::Math,
         kind: SourceKind::RssAtom,
-        url: "https://leanprover-community.github.io/feed.xml",
+        url: "https://leanprover-community.github.io/blog/rss.xml",
         authority_weight: 9.2,
         is_academic_paper: false,
         default_tags: &["formal-proofs", "algebra-geometry"],
@@ -377,21 +357,11 @@ pub const SOURCES: &[SourceDescriptor] = &[
         default_tags: &["combinatorics", "quantum-computing"],
     },
     SourceDescriptor {
-        id: "n-category-cafe",
-        name: "The n-Category Café (Math, Physics & Philosophy)",
-        area: Area::Math,
-        kind: SourceKind::RssAtom,
-        url: "https://golem.ph.utexas.edu/category/atom10.xml",
-        authority_weight: 8.9,
-        is_academic_paper: false,
-        default_tags: &["algebra-geometry", "formal-proofs"],
-    },
-    SourceDescriptor {
         id: "ams-math",
         name: "American Mathematical Society (AMS News & Research)",
         area: Area::Math,
         kind: SourceKind::RssAtom,
-        url: "https://www.ams.org/rss/mathnews.rss",
+        url: "https://www.ams.org/cgi-bin/content/news_items.cgi?rss=1",
         authority_weight: 9.1,
         is_academic_paper: false,
         default_tags: &["number-theory", "algebra-geometry"],
@@ -425,7 +395,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         name: "Quanta Magazine (Physics)",
         area: Area::Physics,
         kind: SourceKind::RssAtom,
-        url: "https://api.quantamagazine.org/v1/izar/feed/?section=physics",
+        url: "https://www.quantamagazine.org/physics/feed/",
         authority_weight: 9.3,
         is_academic_paper: false,
         default_tags: &["quantum-physics", "high-energy"],
@@ -435,7 +405,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         name: "APS Physics Magazine",
         area: Area::Physics,
         kind: SourceKind::RssAtom,
-        url: "https://physics.aps.org/rss/recent.xml",
+        url: "https://feeds.aps.org/rss/recent/physics.xml",
         authority_weight: 9.2,
         is_academic_paper: false,
         default_tags: &["quantum-physics", "condensed-matter"],
@@ -472,10 +442,10 @@ pub const SOURCES: &[SourceDescriptor] = &[
     },
     SourceDescriptor {
         id: "cern-news",
-        name: "CERN Science & Accelerator Dispatches",
+        name: "CERN Courier (High-Energy Physics & Accelerators)",
         area: Area::Physics,
         kind: SourceKind::RssAtom,
-        url: "https://home.cern/api/news/news/feed.rss",
+        url: "https://cerncourier.com/feed/",
         authority_weight: 9.1,
         is_academic_paper: false,
         default_tags: &["high-energy", "quantum-physics"],
@@ -653,7 +623,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         name: "Quanta Magazine (Biology & Neuroscience)",
         area: Area::Bio,
         kind: SourceKind::RssAtom,
-        url: "https://api.quantamagazine.org/v1/izar/feed/?section=biology",
+        url: "https://www.quantamagazine.org/biology/feed/",
         authority_weight: 9.2,
         is_academic_paper: false,
         default_tags: &["neuroscience", "genomics-proteins"],
@@ -703,6 +673,16 @@ pub const SOURCES: &[SourceDescriptor] = &[
         default_tags: &["cryptography", "zkp"],
     },
     SourceDescriptor {
+        id: "cryptography-engineering",
+        name: "Cryptography Engineering (Matthew Green)",
+        area: Area::Crypto,
+        kind: SourceKind::RssAtom,
+        url: "https://blog.cryptographyengineering.com/feed/",
+        authority_weight: 9.3,
+        is_academic_paper: false,
+        default_tags: &["cryptography", "post-quantum"],
+    },
+    SourceDescriptor {
         id: "ethresearch",
         name: "Ethereum Research (ethresear.ch)",
         area: Area::Crypto,
@@ -721,16 +701,6 @@ pub const SOURCES: &[SourceDescriptor] = &[
         authority_weight: 9.3,
         is_academic_paper: false,
         default_tags: &["zkp", "consensus"],
-    },
-    SourceDescriptor {
-        id: "paradigm-research",
-        name: "Paradigm Cryptography & Systems Research",
-        area: Area::Crypto,
-        kind: SourceKind::RssAtom,
-        url: "https://www.paradigm.xyz/feed.xml",
-        authority_weight: 8.9,
-        is_academic_paper: false,
-        default_tags: &["consensus", "smart-contracts"],
     },
     SourceDescriptor {
         id: "a16z-crypto-research",
@@ -781,7 +751,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         name: "VoxEU / CEPR Economic Policy Research",
         area: Area::Econ,
         kind: SourceKind::RssAtom,
-        url: "https://cepr.org/rss/voxeu",
+        url: "https://cepr.org/rss/vox-content",
         authority_weight: 9.3,
         is_academic_paper: false,
         default_tags: &["macroeconomics", "monetary-policy"],
@@ -795,6 +765,16 @@ pub const SOURCES: &[SourceDescriptor] = &[
         authority_weight: 9.4,
         is_academic_paper: true,
         default_tags: &["monetary-policy", "quant-finance"],
+    },
+    SourceDescriptor {
+        id: "ecb-publications",
+        name: "European Central Bank (ECB Research & Publications)",
+        area: Area::Econ,
+        kind: SourceKind::RssAtom,
+        url: "https://www.ecb.europa.eu/rss/pub.html",
+        authority_weight: 9.3,
+        is_academic_paper: false,
+        default_tags: &["monetary-policy", "macroeconomics"],
     },
     SourceDescriptor {
         id: "fed-liberty-street",
@@ -811,34 +791,24 @@ pub const SOURCES: &[SourceDescriptor] = &[
         name: "Peterson Institute for International Economics (PIIE)",
         area: Area::Econ,
         kind: SourceKind::RssAtom,
-        url: "https://www.piie.com/rss.xml",
+        url: "https://www.piie.com/rss/update.xml",
         authority_weight: 9.1,
         is_academic_paper: false,
         default_tags: &["trade-industry", "monetary-policy"],
     },
     SourceDescriptor {
-        id: "tcmb-blog",
-        name: "TCMB Araştırma Blogu (Merkez Bankası)",
+        id: "mahfi-egilmez",
+        name: "Mahfi Eğilmez — Kendime Yazılar (TR Makroekonomi)",
         area: Area::Econ,
         kind: SourceKind::RssAtom,
-        url: "https://tcmblog.org/tr/feed/",
-        authority_weight: 9.2,
+        url: "https://www.mahfiegilmez.com/feeds/posts/default?alt=rss",
+        authority_weight: 9.0,
         is_academic_paper: false,
-        default_tags: &["monetary-policy", "macroeconomics"],
-    },
-    SourceDescriptor {
-        id: "tepav-research",
-        name: "TEPAV (Türkiye Ekonomi Politikaları Araştırma Vakfı)",
-        area: Area::Econ,
-        kind: SourceKind::RssAtom,
-        url: "https://www.tepav.org.tr/tr/rss/blog",
-        authority_weight: 8.9,
-        is_academic_paper: false,
-        default_tags: &["macroeconomics", "trade-industry"],
+        default_tags: &["macroeconomics", "monetary-policy"],
     },
 
     // =========================================================================
-    // IX. International Relations, Geopolitics & Strategy (7 sources)
+    // IX. International Relations, Geopolitics & Strategy (8 sources — Global + TR)
     // =========================================================================
     SourceDescriptor {
         id: "foreign-affairs",
@@ -849,16 +819,6 @@ pub const SOURCES: &[SourceDescriptor] = &[
         authority_weight: 9.4,
         is_academic_paper: false,
         default_tags: &["geopolitics", "defense-strategy"],
-    },
-    SourceDescriptor {
-        id: "carnegie-endowment",
-        name: "Carnegie Endowment for International Peace",
-        area: Area::Geopolitics,
-        kind: SourceKind::RssAtom,
-        url: "https://carnegieendowment.org/rss/solr",
-        authority_weight: 9.2,
-        is_academic_paper: false,
-        default_tags: &["geopolitics", "tech-policy"],
     },
     SourceDescriptor {
         id: "atlantic-council",
@@ -881,16 +841,6 @@ pub const SOURCES: &[SourceDescriptor] = &[
         default_tags: &["defense-strategy", "geopolitics"],
     },
     SourceDescriptor {
-        id: "lawfare-blog",
-        name: "Lawfare (National Security, Tech Policy & International Law)",
-        area: Area::Geopolitics,
-        kind: SourceKind::RssAtom,
-        url: "https://www.lawfaremedia.org/rss.xml",
-        authority_weight: 9.2,
-        is_academic_paper: false,
-        default_tags: &["international-law", "cyber-statecraft"],
-    },
-    SourceDescriptor {
         id: "ecfr-eu",
         name: "European Council on Foreign Relations (ECFR)",
         area: Area::Geopolitics,
@@ -901,11 +851,41 @@ pub const SOURCES: &[SourceDescriptor] = &[
         default_tags: &["geopolitics", "energy-security"],
     },
     SourceDescriptor {
-        id: "edam-turkey",
-        name: "EDAM (Ekonomi ve Dış Politika Araştırmalar Merkezi)",
+        id: "sipri-research",
+        name: "SIPRI (Stockholm International Peace Research Institute)",
         area: Area::Geopolitics,
         kind: SourceKind::RssAtom,
-        url: "https://edam.org.tr/feed/",
+        url: "https://www.sipri.org/rss/combined.xml",
+        authority_weight: 9.3,
+        is_academic_paper: false,
+        default_tags: &["defense-strategy", "international-law"],
+    },
+    SourceDescriptor {
+        id: "chatham-house",
+        name: "Chatham House (International Affairs & Strategy)",
+        area: Area::Geopolitics,
+        kind: SourceKind::RssAtom,
+        url: "https://www.chathamhouse.org/path/whatsnew.xml",
+        authority_weight: 9.2,
+        is_academic_paper: false,
+        default_tags: &["geopolitics", "tech-policy", "energy-security"],
+    },
+    SourceDescriptor {
+        id: "meduza-en",
+        name: "Meduza English (Eurasia & Geopolitics)",
+        area: Area::Geopolitics,
+        kind: SourceKind::RssAtom,
+        url: "https://meduza.io/rss/en/all",
+        authority_weight: 8.6,
+        is_academic_paper: false,
+        default_tags: &["geopolitics", "energy-security"],
+    },
+    SourceDescriptor {
+        id: "uik-panorama",
+        name: "UIK Panorama (Uluslararası İlişkiler Konseyi — TR)",
+        area: Area::Geopolitics,
+        kind: SourceKind::RssAtom,
+        url: "https://www.uikpanorama.com/feed/",
         authority_weight: 8.9,
         is_academic_paper: false,
         default_tags: &["geopolitics", "defense-strategy"],
@@ -925,12 +905,12 @@ pub const SOURCES: &[SourceDescriptor] = &[
         default_tags: &["decision-theory", "complex-systems"],
     },
     SourceDescriptor {
-        id: "philsci-archive",
-        name: "PhilSci-Archive (Philosophy of Science Preprints)",
+        id: "stanford-encyclopedia",
+        name: "Stanford Encyclopedia of Philosophy (SEP)",
         area: Area::Philosophy,
         kind: SourceKind::RssAtom,
-        url: "https://philsci-archive.pitt.edu/cgi/latest_tool?output=Atom",
-        authority_weight: 9.5,
+        url: "https://plato.stanford.edu/rss/sep.xml",
+        authority_weight: 9.6,
         is_academic_paper: true,
         default_tags: &["philosophy-of-science", "epistemology"],
     },
@@ -969,7 +949,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         name: "Santa Fe Institute (Complexity & Adaptive Systems)",
         area: Area::Philosophy,
         kind: SourceKind::RssAtom,
-        url: "https://www.santafe.edu/news-center/news/rss",
+        url: "https://www.santafe.edu/news-center/feed/",
         authority_weight: 9.3,
         is_academic_paper: false,
         default_tags: &["complex-systems", "decision-theory"],
@@ -985,3 +965,268 @@ pub const SOURCES: &[SourceDescriptor] = &[
         default_tags: &["philosophy-of-science", "cognitive-science"],
     },
 ];
+
+/// Looks up a configured source descriptor by its unique slug ID.
+pub fn source_by_id(id: &str) -> Option<&'static SourceDescriptor> {
+    SOURCES.iter().find(|s| s.id == id)
+}
+
+/// Returns an iterator over all configured sources belonging to a given area.
+pub fn sources_by_area(area: Area) -> impl Iterator<Item = &'static SourceDescriptor> {
+    SOURCES.iter().filter(move |s| s.area == area)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::tags::CANON_TAGS;
+    use std::collections::{HashMap, HashSet};
+    use std::net::IpAddr;
+    use url::Url;
+
+    #[test]
+    fn test_source_ids_are_unique_and_valid_slugs() {
+        let mut seen = HashSet::new();
+        for src in SOURCES {
+            assert!(!src.id.is_empty(), "source id must not be empty");
+            assert!(
+                !src.id.starts_with('-') && !src.id.ends_with('-') && !src.id.contains("--"),
+                "invalid slug hyphens in source id: {}",
+                src.id
+            );
+            assert!(
+                src.id
+                    .bytes()
+                    .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-'),
+                "source id must be lowercase ASCII kebab-case: {}",
+                src.id
+            );
+            assert!(
+                seen.insert(src.id),
+                "duplicate source id detected: {}",
+                src.id
+            );
+        }
+    }
+
+    #[test]
+    fn test_source_urls_are_unique_valid_https_and_safe() {
+        let mut seen_urls = HashSet::new();
+        for src in SOURCES {
+            assert!(
+                !src.url.chars().any(|c| c.is_whitespace() || c.is_control()),
+                "source {} URL contains whitespace or control chars: {:?}",
+                src.id,
+                src.url
+            );
+            let parsed = Url::parse(src.url)
+                .unwrap_or_else(|e| panic!("source {} has invalid URL {}: {}", src.id, src.url, e));
+            assert_eq!(
+                parsed.scheme(),
+                "https",
+                "source {} must use https: {}",
+                src.id,
+                src.url
+            );
+            assert!(
+                parsed.fragment().is_none(),
+                "source {} URL must not include fragment: {}",
+                src.id,
+                src.url
+            );
+            let host = parsed
+                .host_str()
+                .unwrap_or_else(|| panic!("source {} missing host: {}", src.id, src.url))
+                .to_ascii_lowercase();
+            assert!(
+                host.contains('.') && host != "localhost" && !host.ends_with(".local"),
+                "source {} has unsafe/invalid host: {}",
+                src.id,
+                host
+            );
+            if let Ok(ip) = host.trim_matches(['[', ']']).parse::<IpAddr>() {
+                panic!("source {} must not point to raw IP literal: {}", src.id, ip);
+            }
+
+            let mut canonical = parsed.clone();
+            let _ = canonical.set_host(Some(&host));
+            let key = canonical.as_str().trim_end_matches('/').to_string();
+            assert!(
+                seen_urls.insert(key.clone()),
+                "duplicate source URL detected for {}: {}",
+                src.id,
+                key
+            );
+        }
+    }
+
+    #[test]
+    fn test_source_names_and_weights_are_valid() {
+        for src in SOURCES {
+            assert!(
+                !src.name.trim().is_empty() && src.name == src.name.trim(),
+                "source {} name must be non-empty and trimmed: {:?}",
+                src.id,
+                src.name
+            );
+            assert!(
+                !src.name.chars().any(|c| c.is_control()),
+                "source {} name contains control chars: {:?}",
+                src.id,
+                src.name
+            );
+            assert!(
+                src.authority_weight.is_finite()
+                    && src.authority_weight > 0.0
+                    && src.authority_weight <= 10.0,
+                "source {} authority_weight out of (0, 10]: {}",
+                src.id,
+                src.authority_weight
+            );
+        }
+    }
+
+    #[test]
+    fn test_source_default_tags_are_canonical_and_unique() {
+        let canon_slugs: HashSet<&str> = CANON_TAGS.iter().map(|t| t.slug).collect();
+        for src in SOURCES {
+            assert!(
+                !src.default_tags.is_empty(),
+                "source {} must declare at least one default tag",
+                src.id
+            );
+            let mut per_source = HashSet::new();
+            for tag in src.default_tags {
+                assert!(
+                    canon_slugs.contains(tag),
+                    "source {} uses non-canonical default tag {:?}",
+                    src.id,
+                    tag
+                );
+                assert!(
+                    per_source.insert(*tag),
+                    "source {} duplicates default tag {:?}",
+                    src.id,
+                    tag
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn test_source_kind_matches_endpoint_contracts() {
+        for src in SOURCES {
+            let parsed = Url::parse(src.url).expect("valid url");
+            let host = parsed.host_str().expect("host").to_ascii_lowercase();
+            match src.kind {
+                SourceKind::ArxivApi => {
+                    assert_eq!(
+                        host, "export.arxiv.org",
+                        "ArxivApi source {} must query export.arxiv.org",
+                        src.id
+                    );
+                    assert!(
+                        src.is_academic_paper,
+                        "ArxivApi source {} should have is_academic_paper = true",
+                        src.id
+                    );
+                }
+                SourceKind::HackerNewsApi => {
+                    assert_eq!(
+                        host, "hn.algolia.com",
+                        "HackerNewsApi source {} must query hn.algolia.com",
+                        src.id
+                    );
+                }
+                SourceKind::HuggingFacePapersApi => {
+                    assert_eq!(
+                        host, "huggingface.co",
+                        "HuggingFacePapersApi source {} must query huggingface.co",
+                        src.id
+                    );
+                }
+                SourceKind::RssAtom => {
+                    assert_ne!(
+                        host, "hn.algolia.com",
+                        "RssAtom source {} should not point to Algolia JSON API",
+                        src.id
+                    );
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn test_all_ten_areas_covered_and_balanced() {
+        let mut counts: HashMap<Area, usize> = HashMap::new();
+        for src in SOURCES {
+            *counts.entry(src.area).or_insert(0) += 1;
+        }
+        assert_eq!(counts.len(), Area::ALL.len());
+        let mut total = 0usize;
+        for area in Area::ALL {
+            let c = *counts.get(&area).unwrap_or(&0);
+            assert!(
+                c >= 6,
+                "area {:?} has only {} sources; minimum balance threshold is 6",
+                area,
+                c
+            );
+            total += c;
+        }
+        assert_eq!(total, SOURCES.len());
+        assert_eq!(SOURCES.len(), 90);
+    }
+
+    #[test]
+    fn test_removed_dead_urls_do_not_regress() {
+        let dead_urls = [
+            "https://queue.acm.org/rss/feeds/queuecontent.xml",
+            "https://cacm.acm.org/feed/",
+            "https://jepsen.io/atom.xml",
+            "https://martin.kleppmann.com/feed.xml",
+            "https://ollama.com/blog/feed.xml",
+            "https://leanprover-community.github.io/feed.xml",
+            "https://golem.ph.utexas.edu/category/atom10.xml",
+            "https://www.ams.org/rss/mathnews.rss",
+            "https://physics.aps.org/rss/recent.xml",
+            "https://home.cern/api/news/news/feed.rss",
+            "https://www.paradigm.xyz/feed.xml",
+            "https://cepr.org/rss/voxeu",
+            "https://www.piie.com/rss.xml",
+            "https://tcmblog.org/tr/feed/",
+            "https://www.tepav.org.tr/tr/rss/blog",
+            "https://carnegieendowment.org/rss/solr",
+            "https://www.lawfaremedia.org/rss.xml",
+            "https://edam.org.tr/feed/",
+            "https://philsci-archive.pitt.edu/cgi/latest_tool?output=Atom",
+            "https://www.santafe.edu/news-center/news/rss",
+            "https://api.quantamagazine.org/v1/izar/feed/?section=mathematics",
+            "https://api.quantamagazine.org/v1/izar/feed/?section=physics",
+            "https://api.quantamagazine.org/v1/izar/feed/?section=biology",
+        ];
+        let active_urls: HashSet<&str> = SOURCES.iter().map(|s| s.url).collect();
+        for dead in dead_urls {
+            assert!(
+                !active_urls.contains(dead),
+                "broken/dead URL must not remain in SOURCES: {}",
+                dead
+            );
+        }
+    }
+
+    #[test]
+    fn test_source_lookup_helpers() {
+        let jepsen = source_by_id("jepsen-io").expect("jepsen-io must exist");
+        assert_eq!(jepsen.url, "https://jepsen.io/blog.rss");
+        assert_eq!(jepsen.area, Area::Cs);
+
+        assert!(source_by_id("nonexistent-source").is_none());
+        assert!(source_by_id("").is_none());
+
+        let geo: Vec<_> = sources_by_area(Area::Geopolitics).collect();
+        assert_eq!(geo.len(), 8);
+        assert!(geo.iter().any(|s| s.id == "meduza-en"));
+        assert!(geo.iter().any(|s| s.id == "uik-panorama"));
+    }
+}

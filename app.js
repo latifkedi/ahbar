@@ -1,13 +1,15 @@
-/* Ahbar — Client application.
-   Built directly on the useful-sites editorial architecture:
-   - 10 Areas (I – X): CS, AI, Math, Physics, Systems, Bio, Crypto, Econ, Geopolitics, Philosophy
-   - Split per-language payloads (data/latest.tr.json & data/latest.en.json) pre-fetched via boot.js
-   - Zero external CDNs: native MathML (<math class="m">) rendering for inline $...$ and $$...$$
-   - Home view (body.calm.at-home): Hero, Enso watermark, .proof telemetry, .tryq chips,
-     3-column Top Picks (ol.hpicks), 2-column Fihrist Index (ol.fx with .ld dotted leaders),
-     and 3-per-category preview (30 dispatches) with link to full 2-column view (?all=1)
-   - Compare Tray (.tray & ?cmp=id1,id2), Shareable Saved Shelf (?s=id1,id2), Wayback Archive links,
-     and Plain-Text Static Edition (k/ & k/en/) */
+/* Ahbar — client application ("akademik broadsheet" edition).
+   - 10 fields (I – X); split per-language payloads: boot.js pre-fetches the *lite* JSON
+     (data/latest.<lang>.lite.json, no Layer-2 detail); the full payload loads on demand
+     (detail page, compare, export, first search keystroke).
+   - Zero frameworks, zero CDNs, CSP script-src/style-src 'self' (no inline script or style
+     attributes; runtime config comes from data-* attributes on the app.js <script> tag).
+   - Native MathML (<math class="m">) for inline $...$ and $$...$$.
+   - Front page: manşet (lead + 2 seconds + 4 briefs), tally strip, Fihrist (I – X), then the
+     top 3 dispatches of each field in newspaper columns; ?all=1 lists everything.
+   - Keyboard: / search · ? help · Ctrl/⌘K palette · j/k · Enter · o · s · c · r · Esc.
+   - Dialogs trap focus and return it to the opener. Compare tray (?cmp=), shareable shelf
+     (?s=), Wayback links (URL-encoded), plain-text edition (k/ and k/en/). */
 
 (function () {
   "use strict";
@@ -129,7 +131,7 @@
       sideHead: "Index",
       saved: "Saved",
       emailPrev: "Email (10×3) ↗",
-      emailHref: "data/sample-email.html",
+      emailHref: "data/sample-email-en.html",
       staticHref: "k/en/",
       staticLbl: "Plain-text index (k/)",
       subscribe: "Subscribe",
@@ -335,6 +337,205 @@
       ]
     }
   };
+
+  // Broadsheet copy (2026-11 redesign). Overrides/extends the base dictionaries above.
+  Object.assign(T.tr, {
+    hero: function (n, issueNo) {
+      return "Sayı " + issueNo + ": bugün <em>" + n + "</em> kayıt. Her biri neyin kanıtlandığını, inşa edildiğini ya da ölçüldüğünü söyler.";
+    },
+    motto: "<b>Bilim, mühendislik, ekonomi ve strateji</b> — her sabah, iki dilde, reklamsız ve izleyicisiz.",
+    logoLbl: "Ahbar — ön sayfa",
+    skip: "İçeriğe geç",
+    searchLbl: "Bülten kayıtlarında ara",
+    ph: "Ara: makale, teorem, #etiket, yazar:…",
+    issueLbl: function (n) { return "Sayı " + n; },
+    edition: function (type) { return type === "weekend" ? "Hafta sonu baskısı" : "Günlük baskı"; },
+    weekendShort: "hafta sonu",
+    frontHead: "Manşet",
+    frontNote: "her alanın en güçlü kaydı, puana göre",
+    tally: function (scanned, sources, n, picks) {
+      return "<span><b>" + scanned.toLocaleString("tr-TR") + "</b> kayıt tarandı</span><span><b>" + sources + "</b> birincil kaynak</span><span><b>" + n + "</b> kayıt seçildi</span><span><b>" + picks + "</b> seçki</span><span>her gün <b>08:00</b> TSİ</span>";
+    },
+    fxHead: "Fihrist",
+    fxNote: function (a, t) { return a + " alan · " + t + " kanonik etiket"; },
+    recCount: function (n) { return n + " kayıt"; },
+    seeAreaAll: function (cnt) { return "Alanın tüm " + cnt + " kaydı →"; },
+    seeFullList: function (cnt) { return "Tüm " + cnt + " kaydı tek listede gör →"; },
+    allDispatchesTitle: "Tüm kayıtlar",
+    allAreas: "← Ön sayfa",
+    subscribe: "Abone ol",
+    rand: "Rastgele",
+    audioBriefBtn: "▶ Sesli bülten",
+    emailPrev: "E-posta örneği ↗",
+    staticLbl: "Düz metin baskı (k/)",
+    analysis: "Analiz",
+    sourceExt: "Kaynak ↗",
+    topPickBadge: "Seçki",
+    paperBadge: "Makale",
+    codeBadge: "Kod",
+    extractive: "otomatik çıkarım",
+    extractiveTip: "Bu özet yapay zekâ ile yazılmadı; kaynağın ilk cümlelerinden otomatik çıkarıldı.",
+    saveTip: "Okuma listesine kaydet (s)",
+    unsaveTip: "Okuma listesinden çıkar (s)",
+    savedAnn: "Okuma listesine eklendi",
+    unsavedAnn: "Okuma listesinden çıkarıldı",
+    voteTip: "Bu kayıt işe yaradı (yalnız bu cihazda)",
+    techLbl: "Teknik mekanizma",
+    simpleLbl: "Sade özet",
+    loadingDetail: "Teknik analiz yükleniyor…",
+    removeTag: function (tg) { return "#" + tg + " süzgecini kaldır"; },
+    issuePick: "Sayı seç",
+    filterTitle: "Kayıtları süz",
+    tagsHead: "Kanonik etiketler",
+    emptyTitle: "Bu sayıda eşleşme yok",
+    searching: "Tam metinde aranıyor…",
+    emptyQuery: function (qHtml) { return "“" + qHtml + "” için bu sayıda kayıt bulunamadı. Yazımı değiştirmeyi, tek bir terim denemeyi ya da süzgeçleri kaldırmayı dene."; },
+    empty: "Seçili süzgeçlerle eşleşen kayıt bulunamadı.",
+    clearSearch: "Aramayı temizle",
+    clear: "Süzgeçleri temizle",
+    searchHint: "İpucu: #etiket · yazar:ad · alan:ai · min:9 · is:paper · is:code",
+    discussion: "Tartışma",
+    scoreLbl: "Puan",
+    noveltyLbl: "Yenilik",
+    rigorLbl: "Titizlik",
+    pointsLbl: "Topluluk",
+    crossLbl: "Kaynak kümesi",
+    subInvalid: "Geçerli bir e-posta adresi yaz.",
+    subSent: "Neredeyse tamam: onay bağlantısı için gelen kutunu kontrol et.",
+    subLocal: "Tercihler bu cihazda kaydedildi. Abonelik servisi şu an kapalı; açıldığında buradan tek tıkla gönderebilirsin.",
+    subFail: "Abonelik şu an gönderilemedi. Biraz sonra yeniden dene.",
+    themeToDark: "Koyu temaya geç",
+    themeToLight: "Açık temaya geç",
+    kbHint: "<kbd>j</kbd><kbd>k</kbd> gez · <kbd>/</kbd> ara · <kbd>?</kbd> yardım",
+    colophon: "Ahbar · sıfır çerez · sıfır izleyici · sıfır harici kaynak · içerik yapay zekâ destekli otomatik seçki",
+    footText: function (date, sources) {
+      return "Otonom günlük bilim ve teknoloji bülteni. Son derleme <b>" + date + "</b>, <b>08:00 TSİ</b>; <b>" + sources + "</b> birincil kaynak tarandı. Pazarlama dili yok: her kayıt neyin kanıtlandığını, inşa edildiğini ya da ölçüldüğünü söyler. <a href=\"data/health.json\">Kaynak sağlığı ↗</a>";
+    },
+    expLbl: "Kaydedilenleri dışa aktar",
+    kbFoot: "<kbd>/</kbd> ara · <kbd>Ctrl K</kbd> komutlar · <kbd>j</kbd>/<kbd>k</kbd> gez · <kbd>Enter</kbd> aç · <kbd>s</kbd> kaydet · <kbd>c</kbd> karşılaştır · <kbd>?</kbd> tüm kısayollar",
+    kbTitle: "Klavye kısayolları",
+    keys: [
+      ["/", "Arama kutusuna odaklan"],
+      ["Ctrl K · ⌘ K", "Komut paletini aç"],
+      ["j · k", "Sonraki · önceki kayıt"],
+      ["Enter", "Seçili kaydın analiz sayfasını aç"],
+      ["o", "Birincil kaynağı yeni sekmede aç"],
+      ["s", "Seçili kaydı kaydet / çıkar"],
+      ["c", "Seçili kaydı karşılaştırmaya ekle / çıkar"],
+      ["r", "Rastgele bir kayda git"],
+      ["?", "Bu yardımı aç"],
+      ["Esc", "Aramayı temizle, ön sayfaya dön ya da pencereyi kapat"]
+    ]
+  });
+
+  Object.assign(T.en, {
+    hero: function (n, issueNo) {
+      return "Issue " + issueNo + ": <em>" + n + "</em> dispatches today. Each one states what was proved, built or measured.";
+    },
+    motto: "<b>Science, engineering, economics and strategy</b> — every morning, in two languages, with no ads and no trackers.",
+    logoLbl: "Ahbar — front page",
+    skip: "Skip to content",
+    searchLbl: "Search dispatches",
+    ph: "Search: paper, theorem, #tag, author:…",
+    issueLbl: function (n) { return "Issue " + n; },
+    edition: function (type) { return type === "weekend" ? "Weekend edition" : "Daily edition"; },
+    weekendShort: "weekend",
+    frontHead: "Front page",
+    frontNote: "the strongest dispatch of each field, by score",
+    tally: function (scanned, sources, n, picks) {
+      return "<span><b>" + scanned.toLocaleString("en-GB") + "</b> items scanned</span><span><b>" + sources + "</b> primary sources</span><span><b>" + n + "</b> selected</span><span><b>" + picks + "</b> top picks</span><span>daily at <b>05:00</b> UTC</span>";
+    },
+    fxHead: "Index",
+    fxNote: function (a, t) { return a + " fields · " + t + " canonical tags"; },
+    recCount: function (n) { return n + (n === 1 ? " dispatch" : " dispatches"); },
+    seeAreaAll: function (cnt) { return "All " + cnt + " in this field →"; },
+    seeFullList: function (cnt) { return "See all " + cnt + " dispatches in one list →"; },
+    allDispatchesTitle: "All dispatches",
+    allAreas: "← Front page",
+    subscribe: "Subscribe",
+    rand: "Random",
+    audioBriefBtn: "▶ Audio brief",
+    emailPrev: "Sample email ↗",
+    staticLbl: "Plain-text edition (k/)",
+    analysis: "Analysis",
+    sourceExt: "Source ↗",
+    extractive: "extractive",
+    extractiveTip: "This summary was not written by the language model; it was extracted automatically from the source's opening sentences.",
+    saveTip: "Save to reading list (s)",
+    unsaveTip: "Remove from reading list (s)",
+    savedAnn: "Added to reading list",
+    unsavedAnn: "Removed from reading list",
+    voteTip: "This dispatch was useful (stored on this device only)",
+    techLbl: "Technical mechanism",
+    simpleLbl: "Plain summary",
+    loadingDetail: "Loading technical analysis…",
+    removeTag: function (tg) { return "Remove #" + tg + " filter"; },
+    issuePick: "Choose issue",
+    filterTitle: "Filter dispatches",
+    tagsHead: "Canonical tags",
+    emptyTitle: "No matches in this issue",
+    searching: "Searching the full text…",
+    emptyQuery: function (qHtml) { return "Nothing in this issue matches “" + qHtml + "”. Try another spelling, a single term, or remove filters."; },
+    empty: "No dispatches match the active filters.",
+    clearSearch: "Clear search",
+    clear: "Clear filters",
+    searchHint: "Tip: #tag · author:name · area:ai · min:9 · is:paper · is:code",
+    discussion: "Discussion",
+    scoreLbl: "Score",
+    noveltyLbl: "Novelty",
+    rigorLbl: "Rigor",
+    pointsLbl: "Community",
+    crossLbl: "Source cluster",
+    subInvalid: "Please enter a valid email address.",
+    subSent: "Almost done: check your inbox for the confirmation link.",
+    subLocal: "Preferences saved on this device. The subscription service is offline right now.",
+    subFail: "Could not submit right now. Please try again shortly.",
+    themeToDark: "Switch to dark theme",
+    themeToLight: "Switch to light theme",
+    kbHint: "<kbd>j</kbd><kbd>k</kbd> move · <kbd>/</kbd> search · <kbd>?</kbd> help",
+    colophon: "Ahbar · no cookies · no trackers · no third-party assets · AI-assisted automated selection",
+    footText: function (date, sources) {
+      return "Autonomous daily science and technology digest. Last built <b>" + date + "</b> at <b>05:00 UTC</b> across <b>" + sources + "</b> primary sources. No marketing copy: every dispatch states what was proved, built or measured. <a href=\"data/health.json\">Source health ↗</a>";
+    },
+    expLbl: "Export saved",
+    kbFoot: "<kbd>/</kbd> search · <kbd>Ctrl K</kbd> commands · <kbd>j</kbd>/<kbd>k</kbd> move · <kbd>Enter</kbd> open · <kbd>s</kbd> save · <kbd>c</kbd> compare · <kbd>?</kbd> all shortcuts",
+    kbTitle: "Keyboard shortcuts",
+    keys: [
+      ["/", "Focus the search box"],
+      ["Ctrl K · ⌘ K", "Open the command palette"],
+      ["j · k", "Next · previous dispatch"],
+      ["Enter", "Open the selected dispatch"],
+      ["o", "Open the primary source in a new tab"],
+      ["s", "Save / unsave the selected dispatch"],
+      ["c", "Add / remove the selected dispatch from comparison"],
+      ["r", "Jump to a random dispatch"],
+      ["?", "Open this help"],
+      ["Esc", "Clear search, return to the front page or close a dialog"]
+    ]
+  });
+
+  // Short field labels (mirrors ahbar_shared::Area::short_label)
+  var SHORT = {
+    cs: ["Yazılım", "CS"], ai: ["YZ", "AI"], math: ["Matematik", "Math"], physics: ["Fizik", "Physics"],
+    systems: ["Sistem", "Systems"], bio: ["Biyo", "Bio"], crypto: ["Kripto", "Crypto"], econ: ["Ekonomi", "Econ"],
+    geopolitics: ["Jeopolitik", "IR & Geo"], philosophy: ["Felsefe", "Phil & Cog"]
+  };
+  AREAS.forEach(function (a) {
+    if (SHORT[a.slug]) {
+      a.short_tr = SHORT[a.slug][0];
+      a.short_en = SHORT[a.slug][1];
+    }
+    if (a.slug === "systems") {
+      a.tr = "Sistem, Donanım & Tüketici Teknolojisi";
+      a.en = "Systems, Hardware & Applied Tech";
+    }
+  });
+
+  // Runtime configuration from <script src="app.js" data-…> (no inline script under CSP).
+  var CONFIG = (function (s) {
+    function g(k) { return (s && s.getAttribute("data-" + k)) || ""; }
+    return { apiUrl: g("api-url"), gformUrl: g("gform-url"), gformEmail: g("gform-email"), gformLang: g("gform-lang") };
+  })(document.currentScript);
 
   var STORAGE_KEYS = {
     theme: "ahbar.theme.v2",
@@ -619,7 +820,33 @@
     }
   }
 
-  // --- Theme Init ---
+  // --- Theme (system default; explicit choice persisted) ---
+  function effectiveTheme() {
+    var cur = document.documentElement.getAttribute("data-theme");
+    if (cur === "dark" || cur === "light") return cur;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+
+  function syncThemeButton() {
+    var btn = document.getElementById("theme");
+    var dark = effectiveTheme() === "dark";
+    if (btn) {
+      var t = tr();
+      btn.setAttribute("aria-pressed", dark ? "true" : "false");
+      btn.setAttribute("aria-label", dark ? t.themeToLight : t.themeToDark);
+      btn.title = dark ? t.themeToLight : t.themeToDark;
+    }
+    var metas = document.querySelectorAll('meta[name="theme-color"]');
+    var explicit = document.documentElement.getAttribute("data-theme");
+    for (var i = 0; i < metas.length; i++) {
+      if (explicit) {
+        metas[i].setAttribute("content", explicit === "dark" ? "#12110e" : "#f8f6f0");
+      } else {
+        metas[i].setAttribute("content", /dark/.test(metas[i].getAttribute("media") || "") ? "#12110e" : "#f8f6f0");
+      }
+    }
+  }
+
   function initTheme() {
     var saved = loadStr(STORAGE_KEYS.theme, "");
     if (saved === "dark" || saved === "light") {
@@ -628,13 +855,17 @@
     var btn = document.getElementById("theme");
     if (btn) {
       btn.onclick = function () {
-        var cur = document.documentElement.getAttribute("data-theme");
-        var sysDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-        var next = (cur || (sysDark ? "dark" : "light")) === "dark" ? "light" : "dark";
+        var next = effectiveTheme() === "dark" ? "light" : "dark";
         document.documentElement.setAttribute("data-theme", next);
         saveStr(STORAGE_KEYS.theme, next);
+        syncThemeButton();
       };
     }
+    if (window.matchMedia) {
+      var mq = window.matchMedia("(prefers-color-scheme: dark)");
+      if (mq.addEventListener) mq.addEventListener("change", syncThemeButton);
+    }
+    syncThemeButton();
   }
 
   // --- URL State ---
@@ -739,7 +970,10 @@
     );
   }
 
-  // --- Data Loading (Split Language Payloads) ---
+  // --- Data Loading (split language payloads; lite first, full on demand) ---
+  // boot.js pre-fetches data/latest.<lang>.lite.json (no Layer-2 `detail`, no clustered
+  // sources). The full payload is fetched lazily the first time it is needed: detail page,
+  // compare table, exports, or the first search keystroke (search also scores `detail`).
   function fetchJson(path) {
     return fetch(path, { cache: "no-cache" }).then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
@@ -747,26 +981,66 @@
     });
   }
 
-  function fetchIssueForLang(lang, issueDate) {
-    var cacheKey = (issueDate || "latest") + ":" + lang;
-    if (state.issueCache[cacheKey]) {
-      return Promise.resolve(state.issueCache[cacheKey]);
-    }
-    var primaryPath = issueDate
-      ? "data/issues/" + issueDate + "." + lang + ".json"
-      : "data/latest." + lang + ".json";
-    var fallbackPath = issueDate
-      ? "data/issues/" + issueDate + ".json"
-      : "data/latest.json";
+  function issuePaths(lang, issueDate, lite) {
+    var base = issueDate ? "data/issues/" + issueDate : "data/latest";
+    return {
+      lite: base + "." + lang + ".lite.json",
+      full: base + "." + lang + ".json",
+      legacy: base + ".json"
+    };
+  }
 
-    return fetchJson(primaryPath)
+  function markLite(iss, isLite) {
+    if (iss) iss.__lite = !!isLite;
+    return iss;
+  }
+
+  function fetchIssueForLang(lang, issueDate, wantFull) {
+    var key = (issueDate || "latest") + ":" + lang;
+    var cached = state.issueCache[key];
+    if (cached && (!wantFull || !cached.__lite)) return Promise.resolve(cached);
+    var p = issuePaths(lang, issueDate);
+    var chain = wantFull
+      ? fetchJson(p.full).then(function (j) { return markLite(j, false); })
+      : fetchJson(p.lite).then(function (j) { return markLite(j, true); })
+          .catch(function () { return fetchJson(p.full).then(function (j) { return markLite(j, false); }); });
+    return chain
       .catch(function () {
-        return fetchJson(fallbackPath);
+        return fetchJson(p.legacy).then(function (j) { return markLite(j, false); });
       })
       .then(function (iss) {
-        if (iss) state.issueCache[cacheKey] = iss;
+        if (iss) state.issueCache[key] = iss;
         return iss;
       });
+  }
+
+  function currentIssueDate() {
+    return state.issue && state.archive.length > 0 && state.issue.date !== state.archive[0].date
+      ? state.issue.date
+      : null;
+  }
+
+  var fullPending = null;
+  // Resolves once state.issue carries Layer-2 detail. Re-renders when it upgrades.
+  function ensureFull(rerender) {
+    if (!state.issue || !state.issue.__lite) return Promise.resolve(state.issue);
+    if (fullPending) return fullPending;
+    var lang = state.lang;
+    var date = currentIssueDate();
+    fullPending = fetchIssueForLang(lang, date, true)
+      .then(function (full) {
+        fullPending = null;
+        if (full && state.lang === lang && state.issue && state.issue.date === full.date) {
+          state.issue = full;
+          if (rerender !== false) renderAll();
+        }
+        return state.issue;
+      })
+      .catch(function () {
+        fullPending = null;
+        return state.issue;
+      });
+    return fullPending;
   }
 
   function initData() {
@@ -775,16 +1049,18 @@
     var reqIssue = p.get("issue");
 
     var issuePromise;
-    if (!reqIssue && window.__boot && window.__boot.lang === state.lang && window.__boot.issuePromise) {
-      issuePromise = window.__boot.issuePromise.then(function (iss) {
+    var B = window.__boot;
+    if (!reqIssue && B && B.lang === state.lang && B.issuePromise) {
+      issuePromise = B.issuePromise.then(function (iss) {
         if (iss) {
+          markLite(iss, B.lite !== false && !!iss.lite);
           state.issueCache["latest:" + state.lang] = iss;
           return iss;
         }
-        return fetchIssueForLang(state.lang, null);
+        return fetchIssueForLang(state.lang, null, false);
       });
     } else {
-      issuePromise = fetchIssueForLang(state.lang, reqIssue);
+      issuePromise = fetchIssueForLang(state.lang, reqIssue, false);
     }
 
     Promise.allSettled([
@@ -802,12 +1078,29 @@
       if (res[2].status === "fulfilled" && res[2].value) {
         state.issue = res[2].value;
       }
+      if (!state.issue) {
+        renderLoadError();
+        return;
+      }
       renderAll();
     });
   }
 
+  function renderLoadError() {
+    var mainEl = document.getElementById("list");
+    if (!mainEl || mainEl.querySelector("[data-pre]")) return;
+    var trk = state.lang === "tr";
+    mainEl.innerHTML =
+      '<div class="none"><h2>' + (trk ? "Sayı yüklenemedi" : "Issue could not be loaded") + "</h2><p>" +
+      (trk ? "Bağlantını kontrol edip sayfayı yenile. Düz metin baskısı her zaman açıktır." : "Check your connection and reload. The plain-text edition is always available.") +
+      '</p><p><a class="btn" href="' + esc(tr().staticHref) + '">' + esc(tr().staticLbl) + "</a></p></div>";
+  }
+
   function loadIssueDate(dateStr) {
-    fetchIssueForLang(state.lang, dateStr).then(function (iss) {
+    var latest = state.archive.length ? state.archive[0].date : null;
+    var wanted = dateStr === latest ? null : dateStr;
+    fetchIssueForLang(state.lang, wanted, false).then(function (iss) {
+      if (!iss) return;
       state.issue = iss;
       state.activeItemId = null;
       pushUrl(false);
@@ -816,12 +1109,10 @@
   }
 
   function switchLanguage(nextLang) {
+    var date = currentIssueDate();
     state.lang = nextLang;
     saveStr(STORAGE_KEYS.lang, state.lang);
-    var curDate = state.issue && state.archive.length > 0 && state.issue.date !== state.archive[0].date
-      ? state.issue.date
-      : null;
-    fetchIssueForLang(state.lang, curDate).then(function (iss) {
+    fetchIssueForLang(state.lang, date, false).then(function (iss) {
       if (iss) state.issue = iss;
       pushUrl(true);
       renderAll();
@@ -1039,7 +1330,141 @@
     return list;
   }
 
-  // --- Render Chrome (Header, Sidebar, Compare Tray, Footer) ---
+  // --- Presentation helpers -------------------------------------------------------
+  // Mechanical LLM-fallback prefixes produced by older engine runs. They are stripped for
+  // display and the record is labelled "otomatik çıkarım" (extractive) so readers know.
+  var BOILERPLATE = [
+    /^[\s\S]{0,260}?tarafından yayımlanan [^:]{0,90}:\s*/,
+    /^[\s\S]{0,220}?kaynağında sunulan [^:]{0,80}:\s*/,
+    /^[\s\S]{0,220}?darboğazlarını inceler:\s*/
+  ];
+  var JUNK_TECH = /^Introduces a formal mechanism, empirical framework, and analysis published via/i;
+
+  function stripBoilerplate(text) {
+    var s = String(text == null ? "" : text).trim();
+    for (var i = 0; i < BOILERPLATE.length; i++) {
+      if (BOILERPLATE[i].test(s)) return { text: s.replace(BOILERPLATE[i], "").trim(), hit: true };
+    }
+    return { text: s, hit: false };
+  }
+
+  function isExtractive(item) {
+    if (item.summary_quality === "extractive") return true;
+    if (item.summary_quality === "llm") return false;
+    return stripBoilerplate(itemSummarySimple(item)).hit;
+  }
+
+  function cardSummary(item) {
+    return stripBoilerplate(itemSummarySimple(item)).text;
+  }
+
+  function techSummary(item) {
+    var s = stripBoilerplate(itemSummaryTechnical(item)).text;
+    if (!s || JUNK_TECH.test(s)) return "";
+    if (s === cardSummary(item)) return "";
+    return s;
+  }
+
+  // "Title — Source (Area)" → "Title". Source and area are shown in the dateline instead.
+  function cleanHeadline(item) {
+    var h = String(itemHeadline(item) || "").trim();
+    var src = String(item.source_name || "").trim();
+    var seps = [" — ", " – ", " - ", " | "];
+    if (src) {
+      for (var i = 0; i < seps.length; i++) {
+        var marker = seps[i] + src;
+        var at = h.lastIndexOf(marker);
+        if (at > 0) {
+          var rest = h.slice(at + marker.length).trim();
+          if (rest === "" || /^\([^()]*\)$/.test(rest)) {
+            h = h.slice(0, at).trim();
+            break;
+          }
+        }
+      }
+    }
+    var m = h.match(/^(.*\S)\s+\(([^()]+)\)$/);
+    if (m) {
+      var inner = m[2].trim();
+      var isArea = AREAS.some(function (a) { return a.tr === inner || a.en === inner; });
+      if (isArea) h = m[1].trim();
+    }
+    return h || item.original_title || item.headline || "";
+  }
+
+  function pad2(n) {
+    return String(n).padStart(2, "0");
+  }
+
+  function score(item) {
+    return (item.metrics && item.metrics.final_score) || 0;
+  }
+
+  function waybackUrl(url) {
+    var u = safeUrl(url);
+    if (u === "#") return "#";
+    return "https://web.archive.org/web/*/" + encodeURIComponent(u);
+  }
+
+  function longDate(iso, withWeekday) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || "");
+    if (!m) return iso || "";
+    var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    var loc = state.lang === "tr" ? "tr-TR" : "en-GB";
+    try {
+      var day = new Intl.DateTimeFormat(loc, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(d);
+      if (!withWeekday) return day;
+      var wd = new Intl.DateTimeFormat(loc, { weekday: "long", timeZone: "UTC" }).format(d);
+      return { day: day, weekday: wd };
+    } catch (_) {
+      return withWeekday ? { day: iso, weekday: "" } : iso;
+    }
+  }
+
+  function prefersReducedMotion() {
+    return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }
+
+  function scrollTopNow() {
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+  }
+
+  function announce(msg) {
+    var live = document.getElementById("live");
+    if (live) live.textContent = msg;
+  }
+
+  // Weak lead: changelog / release / security-update / version-number headlines and Show HN posts.
+  // Mirrored by `is_weak_lead` in crates/engine/src/emit.rs.
+  var WEAK_LEAD_RE = /(changelog|\breleases?\b|\breleased\b|release notes|security updates? for|^\s*show hn\b|\bv\d+(\.\d+)+\b|\b\d+\.\d+\.\d+\b)/i;
+  function isWeakLead(it) {
+    return WEAK_LEAD_RE.test(it.headline || "") || WEAK_LEAD_RE.test(it.original_title || "") ||
+           /^show hn/i.test(it.source_name || "");
+  }
+
+  // Front-page selection: one pick per area (top pick, else first; weak leads only as a last
+  // resort), then non-weak, LLM summaries and papers first, then by score.
+  // Mirrored exactly by `front_page_picks` in crates/engine/src/emit.rs (prerender).
+  function frontPagePicks(items) {
+    var picks = [];
+    AREAS.forEach(function (a) {
+      var inArea = items.filter(function (i) { return i.area === a.slug; });
+      var it = inArea.find(function (i) { return i.is_top_pick && !isWeakLead(i); }) ||
+               inArea.find(function (i) { return !isWeakLead(i); }) ||
+               inArea.find(function (i) { return i.is_top_pick; }) ||
+               inArea[0];
+      if (it) picks.push(it);
+    });
+    function rank(it) {
+      return (isWeakLead(it) ? 4 : 0) + (it.summary_quality === "extractive" ? 2 : 0) + (it.is_paper ? 0 : 1);
+    }
+    return picks
+      .map(function (it, idx) { return { it: it, idx: idx }; })
+      .sort(function (x, y) { return rank(x.it) - rank(y.it) || score(y.it) - score(x.it) || x.idx - y.idx; })
+      .map(function (x) { return x.it; });
+  }
+
+  // --- Render Chrome (masthead, sidebar, tray, footer) ----------------------------
   function renderChrome() {
     var t = tr();
     document.documentElement.lang = state.lang;
@@ -1048,35 +1473,44 @@
     document.body.classList.toggle("at-home", atHome);
     document.body.classList.toggle("calm", atHome);
 
-    var totalItems = state.issue && state.issue.items ? state.issue.items.length : 90;
-    var issueNo = state.issue ? state.issue.issue_number : 1;
+    var iss = state.issue;
+    var totalItems = iss && iss.items ? iss.items.length : 0;
+    var issueNo = iss ? iss.issue_number : 1;
+    var dates = longDate(iss ? iss.date : "", true);
 
+    var earL = document.getElementById("ear-l");
+    if (earL) earL.innerHTML = "<b>" + esc(t.issueLbl(issueNo)) + "</b> · " + esc(t.edition(iss && iss.edition_type));
+    var earR = document.getElementById("ear-r");
+    if (earR) earR.innerHTML = "<b>" + esc(dates.day || "") + "</b>" + (dates.weekday ? " · " + esc(dates.weekday) : "");
+    var motto = document.getElementById("motto");
+    if (motto) motto.innerHTML = t.motto;
     var heroEl = document.getElementById("hero");
     if (heroEl) heroEl.innerHTML = t.hero(totalItems, issueNo);
+    var logo = document.getElementById("logo");
+    if (logo) logo.setAttribute("aria-label", t.logoLbl);
+    var skip = document.getElementById("skip");
+    if (skip) skip.textContent = t.skip;
 
     var qEl = document.getElementById("q");
     if (qEl) qEl.placeholder = t.ph;
+    var qL = document.getElementById("q-l");
+    if (qL) qL.textContent = t.searchLbl;
 
     var audioBtn = document.getElementById("audiobtn");
-    if (audioBtn) audioBtn.onclick = toggleAudioBrief;
-
+    if (audioBtn) {
+      audioBtn.onclick = toggleAudioBrief;
+      if (!audioState.speaking) audioBtn.textContent = t.audioBriefBtn;
+    }
     var adToggle = document.getElementById("ad-toggle");
     if (adToggle) adToggle.onclick = toggleAudioBrief;
-
     var adPrev = document.getElementById("ad-prev");
     if (adPrev) adPrev.onclick = prevAudioItem;
-
     var adNext = document.getElementById("ad-next");
     if (adNext) adNext.onclick = nextAudioItem;
-
     var adRate = document.getElementById("ad-rate");
     if (adRate) adRate.onclick = cycleAudioRate;
-
     var adStop = document.getElementById("ad-stop");
     if (adStop) adStop.onclick = stopAudioBrief;
-
-    var audioBtn = document.getElementById("audiobtn");
-    if (audioBtn && !audioState.speaking) audioBtn.textContent = t.audioBriefBtn;
 
     var savedBtn = document.getElementById("savedb");
     var savedCount = Object.keys(state.savedMap).length;
@@ -1090,26 +1524,37 @@
       emailPrev.textContent = t.emailPrev;
       emailPrev.href = t.emailHref;
     }
-
+    var subPrev = document.getElementById("sub-prev");
+    if (subPrev) {
+      subPrev.textContent = t.emailPrev;
+      subPrev.href = t.emailHref;
+    }
     var staticFoot = document.getElementById("static-foot");
     if (staticFoot) {
       staticFoot.textContent = t.staticLbl;
       staticFoot.href = t.staticHref;
     }
-
     var subBtn = document.getElementById("subbtn");
     if (subBtn) subBtn.textContent = t.subscribe;
-
     var randBtn = document.getElementById("rand");
     if (randBtn) randBtn.textContent = t.rand;
-
+    var kbBtn = document.getElementById("kbbtn");
+    if (kbBtn) {
+      kbBtn.setAttribute("aria-label", t.kbTitle);
+      kbBtn.title = t.kbTitle + " (?)";
+    }
     var langBtn = document.getElementById("langbtn");
     if (langBtn) {
       langBtn.textContent = t.langBtn;
       langBtn.title = t.langTitle;
+      langBtn.setAttribute("lang", state.lang === "tr" ? "en" : "tr");
     }
+    syncThemeButton();
 
-    // Compare tray (#tray)
+    var hint = document.getElementById("kbhint");
+    if (hint) hint.innerHTML = t.kbHint;
+
+    // Compare tray
     var trayEl = document.getElementById("tray");
     var trayGo = document.getElementById("tray-go");
     var trayClear = document.getElementById("tray-clear");
@@ -1124,22 +1569,22 @@
       }
     }
 
-    // Left sticky Fihrist sidebar (#nav)
+    // Sticky Fihrist sidebar (non-home views)
     var navEl = document.getElementById("nav");
-    if (navEl && state.issue) {
-      var allItems = state.issue.items || [];
+    if (navEl && iss) {
+      var allItems = iss.items || [];
       var activeAreaSlug = state.area;
       if (state.activeItemId) {
         var curItem = allItems.find(function (i) { return i.id === state.activeItemId; });
         if (curItem) activeAreaSlug = curItem.area;
       }
-
       var navHtml = '<h2 class="side-k">' + esc(t.sideHead) + "</h2><ol>";
       AREAS.forEach(function (a) {
         var cnt = allItems.filter(function (i) { return i.area === a.slug; }).length;
         var isOn = activeAreaSlug === a.slug;
         navHtml +=
-          '<li><a href="?area=' + esc(a.slug) + '" class="' + (isOn ? "on" : "") + '" data-area="' + esc(a.slug) + '">' +
+          '<li><a href="?area=' + esc(a.slug) + '" class="' + (isOn ? "on" : "") + '" data-area="' + esc(a.slug) + '"' +
+          (isOn ? ' aria-current="page"' : "") + ">" +
           '<span class="rn">' + esc(a.numeral) + "</span>" +
           '<span class="t">' + esc(areaTitle(a)) + "</span>" +
           '<span class="n">' + cnt + "</span>" +
@@ -1150,19 +1595,20 @@
       navEl.innerHTML = navHtml;
     }
 
-    // Footer
     var footT = document.getElementById("foot-t");
-    if (footT && state.issue) {
-      var sCount = state.issue.stats ? state.issue.stats.sources_checked : 86;
-      footT.innerHTML = t.footText(state.issue.date, sCount);
+    if (footT && iss) {
+      var sCount = iss.stats ? iss.stats.sources_checked : 0;
+      footT.innerHTML = t.footText(longDate(iss.date, false), sCount);
     }
     var expLbl = document.getElementById("l-exp");
     if (expLbl) expLbl.textContent = t.expLbl;
     var footKb = document.getElementById("foot-kb");
     if (footKb) footKb.innerHTML = t.kbFoot;
+    var colo = document.getElementById("colo");
+    if (colo) colo.textContent = t.colophon;
   }
 
-  // --- Toolbar (.tb) & Record Item (.rec) HTML Builders ---
+  // --- Toolbar (.tb) & record (.rec) builders --------------------------------------
   function buildToolbarHtml(shownCount, totalCount) {
     var t = tr();
     var activeFilterCount =
@@ -1173,12 +1619,12 @@
 
     var archiveOpts = (state.archive.length ? state.archive : [state.issue]).map(function (entry) {
       var sel = entry.date === state.issue.date ? " selected" : "";
-      var lbl = (entry.edition_type === "weekend" ? "Weekend #" : "Issue #") + entry.issue_number + " · " + entry.date;
+      var lbl = t.issueLbl(entry.issue_number) + " · " + entry.date + (entry.edition_type === "weekend" ? " · " + t.weekendShort : "");
       return '<option value="' + esc(entry.date) + '"' + sel + ">" + esc(lbl) + "</option>";
     }).join("");
 
     var activeTagChip = state.tag
-      ? '<button type="button" class="chip on" data-clear-tag="1">#' + esc(state.tag) + ' <span class="x">✕</span></button>'
+      ? '<button type="button" class="chip on" data-clear-tag="1" aria-label="' + esc(t.removeTag(state.tag)) + '">#' + esc(state.tag) + ' <span class="x" aria-hidden="true">✕</span></button>'
       : "";
 
     var rssHref = state.tag
@@ -1187,267 +1633,229 @@
         ? "feed/area-" + encodeURIComponent(state.area) + ".xml"
         : "feed/all.xml";
 
+    function toggle(key, label) {
+      return '<button type="button" class="chip" data-toggle-filter="' + key + '" aria-pressed="' + (state.filters[key] ? "true" : "false") + '">' + esc(label) + "</button>";
+    }
+
     return (
       '<div class="tb">' +
-        '<button type="button" class="chip' + (activeFilterCount ? " on" : "") + '" id="open-filt-btn">' +
+        '<button type="button" class="chip' + (activeFilterCount ? " on" : "") + '" id="open-filt-btn" aria-haspopup="dialog">' +
           esc(t.filterBtn(activeFilterCount)) +
         "</button>" +
-        '<button type="button" class="chip' + (state.filters.code ? " on" : "") + '" data-toggle-filter="code">' +
-          esc(t.hasCode) +
-        "</button>" +
-        '<button type="button" class="chip' + (state.filters.papers ? " on" : "") + '" data-toggle-filter="papers">' +
-          esc(t.papersOnly) +
-        "</button>" +
-        '<button type="button" class="chip' + (state.filters.discussed ? " on" : "") + '" data-toggle-filter="discussed">' +
-          esc(t.discussed) +
-        "</button>" +
+        toggle("code", t.hasCode) +
+        toggle("papers", t.papersOnly) +
+        toggle("discussed", t.discussed) +
         activeTagChip +
         '<div class="sp">' +
-          '<select id="issue-select" aria-label="Issue Date">' + archiveOpts + "</select>" +
-          '<label class="sortl"><span>' + esc(t.sortLbl) + '</span>' +
+          '<label class="sortl"><span class="vh">' + esc(t.issuePick) + "</span>" +
+            '<select id="issue-select">' + archiveOpts + "</select></label>" +
+          '<label class="sortl"><span>' + esc(t.sortLbl) + "</span>" +
             '<select id="sort">' +
               '<option value="score"' + (state.sort === "score" ? " selected" : "") + ">" + esc(t.sorts.score) + "</option>" +
               '<option value="community"' + (state.sort === "community" ? " selected" : "") + ">" + esc(t.sorts.community) + "</option>" +
               '<option value="source"' + (state.sort === "source" ? " selected" : "") + ">" + esc(t.sorts.source) + "</option>" +
             "</select>" +
           "</label>" +
-          '<a href="' + esc(rssHref) + '" target="_blank" rel="noopener" class="arch">Atom ↗</a>' +
+          '<a href="' + esc(rssHref) + '" class="feedl">Atom ↗</a>' +
           '<span class="count">' + esc(t.count(shownCount, totalCount)) + "</span>" +
         "</div>" +
       "</div>"
     );
   }
 
-  function buildRecHtml(item, seqIndex, showAreaPath) {
+  function dateline(item, opts) {
     var t = tr();
-    var aMeta = getArea(item.area);
+    var a = getArea(item.area);
+    var parts = [];
+    if (opts.seq) parts.push('<span class="rn">' + pad2(opts.seq) + "</span>");
+    if (opts.area) {
+      parts.push('<a class="rn" href="?area=' + esc(a.slug) + '" data-area="' + esc(a.slug) + '" title="' + esc(areaTitle(a)) + '">' + esc(a.numeral) + "</a>");
+    }
+    parts.push('<span class="src">' + esc(item.source_name) + "</span>");
+    if (opts.badges !== false) {
+      if (item.is_top_pick && opts.pick !== false) parts.push('<span class="badge seal">' + esc(t.topPickBadge) + "</span>");
+      if (item.is_paper) parts.push('<span class="badge">' + esc(t.paperBadge) + "</span>");
+      if (item.links && item.links.code_url) parts.push('<span class="badge">' + esc(t.codeBadge) + "</span>");
+    }
+    if (isExtractive(item)) parts.push('<span class="xq" title="' + esc(t.extractiveTip) + '">' + esc(t.extractive) + "</span>");
+    return '<p class="dl">' + parts.join("") + "</p>";
+  }
+
+  function saveButton(item) {
+    var t = tr();
     var isSaved = !!state.savedMap[item.id];
-    var isSeen = !!state.seenMap[item.id];
+    return '<button type="button" class="act save" data-save="' + esc(item.id) + '" aria-pressed="' + (isSaved ? "true" : "false") +
+      '" aria-label="' + esc(isSaved ? t.unsaveTip : t.saveTip) + '" title="' + esc(t.saveTip) + '">' + (isSaved ? "★" : "☆") + "</button>";
+  }
+
+  function cmpButton(item) {
+    var t = tr();
     var isCmp = state.cmpIds.indexOf(item.id) !== -1;
+    return '<button type="button" class="act" data-cmp="' + esc(item.id) + '" aria-pressed="' + (isCmp ? "true" : "false") + '">' +
+      esc(isCmp ? t.cmpOn : t.cmpBtn) + "</button>";
+  }
+
+  function buildRecHtml(item, seqIndex, opts) {
+    opts = opts || {};
+    var t = tr();
+    var list = !!opts.list;
+    var level = opts.level || (list ? 2 : 3);
+    var isSeen = !!state.seenMap[item.id];
     var vote = state.voteMap[item.id] || "";
     var primaryUrl = safeUrl(item.url);
-    var host = extractHost(primaryUrl);
-    var numStr = String(seqIndex).padStart(2, "0");
-    var waybackUrl = "https://web.archive.org/web/*/" + primaryUrl;
-
-    var pathHtml = showAreaPath
-      ? '<p class="path"><a href="?area=' + esc(aMeta.slug) + '" data-area="' + esc(aMeta.slug) + '">' +
-        esc(aMeta.numeral + " · " + areaTitle(aMeta)) +
-        "</a> · " + esc(item.source_name) + "</p>"
-      : '<p class="path">' + esc(item.source_name) + (item.authors && item.authors.length ? " · " + esc(item.authors.slice(0, 2).join(", ")) : "") + "</p>";
-
-    var badges = "";
-    if (item.is_top_pick) {
-      badges += '<span class="pk">' + esc(t.topPickBadge) + "</span>";
-    }
-    if (item.links && item.links.code_url) {
-      badges += '<span class="pk">' + esc(t.codeBadge) + "</span>";
-    }
-
-    var tagsHtml = (item.tags || []).map(function (tg) {
-      return '<span data-tag="' + esc(tg) + '">#' + esc(tg) + "</span>";
-    }).join("<i>·</i>");
-
     var links = item.links || {};
-    var metaLinks = [];
-    metaLinks.push('<a href="?item=' + encodeURIComponent(item.id) + '" class="arch on" data-item="' + esc(item.id) + '">' + esc(t.analysis) + "</a>");
-    metaLinks.push('<a href="' + esc(primaryUrl) + '" target="_blank" rel="noopener" class="arch">' + esc(t.sourceExt) + "</a>");
-    if (links.pdf_url) {
-      metaLinks.push('<a href="' + esc(safeUrl(links.pdf_url)) + '" target="_blank" rel="noopener" class="arch">PDF</a>');
+    var tech = list ? techSummary(item) : "";
+
+    var acts = [];
+    acts.push('<a href="?item=' + encodeURIComponent(item.id) + '" class="act go" data-item="' + esc(item.id) + '">' + esc(t.analysis) + "</a>");
+    if (primaryUrl !== "#") acts.push('<a href="' + esc(primaryUrl) + '" target="_blank" rel="noopener" class="act">' + esc(t.sourceExt) + "</a>");
+    if (list) {
+      if (links.pdf_url) acts.push('<a href="' + esc(safeUrl(links.pdf_url)) + '" target="_blank" rel="noopener" class="act">PDF</a>');
+      if (links.html_ar5iv_url) acts.push('<a href="' + esc(safeUrl(links.html_ar5iv_url)) + '" target="_blank" rel="noopener" class="act">ar5iv</a>');
+      if (links.code_url) acts.push('<a href="' + esc(safeUrl(links.code_url)) + '" target="_blank" rel="noopener" class="act">' + esc(t.codeBadge) + "</a>");
+      if (primaryUrl !== "#") acts.push('<a href="' + esc(waybackUrl(item.url)) + '" target="_blank" rel="noopener" class="act">' + esc(t.archiveLbl) + "</a>");
     }
-    if (links.html_ar5iv_url) {
-      metaLinks.push('<a href="' + esc(safeUrl(links.html_ar5iv_url)) + '" target="_blank" rel="noopener" class="arch">ar5iv</a>');
+    acts.push(cmpButton(item));
+    if (list) {
+      acts.push('<button type="button" class="act" data-vote="signal" data-item-id="' + esc(item.id) + '" aria-pressed="' + (vote === "signal" ? "true" : "false") +
+        '" title="' + esc(t.voteTip) + '">▲ <span class="sc">' + score(item).toFixed(1) + "</span></button>");
     }
-    if (links.code_url) {
-      metaLinks.push('<a href="' + esc(safeUrl(links.code_url)) + '" target="_blank" rel="noopener" class="arch">Code</a>');
-    }
-    metaLinks.push('<a href="' + esc(waybackUrl) + '" target="_blank" rel="noopener" class="arch">' + esc(t.archiveLbl) + "</a>");
-    metaLinks.push(
-      '<button type="button" class="cmpb" data-cmp="' + esc(item.id) + '" aria-pressed="' + (isCmp ? "true" : "false") + '">' +
-      esc(isCmp ? t.cmpOn : t.cmpBtn) + "</button>"
-    );
-    metaLinks.push(
-      '<button type="button" class="arch' + (vote === "signal" ? " on" : "") + '" data-vote="signal" data-item-id="' + esc(item.id) + '">▲ ' +
-      item.metrics.final_score.toFixed(1) + "</button>"
-    );
+    acts.push(saveButton(item));
+
+    var tagsHtml = list && item.tags && item.tags.length
+      ? '<p class="tags">' + item.tags.map(function (tg) {
+          return '<button type="button" data-tag="' + esc(tg) + '" aria-pressed="' + (state.tag === tg ? "true" : "false") + '">#' + esc(tg) + "</button>";
+        }).join("") + "</p>"
+      : "";
+
+    var head = '<h' + level + ' class="hl' + (list ? "" : " clamp4") + '"><a class="name" href="?item=' + encodeURIComponent(item.id) + '" data-item="' + esc(item.id) + '">' +
+      formatMathHtml(cleanHeadline(item)) + "</a></h" + level + ">";
+
+    var body =
+      dateline(item, { seq: list ? 0 : seqIndex, area: !!opts.area }) +
+      head +
+      '<p class="dek ' + (list ? "clamp5" : "clamp4") + '">' + formatMathHtml(cardSummary(item)) + "</p>" +
+      (tech
+        ? '<details class="tech"><summary>' + esc(t.techLbl) + '</summary><div class="tech-b">' + formatMathHtml(tech) + "</div></details>"
+        : "") +
+      tagsHtml +
+      '<div class="rec-f">' + acts.join("") + "</div>";
 
     return (
       '<article class="rec' + (isSeen ? " seen" : "") + '" data-item-id="' + esc(item.id) + '">' +
-        '<div class="no">' + numStr + "</div>" +
-        '<div class="rb">' +
-          pathHtml +
-          '<div class="nm">' +
-            '<a class="name" href="?item=' + encodeURIComponent(item.id) + '" data-item="' + esc(item.id) + '">' +
-              formatMathHtml(itemHeadline(item)) +
-            "</a>" +
-            (host ? '<span class="host">' + esc(host) + "</span>" : "") +
-            badges +
-            '<button type="button" class="save" data-save="' + esc(item.id) + '" aria-pressed="' + (isSaved ? "true" : "false") + '" title="' + esc(t.saveTip) + '">' +
-              (isSaved ? "★" : "☆") +
-            "</button>" +
-          "</div>" +
-          '<p class="desc desc-simple">' +
-            '<span class="desc-badge">💡 ' + (state.lang === "tr" ? "Özet" : "Summary") + ':</span> ' +
-            formatMathHtml(itemSummarySimple(item)) +
-          "</p>" +
-          (itemSummaryTechnical(item) && itemSummaryTechnical(item).trim() !== itemSummarySimple(item).trim()
-            ? '<details class="desc-tech">' +
-                '<summary>🔬 ' + (state.lang === "tr" ? "Teknik Detay &amp; Mimari" : "Technical Mechanism &amp; Architecture") + "</summary>" +
-                '<div class="desc-tech-body">' + formatMathHtml(itemSummaryTechnical(item)) + "</div>" +
-              "</details>"
-            : "") +
-          '<div class="mt">' +
-            '<span class="itags">' + tagsHtml + "</span>" +
-            '<span class="meta">' + metaLinks.join("") + "</span>" +
-          "</div>" +
-        "</div>" +
+        (list ? '<div class="fol" aria-hidden="true">' + pad2(seqIndex) + '</div><div class="rb">' + body + "</div>" : body) +
       "</article>"
     );
   }
 
-  // --- Main View Renderers ---
+  function storyHtml(item, cls, level, opts) {
+    var t = tr();
+    var a = getArea(item.area);
+    return (
+      '<article class="' + cls + '">' +
+        '<p class="dl"><a class="rn" href="?area=' + esc(a.slug) + '" data-area="' + esc(a.slug) + '">' + esc(a.numeral + " · " + areaShort(a)) + "</a>" +
+          '<span class="src">' + esc(item.source_name) + "</span>" +
+          (item.is_paper ? '<span class="badge">' + esc(t.paperBadge) + "</span>" : "") +
+          (isExtractive(item) ? '<span class="xq" title="' + esc(t.extractiveTip) + '">' + esc(t.extractive) + "</span>" : "") +
+        "</p>" +
+        "<h" + level + ' class="hl' + (opts.clampHead ? " " + opts.clampHead : "") + '"><a href="?item=' + encodeURIComponent(item.id) + '" data-item="' + esc(item.id) + '">' +
+          formatMathHtml(cleanHeadline(item)) + "</a></h" + level + ">" +
+        '<p class="dek ' + opts.clampDek + '">' + formatMathHtml(cardSummary(item)) + "</p>" +
+      "</article>"
+    );
+  }
+
+  function areaShort(a) {
+    return state.lang === "tr" ? (a.short_tr || a.tr) : (a.short_en || a.en);
+  }
+
+  // --- Main View Renderers ---------------------------------------------------------
   function renderHomeView(mainEl) {
     var t = tr();
     var allItems = state.issue.items || [];
     var stats = state.issue.stats || {};
 
-    // 1. Proof line + Try query chips
+    var picks = frontPagePicks(allItems);
+    var lead = picks[0];
+    var seconds = picks.slice(1, 3);
+    var briefs = picks.slice(3, 7);
+
+    var frontHtml = "";
+    if (lead) {
+      frontHtml =
+        '<section class="front" aria-labelledby="h-front">' +
+          '<h2 class="kicker" id="h-front">' + esc(t.frontHead) + "<span>" + esc(t.frontNote) + "</span></h2>" +
+          '<div class="front-grid">' +
+            storyHtml(lead, "lead", 3, { clampHead: "clamp5", clampDek: "clamp5" }) +
+            '<div class="seconds">' + seconds.map(function (it) {
+              return storyHtml(it, "second", 3, { clampHead: "clamp4", clampDek: "clamp4" });
+            }).join("") + "</div>" +
+          "</div>" +
+          (briefs.length
+            ? '<ol class="briefs">' + briefs.map(function (it) {
+                return "<li class=\"brief\">" + storyHtml(it, "brief-a", 3, { clampHead: "clamp4", clampDek: "clamp3" }) + "</li>";
+              }).join("") + "</ol>"
+            : "") +
+        "</section>";
+    }
+
+    var tally = '<p class="tally">' + t.tally(stats.raw_items_scanned || 0, stats.sources_checked || 0, allItems.length, stats.top_picks_count || 0) + "</p>";
+
     var tryChips = t.tryQs.map(function (q) {
       return '<a class="chip" href="?q=' + encodeURIComponent(q) + '" data-q="' + esc(q) + '">' + esc(q) + "</a>";
     }).join("");
 
-    // 2. Top Picks (6 items in the 3-column ol.hpicks showcase)
-    var showcasePicks = [];
-    AREAS.forEach(function (a) {
-      var topForArea = allItems.find(function (i) { return i.area === a.slug && i.is_top_pick; }) ||
-                       allItems.find(function (i) { return i.area === a.slug; });
-      if (topForArea && showcasePicks.length < 6) {
-        showcasePicks.push(topForArea);
-      }
-    });
-
-    var hpicksHtml = showcasePicks.map(function (item) {
-      var aMeta = getArea(item.area);
-      return (
-        "<li>" +
-          '<a class="hp-title" href="?item=' + encodeURIComponent(item.id) + '" data-item="' + esc(item.id) + '">' +
-            formatMathHtml(itemHeadline(item)) +
-          "</a>" +
-          "<p>" + formatMathHtml(itemSummary(item)) + "</p>" +
-          '<div class="n" style="margin-top:6px;"><span class="rn">' + esc(aMeta.numeral) + "</span> · " + esc(areaTitle(aMeta)) + " · " + esc(item.source_name) + "</div>" +
-        "</li>"
-      );
-    }).join("");
-
-    // 3. Fihrist (Index: 10 Areas in 2-column ol.fx with dotted leaders .ld and clickable sub-tags)
     var fxHtml = AREAS.map(function (a) {
       var cnt = allItems.filter(function (i) { return i.area === a.slug; }).length;
-      var subTags = a.tags.slice(0, 6).map(function (tg) {
-        return '<a href="?area=' + esc(a.slug) + "&tag=" + esc(tg) + '" data-area-tag="' + esc(a.slug + ":" + tg) + '">#' + esc(tg) + "</a>";
-      }).join(", ");
       return (
-        '<li class="fe">' +
-          '<a class="ft" href="?area=' + esc(a.slug) + '" data-area="' + esc(a.slug) + '">' +
-            '<span class="rn">' + esc(a.numeral) + "</span>" +
-            '<span class="fn">' + esc(areaTitle(a)) + "</span>" +
-            '<span class="ld"></span>' +
-            '<span class="n">' + cnt + "</span>" +
-          "</a>" +
-          '<p class="fc">' + subTags + "</p>" +
-        "</li>"
+        '<li><a class="fx-a" href="?area=' + esc(a.slug) + '" data-area="' + esc(a.slug) + '">' +
+          '<span class="fx-n">' + esc(a.numeral) + "</span>" +
+          '<span class="fx-t">' + esc(areaTitle(a)) + "</span>" +
+          '<span class="fx-c">' + esc(t.recCount(cnt)) + "</span>" +
+        "</a></li>"
       );
     }).join("");
 
-    // 4. Categorized Preview on Home: show ONLY top 3 dispatches per category (30 total)
-    var globalSeq = 1;
-    var categorizedPreviewHtml = "";
+    var canonCount = state.canonicalTags.length || 74;
+    var indexHtml =
+      '<section class="index" aria-labelledby="h-fx">' +
+        '<h2 class="kicker" id="h-fx">' + esc(t.fxHead) + "<span>" + esc(t.fxNote(AREAS.length, canonCount)) + "</span></h2>" +
+        '<ol class="fx">' + fxHtml + "</ol>" +
+        '<p class="tryq"><span>' + esc(t.tryLbl) + "</span>" + tryChips + "</p>" +
+      "</section>";
+
+    var seq = 1;
     state.visibleItems = [];
     state.kbIndex = -1;
-
-    AREAS.forEach(function (a) {
+    var areasHtml = AREAS.map(function (a) {
       var areaItems = allItems.filter(function (i) { return i.area === a.slug; });
-      if (!areaItems.length) return;
-      var previewItems = areaItems.slice(0, 3);
-      categorizedPreviewHtml +=
-        '<section id="sec-' + esc(a.slug) + '">' +
-          '<h3 class="sh"><span class="rn">' + esc(a.numeral) + "</span> " +
-            '<a href="?area=' + esc(a.slug) + '" data-area="' + esc(a.slug) + '" style="text-decoration:none;">' + esc(areaTitle(a)) + "</a>" +
-            ' <span class="n">' + previewItems.length + " / " + areaItems.length + "</span>" +
-            '<a class="more-area" href="?area=' + esc(a.slug) + '" data-area="' + esc(a.slug) + '">' + esc(t.seeAreaAll(areaItems.length)) + "</a>" +
-          "</h3>" +
-          '<div class="recs">' +
-            previewItems.map(function (item) {
+      if (!areaItems.length) return "";
+      var preview = areaItems.slice(0, 3);
+      return (
+        '<section class="area" id="sec-' + esc(a.slug) + '" aria-labelledby="h-' + esc(a.slug) + '">' +
+          '<header class="area-h">' +
+            '<span class="area-n" aria-hidden="true">' + esc(a.numeral) + "</span>" +
+            '<h2 class="area-t" id="h-' + esc(a.slug) + '"><a href="?area=' + esc(a.slug) + '" data-area="' + esc(a.slug) + '">' + esc(areaTitle(a)) + "</a></h2>" +
+            '<p class="area-d">' + esc(areaDesc(a)) + "</p>" +
+            '<a class="area-more" href="?area=' + esc(a.slug) + '" data-area="' + esc(a.slug) + '">' + esc(t.seeAreaAll(areaItems.length)) + "</a>" +
+          "</header>" +
+          '<div class="cols3">' +
+            preview.map(function (item) {
               state.visibleItems.push(item);
-              return buildRecHtml(item, globalSeq++, false);
+              return buildRecHtml(item, seq++, { level: 3 });
             }).join("") +
           "</div>" +
-        "</section>";
-    });
-
-    var canonCount = state.canonicalTags.length || 74;
-
-    // 2.5 Trending Repos & AI Models Showcase
-    var trendingItems = allItems.filter(function (i) {
-      return (i.tags || []).some(function (tg) {
-        return tg === "trending-repo" || tg === "ai-models" || tg === "open-weights" || tg === "open-source" || tg === "consumer-tech" || tg === "hardware";
-      }) || (i.links && i.links.code_url);
-    }).slice(0, 3);
-
-    var trendingSectionHtml = "";
-    if (trendingItems.length > 0) {
-      var trendHeading = state.lang === "tr"
-        ? "🔥 Haftanın Trend Repoları & Yeni AI Modelleri"
-        : "🔥 Trending Repositories & AI Model Releases";
-      var trendSub = state.lang === "tr"
-        ? "açık kaynak kod, popüler araçlar ve halka yansıyan yeni modeller"
-        : "open-source code, trending developer tools & open weights";
-
-      var trendCards = trendingItems.map(function (item) {
-        var aMeta = getArea(item.area);
-        var sSimple = itemSummarySimple(item);
-        return (
-          "<li>" +
-            '<a class="hp-title" href="?item=' + encodeURIComponent(item.id) + '" data-item="' + esc(item.id) + '">' +
-              formatMathHtml(itemHeadline(item)) +
-            "</a>" +
-            "<p>" + formatMathHtml(sSimple) + "</p>" +
-            '<div class="n" style="margin-top:6px;"><span class="rn">' + esc(aMeta.numeral) + "</span> · " + esc(areaTitle(aMeta)) + (item.links && item.links.code_url ? ' · <a href="' + esc(safeUrl(item.links.code_url)) + '" target="_blank" rel="noopener" style="color:var(--red);text-decoration:underline;">GitHub ↗</a>' : '') + "</div>" +
-          "</li>"
-        );
-      }).join("");
-
-      trendingSectionHtml =
-        '<section class="hsec" style="margin-top:34px;">' +
-          '<h2 class="k">' + esc(trendHeading) + " <span>" + esc(trendSub) + "</span></h2>" +
-          '<ol class="trending-grid">' + trendCards + "</ol>" +
-        "</section>";
-    }
+        "</section>"
+      );
+    }).join("");
 
     mainEl.innerHTML =
       '<div class="home">' +
-        '<p class="proof">' + t.proof(allItems.length, state.issue.date, stats.sources_checked || 86, stats.raw_items_scanned || 240) + "</p>" +
-        '<p class="tryq"><span>' + esc(t.tryLbl) + "</span>" + tryChips + "</p>" +
-        '<section class="hsec hp">' +
-          '<h2 class="k">' + esc(t.hStart) + "<span>" + esc(t.hStartNote) + "</span></h2>" +
-          '<ol class="hpicks">' + hpicksHtml + "</ol>" +
-        "</section>" +
-        trendingSectionHtml +
-        '<section class="hsec">' +
-          '<h2 class="k">' + esc(t.fxHead) + "<span>" + esc(t.fxNote(AREAS.length, canonCount)) + "</span></h2>" +
-          '<ol class="fx">' + fxHtml + "</ol>" +
-          '<p class="hlinks">' +
-            '<a href="?all=1" data-all="1">' + esc(t.seeFullList(allItems.length)) + "</a>" +
-            '<a href="' + esc(t.emailHref) + '" target="_blank" rel="noopener">' + esc(t.emailPrev) + "</a>" +
-            '<a href="' + esc(t.staticHref) + '">' + esc(t.staticLbl) + "</a>" +
-          "</p>" +
-        "</section>" +
-        '<section class="hsec">' +
-          '<h2 class="k">' + esc(t.homePreviewHead) + "<span>" + esc(t.homePreviewNote) + "</span></h2>" +
-          categorizedPreviewHtml +
-          '<p class="hlinks" style="margin-top:28px;">' +
-            '<a class="btn" href="?all=1" data-all="1">' + esc(t.seeFullList(allItems.length)) + "</a>" +
-          "</p>" +
-        "</section>" +
+        frontHtml +
+        tally +
+        indexHtml +
+        areasHtml +
+        '<p class="allbtn"><a class="btn" href="?all=1" data-all="1">' + esc(t.seeFullList(allItems.length)) + "</a></p>" +
       "</div>";
   }
 
@@ -1465,13 +1873,14 @@
       renderAll();
       return;
     }
+    if (state.issue.__lite) ensureFull();
 
     var headCols = cmpItems.map(function (item) {
       var host = extractHost(item.url);
       return (
-        "<th>" +
+        '<th scope="col">' +
           '<a href="?item=' + encodeURIComponent(item.id) + '" data-item="' + esc(item.id) + '">' +
-            formatMathHtml(itemHeadline(item)) +
+            formatMathHtml(cleanHeadline(item)) +
           "</a>" +
           '<span class="host">' + esc(item.source_name) + (host ? " · " + esc(host) : "") + "</span>" +
           '<button type="button" class="lnk" data-cmp-remove="' + esc(item.id) + '">✕ ' + esc(t.cmpRemove) + "</button>" +
@@ -1481,7 +1890,7 @@
 
     function rowHtml(label, cellFn) {
       return (
-        "<tr><th>" + esc(label) + "</th>" +
+        '<tr><th scope="row">' + esc(label) + "</th>" +
         cmpItems.map(function (item) { return "<td>" + cellFn(item) + "</td>"; }).join("") +
         "</tr>"
       );
@@ -1493,27 +1902,27 @@
         return '<span class="rn">' + esc(aMeta.numeral) + "</span> " + esc(areaTitle(aMeta));
       }),
       rowHtml(t.cmpRows.summary, function (item) {
-        return formatMathHtml(itemSummary(item));
+        return formatMathHtml(cardSummary(item));
       }),
       rowHtml(t.cmpRows.problem, function (item) {
-        return formatMathHtml(itemDetailField(item, "problem_context"));
+        return formatMathHtml(stripBoilerplate(itemDetailField(item, "problem_context")).text) || "—";
       }),
       rowHtml(t.cmpRows.method, function (item) {
-        return formatMathHtml(itemDetailField(item, "method_architecture"));
+        return formatMathHtml(stripBoilerplate(itemDetailField(item, "method_architecture")).text) || "—";
       }),
       rowHtml(t.cmpRows.findings, function (item) {
-        return formatMathHtml(itemDetailField(item, "findings_tradeoffs"));
+        return formatMathHtml(itemDetailField(item, "findings_tradeoffs")) || "—";
       }),
       rowHtml(t.cmpRows.source, function (item) {
-        return esc(item.original_title) + (item.authors && item.authors.length ? "<br><span class=\"n\">" + esc(item.authors.join(", ")) + "</span>" : "");
+        return esc(item.original_title) + (item.authors && item.authors.length ? '<br><span class="n">' + esc(item.authors.join(", ")) + "</span>" : "");
       }),
       rowHtml(t.cmpRows.links, function (item) {
         var links = item.links || {};
         var primaryUrl = safeUrl(item.url);
-        var parts = ['<a class="arch" href="' + esc(primaryUrl) + '" target="_blank" rel="noopener">' + esc(t.sourceExt) + "</a>"];
-        if (links.pdf_url) parts.push('<a class="arch" href="' + esc(safeUrl(links.pdf_url)) + '" target="_blank" rel="noopener">PDF</a>');
-        if (links.code_url) parts.push('<a class="arch" href="' + esc(safeUrl(links.code_url)) + '" target="_blank" rel="noopener">Code</a>');
-        parts.push('<a class="arch" href="https://web.archive.org/web/*/' + esc(primaryUrl) + '" target="_blank" rel="noopener">' + esc(t.archiveLbl) + "</a>");
+        var parts = ['<a href="' + esc(primaryUrl) + '" target="_blank" rel="noopener">' + esc(t.sourceExt) + "</a>"];
+        if (links.pdf_url) parts.push('<a href="' + esc(safeUrl(links.pdf_url)) + '" target="_blank" rel="noopener">PDF</a>');
+        if (links.code_url) parts.push('<a href="' + esc(safeUrl(links.code_url)) + '" target="_blank" rel="noopener">' + esc(t.codeBadge) + "</a>");
+        parts.push('<a href="' + esc(waybackUrl(item.url)) + '" target="_blank" rel="noopener">' + esc(t.archiveLbl) + "</a>");
         return parts.join(" · ");
       }),
       rowHtml(t.cmpRows.tags, function (item) {
@@ -1525,11 +1934,38 @@
       '<div class="fieldpage">' +
         '<p class="crumb"><a href="./" data-home="1">' + esc(t.fxHead) + "</a><b>›</b>" + esc(t.cmpTitle) + "</p>" +
         '<h1 class="ph">' + esc(t.cmpTitle) + ' <span class="n">' + cmpItems.length + "</span></h1>" +
-        '<div class="cmpwrap"><table class="cmp">' +
-          "<thead><tr><th></th>" + headCols + "</tr></thead>" +
+        '<div class="cmpwrap" tabindex="0" role="region" aria-label="' + esc(t.cmpTitle) + '"><table class="cmp">' +
+          '<thead><tr><td></td>' + headCols + "</tr></thead>" +
           "<tbody>" + rows + "</tbody>" +
         "</table></div>" +
       "</div>";
+  }
+
+  function emptyStateHtml() {
+    var t = tr();
+    if (state.savedOnly) {
+      return '<div class="none"><h2>' + esc(t.saved) + "</h2><p>" + esc(t.savedEmpty) + "</p></div>";
+    }
+    var tryChips = t.tryQs.slice(0, 6).map(function (q) {
+      return '<a class="chip" href="?q=' + encodeURIComponent(q) + '" data-q="' + esc(q) + '">' + esc(q) + "</a>";
+    }).join("");
+    var q = state.query.trim();
+    var waiting = q && state.issue.__lite;
+    return (
+      '<div class="none">' +
+        "<h2>" + esc(waiting ? t.searching : t.emptyTitle) + "</h2>" +
+        (q
+          ? "<p>" + t.emptyQuery('<span class="q">' + esc(q) + "</span>") + "</p>"
+          : "<p>" + esc(t.empty) + "</p>") +
+        '<div class="acts2">' +
+          (q ? '<button type="button" class="btn primary" data-clear-search="1">' + esc(t.clearSearch) + "</button>" : "") +
+          '<a class="btn' + (q ? "" : " primary") + '" href="./" data-home="1">' + esc(t.clear) + "</a>" +
+          '<a class="btn" href="?all=1" data-all="1">' + esc(t.allDispatchesTitle) + "</a>" +
+        "</div>" +
+        '<p class="tryq"><span>' + esc(t.tryLbl) + "</span>" + tryChips + "</p>" +
+        '<p class="hint">' + esc(t.searchHint) + "</p>" +
+      "</div>"
+    );
   }
 
   function renderFilteredView(mainEl) {
@@ -1539,71 +1975,78 @@
     state.visibleItems = filtered;
     state.kbIndex = -1;
 
+    var crumbHome = '<p class="crumb"><a href="./" data-home="1">' + esc(t.fxHead) + "</a><b>›</b>";
     var headerHtml = "";
     if (state.savedOnly) {
-      var shelfIds = filtered.map(function (i) { return i.id; });
-      var shelfBar = shelfIds.length > 0
+      var shelfBar = filtered.length > 0
         ? '<div class="shelfx"><button type="button" class="btn" id="copy-shelf-btn">' + esc(t.shareShelfBtn) + "</button></div>"
         : "";
-      headerHtml =
-        '<p class="crumb"><a href="./" data-home="1">' + esc(t.fxHead) + "</a><b>›</b>" + esc(t.saved) + "</p>" +
-        '<h1 class="ph">' + esc(t.saved) + ' <span class="n">' + filtered.length + "</span></h1>" +
-        shelfBar;
+      headerHtml = crumbHome + esc(t.saved) + "</p>" +
+        '<h1 class="ph">' + esc(t.saved) + ' <span class="n">' + filtered.length + "</span></h1>" + shelfBar;
+      document.title = t.saved + " — Ahbar";
     } else if (state.area) {
       var aMeta = getArea(state.area);
-      headerHtml =
-        '<p class="crumb"><a href="./" data-home="1">' + esc(t.fxHead) + "</a><b>›</b>" + esc(aMeta.numeral + " · " + areaTitle(aMeta)) +
-        (state.tag ? "<b>›</b>#" + esc(state.tag) : "") + "</p>" +
+      headerHtml = crumbHome + esc(aMeta.numeral + " · " + areaTitle(aMeta)) + (state.tag ? "<b>›</b>#" + esc(state.tag) : "") + "</p>" +
         '<h1 class="ph"><span class="rn">' + esc(aMeta.numeral) + "</span> " + esc(areaTitle(aMeta)) + "</h1>" +
         '<p class="lede">' + esc(areaDesc(aMeta)) + "</p>";
+      document.title = areaTitle(aMeta) + " — Ahbar";
     } else if (state.tag) {
-      headerHtml =
-        '<p class="crumb"><a href="./" data-home="1">' + esc(t.fxHead) + "</a><b>›</b>#" + esc(state.tag) + "</p>" +
-        '<h1 class="ph">#' + esc(state.tag) + "</h1>";
+      headerHtml = crumbHome + "#" + esc(state.tag) + "</p>" + '<h1 class="ph">#' + esc(state.tag) + "</h1>";
+      document.title = "#" + state.tag + " — Ahbar";
     } else if (state.query) {
-      headerHtml =
-        '<p class="crumb"><a href="./" data-home="1">' + esc(t.fxHead) + "</a><b>›</b>“" + esc(state.query) + "”</p>" +
+      headerHtml = crumbHome + "“" + esc(state.query) + "”</p>" +
         '<h1 class="ph">“' + esc(state.query) + '” <span class="n">' + filtered.length + "</span></h1>";
+      document.title = "“" + state.query + "” — Ahbar";
     } else {
-      headerHtml =
-        '<p class="crumb"><a href="./" data-home="1">' + esc(t.fxHead) + "</a><b>›</b>" + esc(t.allDispatchesTitle) + "</p>" +
+      headerHtml = crumbHome + esc(t.allDispatchesTitle) + "</p>" +
         '<h1 class="ph">' + esc(t.allDispatchesTitle) + ' <span class="n">' + filtered.length + "</span></h1>";
+      document.title = t.allDispatchesTitle + " — Ahbar";
     }
 
-    var listHtml = "";
-    if (filtered.length === 0) {
-      listHtml =
-        '<div class="none">' +
-          "<p>" + esc(state.savedOnly ? t.savedEmpty : t.empty) + "</p>" +
-          (!state.savedOnly ? '<p><a href="./" data-home="1">' + esc(t.clear) + "</a></p>" : "") +
-        "</div>";
-    } else {
-      listHtml =
-        '<div class="recs">' +
-          filtered.map(function (item, idx) {
-            return buildRecHtml(item, idx + 1, !state.area);
-          }).join("") +
-        "</div>";
-    }
+    var listHtml = filtered.length === 0
+      ? emptyStateHtml()
+      : '<div class="list">' + filtered.map(function (item, idx) {
+          return buildRecHtml(item, idx + 1, { list: true, area: !state.area, level: 2 });
+        }).join("") + "</div>";
 
     mainEl.innerHTML =
       '<div class="fieldpage">' +
         headerHtml +
-        buildToolbarHtml(filtered.length, allItems.length) +
+        (state.savedOnly ? "" : buildToolbarHtml(filtered.length, allItems.length)) +
         listHtml +
       "</div>";
+
+    if (!state.savedOnly) announce(t.count(filtered.length, allItems.length));
 
     var copyShelfBtn = document.getElementById("copy-shelf-btn");
     if (copyShelfBtn) {
       copyShelfBtn.onclick = function () {
         var ids = filtered.map(function (i) { return i.id; }).join(",");
         var shareUrl = window.location.origin + window.location.pathname + "?s=" + encodeURIComponent(ids);
-        navigator.clipboard.writeText(shareUrl).then(function () {
+        copyText(shareUrl).then(function () {
           copyShelfBtn.textContent = t.shareShelfCopied;
           setTimeout(function () { copyShelfBtn.textContent = t.shareShelfBtn; }, 1800);
         });
       };
     }
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(function () { return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.className = "vh";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (_) {}
+    document.body.removeChild(ta);
   }
 
   function buildCoinsTitle(item) {
@@ -1646,9 +2089,7 @@
       });
     }
     var links = item.links || {};
-    if (links.pdf_url) {
-      addMeta("citation_pdf_url", links.pdf_url);
-    }
+    if (links.pdf_url) addMeta("citation_pdf_url", links.pdf_url);
     if (item.url && item.url.indexOf("arxiv.org") !== -1) {
       var arx = item.url.replace(/^.*\/abs\//, "").replace(/^.*\/pdf\//, "").replace(/\.pdf$/, "");
       if (arx) addMeta("citation_arxiv_id", arx);
@@ -1669,159 +2110,138 @@
     updateAcademicMeta(item);
 
     var aMeta = getArea(item.area);
-    var isSaved = !!state.savedMap[item.id];
     var links = item.links || {};
-    var detail = item.detail || {};
+    var detail = item.detail || null;
+    var waiting = !detail && state.issue.__lite;
+    if (waiting) ensureFull();
+    detail = detail || {};
     var primaryUrl = safeUrl(item.url);
     var host = extractHost(primaryUrl);
-    var waybackUrl = "https://web.archive.org/web/*/" + primaryUrl;
+    var headline = cleanHeadline(item);
+    document.title = headline.replace(/\$/g, "") + " — Ahbar";
 
     var visitBtns = [];
-    visitBtns.push('<a class="btn primary" href="' + esc(primaryUrl) + '" target="_blank" rel="noopener">' + esc(t.openSource) + "</a>");
-    if (links.pdf_url) {
-      visitBtns.push('<a class="btn" href="' + esc(safeUrl(links.pdf_url)) + '" target="_blank" rel="noopener">' + esc(t.readPdf) + "</a>");
-    }
-    if (links.html_ar5iv_url) {
-      visitBtns.push('<a class="btn" href="' + esc(safeUrl(links.html_ar5iv_url)) + '" target="_blank" rel="noopener">' + esc(t.readHtml) + "</a>");
-    }
-    if (links.code_url) {
-      visitBtns.push('<a class="btn" href="' + esc(safeUrl(links.code_url)) + '" target="_blank" rel="noopener">' + esc(t.openCode) + "</a>");
-    }
-    visitBtns.push('<a class="btn" href="' + esc(waybackUrl) + '" target="_blank" rel="noopener">' + esc(t.openArchive) + "</a>");
-    if (detail.bibtex) {
-      visitBtns.push('<button type="button" class="btn" id="copy-bib-btn">' + esc(t.copyBib) + "</button>");
-    }
+    if (primaryUrl !== "#") visitBtns.push('<a class="btn primary" href="' + esc(primaryUrl) + '" target="_blank" rel="noopener">' + esc(t.openSource) + "</a>");
+    if (links.pdf_url) visitBtns.push('<a class="btn" href="' + esc(safeUrl(links.pdf_url)) + '" target="_blank" rel="noopener">' + esc(t.readPdf) + "</a>");
+    if (links.html_ar5iv_url) visitBtns.push('<a class="btn" href="' + esc(safeUrl(links.html_ar5iv_url)) + '" target="_blank" rel="noopener">' + esc(t.readHtml) + "</a>");
+    if (links.code_url) visitBtns.push('<a class="btn" href="' + esc(safeUrl(links.code_url)) + '" target="_blank" rel="noopener">' + esc(t.openCode) + "</a>");
+    if (links.discussion_url) visitBtns.push('<a class="btn" href="' + esc(safeUrl(links.discussion_url)) + '" target="_blank" rel="noopener">' + esc(links.discussion_label || t.discussion) + " ↗</a>");
+    if (primaryUrl !== "#") visitBtns.push('<a class="btn" href="' + esc(waybackUrl(item.url)) + '" target="_blank" rel="noopener">' + esc(t.openArchive) + "</a>");
+    if (detail.bibtex) visitBtns.push('<button type="button" class="btn" id="copy-bib-btn">' + esc(t.copyBib) + "</button>");
     visitBtns.push('<button type="button" class="btn" id="copy-md-btn">' + esc(t.copyMd) + "</button>");
+    visitBtns.push(cmpButton(item).replace('class="act"', 'class="btn"'));
 
     var tagsHtml = (item.tags || []).map(function (tg) {
-      return '<span data-tag="' + esc(tg) + '">#' + esc(tg) + "</span>";
-    }).join("<i>·</i>");
+      return '<button type="button" data-tag="' + esc(tg) + '">#' + esc(tg) + "</button>";
+    }).join("");
 
-    var clusteredHtml = "";
-    if (links.clustered_sources && links.clustered_sources.length > 0) {
-      clusteredHtml =
-        '<h2 class="k" style="margin-top:28px;">' + esc(t.clusteredHead) + "</h2>" +
-        '<ul class="vs">' +
-          links.clustered_sources.map(function (cs) {
-            return (
-              "<li>" +
-                '<a href="' + esc(safeUrl(cs.url)) + '" target="_blank" rel="noopener">' + esc(cs.source_name) + " ↗</a>" +
-                '<span class="ax">' + esc(cs.title) + (cs.points ? " (" + cs.points + " pts)" : "") + "</span>" +
-              "</li>"
-            );
-          }).join("") +
-        "</ul>";
+    var m = item.metrics || {};
+    var scores = [
+      t.scoreLbl + " <b>" + score(item).toFixed(1) + "</b>",
+      m.llm_novelty != null ? t.noveltyLbl + " <b>" + Number(m.llm_novelty).toFixed(1) + "</b>" : "",
+      m.llm_rigor != null ? t.rigorLbl + " <b>" + Number(m.llm_rigor).toFixed(1) + "</b>" : "",
+      m.community_points ? t.pointsLbl + " <b>" + m.community_points + "</b>" : "",
+      m.citation_count ? esc(t.citationsLbl) + " <b>" + m.citation_count + "</b>" + (m.influential_citations ? " (" + m.influential_citations + " " + esc(t.influentialLbl) + ")" : "") : "",
+      m.cross_source_count > 1 ? t.crossLbl + " <b>" + m.cross_source_count + "</b>" : ""
+    ].filter(Boolean).join("<span aria-hidden=\"true\">·</span>");
+
+    var simple = cardSummary(item);
+    var tech = techSummary(item);
+
+    function section(num, title, text) {
+      text = String(text || "").trim();
+      if (!text || JUNK_TECH.test(text) || text === simple || text === tech) return "";
+      return '<section class="sec"><h2><span class="rn">' + num + "</span>" + esc(title.replace(/^[IVX]+\.\s*/, "")) + "</h2><p>" + formatMathHtml(text) + "</p></section>";
     }
+
+    var sectionsHtml = waiting
+      ? '<p class="sec" role="status">' + esc(t.loadingDetail) + "</p>"
+      : section("I", t.sec1, stripBoilerplate(itemDetailField(item, "problem_context")).text) +
+        section("II", t.sec2, stripBoilerplate(itemDetailField(item, "method_architecture")).text) +
+        section("III", t.sec3, itemDetailField(item, "findings_tradeoffs"));
+
+    var clusters = (links.clustered_sources || []).filter(function (cs) { return cs && cs.url && safeUrl(cs.url) !== primaryUrl; });
+    var clusteredHtml = clusters.length
+      ? '<section class="sec"><h2>' + esc(t.clusteredHead) + '</h2><ul class="vs">' +
+          clusters.map(function (cs) {
+            return "<li>" +
+              '<a href="' + esc(safeUrl(cs.url)) + '" target="_blank" rel="noopener">' + esc(cs.title || cs.source_name) + " ↗</a>" +
+              '<span class="ax">' + esc(cs.source_name) + (cs.points ? " · " + cs.points + " pts" : "") + "</span>" +
+            "</li>";
+          }).join("") +
+        "</ul></section>"
+      : "";
 
     var related = (state.issue.items || []).filter(function (o) {
       return o.id !== item.id && (o.area === item.area || (o.tags || []).some(function (tg) { return (item.tags || []).indexOf(tg) !== -1; }));
     }).slice(0, 4);
-
-    var relatedHtml = "";
-    if (related.length > 0) {
-      relatedHtml =
-        '<h2 class="k" style="margin-top:28px;">' + esc(t.relatedHead) + "</h2>" +
-        '<ul class="vs">' +
+    var relatedHtml = related.length
+      ? '<section class="sec"><h2>' + esc(t.relatedHead) + '</h2><ul class="vs">' +
           related.map(function (r) {
-            return (
-              "<li>" +
-                '<a href="?item=' + encodeURIComponent(r.id) + '" data-item="' + esc(r.id) + '">' + formatMathHtml(itemHeadline(r)) + "</a>" +
-                '<span class="ax">' + esc(r.source_name) + "</span>" +
-              "</li>"
-            );
+            return "<li>" +
+              '<a href="?item=' + encodeURIComponent(r.id) + '" data-item="' + esc(r.id) + '">' + formatMathHtml(cleanHeadline(r)) + "</a>" +
+              '<span class="ax">' + esc(r.source_name) + "</span>" +
+            "</li>";
           }).join("") +
-        "</ul>";
+        "</ul></section>"
+      : "";
+
+    var metaRows = [];
+    if (item.original_title && item.original_title !== headline) {
+      metaRows.push('<div class="row"><span><b>' + esc(t.origTitle) + ":</b> " + formatMathHtml(item.original_title) + "</span></div>");
     }
+    if (item.authors && item.authors.length) {
+      metaRows.push('<div class="row"><span><b>' + esc(t.authorsLbl) + ":</b> " + esc(item.authors.join(", ")) + "</span></div>");
+    }
+    if (detail.author_institutions && detail.author_institutions.length) {
+      metaRows.push('<div class="row"><span><b>' + esc(t.institutionsLbl) + ":</b> " + esc(detail.author_institutions.join(", ")) + "</span></div>");
+    }
+    metaRows.push('<div class="row">' + (host ? "<span>" + esc(host) + "</span>" : "") +
+      (item.published_at ? "<span>" + esc(longDate(item.published_at, false)) + "</span>" : "") + saveButton(item) + "</div>");
 
     mainEl.innerHTML =
       '<div class="one">' +
         '<p class="crumb">' +
           '<a href="./" data-home="1">' + esc(t.fxHead) + "</a><b>›</b>" +
-          '<a href="?area=' + esc(aMeta.slug) + '" data-area="' + esc(aMeta.slug) + '">' + esc(aMeta.numeral + " · " + areaTitle(aMeta)) + "</a><b>›</b>" +
-          esc(item.source_name) +
+          '<a href="?area=' + esc(aMeta.slug) + '" data-area="' + esc(aMeta.slug) + '">' + esc(aMeta.numeral + " · " + areaTitle(aMeta)) + "</a>" +
         "</p>" +
-        '<article class="rec big">' +
+        '<article class="art" data-item-id="' + esc(item.id) + '">' +
           '<span class="Z3988" title="' + esc(buildCoinsTitle(item)) + '"></span>' +
-          '<div class="rb">' +
-            '<div class="nm">' +
-              '<h1 class="ph"><a class="name" href="' + esc(primaryUrl) + '" target="_blank" rel="noopener">' + formatMathHtml(itemHeadline(item)) + "</a></h1>" +
-              '<button type="button" class="save" data-save="' + esc(item.id) + '" aria-pressed="' + (isSaved ? "true" : "false") + '" title="' + esc(t.saveTip) + '">' +
-                (isSaved ? "★" : "☆") +
-              "</button>" +
-            "</div>" +
-            '<p class="path" style="margin-top:4px;">' +
-              "<b>" + esc(t.origTitle) + ":</b> " + formatMathHtml(item.original_title) +
-              (host ? ' · <span class="host">' + esc(host) + "</span>" : "") +
-              (item.authors && item.authors.length ? "<br><b>" + esc(t.authorsLbl) + ":</b> " + esc(item.authors.join(", ")) : "") +
-            "</p>" +
-            '<div class="dual-summary-box" style="margin:16px 0 22px;padding:14px 18px;border-left:3px solid var(--red);background:var(--panel);border-radius:4px;">' +
-              '<p style="margin:0 0 10px;font-size:15.5px;line-height:1.6;color:var(--fg);">' +
-                '<strong style="color:var(--red);font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;display:block;margin-bottom:4px;">💡 ' + (state.lang === "tr" ? "Sade Özet (Ne Anlama Geliyor?)" : "Layman Summary (What It Means)") + '</strong>' +
-                formatMathHtml(itemSummarySimple(item)) +
-              '</p>' +
-              (itemSummaryTechnical(item) && itemSummaryTechnical(item).trim() !== itemSummarySimple(item).trim()
-                ? '<p style="margin:10px 0 0;padding-top:10px;border-top:1px dashed var(--rule2);font-size:14.5px;line-height:1.6;color:var(--dim);">' +
-                    '<strong style="color:var(--red);font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;display:block;margin-bottom:4px;">🔬 ' + (state.lang === "tr" ? "Teknik Mekanizma & Mimari" : "Technical Mechanism & Architecture") + '</strong>' +
-                    formatMathHtml(itemSummaryTechnical(item)) +
-                  '</p>'
-                : '') +
-            '</div>' +
-            '<div class="visit">' + visitBtns.join("") + "</div>" +
-            '<div class="mt" style="margin-bottom:28px;">' +
-              '<span class="itags">' + tagsHtml + "</span>" +
-              '<span class="meta"><span class="n">Score ' + item.metrics.final_score.toFixed(1) + " · Novelty " + item.metrics.llm_novelty.toFixed(1) + " · Rigor " + item.metrics.llm_rigor.toFixed(1) + "</span>" +
-              (item.metrics.citation_count ? '<span class="badge-cite">📚 ' + esc(t.citationsLbl) + ': ' + item.metrics.citation_count + (item.metrics.influential_citations ? ' (' + item.metrics.influential_citations + ' ' + esc(t.influentialLbl) + ')' : '') + '</span>' : '') +
-              "</span>" +
-              (detail.author_institutions && detail.author_institutions.length ? '<span class="badge-inst">🏛️ <b>' + esc(t.institutionsLbl) + ':</b> ' + esc(detail.author_institutions.join(", ")) + '</span>' : '') +
-            "</div>" +
-
-            '<h2 class="k">' + esc(t.sec1) + "</h2>" +
-            '<p style="margin:10px 0 24px;max-width:70ch;font-size:15.5px;line-height:1.66;color:var(--fg);">' +
-              formatMathHtml(itemDetailField(item, "problem_context")) +
-            "</p>" +
-
-            '<h2 class="k">' + esc(t.sec2) + "</h2>" +
-            '<p style="margin:10px 0 24px;max-width:70ch;font-size:15.5px;line-height:1.66;color:var(--fg);">' +
-              formatMathHtml(itemDetailField(item, "method_architecture")) +
-            "</p>" +
-
-            '<h2 class="k">' + esc(t.sec3) + "</h2>" +
-            '<p style="margin:10px 0 24px;max-width:70ch;font-size:15.5px;line-height:1.66;color:var(--fg);">' +
-              formatMathHtml(itemDetailField(item, "findings_tradeoffs")) +
-            "</p>" +
-
-            (detail.abstract_excerpt
-              ? '<details style="margin:18px 0 24px;padding:12px 0;border-top:1px solid var(--rule2);border-bottom:1px solid var(--rule2);">' +
-                  '<summary style="cursor:pointer;font-weight:600;color:var(--dim);">' + esc(t.absHead) + "</summary>" +
-                  '<p style="margin:10px 0 0;max-width:70ch;font-size:14.5px;line-height:1.62;color:var(--dim);">' + formatMathHtml(detail.abstract_excerpt) + "</p>" +
-                "</details>"
-              : "") +
-
-            (detail.bibtex
-              ? '<h2 class="k">BibTeX</h2><pre class="bibtex-pre">' + esc(detail.bibtex) + "</pre>"
-              : "") +
-
-            clusteredHtml +
-            relatedHtml +
-            '<p class="onemore" style="margin-top:28px;"><a href="?area=' + esc(aMeta.slug) + '" data-area="' + esc(aMeta.slug) + '">' + esc(t.backArea) + "</a></p>" +
-          "</div>" +
+          dateline(item, { area: false, pick: true }) +
+          '<h1 class="art-h">' + (primaryUrl !== "#"
+            ? '<a href="' + esc(primaryUrl) + '" target="_blank" rel="noopener">' + formatMathHtml(headline) + "</a>"
+            : formatMathHtml(headline)) + "</h1>" +
+          '<div class="art-meta">' + metaRows.join("") + "</div>" +
+          '<p class="lbl art-lbl">' + esc(t.simpleLbl) + "</p>" +
+          '<p class="art-dek">' + formatMathHtml(simple) + "</p>" +
+          (tech ? '<div class="art-tech"><span class="lbl">' + esc(t.techLbl) + "</span>" + formatMathHtml(tech) + "</div>" : "") +
+          '<div class="visit">' + visitBtns.join("") + "</div>" +
+          (scores ? '<p class="scores">' + scores + "</p>" : "") +
+          (tagsHtml ? '<p class="tags">' + tagsHtml + "</p>" : "") +
+          sectionsHtml +
+          (detail.abstract_excerpt
+            ? '<details class="abs"><summary>' + esc(t.absHead) + "</summary><p>" + formatMathHtml(detail.abstract_excerpt) + "</p></details>"
+            : "") +
+          (detail.bibtex ? '<section class="sec"><h2>BibTeX</h2><pre class="bibtex-pre">' + esc(detail.bibtex) + "</pre></section>" : "") +
+          clusteredHtml +
+          relatedHtml +
+          '<p class="onemore"><a class="btn" href="?area=' + esc(aMeta.slug) + '" data-area="' + esc(aMeta.slug) + '">' + esc(t.backArea) + "</a></p>" +
         "</article>" +
       "</div>";
 
     var copyBibBtn = document.getElementById("copy-bib-btn");
     if (copyBibBtn && detail.bibtex) {
       copyBibBtn.onclick = function () {
-        navigator.clipboard.writeText(detail.bibtex).then(function () {
+        copyText(detail.bibtex).then(function () {
           copyBibBtn.textContent = t.copied;
           setTimeout(function () { copyBibBtn.textContent = t.copyBib; }, 1600);
         });
       };
     }
-
     var copyMdBtn = document.getElementById("copy-md-btn");
     if (copyMdBtn) {
       copyMdBtn.onclick = function () {
-        navigator.clipboard.writeText(formatMarkdown(item)).then(function () {
+        copyText(formatMarkdown(item)).then(function () {
           copyMdBtn.textContent = t.copied;
           setTimeout(function () { copyMdBtn.textContent = t.copyMd; }, 1600);
         });
@@ -1837,6 +2257,7 @@
 
     if (state.comparing && state.cmpIds.length > 0) {
       renderCompareView(mainEl);
+      document.title = tr().cmpTitle + " — Ahbar";
       return;
     }
 
@@ -1847,16 +2268,17 @@
         renderDetailView(mainEl, found);
         bindToolbarEvents();
         return;
-      } else {
-        state.activeItemId = null;
       }
+      state.activeItemId = null;
     }
 
     clearAcademicMeta();
 
     if (isAtHome()) {
+      document.title = "Ahbar — " + tr().issueLbl(state.issue.issue_number) + " · " + longDate(state.issue.date, false);
       renderHomeView(mainEl);
     } else {
+      if (state.query.trim() && state.issue.__lite) ensureFull();
       renderFilteredView(mainEl);
     }
 
@@ -1883,11 +2305,68 @@
     }
   }
 
-  // --- Dialogs: Filter, Subscribe, Command Palette, Keyboard Help ---
+  // --- Dialogs: focus trap + focus return -------------------------------------------
+  // showModal() already makes the page inert; we additionally keep Tab/Shift+Tab inside
+  // the dialog, close on backdrop click, and return focus to the element that opened it.
+  var FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]):not([tabindex="-1"]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
+
+  function focusables(dlg) {
+    return Array.prototype.filter.call(dlg.querySelectorAll(FOCUSABLE), function (el) {
+      return el.offsetParent !== null || el === document.activeElement;
+    });
+  }
+
+  function wireDialog(dlg) {
+    if (!dlg || dlg.__wired) return;
+    dlg.__wired = true;
+    dlg.addEventListener("keydown", function (e) {
+      if (e.key !== "Tab") return;
+      var els = focusables(dlg);
+      if (!els.length) {
+        e.preventDefault();
+        return;
+      }
+      var first = els[0];
+      var last = els[els.length - 1];
+      if (e.shiftKey && (document.activeElement === first || !dlg.contains(document.activeElement))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (document.activeElement === last || !dlg.contains(document.activeElement))) {
+        e.preventDefault();
+        first.focus();
+      }
+    });
+    dlg.addEventListener("click", function (e) {
+      if (e.target !== dlg) return;
+      var r = dlg.getBoundingClientRect();
+      var inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+      if (!inside) dlg.close();
+    });
+    dlg.addEventListener("close", function () {
+      var back = dlg.__returnTo;
+      dlg.__returnTo = null;
+      if (back && document.contains(back) && typeof back.focus === "function") {
+        back.focus({ preventScroll: true });
+      }
+    });
+  }
+
+  function openDialog(dlg, initial) {
+    if (!dlg) return;
+    wireDialog(dlg);
+    if (dlg.open) return;
+    var active = document.activeElement;
+    dlg.__returnTo = active && active !== document.body ? active : document.getElementById("q");
+    dlg.showModal();
+    var target = initial || focusables(dlg)[0];
+    if (target) target.focus();
+  }
+
   function openFilterDialog() {
     var dlg = document.getElementById("filt");
     var body = document.getElementById("f-body");
     if (!dlg || !body || !state.issue) return;
+    var t = tr();
 
     var allItems = state.issue.items || [];
     var tagCounts = {};
@@ -1898,23 +2377,29 @@
         });
       }
     });
-
     var sortedTags = Object.keys(tagCounts).sort(function (a, b) {
-      return tagCounts[b] - tagCounts[a];
+      return tagCounts[b] - tagCounts[a] || a.localeCompare(b);
     });
+
+    var ft = document.getElementById("f-title");
+    if (ft) ft.textContent = t.filterTitle;
+    var fc = document.getElementById("f-clear");
+    if (fc) fc.textContent = t.clear;
 
     body.innerHTML =
       '<div class="fg">' +
-        '<p class="fk">Canonical Tags</p>' +
+        '<p class="fk">' + esc(t.tagsHead) + "</p>" +
         '<div class="cs">' +
-          sortedTags.map(function (tg) {
-            var on = state.tag === tg;
-            return '<button type="button" class="chip' + (on ? " on" : "") + '" data-dlg-tag="' + esc(tg) + '">#' + esc(tg) + ' <span class="c">' + tagCounts[tg] + "</span></button>";
-          }).join("") +
+          (sortedTags.length
+            ? sortedTags.map(function (tg) {
+                var on = state.tag === tg;
+                return '<button type="button" class="chip" aria-pressed="' + (on ? "true" : "false") + '" data-dlg-tag="' + esc(tg) + '">#' + esc(tg) + ' <span class="c">' + tagCounts[tg] + "</span></button>";
+              }).join("")
+            : "<p>" + esc(t.empty) + "</p>") +
         "</div>" +
       "</div>";
 
-    dlg.showModal();
+    openDialog(dlg);
   }
 
   function openSubDialog() {
@@ -1933,9 +2418,11 @@
     if (freqSel) freqSel.value = state.subPrefs.frequency || "daily";
     if (langSel) langSel.value = state.subPrefs.lang || state.lang;
     if (cfiltSel) cfiltSel.value = state.subPrefs.content_filter || "all";
+    var msg = document.getElementById("sub-msg");
+    if (msg) msg.textContent = "";
 
     renderSubPickers();
-    dlg.showModal();
+    openDialog(dlg, emailIn);
   }
 
   function renderSubPickers() {
@@ -1944,7 +2431,7 @@
     if (ap) {
       ap.innerHTML = AREAS.map(function (a) {
         var on = (state.subPrefs.areas || []).indexOf(a.slug) !== -1;
-        return '<button type="button" class="chip' + (on ? " on" : "") + '" data-sub-area="' + esc(a.slug) + '"><span class="rn">' + esc(a.numeral) + "</span> " + esc(areaTitle(a)) + "</button>";
+        return '<button type="button" class="chip" aria-pressed="' + (on ? "true" : "false") + '" data-sub-area="' + esc(a.slug) + '"><span class="rn">' + esc(a.numeral) + "</span> " + esc(areaShort(a)) + "</button>";
       }).join("");
     }
     if (tp) {
@@ -1957,57 +2444,81 @@
       ];
       tp.innerHTML = tags.map(function (tg) {
         var on = (state.subPrefs.tags || []).indexOf(tg) !== -1;
-        return '<button type="button" class="chip' + (on ? " on" : "") + '" data-sub-tag="' + esc(tg) + '">#' + esc(tg) + "</button>";
+        return '<button type="button" class="chip" aria-pressed="' + (on ? "true" : "false") + '" data-sub-tag="' + esc(tg) + '">#' + esc(tg) + "</button>";
       }).join("");
     }
   }
+
+  var palSel = -1;
 
   function openCommandPalette() {
     var dlg = document.getElementById("pal");
     var input = document.getElementById("pal-q");
     if (!dlg || !input) return;
     input.placeholder = tr().palPh;
+    input.setAttribute("aria-label", tr().palPh);
     input.value = "";
     renderPaletteList("");
-    dlg.showModal();
-    input.focus();
+    openDialog(dlg, input);
+  }
+
+  function paletteOptions() {
+    return Array.prototype.slice.call(document.querySelectorAll('#pal-list [role="option"]'));
+  }
+
+  function movePalette(delta) {
+    var opts = paletteOptions();
+    if (!opts.length) return;
+    palSel = (palSel + delta + opts.length) % opts.length;
+    var input = document.getElementById("pal-q");
+    opts.forEach(function (o, i) {
+      var on = i === palSel;
+      o.setAttribute("aria-selected", on ? "true" : "false");
+      if (on) {
+        if (input) input.setAttribute("aria-activedescendant", o.id);
+        o.scrollIntoView({ block: "nearest" });
+      }
+    });
   }
 
   function renderPaletteList(q) {
     var listEl = document.getElementById("pal-list");
     if (!listEl || !state.issue) return;
     var t = tr();
-    var clean = q.toLowerCase().trim();
+    var clean = foldDiacritics(q.trim());
     var html = "";
+    var n = 0;
 
     var matchedAreas = AREAS.filter(function (a) {
-      return !clean || areaTitle(a).toLowerCase().indexOf(clean) !== -1 || a.slug.indexOf(clean) !== -1;
+      return !clean || foldDiacritics(areaTitle(a)).indexOf(clean) !== -1 || a.slug.indexOf(clean) !== -1;
     });
     if (matchedAreas.length) {
-      html += '<li class="pal-g">' + esc(t.gArea) + "</li>";
+      html += '<li class="pal-g" role="presentation">' + esc(t.gArea) + "</li>";
       matchedAreas.forEach(function (a) {
-        html += '<li role="option" data-pal-area="' + esc(a.slug) + '"><span class="rn">' + esc(a.numeral) + '</span> <span class="pl">' + esc(areaTitle(a)) + '</span><span class="ps">' + esc(a.slug) + "</span></li>";
+        html += '<li role="option" id="pal-o' + (n++) + '" aria-selected="false" data-pal-area="' + esc(a.slug) + '"><span class="rn">' + esc(a.numeral) + '</span> <span class="pl">' + esc(areaTitle(a)) + '</span><span class="ps">' + esc(a.slug) + "</span></li>";
       });
     }
 
     var matchedItems = (state.issue.items || []).filter(function (i) {
       if (!clean) return i.is_top_pick;
-      return itemHeadline(i).toLowerCase().indexOf(clean) !== -1 ||
-             i.original_title.toLowerCase().indexOf(clean) !== -1 ||
+      return foldDiacritics(cleanHeadline(i)).indexOf(clean) !== -1 ||
+             foldDiacritics(i.original_title || "").indexOf(clean) !== -1 ||
              (i.tags || []).some(function (tg) { return tg.indexOf(clean) !== -1; });
     }).slice(0, 12);
 
     if (matchedItems.length) {
-      html += '<li class="pal-g">' + esc(t.gRec) + "</li>";
+      html += '<li class="pal-g" role="presentation">' + esc(t.gRec) + "</li>";
       matchedItems.forEach(function (i) {
-        html += '<li role="option" data-pal-item="' + esc(i.id) + '"><span class="pl">' + esc(itemHeadline(i)) + '</span><span class="ps">' + esc(i.source_name) + "</span></li>";
+        html += '<li role="option" id="pal-o' + (n++) + '" aria-selected="false" data-pal-item="' + esc(i.id) + '"><span class="pl">' + esc(cleanHeadline(i)) + '</span><span class="ps">' + esc(i.source_name) + "</span></li>";
       });
     }
 
-    if (!html) {
-      html = '<li class="pal-none">' + esc(t.palNone) + "</li>";
-    }
+    if (!html) html = '<li class="pal-none" role="presentation">' + esc(t.palNone) + "</li>";
     listEl.innerHTML = html;
+    palSel = -1;
+    var input = document.getElementById("pal-q");
+    if (input) input.removeAttribute("aria-activedescendant");
+    if (n) movePalette(1);
   }
 
   function openKbHelp() {
@@ -2018,9 +2529,10 @@
     var t = tr();
     if (titleEl) titleEl.textContent = t.kbTitle;
     listEl.innerHTML = t.keys.map(function (pair) {
-      return "<dt><kbd>" + esc(pair[0]) + "</kbd></dt><dd>" + esc(pair[1]) + "</dd>";
+      var keys = pair[0].split(" · ").map(function (k) { return "<kbd>" + esc(k) + "</kbd>"; }).join(" ");
+      return "<dt>" + keys + "</dt><dd>" + esc(pair[1]) + "</dd>";
     }).join("");
-    dlg.showModal();
+    openDialog(dlg, document.getElementById("kbh-close"));
   }
 
   function formatMarkdown(item) {
@@ -2094,9 +2606,7 @@
     var pick = items[Math.floor(Math.random() * items.length)];
     state.activeItemId = pick.id;
     state.comparing = false;
-    pushUrl(false);
-    renderAll();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    navigate(false);
   }
 
 
@@ -2171,7 +2681,7 @@
 
   function toggleAudioBrief() {
     if (!audioState.supported) {
-      alert(state.lang === "tr" ? "Tarayıcınız ses sentezleme (SpeechSynthesis) desteklemiyor." : "Speech synthesis not supported in this browser.");
+      announce(state.lang === "tr" ? "Tarayıcınız ses sentezlemeyi desteklemiyor." : "Speech synthesis is not supported in this browser.");
       return;
     }
     if (!audioState.speaking) {
@@ -2238,13 +2748,13 @@
     if (!dock) return;
 
     if (!audioState.speaking) {
-      dock.style.display = "none";
+      dock.hidden = true;
       if (btn) btn.textContent = t.audioBriefBtn;
       return;
     }
 
-    dock.style.display = "flex";
-    if (btn) btn.textContent = audioState.paused ? ("❚❚ " + t.audioPaused) : ("▶ " + t.audioPlaying);
+    dock.hidden = false;
+    if (btn) btn.textContent = audioState.paused ? ("▶ " + t.audioPaused) : ("❚❚ " + t.audioPlaying);
     if (adToggle) adToggle.textContent = audioState.paused ? "▶" : "❚❚";
     if (adRate) adRate.textContent = audioState.rate.toFixed(2).replace(/\.00$/, "") + "×";
 
@@ -2256,17 +2766,86 @@
   }
 
   // --- Global Events ---
+  function resetToHome() {
+    state.activeItemId = null;
+    state.comparing = false;
+    state.showAllList = false;
+    state.area = null;
+    state.tag = null;
+    state.query = "";
+    state.savedOnly = false;
+    state.sharedShelfIds = [];
+    state.filters = { code: false, papers: false, discussed: false };
+    var qIn = document.getElementById("q");
+    if (qIn) qIn.value = "";
+  }
+
+  function focusMain() {
+    var mainEl = document.getElementById("list");
+    if (mainEl) mainEl.focus({ preventScroll: true });
+  }
+
+  function navigate(replace) {
+    pushUrl(!!replace);
+    renderAll();
+    scrollTopNow();
+    focusMain();
+  }
+
+  function toggleSaved(id) {
+    if (state.savedMap[id]) {
+      delete state.savedMap[id];
+    } else if (state.issue && state.issue.items) {
+      var found = state.issue.items.find(function (i) { return i.id === id; });
+      if (found) state.savedMap[id] = found;
+    }
+    saveJson(STORAGE_KEYS.saved, state.savedMap);
+    announce(state.savedMap[id] ? tr().savedAnn : tr().unsavedAnn);
+  }
+
+  // Saved items may have been stored from a lite payload; upgrade to full where possible.
+  function exportList(fallbackFilter) {
+    return ensureFull(false).then(function () {
+      var items = (state.issue && state.issue.items) || [];
+      var ids = Object.keys(state.savedMap);
+      var list = ids.map(function (id) {
+        return items.find(function (i) { return i.id === id; }) || state.savedMap[id];
+      }).filter(Boolean);
+      if (!list.length) list = items.filter(fallbackFilter);
+      return list;
+    });
+  }
+
+  function rerenderKeepingFocus(selector) {
+    renderAll();
+    if (selector) {
+      var el = document.querySelector(selector);
+      if (el) el.focus({ preventScroll: true });
+    }
+  }
+
   function bindEvents() {
     var qIn = document.getElementById("q");
+    var searchTimer = null;
     if (qIn) {
       qIn.addEventListener("input", function () {
-        state.query = qIn.value;
-        state.activeItemId = null;
-        state.comparing = false;
-        state.savedOnly = false;
-        state.sharedShelfIds = [];
-        pushUrl(true);
-        renderAll();
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(function () {
+          state.query = qIn.value;
+          state.activeItemId = null;
+          state.comparing = false;
+          state.savedOnly = false;
+          state.sharedShelfIds = [];
+          pushUrl(true);
+          renderAll();
+        }, 90);
+      });
+      qIn.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          var first = document.querySelector("#list .rec a.name");
+          if (first && state.query.trim()) first.focus();
+        }
       });
     }
 
@@ -2284,9 +2863,10 @@
 
     var subBtn = document.getElementById("subbtn");
     if (subBtn) subBtn.onclick = openSubDialog;
-
     var randBtn = document.getElementById("rand");
     if (randBtn) randBtn.onclick = jumpRandom;
+    var kbBtn = document.getElementById("kbbtn");
+    if (kbBtn) kbBtn.onclick = openKbHelp;
 
     var langBtn = document.getElementById("langbtn");
     if (langBtn) {
@@ -2295,7 +2875,6 @@
       };
     }
 
-    // Compare tray buttons
     var trayGo = document.getElementById("tray-go");
     var trayClear = document.getElementById("tray-clear");
     if (trayGo) {
@@ -2303,9 +2882,7 @@
         e.preventDefault();
         state.comparing = true;
         state.activeItemId = null;
-        pushUrl(false);
-        renderAll();
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        navigate(false);
       };
     }
     if (trayClear) {
@@ -2314,10 +2891,10 @@
         state.comparing = false;
         pushUrl(true);
         renderAll();
+        focusMain();
       };
     }
 
-    // Dialog close buttons
     var fClose = document.getElementById("f-close");
     var fClear = document.getElementById("f-clear");
     var filtDlg = document.getElementById("filt");
@@ -2340,51 +2917,83 @@
     var kbhDlg = document.getElementById("kbh");
     if (kbhClose && kbhDlg) kbhClose.onclick = function () { kbhDlg.close(); };
 
+    var palDlg = document.getElementById("pal");
     var palIn = document.getElementById("pal-q");
     if (palIn) {
       palIn.addEventListener("input", function () {
         renderPaletteList(palIn.value);
       });
+      palIn.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowDown") {
+          e.preventDefault();
+          movePalette(1);
+        } else if (e.key === "ArrowUp") {
+          e.preventDefault();
+          movePalette(-1);
+        } else if (e.key === "Enter") {
+          var sel = document.querySelector('#pal-list [aria-selected="true"]');
+          if (sel) {
+            e.preventDefault();
+            sel.click();
+          }
+        }
+      });
     }
 
-    // Export buttons in footer
+    // Exports (always use the full payload so Layer-2 detail and BibTeX are included)
     var expMd = document.getElementById("exp-md");
     if (expMd) {
       expMd.onclick = function () {
-        var list = Object.values(state.savedMap);
-        if (!list.length && state.issue) list = state.issue.items.filter(function (i) { return i.is_top_pick; });
-        var md = "# Ahbar Dispatches\n\n" + list.map(formatMarkdown).join("\n---\n\n");
-        downloadFile("ahbar-dispatches.md", md, "text/markdown;charset=utf-8");
+        exportList(function (i) { return i.is_top_pick; }).then(function (list) {
+          var md = "# Ahbar Dispatches\n\n" + list.map(formatMarkdown).join("\n---\n\n");
+          downloadFile("ahbar-dispatches.md", md, "text/markdown;charset=utf-8");
+        });
       };
     }
     var expBib = document.getElementById("exp-bib");
     if (expBib) {
       expBib.onclick = function () {
-        var list = Object.values(state.savedMap);
-        if (!list.length && state.issue) list = state.issue.items.filter(function (i) { return i.is_paper; });
-        var bib = list.map(function (i) { return i.detail && i.detail.bibtex; }).filter(Boolean).join("\n\n");
-        downloadFile("ahbar-citations.bib", bib || "% No BibTeX entries\n", "application/x-bibtex;charset=utf-8");
+        exportList(function (i) { return i.is_paper; }).then(function (list) {
+          var bib = list.map(function (i) { return i.detail && i.detail.bibtex; }).filter(Boolean).join("\n\n");
+          downloadFile("ahbar-citations.bib", bib || "% No BibTeX entries\n", "application/x-bibtex;charset=utf-8");
+        });
       };
     }
     var expJson = document.getElementById("exp-json");
     if (expJson) {
       expJson.onclick = function () {
-        var list = Object.values(state.savedMap);
-        if (!list.length && state.issue) list = state.issue.items;
-        downloadFile("ahbar-dispatches.json", JSON.stringify(list, null, 2), "application/json;charset=utf-8");
+        exportList(function () { return true; }).then(function (list) {
+          var clean = list.map(function (i) {
+            var c = {};
+            Object.keys(i).forEach(function (k) { if (k.charAt(0) !== "_") c[k] = i[k]; });
+            return c;
+          });
+          downloadFile("ahbar-dispatches.json", JSON.stringify(clean, null, 2), "application/json;charset=utf-8");
+        });
       };
     }
 
-    // Subscription form submit
+    // Subscription form. Honest status: without a configured API the preferences are only
+    // stored on this device; with an API the worker sends a confirmation link (double opt-in).
     var subForm = document.getElementById("sub-form");
     if (subForm) {
       var isSubmitting = false;
       subForm.addEventListener("submit", function (e) {
         e.preventDefault();
         if (isSubmitting) return;
-
-        var emailRaw = (document.getElementById("sub-email").value || "").trim().toLowerCase();
-        if (!emailRaw) return;
+        var t = tr();
+        var msgEl = document.getElementById("sub-msg");
+        var emailEl = document.getElementById("sub-email");
+        var emailRaw = (emailEl.value || "").trim().toLowerCase();
+        var hp = document.getElementById("sub-website");
+        if (!/^[^\s@<>()"',;:\\]+@[^\s@<>()"',;:\\]+\.[^\s@<>()"',;:\\]{2,}$/.test(emailRaw) || /[\u0000-\u001f\u007f]/.test(emailRaw)) {
+          if (msgEl) msgEl.textContent = t.subInvalid;
+          emailEl.setAttribute("aria-invalid", "true");
+          emailEl.focus();
+          return;
+        }
+        emailEl.removeAttribute("aria-invalid");
+        if (hp && hp.value) return; // honeypot filled: silently drop (bot)
 
         state.subPrefs.email = emailRaw;
         state.subPrefs.density = document.getElementById("sub-density").value;
@@ -2394,23 +3003,15 @@
         state.subPrefs.content_filter = document.getElementById("sub-cfilter").value;
         saveJson(STORAGE_KEYS.prefs, state.subPrefs);
 
-        var msgEl = document.getElementById("sub-msg");
         var submitBtn = subForm.querySelector('button[type="submit"]');
         if (submitBtn) submitBtn.disabled = true;
         isSubmitting = true;
 
-        if (msgEl) {
-          msgEl.textContent = state.lang === "tr"
-            ? "✓ Tercihler kaydedildi (" + state.subPrefs.email + "). Tekil bülten dağıtımı otomatik olarak senkronize edildi."
-            : "✓ Preferences saved (" + state.subPrefs.email + "). Dispatch delivery synced.";
-        }
+        var apiUrl = window.AHBAR_API_URL || CONFIG.apiUrl || "";
+        var gFormUrl = window.AHBAR_GOOGLE_FORM_URL || CONFIG.gformUrl || "";
+        var gEmailField = window.AHBAR_GOOGLE_FORM_EMAIL_FIELD || CONFIG.gformEmail || "entry.email";
+        var gLangField = window.AHBAR_GOOGLE_FORM_LANG_FIELD || CONFIG.gformLang || "entry.lang";
 
-        var apiUrl = window.AHBAR_API_URL || "";
-        var gFormUrl = window.AHBAR_GOOGLE_FORM_URL || "";
-        var gEmailField = window.AHBAR_GOOGLE_FORM_EMAIL_FIELD || "entry.email";
-        var gLangField = window.AHBAR_GOOGLE_FORM_LANG_FIELD || "entry.lang";
-
-        // Google Form background sink (submits cleanly without leaving the page or CORS errors)
         if (gFormUrl) {
           try {
             var iframeName = "gform_hidden_sink";
@@ -2419,7 +3020,7 @@
               sink = document.createElement("iframe");
               sink.name = iframeName;
               sink.id = iframeName;
-              sink.style.display = "none";
+              sink.hidden = true;
               sink.setAttribute("aria-hidden", "true");
               document.body.appendChild(sink);
             }
@@ -2427,35 +3028,38 @@
             tempForm.action = gFormUrl;
             tempForm.method = "POST";
             tempForm.target = iframeName;
-            tempForm.style.display = "none";
-
+            tempForm.hidden = true;
             var emInput = document.createElement("input");
             emInput.name = gEmailField;
             emInput.value = emailRaw;
             tempForm.appendChild(emInput);
-
             if (gLangField && state.subPrefs.lang) {
               var langInput = document.createElement("input");
               langInput.name = gLangField;
               langInput.value = state.subPrefs.lang;
               tempForm.appendChild(langInput);
             }
-
             document.body.appendChild(tempForm);
             tempForm.submit();
             setTimeout(function () { tempForm.remove(); }, 1500);
           } catch (err) {}
         }
 
-        var req = (apiUrl && typeof fetch === "function")
-          ? fetch(apiUrl + "/api/subscribe", {
+        var payload = {};
+        Object.keys(state.subPrefs).forEach(function (k) { if (k !== "token") payload[k] = state.subPrefs[k]; });
+        payload.website = hp ? hp.value : "";
+
+        var req = apiUrl && typeof fetch === "function"
+          ? fetch(apiUrl.replace(/\/+$/, "") + "/api/subscribe", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
-              body: JSON.stringify(state.subPrefs)
-            }).catch(function () {})
-          : Promise.resolve();
+              body: JSON.stringify(payload)
+            }).then(function (r) { return r.ok ? "sent" : "fail"; }, function () { return "fail"; })
+          : Promise.resolve(gFormUrl ? "sent" : "local");
 
-        req.finally(function () {
+        req.then(function (status) {
+          if (msgEl) msgEl.textContent = status === "sent" ? t.subSent : status === "local" ? t.subLocal : t.subFail;
+        }).finally(function () {
           setTimeout(function () {
             isSubmitting = false;
             if (submitBtn) submitBtn.disabled = false;
@@ -2466,41 +3070,47 @@
 
     // Delegated clicks
     document.addEventListener("click", function (e) {
+      if (e.defaultPrevented) return;
+      var modified = e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1;
+
       var homeLink = e.target.closest("[data-home]");
       if (homeLink) {
+        if (modified && homeLink.tagName === "A") return;
         e.preventDefault();
-        state.activeItemId = null;
-        state.comparing = false;
-        state.showAllList = false;
-        state.area = null;
-        state.tag = null;
+        resetToHome();
+        navigate(false);
+        return;
+      }
+
+      var clearSearch = e.target.closest("[data-clear-search]");
+      if (clearSearch) {
         state.query = "";
-        state.savedOnly = false;
-        state.sharedShelfIds = [];
-        state.filters = { code: false, papers: false, discussed: false };
-        if (qIn) qIn.value = "";
+        if (qIn) {
+          qIn.value = "";
+          qIn.focus();
+        }
         pushUrl(false);
         renderAll();
-        window.scrollTo({ top: 0, behavior: "smooth" });
         return;
       }
 
       var allLink = e.target.closest("[data-all]");
-      if (allLink && !e.ctrlKey && !e.metaKey) {
+      if (allLink && !modified) {
         e.preventDefault();
         state.showAllList = true;
         state.area = null;
         state.tag = null;
+        state.query = "";
+        if (qIn) qIn.value = "";
         state.activeItemId = null;
         state.comparing = false;
-        pushUrl(false);
-        renderAll();
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        state.savedOnly = false;
+        navigate(false);
         return;
       }
 
       var areaLink = e.target.closest("[data-area]");
-      if (areaLink && !e.ctrlKey && !e.metaKey) {
+      if (areaLink && !modified) {
         e.preventDefault();
         state.area = areaLink.getAttribute("data-area");
         state.tag = null;
@@ -2509,14 +3119,12 @@
         state.showAllList = false;
         state.savedOnly = false;
         state.sharedShelfIds = [];
-        pushUrl(false);
-        renderAll();
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        navigate(false);
         return;
       }
 
       var areaTagLink = e.target.closest("[data-area-tag]");
-      if (areaTagLink && !e.ctrlKey && !e.metaKey) {
+      if (areaTagLink && !modified) {
         e.preventDefault();
         var parts = areaTagLink.getAttribute("data-area-tag").split(":");
         state.area = parts[0];
@@ -2526,20 +3134,18 @@
         state.showAllList = false;
         state.savedOnly = false;
         state.sharedShelfIds = [];
-        pushUrl(false);
-        renderAll();
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        navigate(false);
         return;
       }
 
       var itemLink = e.target.closest("[data-item]");
-      if (itemLink && !e.ctrlKey && !e.metaKey) {
+      if (itemLink && !modified) {
         e.preventDefault();
         state.activeItemId = itemLink.getAttribute("data-item");
         state.comparing = false;
-        pushUrl(false);
-        renderAll();
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        var palD = document.getElementById("pal");
+        if (palD && palD.open) palD.close();
+        navigate(false);
         return;
       }
 
@@ -2553,7 +3159,8 @@
           if (state.cmpIds.length >= 3) state.cmpIds.shift();
           state.cmpIds.push(cid);
         }
-        renderAll();
+        announce(tr().cmpGo(state.cmpIds.length));
+        rerenderKeepingFocus('[data-cmp="' + cssEsc(cid) + '"]');
         return;
       }
 
@@ -2564,29 +3171,30 @@
         if (state.cmpIds.length === 0) state.comparing = false;
         pushUrl(true);
         renderAll();
+        focusMain();
         return;
       }
 
       var qChip = e.target.closest("[data-q]");
-      if (qChip) {
+      if (qChip && !modified) {
         e.preventDefault();
         state.query = qChip.getAttribute("data-q");
         if (qIn) qIn.value = state.query;
         state.activeItemId = null;
         state.comparing = false;
-        pushUrl(false);
-        renderAll();
+        state.savedOnly = false;
+        navigate(false);
         return;
       }
 
-      var tagSpan = e.target.closest("[data-tag]");
-      if (tagSpan) {
-        var tg = tagSpan.getAttribute("data-tag");
+      var tagBtn = e.target.closest("[data-tag]");
+      if (tagBtn) {
+        var tg = tagBtn.getAttribute("data-tag");
         state.tag = state.tag === tg ? null : tg;
         state.activeItemId = null;
         state.comparing = false;
-        pushUrl(false);
-        renderAll();
+        state.savedOnly = false;
+        navigate(false);
         return;
       }
 
@@ -2605,6 +3213,7 @@
         state.tag = null;
         pushUrl(false);
         renderAll();
+        focusMain();
         return;
       }
 
@@ -2612,21 +3221,15 @@
       if (toggleFilter) {
         var fk = toggleFilter.getAttribute("data-toggle-filter");
         state.filters[fk] = !state.filters[fk];
-        renderAll();
+        rerenderKeepingFocus('[data-toggle-filter="' + fk + '"]');
         return;
       }
 
       var saveBtnEl = e.target.closest("[data-save]");
       if (saveBtnEl) {
         var sid = saveBtnEl.getAttribute("data-save");
-        if (state.savedMap[sid]) {
-          delete state.savedMap[sid];
-        } else if (state.issue && state.issue.items) {
-          var found = state.issue.items.find(function (i) { return i.id === sid; });
-          if (found) state.savedMap[sid] = found;
-        }
-        saveJson(STORAGE_KEYS.saved, state.savedMap);
-        renderAll();
+        toggleSaved(sid);
+        rerenderKeepingFocus('[data-save="' + cssEsc(sid) + '"]');
         return;
       }
 
@@ -2636,27 +3239,33 @@
         var vtype = voteBtnEl.getAttribute("data-vote");
         state.voteMap[vid] = state.voteMap[vid] === vtype ? null : vtype;
         saveJson(STORAGE_KEYS.votes, state.voteMap);
-        renderAll();
+        rerenderKeepingFocus('[data-vote][data-item-id="' + cssEsc(vid) + '"]');
         return;
       }
 
       var subAreaBtn = e.target.closest("[data-sub-area]");
       if (subAreaBtn) {
         var sa = subAreaBtn.getAttribute("data-sub-area");
+        state.subPrefs.areas = state.subPrefs.areas || [];
         var idx = state.subPrefs.areas.indexOf(sa);
         if (idx >= 0) state.subPrefs.areas.splice(idx, 1);
         else state.subPrefs.areas.push(sa);
         renderSubPickers();
+        var again = document.querySelector('[data-sub-area="' + cssEsc(sa) + '"]');
+        if (again) again.focus();
         return;
       }
 
       var subTagBtn = e.target.closest("[data-sub-tag]");
       if (subTagBtn) {
         var st = subTagBtn.getAttribute("data-sub-tag");
+        state.subPrefs.tags = state.subPrefs.tags || [];
         var tidx = state.subPrefs.tags.indexOf(st);
         if (tidx >= 0) state.subPrefs.tags.splice(tidx, 1);
         else state.subPrefs.tags.push(st);
         renderSubPickers();
+        var again2 = document.querySelector('[data-sub-tag="' + cssEsc(st) + '"]');
+        if (again2) again2.focus();
         return;
       }
 
@@ -2665,9 +3274,10 @@
         state.area = palArea.getAttribute("data-pal-area");
         state.activeItemId = null;
         state.comparing = false;
-        document.getElementById("pal").close();
-        pushUrl(false);
-        renderAll();
+        state.showAllList = false;
+        state.savedOnly = false;
+        if (palDlg) palDlg.close();
+        navigate(false);
         return;
       }
 
@@ -2675,58 +3285,65 @@
       if (palItem) {
         state.activeItemId = palItem.getAttribute("data-pal-item");
         state.comparing = false;
-        document.getElementById("pal").close();
-        pushUrl(false);
-        renderAll();
+        if (palDlg) palDlg.close();
+        navigate(false);
         return;
       }
     });
 
-    // Scroll to top button
     var topBtn = document.getElementById("top");
     if (topBtn) {
+      var ticking = false;
       window.addEventListener("scroll", function () {
-        topBtn.classList.toggle("show", window.scrollY > 420);
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(function () {
+          topBtn.classList.toggle("show", window.scrollY > 600);
+          ticking = false;
+        });
       }, { passive: true });
       topBtn.onclick = function () {
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        scrollTopNow();
+        var skip = document.getElementById("logo");
+        if (skip) skip.focus({ preventScroll: true });
       };
     }
 
-    // Popstate
     window.addEventListener("popstate", function () {
       readUrlParams();
       renderAll();
     });
 
-    // Keyboard shortcuts
+    // Keyboard shortcuts: / search · ? help · Ctrl/⌘K palette · j/k move · Enter open ·
+    // o source · s save · c compare · r random · Esc clear/close
     document.addEventListener("keydown", function (e) {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key && e.key.toLowerCase() === "k") {
         e.preventDefault();
         openCommandPalette();
         return;
       }
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (document.querySelector("dialog[open]")) return;
 
-      var tag = document.activeElement ? document.activeElement.tagName : "";
-      var inInput = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+      var ae = document.activeElement;
+      var tag = ae ? ae.tagName : "";
+      var inInput = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (ae && ae.isContentEditable);
 
       if (e.key === "Escape") {
-        if (inInput && document.activeElement) {
-          document.activeElement.blur();
+        if (inInput && ae) {
+          if (ae.id === "q" && ae.value) {
+            ae.value = "";
+            state.query = "";
+            pushUrl(true);
+            renderAll();
+          } else {
+            ae.blur();
+          }
           return;
         }
-        if (state.activeItemId || state.comparing || state.showAllList || state.area || state.tag || state.query || state.savedOnly) {
-          state.activeItemId = null;
-          state.comparing = false;
-          state.showAllList = false;
-          state.area = null;
-          state.tag = null;
-          state.query = "";
-          state.savedOnly = false;
-          state.sharedShelfIds = [];
-          if (qIn) qIn.value = "";
-          pushUrl(false);
-          renderAll();
+        if (!isAtHome() || state.cmpIds.length) {
+          resetToHome();
+          navigate(false);
         }
         return;
       }
@@ -2735,7 +3352,10 @@
 
       if (e.key === "/") {
         e.preventDefault();
-        if (qIn) qIn.focus();
+        if (qIn) {
+          qIn.focus();
+          qIn.select();
+        }
       } else if (e.key === "?") {
         e.preventDefault();
         openKbHelp();
@@ -2744,45 +3364,63 @@
         jumpRandom();
       } else if (!state.activeItemId && !state.comparing && state.visibleItems.length > 0) {
         var len = state.visibleItems.length;
+        var cur = state.kbIndex >= 0 && state.kbIndex < len ? state.visibleItems[state.kbIndex] : null;
         if (e.key === "j") {
           e.preventDefault();
           state.kbIndex = Math.min(len - 1, state.kbIndex + 1);
           highlightKb();
         } else if (e.key === "k") {
           e.preventDefault();
-          state.kbIndex = Math.max(0, state.kbIndex <= 0 ? 0 : state.kbIndex - 1);
+          state.kbIndex = Math.max(0, state.kbIndex - 1);
           highlightKb();
-        } else if (e.key === "Enter" && state.kbIndex >= 0 && state.kbIndex < len) {
+        } else if (e.key === "Enter" && cur && !(ae && /^(A|BUTTON)$/.test(ae.tagName) && !ae.closest(".kb-focus"))) {
           e.preventDefault();
-          state.activeItemId = state.visibleItems[state.kbIndex].id;
-          pushUrl(false);
+          state.activeItemId = cur.id;
+          navigate(false);
+        } else if (e.key === "o" && cur) {
+          e.preventDefault();
+          var targetUrl = safeUrl(cur.url);
+          if (targetUrl !== "#") window.open(targetUrl, "_blank", "noopener");
+        } else if (e.key === "s" && cur) {
+          e.preventDefault();
+          var keep = state.kbIndex;
+          toggleSaved(cur.id);
           renderAll();
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        } else if (e.key === "o" && state.kbIndex >= 0 && state.kbIndex < len) {
+          state.kbIndex = keep;
+          highlightKb();
+        } else if (e.key === "c" && cur) {
           e.preventDefault();
-          var targetUrl = safeUrl(state.visibleItems[state.kbIndex].url);
-          if (targetUrl !== "#") {
-            window.open(targetUrl, "_blank", "noopener");
+          var keep2 = state.kbIndex;
+          var ci = state.cmpIds.indexOf(cur.id);
+          if (ci >= 0) state.cmpIds.splice(ci, 1);
+          else {
+            if (state.cmpIds.length >= 3) state.cmpIds.shift();
+            state.cmpIds.push(cur.id);
           }
-        } else if (e.key === "s" && state.kbIndex >= 0 && state.kbIndex < len) {
-          e.preventDefault();
-          var targetId = state.visibleItems[state.kbIndex].id;
-          if (state.savedMap[targetId]) delete state.savedMap[targetId];
-          else state.savedMap[targetId] = state.visibleItems[state.kbIndex];
-          saveJson(STORAGE_KEYS.saved, state.savedMap);
+          announce(tr().cmpGo(state.cmpIds.length));
           renderAll();
+          state.kbIndex = keep2;
+          highlightKb();
         }
       }
     });
   }
 
+  function cssEsc(s) {
+    return window.CSS && CSS.escape ? CSS.escape(s) : String(s).replace(/["\\]/g, "\\$&");
+  }
+
   function highlightKb() {
-    var rows = document.querySelectorAll(".rec");
-    rows.forEach(function (r, idx) {
-      var on = idx === state.kbIndex;
-      r.classList.toggle("kb-focus", on);
-      if (on) r.scrollIntoView({ block: "nearest", behavior: "smooth" });
-    });
+    var prev = document.querySelectorAll("#list .rec.kb-focus");
+    for (var i = 0; i < prev.length; i++) prev[i].classList.remove("kb-focus");
+    var item = state.visibleItems[state.kbIndex];
+    if (!item) return;
+    var el = document.querySelector('#list .rec[data-item-id="' + cssEsc(item.id) + '"]');
+    if (!el) return;
+    el.classList.add("kb-focus");
+    var link = el.querySelector("a.name");
+    if (link) link.focus({ preventScroll: true });
+    el.scrollIntoView({ block: "nearest", behavior: prefersReducedMotion() ? "auto" : "smooth" });
   }
 
   initTheme();

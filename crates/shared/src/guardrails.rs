@@ -1,4 +1,16 @@
+use serde::{Deserialize, Serialize};
 use std::collections::HashSet;
+use url::Url;
+
+/// Indicates whether an item's summary was synthesized by an LLM or produced by
+/// deterministic extractive summarization when all LLM providers failed.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum SummaryQuality {
+    #[default]
+    Llm,
+    Extractive,
+}
 
 /// Anti-sponsor, anti-ad, and anti-clickbait filter.
 /// Rejects promotional posts, affiliate links, webinars, and low-signal fluff
@@ -493,8 +505,28 @@ pub fn sanitize_http_url(raw: &str) -> Option<String> {
     Some(trimmed.to_string())
 }
 
-/// Validates an email address with strict RFC 5321 length limits and character checks.
+/// Reads an environment variable, trimming surrounding whitespace and treating
+/// missing, empty, or whitespace-only values as unset (`None`).
+pub fn env_nonempty(key: &str) -> Option<String> {
+    std::env::var(key).ok().and_then(|v| {
+        let trimmed = v.trim();
+        if trimmed.is_empty() {
+            None
+        } else {
+            Some(trimmed.to_string())
+        }
+    })
+}
+
+/// Validates an email address with strict RFC 5321 length limits and character checks,
+/// rejecting control characters before trimming and consecutive dots in local/domain parts.
 pub fn is_valid_email(raw: &str) -> bool {
+    if raw
+        .chars()
+        .any(|c| c.is_control() || matches!(c, '\u{2028}' | '\u{2029}'))
+    {
+        return false;
+    }
     let s = raw.trim();
     if s.len() < 5 || s.len() > 254 {
         return false;
@@ -512,44 +544,194 @@ pub fn is_valid_email(raw: &str) -> bool {
     if parts.next().is_some() {
         return false;
     }
-    if local.is_empty() || local.len() > 64 || local.starts_with('.') || local.ends_with('.') {
+    if local.is_empty()
+        || local.len() > 64
+        || local.starts_with('.')
+        || local.ends_with('.')
+        || local.contains("..")
+    {
         return false;
     }
     if domain.len() < 3
         || !domain.contains('.')
         || domain.starts_with('.')
         || domain.ends_with('.')
-        || domain.starts_with('-')
-        || domain.ends_with('-')
+        || domain.contains("..")
     {
         return false;
     }
-    domain
-        .chars()
-        .all(|c| c.is_ascii_alphanumeric() || c == '.' || c == '-')
+    domain.split('.').all(|label| {
+        !label.is_empty()
+            && label.len() <= 63
+            && !label.starts_with('-')
+            && !label.ends_with('-')
+            && label
+                .chars()
+                .all(|c| c.is_ascii_alphanumeric() || c == '-')
+    })
 }
 
-/// Extracts an arXiv paper ID (e.g., `2610.12345`) from an arXiv URL or identifier,
-/// and derives its direct PDF and `ar5iv` HTML5 links.
-pub fn extract_arxiv_links(url: &str) -> Option<(String, String, String)> {
-    let cleaned = url.trim().trim_end_matches('/');
-    let id_part = if let Some(idx) = cleaned.find("arxiv.org/abs/") {
-        &cleaned[idx + "arxiv.org/abs/".len()..]
-    } else {
-        let idx = cleaned.find("arxiv.org/pdf/")?;
-        let tail = &cleaned[idx + "arxiv.org/pdf/".len()..];
-        tail.strip_suffix(".pdf").unwrap_or(tail)
-    };
+/// Extracts a version-stripped canonical arXiv paper ID (e.g. `2610.12345` or `hep-th/9901001`)
+/// from an arXiv / ar5iv URL (`abs`, `pdf`, `html`, `format`, `src`), stripping `.pdf`,
+/// version suffixes (`vN`), query strings, and fragments.
+pub fn extract_canonical_arxiv_id(raw: &str) -> Option<String> {
+    let parsed = Url::parse(raw.trim()).ok()?;
+    if !matches!(parsed.scheme(), "http" | "https") {
+        return None;
+    }
+    let lower_host = parsed.host_str()?.to_ascii_lowercase();
+    let trimmed_host = lower_host.trim_end_matches('.');
+    let host = trimmed_host.strip_prefix("www.").unwrap_or(trimmed_host);
+    let is_arxiv_host = matches!(
+        host,
+        "arxiv.org" | "export.arxiv.org" | "m.arxiv.org" | "ar5iv.labs.arxiv.org" | "ar5iv.org"
+    );
+    if !is_arxiv_host {
+        return None;
+    }
 
-    let paper_id = id_part.split('?').next().unwrap_or(id_part).trim();
-    if paper_id.is_empty()
-        || !paper_id
-            .chars()
-            .all(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '-' | '/' | '_'))
+    let path = parsed.path().trim_end_matches('/');
+    let rest = path
+        .strip_prefix("/abs/")
+        .or_else(|| path.strip_prefix("/pdf/"))
+        .or_else(|| path.strip_prefix("/html/"))
+        .or_else(|| path.strip_prefix("/format/"))
+        .or_else(|| path.strip_prefix("/src/"))?;
+
+    let no_ext = rest
+        .strip_suffix(".pdf")
+        .or_else(|| rest.strip_suffix(".PDF"))
+        .unwrap_or(rest)
+        .trim_matches('/');
+
+    if no_ext.is_empty() || no_ext.contains("..") {
+        return None;
+    }
+    if !no_ext
+        .chars()
+        .all(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '-' | '/' | '_'))
     {
         return None;
     }
 
+    let base_id = strip_arxiv_version_suffix(no_ext);
+    if base_id.is_empty() {
+        return None;
+    }
+    Some(base_id.to_string())
+}
+
+fn strip_arxiv_version_suffix(id: &str) -> &str {
+    if let Some(v_idx) = id.rfind(['v', 'V']) {
+        let suffix = &id[v_idx + 1..];
+        if v_idx > 0
+            && !suffix.is_empty()
+            && suffix.chars().all(|ch| ch.is_ascii_digit())
+            && id.as_bytes()[v_idx - 1].is_ascii_digit()
+        {
+            return &id[..v_idx];
+        }
+    }
+    id
+}
+
+fn is_tracking_query_param(key: &str) -> bool {
+    let k = key.to_ascii_lowercase();
+    if k.starts_with("utm_") {
+        return true;
+    }
+    matches!(
+        k.as_str(),
+        "ref"
+            | "ref_src"
+            | "ref_url"
+            | "referer"
+            | "referrer"
+            | "fbclid"
+            | "gclid"
+            | "dclid"
+            | "gbraid"
+            | "wbraid"
+            | "msclkid"
+            | "mc_cid"
+            | "mc_eid"
+            | "igshid"
+            | "si"
+            | "yclid"
+            | "_hsenc"
+            | "_hsmi"
+            | "mkt_tok"
+    )
+}
+
+/// Canonicalizes an HTTP/HTTPS URL for deduplication:
+/// - Rejects non-HTTP(S) schemes (returns `""`).
+/// - Unifies arXiv `abs`/`pdf`/`html`/`ar5iv` and versioned `vN` URLs to `https://arxiv.org/abs/<id>`.
+/// - Lowercases host, strips `www.` and default ports, normalizes scheme to `https`.
+/// - Strips tracking query params (`utm_*`, `ref`, `fbclid`, `gclid`, etc.), sorts remaining params.
+/// - Strips URL fragment (`#...`) and trailing `/`.
+pub fn canonicalize_url(raw: &str) -> String {
+    let trimmed = raw.trim();
+    if trimmed.is_empty() {
+        return String::new();
+    }
+
+    let Ok(parsed) = Url::parse(trimmed) else {
+        return String::new();
+    };
+    if !matches!(parsed.scheme(), "http" | "https") {
+        return String::new();
+    }
+
+    if let Some(arxiv_id) = extract_canonical_arxiv_id(trimmed) {
+        return format!("https://arxiv.org/abs/{}", arxiv_id);
+    }
+
+    let Some(raw_host) = parsed.host_str() else {
+        return String::new();
+    };
+    let lower_host = raw_host.to_ascii_lowercase();
+    let trimmed_host = lower_host.trim_end_matches('.');
+    let host = trimmed_host.strip_prefix("www.").unwrap_or(trimmed_host);
+    if host.is_empty() {
+        return String::new();
+    }
+
+    let port_part = match parsed.port() {
+        Some(p)
+            if !((parsed.scheme() == "http" && p == 80)
+                || (parsed.scheme() == "https" && p == 443)) =>
+        {
+            format!(":{}", p)
+        }
+        _ => String::new(),
+    };
+
+    let path = parsed.path().trim_end_matches('/');
+
+    let mut kept_params: Vec<(String, String)> = parsed
+        .query_pairs()
+        .filter(|(k, v)| !(k.is_empty() && v.is_empty()) && !is_tracking_query_param(k))
+        .map(|(k, v)| (k.into_owned(), v.into_owned()))
+        .collect();
+    kept_params.sort();
+
+    let mut out = format!("https://{}{}{}", host, port_part, path);
+    if !kept_params.is_empty() {
+        let mut ser = url::form_urlencoded::Serializer::new(String::new());
+        for (k, v) in kept_params {
+            ser.append_pair(&k, &v);
+        }
+        out.push('?');
+        out.push_str(&ser.finish());
+    }
+    out
+}
+
+/// Extracts a canonical arXiv paper ID (e.g., `2610.12345`) from a validated arXiv / ar5iv URL,
+/// and derives its canonical abstract, direct PDF, and `ar5iv` HTML5 links.
+pub fn extract_arxiv_links(url: &str) -> Option<(String, String, String)> {
+    let paper_id = extract_canonical_arxiv_id(url)?;
     let abs_url = format!("https://arxiv.org/abs/{}", paper_id);
     let pdf_url = format!("https://arxiv.org/pdf/{}.pdf", paper_id);
     let ar5iv_url = format!("https://ar5iv.labs.arxiv.org/html/{}", paper_id);
@@ -629,18 +811,83 @@ mod tests {
         assert!(sanitize_http_url("https://localhost/admin").is_none());
 
         assert!(is_valid_email("researcher@university.edu"));
+        assert!(is_valid_email("  researcher@university.edu  "));
         assert!(!is_valid_email("bad@@example.com"));
         assert!(!is_valid_email("user@localhost"));
         assert!(!is_valid_email("user name@example.com"));
+        // Consecutive dots in domain or local part
+        assert!(!is_valid_email("a@b..com"));
+        assert!(!is_valid_email("a..b@example.com"));
+        assert!(!is_valid_email("a@sub.-example.com"));
+        assert!(!is_valid_email("a@sub-.example.com"));
+        // Control characters BEFORE trim must be rejected
+        assert!(!is_valid_email("a@b.com\r\n"));
+        assert!(!is_valid_email("a@b.com\n"));
+        assert!(!is_valid_email("\ta@b.com"));
+        assert!(!is_valid_email("a@b.com\0"));
+        assert!(!is_valid_email("a@b.com\u{2028}"));
+        assert!(!is_valid_email("a@b.com\u{2029}"));
+    }
+
+    #[test]
+    fn test_env_nonempty_helper() {
+        let k_empty = "AHBAR_TEST_ENV_NONEMPTY_EMPTY";
+        let k_ws = "AHBAR_TEST_ENV_NONEMPTY_WS";
+        let k_val = "AHBAR_TEST_ENV_NONEMPTY_VAL";
+        let k_missing = "AHBAR_TEST_ENV_NONEMPTY_MISSING";
+        std::env::remove_var(k_missing);
+        std::env::set_var(k_empty, "");
+        std::env::set_var(k_ws, "   \t\r\n  ");
+        std::env::set_var(k_val, "  hello-world  ");
+
+        assert_eq!(env_nonempty(k_missing), None);
+        assert_eq!(env_nonempty(k_empty), None);
+        assert_eq!(env_nonempty(k_ws), None);
+        assert_eq!(env_nonempty(k_val).as_deref(), Some("hello-world"));
+
+        std::env::remove_var(k_empty);
+        std::env::remove_var(k_ws);
+        std::env::remove_var(k_val);
     }
 
     #[test]
     fn test_arxiv_link_extraction() {
         let (abs, pdf, ar5iv) =
             extract_arxiv_links("http://arxiv.org/abs/2610.12345v1").expect("valid arxiv url");
-        assert_eq!(abs, "https://arxiv.org/abs/2610.12345v1");
-        assert_eq!(pdf, "https://arxiv.org/pdf/2610.12345v1.pdf");
-        assert_eq!(ar5iv, "https://ar5iv.labs.arxiv.org/html/2610.12345v1");
+        assert_eq!(abs, "https://arxiv.org/abs/2610.12345");
+        assert_eq!(pdf, "https://arxiv.org/pdf/2610.12345.pdf");
+        assert_eq!(ar5iv, "https://ar5iv.labs.arxiv.org/html/2610.12345");
+
+        // Trailing dot on host is stripped
+        let (abs2, _, _) =
+            extract_arxiv_links("https://arxiv.org./abs/2610.12345v2").expect("trailing dot");
+        assert_eq!(abs2, "https://arxiv.org/abs/2610.12345");
+        assert_eq!(
+            canonicalize_url("https://arxiv.org./abs/2610.12345v2"),
+            "https://arxiv.org/abs/2610.12345"
+        );
+        assert_eq!(
+            canonicalize_url("https://www.Example.COM./blog/post/"),
+            "https://example.com/blog/post"
+        );
+
+        // Spoofed hosts and query-embedded arxiv.org strings must be rejected
+        assert_eq!(
+            extract_arxiv_links("https://evil-arxiv.org/abs/2610.12345"),
+            None
+        );
+        assert_eq!(
+            extract_arxiv_links("https://evil.example/?q=arxiv.org/abs/2610.12345"),
+            None
+        );
+        assert_eq!(
+            extract_arxiv_links("https://evil.example/redirect/arxiv.org/pdf/2610.12345.pdf"),
+            None
+        );
+        assert_eq!(
+            extract_arxiv_links("javascript:arxiv.org/abs/2610.12345"),
+            None
+        );
     }
 
     #[test]
@@ -652,5 +899,112 @@ mod tests {
         assert!(token_jaccard_similarity(a, b) > 0.45);
         assert!(token_jaccard_similarity(a, c) < 0.1);
         assert!(hamming_distance(simhash_64(a), simhash_64(b)) < 18);
+    }
+
+    #[test]
+    fn test_summary_quality_serde() {
+        assert_eq!(SummaryQuality::default(), SummaryQuality::Llm);
+        assert_eq!(
+            serde_json::to_string(&SummaryQuality::Llm).unwrap(),
+            "\"llm\""
+        );
+        assert_eq!(
+            serde_json::to_string(&SummaryQuality::Extractive).unwrap(),
+            "\"extractive\""
+        );
+        assert_eq!(
+            serde_json::from_str::<SummaryQuality>("\"extractive\"").unwrap(),
+            SummaryQuality::Extractive
+        );
+    }
+
+    #[test]
+    fn test_canonicalize_url_tracking_and_normalization() {
+        let a = canonicalize_url(
+            "http://WWW.Example.COM:80/blog/post/?utm_source=hn&UTM_MEDIUM=social&ref=frontpage&fbclid=abc&gclid=xyz#comments",
+        );
+        let b = canonicalize_url("https://example.com/blog/post");
+        assert_eq!(a, "https://example.com/blog/post");
+        assert_eq!(a, b);
+
+        // Preserve meaningful params and sort deterministically
+        let q1 = canonicalize_url("https://news.ycombinator.com/item?b=2&id=42000&utm_campaign=x#top");
+        let q2 = canonicalize_url("https://news.ycombinator.com/item/?id=42000&b=2&gclid=99");
+        assert_eq!(q1, "https://news.ycombinator.com/item?b=2&id=42000");
+        assert_eq!(q1, q2);
+
+        // Root trailing slash unified
+        assert_eq!(
+            canonicalize_url("https://EXAMPLE.org/"),
+            canonicalize_url("http://example.org")
+        );
+
+        // Non-default port preserved
+        assert_eq!(
+            canonicalize_url("https://example.com:8443/feed/"),
+            "https://example.com:8443/feed"
+        );
+
+        // Bare '?' and stray trailing '&' after stripping tracking params
+        assert_eq!(
+            canonicalize_url("https://example.com/post?utm_source=hn&"),
+            "https://example.com/post"
+        );
+        assert_eq!(
+            canonicalize_url("https://example.com/post?"),
+            "https://example.com/post"
+        );
+    }
+
+    #[test]
+    fn test_canonicalize_url_arxiv_unification() {
+        let expected = "https://arxiv.org/abs/2610.12345";
+        let variants = [
+            "https://arxiv.org/abs/2610.12345",
+            "http://arxiv.org/abs/2610.12345v1",
+            "https://arxiv.org/abs/2610.12345v12?utm_source=rss#abstract",
+            "https://arxiv.org/pdf/2610.12345.pdf",
+            "https://arxiv.org/pdf/2610.12345v3.pdf?ref=hn",
+            "https://arxiv.org/pdf/2610.12345v2",
+            "https://arxiv.org/html/2610.12345v1/",
+            "https://ar5iv.labs.arxiv.org/html/2610.12345v4#S1",
+            "https://export.arxiv.org/abs/2610.12345v2",
+        ];
+        for v in variants {
+            assert_eq!(canonicalize_url(v), expected, "failed for variant: {}", v);
+        }
+
+        // Old-style arXiv ID with category slash
+        assert_eq!(
+            canonicalize_url("https://arxiv.org/pdf/hep-th/9901001v2.pdf"),
+            "https://arxiv.org/abs/hep-th/9901001"
+        );
+
+        // Non-paper arXiv path stays intact
+        assert_eq!(
+            canonicalize_url("https://arxiv.org/list/cs.AI/recent/"),
+            "https://arxiv.org/list/cs.AI/recent"
+        );
+
+        // Spoofed host must NOT collapse into arxiv.org
+        assert_eq!(
+            canonicalize_url("https://evil-arxiv.org/pdf/2610.12345v1.pdf"),
+            "https://evil-arxiv.org/pdf/2610.12345v1.pdf"
+        );
+    }
+
+    #[test]
+    fn test_canonicalize_url_edge_cases() {
+        assert_eq!(canonicalize_url(""), "");
+        assert_eq!(canonicalize_url("   "), "");
+        assert_eq!(canonicalize_url("not a valid url"), "");
+        assert_eq!(canonicalize_url("javascript:alert(1)"), "");
+        assert_eq!(canonicalize_url("data:text/html,hi"), "");
+        assert_eq!(canonicalize_url("file:///etc/passwd"), "");
+        assert_eq!(extract_canonical_arxiv_id("https://arxiv.org/abs/"), None);
+        assert_eq!(
+            extract_canonical_arxiv_id("https://arxiv.org/abs/../etc/passwd"),
+            None
+        );
     }
 }

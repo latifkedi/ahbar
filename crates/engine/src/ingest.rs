@@ -4,11 +4,26 @@ use ahbar_shared::{
 };
 use chrono::Utc;
 use regex::Regex;
+use reqwest::dns::{Addrs, Name, Resolve, Resolving};
+use reqwest::header::{HeaderMap, HeaderValue, ACCEPT, ACCEPT_LANGUAGE, CACHE_CONTROL, USER_AGENT};
 use reqwest::{redirect, Client};
 use serde::Deserialize;
+use std::io;
+use std::net::{IpAddr, Ipv4Addr, Ipv6Addr, SocketAddr};
+use std::sync::{Arc, OnceLock};
 use std::time::{Duration, Instant};
+use url::{Host, Url};
 
 const MAX_FEED_BYTES: usize = 5 * 1024 * 1024;
+const BOT_USER_AGENT: &str = "Ahbar/1.0 (+https://github.com/latifkedi/ahbar)";
+const BROWSER_USER_AGENT: &str = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
+const FEED_ACCEPT_HEADER: &str = "application/rss+xml, application/atom+xml, application/xml;q=0.9, text/xml;q=0.8, application/json;q=0.8, text/html;q=0.7, */*;q=0.5";
+
+#[derive(Debug, thiserror::Error)]
+pub enum IngestError {
+    #[error("failed to initialize HTTP client: {0}")]
+    ClientInit(#[from] reqwest::Error),
+}
 
 #[derive(Debug, Clone)]
 pub struct RawCandidate {
@@ -37,38 +52,192 @@ pub struct IngestResult {
     pub health: Vec<SourceHealthRecord>,
 }
 
-/// Fetches all configured primary sources in parallel using Tokio.
-pub async fn fetch_all_sources() -> IngestResult {
+/// Returns `true` if `ip` belongs to a non-public / SSRF-dangerous address range:
+/// loopback, private (RFC 1918), link-local (including cloud metadata 169.254/16),
+/// unspecified (`0.0.0.0/8`, `::`), CGNAT (`100.64/10`), multicast, broadcast,
+/// documentation, reserved, IPv6 ULA (`fc00::/7`), IPv6 link-local (`fe80::/10`),
+/// IPv4-mapped/compatible IPv6, and NAT64 (`64:ff9b::/96`) wrapping a forbidden IPv4.
+pub fn is_forbidden_ip(ip: IpAddr) -> bool {
+    match ip {
+        IpAddr::V4(v4) => is_forbidden_ipv4(v4),
+        IpAddr::V6(v6) => is_forbidden_ipv6(v6),
+    }
+}
+
+fn is_forbidden_ipv4(v4: Ipv4Addr) -> bool {
+    let octets = v4.octets();
+    v4.is_loopback()
+        || v4.is_private()
+        || v4.is_link_local()
+        || v4.is_unspecified()
+        || v4.is_broadcast()
+        || v4.is_multicast()
+        || v4.is_documentation()
+        || octets[0] == 0 // 0.0.0.0/8 ("this network")
+        || (octets[0] == 100 && (octets[1] & 0b1100_0000) == 64) // 100.64.0.0/10 CGNAT
+        || (octets[0] == 192 && octets[1] == 0 && octets[2] == 0) // 192.0.0.0/24 IETF protocol
+        || (octets[0] == 198 && (octets[1] == 18 || octets[1] == 19)) // 198.18.0.0/15 benchmarking
+        || octets[0] >= 240 // 240.0.0.0/4 reserved
+}
+
+fn is_forbidden_ipv6(v6: Ipv6Addr) -> bool {
+    if v6.is_loopback() || v6.is_unspecified() || v6.is_multicast() {
+        return true;
+    }
+    if let Some(mapped) = v6.to_ipv4_mapped() {
+        return is_forbidden_ipv4(mapped);
+    }
+    if let Some(compat) = v6.to_ipv4() {
+        return is_forbidden_ipv4(compat);
+    }
+
+    let seg = v6.segments();
+    // Unique Local Address (ULA): fc00::/7
+    if (seg[0] & 0xfe00) == 0xfc00 {
+        return true;
+    }
+    // Link-local unicast: fe80::/10
+    if (seg[0] & 0xffc0) == 0xfe80 {
+        return true;
+    }
+    // Deprecated site-local: fec0::/10
+    if (seg[0] & 0xffc0) == 0xfec0 {
+        return true;
+    }
+    // Documentation range: 2001:db8::/32
+    if seg[0] == 0x2001 && seg[1] == 0x0db8 {
+        return true;
+    }
+    // NAT64 well-known prefix: 64:ff9b::/96 (embedded IPv4 in last 32 bits)
+    if seg[0] == 0x0064 && seg[1] == 0xff9b && seg[2] == 0 && seg[3] == 0 && seg[4] == 0 && seg[5] == 0 {
+        let embedded = Ipv4Addr::new(
+            (seg[6] >> 8) as u8,
+            (seg[6] & 0xff) as u8,
+            (seg[7] >> 8) as u8,
+            (seg[7] & 0xff) as u8,
+        );
+        return is_forbidden_ipv4(embedded);
+    }
+
+    false
+}
+
+/// Validates a target URL at parse time (scheme, literal IP ranges, and local-only hostnames).
+/// Domain names are additionally checked after DNS resolution by `SafeDnsResolver`.
+pub fn validate_request_url(url: &Url) -> Result<(), &'static str> {
+    let scheme = url.scheme();
+    if scheme != "https" && scheme != "http" {
+        return Err("disallowed URL scheme");
+    }
+    match url.host() {
+        Some(Host::Ipv4(v4)) => {
+            if is_forbidden_ipv4(v4) {
+                return Err("disallowed IPv4 target");
+            }
+        }
+        Some(Host::Ipv6(v6)) => {
+            if is_forbidden_ipv6(v6) {
+                return Err("disallowed IPv6 target");
+            }
+        }
+        Some(Host::Domain(dom)) => {
+            let h = dom.trim_end_matches('.').to_ascii_lowercase();
+            if h.is_empty()
+                || h == "localhost"
+                || h.ends_with(".localhost")
+                || h.ends_with(".local")
+                || h.ends_with(".internal")
+            {
+                return Err("disallowed local hostname");
+            }
+        }
+        None => return Err("missing host"),
+    }
+    Ok(())
+}
+
+/// Validates every resolved socket address from DNS; rejects if empty or if any IP is forbidden.
+pub fn validate_resolved_addrs(addrs: &[SocketAddr]) -> Result<(), io::Error> {
+    if addrs.is_empty() {
+        return Err(io::Error::new(
+            io::ErrorKind::AddrNotAvailable,
+            "DNS resolution returned no addresses",
+        ));
+    }
+    for addr in addrs {
+        if is_forbidden_ip(addr.ip()) {
+            return Err(io::Error::new(
+                io::ErrorKind::PermissionDenied,
+                format!("blocked SSRF resolved IP: {}", addr.ip()),
+            ));
+        }
+    }
+    Ok(())
+}
+
+/// Custom `reqwest` DNS resolver that enforces SSRF protection on all resolved IPs
+/// before a TCP connection is established (blocks DNS rebinding and internal redirects).
+#[derive(Debug, Default)]
+struct SafeDnsResolver;
+
+impl Resolve for SafeDnsResolver {
+    fn resolve(&self, name: Name) -> Resolving {
+        Box::pin(async move {
+            let host = name.as_str().to_string();
+            let resolved: Vec<SocketAddr> = tokio::net::lookup_host((host.as_str(), 0))
+                .await?
+                .collect();
+            validate_resolved_addrs(&resolved)?;
+            let iter: Addrs = Box::new(resolved.into_iter());
+            Ok(iter)
+        })
+    }
+}
+
+/// The other User-Agent to try once after a 403 (some hosts block bots, others block browsers).
+fn alternate_user_agent(current: &str) -> &'static str {
+    if current == BOT_USER_AGENT {
+        BROWSER_USER_AGENT
+    } else {
+        BOT_USER_AGENT
+    }
+}
+
+pub fn build_default_headers() -> HeaderMap {
+    let mut headers = HeaderMap::new();
+    headers.insert(USER_AGENT, HeaderValue::from_static(BROWSER_USER_AGENT));
+    headers.insert(ACCEPT, HeaderValue::from_static(FEED_ACCEPT_HEADER));
+    headers.insert(
+        ACCEPT_LANGUAGE,
+        HeaderValue::from_static("en-US,en;q=0.9,tr;q=0.8"),
+    );
+    headers.insert(CACHE_CONTROL, HeaderValue::from_static("no-cache"));
+    headers
+}
+
+pub fn build_http_client() -> Result<Client, IngestError> {
     let redirect_policy = redirect::Policy::custom(|attempt| {
         if attempt.previous().len() >= 5 {
             return attempt.error("too many redirects");
         }
-        let url = attempt.url();
-        let scheme = url.scheme();
-        if scheme != "https" && scheme != "http" {
-            return attempt.error("disallowed redirect scheme");
-        }
-        if let Some(host) = url.host_str() {
-            let h = host.to_ascii_lowercase();
-            if h == "localhost"
-                || h.starts_with("127.")
-                || h.starts_with("10.")
-                || h.starts_with("169.254.")
-                || h.starts_with("192.168.")
-                || h == "[::1]"
-            {
-                return attempt.error("disallowed redirect host");
-            }
+        if let Err(reason) = validate_request_url(attempt.url()) {
+            return attempt.error(reason);
         }
         attempt.follow()
     });
 
-    let client = Client::builder()
-        .user_agent("AhbarBot/0.1 (+https://github.com/latifkedi/ahbar; technical-digest)")
+    Client::builder()
+        .default_headers(build_default_headers())
+        .dns_resolver(Arc::new(SafeDnsResolver))
         .redirect(redirect_policy)
         .timeout(Duration::from_secs(18))
         .build()
-        .expect("Failed to initialize HTTP client");
+        .map_err(IngestError::from)
+}
+
+/// Fallible entry point for fetching all configured primary sources in parallel using Tokio.
+pub async fn try_fetch_all_sources() -> Result<IngestResult, IngestError> {
+    let client = build_http_client()?;
 
     let mut handles = Vec::new();
     for src in SOURCES {
@@ -88,9 +257,40 @@ pub async fn fetch_all_sources() -> IngestResult {
         }
     }
 
-    IngestResult {
+    Ok(IngestResult {
         candidates: all_candidates,
         health: health_records,
+    })
+}
+
+/// Fetches all configured primary sources in parallel using Tokio without panicking.
+/// If HTTP client initialization fails, logs the error and records unhealthy status per source.
+pub async fn fetch_all_sources() -> IngestResult {
+    match try_fetch_all_sources().await {
+        Ok(res) => res,
+        Err(err) => {
+            let err_msg = err.to_string();
+            eprintln!("[Ahbar Ingest] {}", err_msg);
+            let now_iso = Utc::now().to_rfc3339();
+            let health = SOURCES
+                .iter()
+                .map(|src| SourceHealthRecord {
+                    id: src.id.to_string(),
+                    name: src.name.to_string(),
+                    area: src.area,
+                    url: src.url.to_string(),
+                    status: "client_init_error".to_string(),
+                    items_fetched: 0,
+                    latency_ms: 0,
+                    last_checked: now_iso.clone(),
+                    error: Some(err_msg.clone()),
+                })
+                .collect();
+            IngestResult {
+                candidates: Vec::new(),
+                health,
+            }
+        }
     }
 }
 
@@ -101,7 +301,70 @@ async fn fetch_single_source(
     let start = Instant::now();
     let now_iso = Utc::now().to_rfc3339();
 
-    let mut resp = match client.get(src.url).send().await {
+    let parsed_url = match Url::parse(src.url) {
+        Ok(u) => u,
+        Err(e) => {
+            return (
+                Vec::new(),
+                SourceHealthRecord {
+                    id: src.id.to_string(),
+                    name: src.name.to_string(),
+                    area: src.area,
+                    url: src.url.to_string(),
+                    status: "invalid_url".to_string(),
+                    items_fetched: 0,
+                    latency_ms: start.elapsed().as_millis() as u64,
+                    last_checked: now_iso,
+                    error: Some(e.to_string()),
+                },
+            );
+        }
+    };
+
+    if let Err(reason) = validate_request_url(&parsed_url) {
+        return (
+            Vec::new(),
+            SourceHealthRecord {
+                id: src.id.to_string(),
+                name: src.name.to_string(),
+                area: src.area,
+                url: src.url.to_string(),
+                status: "ssrf_blocked".to_string(),
+                items_fetched: 0,
+                latency_ms: start.elapsed().as_millis() as u64,
+                last_checked: now_iso,
+                error: Some(reason.to_string()),
+            },
+        );
+    }
+
+    let build_req = |user_agent: Option<&'static str>| {
+        let mut req = client.get(parsed_url.clone());
+        if matches!(
+            src.kind,
+            SourceKind::HackerNewsApi | SourceKind::HuggingFacePapersApi
+        ) {
+            req = req.header(ACCEPT, HeaderValue::from_static("application/json, */*;q=0.5"));
+        }
+        if let Some(ua) = user_agent {
+            req = req.header(USER_AGENT, HeaderValue::from_static(ua));
+        }
+        req
+    };
+
+    let first = build_req(None).send().await;
+    // One retry with the alternate User-Agent when the host answers 403.
+    let result = match first {
+        Ok(r) if r.status() == reqwest::StatusCode::FORBIDDEN => {
+            match build_req(Some(alternate_user_agent(BROWSER_USER_AGENT))).send().await {
+                Ok(r2) => Ok(r2),
+                Err(_) => Ok(r),
+            }
+        }
+        other => other,
+    };
+
+    let mut resp = match result {
         Ok(r) => r,
         Err(e) => {
             return (
@@ -520,7 +783,14 @@ fn parse_hf_daily_papers(
 }
 
 pub fn clean_html_text(raw: &str) -> String {
-    let fragment = scraper::Html::parse_fragment(raw);
+    static SCRIPT_STYLE_RE: OnceLock<Option<Regex>> = OnceLock::new();
+    let stripped = match SCRIPT_STYLE_RE
+        .get_or_init(|| Regex::new(r"(?is)<(script|style|noscript)\b[^>]*>.*?</(script|style|noscript)>").ok())
+    {
+        Some(re) => re.replace_all(raw, " "),
+        None => std::borrow::Cow::Borrowed(raw),
+    };
+    let fragment = scraper::Html::parse_fragment(&stripped);
     let mut text = String::new();
     for node in fragment.root_element().text() {
         text.push_str(node);
@@ -534,7 +804,10 @@ pub fn normalize_whitespace(s: &str) -> String {
 }
 
 pub fn extract_github_repo_url(text: &str) -> Option<String> {
-    let re = Regex::new(r"https?://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+").ok()?;
+    static GH_RE: OnceLock<Option<Regex>> = OnceLock::new();
+    let re = GH_RE
+        .get_or_init(|| Regex::new(r"https?://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+").ok())
+        .as_ref()?;
     re.find(text).map(|m| {
         m.as_str()
             .trim_end_matches(['.', ',', ')', ']', ';'])
@@ -664,4 +937,183 @@ fn infer_area_override(
     }
     let _ = raw_tags;
     default_area
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::str::FromStr;
+
+    #[test]
+    fn test_alternate_user_agent_swaps_browser_and_bot() {
+        assert_eq!(alternate_user_agent(BROWSER_USER_AGENT), BOT_USER_AGENT);
+        assert_eq!(alternate_user_agent(BOT_USER_AGENT), BROWSER_USER_AGENT);
+        assert!(BOT_USER_AGENT.starts_with("Ahbar/1.0"));
+    }
+
+    #[test]
+    fn test_http_client_init_and_browser_headers() {
+        let client = build_http_client();
+        assert!(client.is_ok(), "HTTP client must initialize without panic");
+
+        let headers = build_default_headers();
+        let ua = headers.get(USER_AGENT).and_then(|v| v.to_str().ok()).unwrap_or("");
+        assert!(ua.contains("Mozilla/5.0"));
+        assert!(!ua.contains("AhbarBot"));
+
+        let accept = headers.get(ACCEPT).and_then(|v| v.to_str().ok()).unwrap_or("");
+        assert!(accept.contains("application/rss+xml"));
+        assert!(accept.contains("application/atom+xml"));
+        assert!(accept.contains("text/html"));
+    }
+
+    #[test]
+    fn test_ssrf_forbidden_ips_comprehensive() {
+        let blocked = [
+            "127.0.0.1",
+            "127.255.255.254",
+            "0.0.0.0",
+            "0.10.20.30",
+            "10.0.0.1",
+            "172.16.0.1",
+            "172.31.255.255",
+            "192.168.1.1",
+            "169.254.169.254",
+            "100.64.0.1",
+            "100.127.255.254",
+            "224.0.0.1",
+            "255.255.255.255",
+            "192.0.2.1",
+            "198.18.0.1",
+            "240.0.0.1",
+            "::1",
+            "::",
+            "fc00::1",
+            "fd12:3456:789a::1",
+            "fe80::1",
+            "fec0::1",
+            "ff02::1",
+            "2001:db8::1",
+            "::ffff:127.0.0.1",
+            "::ffff:10.0.0.1",
+            "::ffff:169.254.169.254",
+            "::ffff:172.16.0.5",
+            "64:ff9b::127.0.0.1",
+            "64:ff9b::169.254.169.254",
+        ];
+        for ip_str in blocked {
+            let ip = IpAddr::from_str(ip_str).expect("valid ip literal");
+            assert!(is_forbidden_ip(ip), "expected {} to be blocked", ip_str);
+        }
+
+        let allowed = [
+            "1.1.1.1",
+            "8.8.8.8",
+            "172.15.255.255",
+            "172.32.0.1",
+            "100.63.255.255",
+            "100.128.0.1",
+            "192.169.0.1",
+            "2606:4700:4700::1111",
+            "2001:4860:4860::8888",
+            "::ffff:1.1.1.1",
+            "64:ff9b::8.8.8.8",
+        ];
+        for ip_str in allowed {
+            let ip = IpAddr::from_str(ip_str).expect("valid ip literal");
+            assert!(!is_forbidden_ip(ip), "expected {} to be allowed", ip_str);
+        }
+    }
+
+    #[test]
+    fn test_ssrf_url_obfuscation_and_schemes() {
+        let blocked_urls = [
+            "http://127.0.0.1/admin",
+            "http://2130706433/",
+            "http://0x7f000001/",
+            "http://127.1/",
+            "http://0.0.0.0/",
+            "http://169.254.169.254/latest/meta-data/",
+            "http://[::1]/",
+            "http://[fd00::1]/secret",
+            "http://[fe80::1]/",
+            "http://[::ffff:127.0.0.1]/",
+            "http://[::FFFF:7f00:1]/",
+            "http://[::ffff:169.254.169.254]/",
+            "http://arxiv.org@127.0.0.1/abs/2610.12345",
+            "http://localhost/feed.xml",
+            "http://LOCALHOST./feed.xml",
+            "http://api.localhost/feed.xml",
+            "http://service.internal/feed.xml",
+            "file:///etc/passwd",
+            "ftp://example.com/feed.xml",
+        ];
+        for raw in blocked_urls {
+            let parsed = Url::parse(raw).expect("parseable test url");
+            assert!(
+                validate_request_url(&parsed).is_err(),
+                "expected URL to be blocked: {}",
+                raw
+            );
+        }
+
+        let allowed = Url::parse("https://export.arxiv.org/rss/cs.AI").unwrap();
+        assert!(validate_request_url(&allowed).is_ok());
+    }
+
+    #[test]
+    fn test_validate_resolved_addrs_rejects_mixed_and_empty() {
+        assert!(validate_resolved_addrs(&[]).is_err());
+
+        let mixed = vec![
+            SocketAddr::new(IpAddr::V4(Ipv4Addr::new(1, 1, 1, 1)), 443),
+            SocketAddr::new(IpAddr::V4(Ipv4Addr::new(10, 0, 0, 5)), 443),
+        ];
+        assert!(validate_resolved_addrs(&mixed).is_err());
+
+        let public_only = vec![
+            SocketAddr::new(IpAddr::V4(Ipv4Addr::new(1, 1, 1, 1)), 443),
+            SocketAddr::new(IpAddr::V4(Ipv4Addr::new(8, 8, 8, 8)), 443),
+        ];
+        assert!(validate_resolved_addrs(&public_only).is_ok());
+    }
+
+    #[tokio::test]
+    async fn test_fetch_single_source_blocks_loopback_target() {
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let addr = listener.local_addr().unwrap();
+        let url_literal: &'static str =
+            Box::leak(format!("http://127.0.0.1:{}/feed.xml", addr.port()).into_boxed_str());
+        let src = SourceDescriptor {
+            id: "ssrf-test",
+            name: "SSRF Test",
+            area: Area::Systems,
+            kind: SourceKind::RssAtom,
+            url: url_literal,
+            authority_weight: 1.0,
+            is_academic_paper: false,
+            default_tags: &[],
+        };
+        let client = build_http_client().unwrap();
+        let (items, health) = fetch_single_source(&client, &src).await;
+        assert!(items.is_empty());
+        assert_eq!(health.status, "ssrf_blocked");
+    }
+
+    #[tokio::test]
+    async fn test_safe_dns_resolver_rejects_localhost() {
+        let resolver = SafeDnsResolver;
+        let name = Name::from_str("localhost").unwrap();
+        let res = resolver.resolve(name).await;
+        assert!(
+            res.is_err(),
+            "SafeDnsResolver must block localhost DNS resolution"
+        );
+    }
+
+    #[test]
+    fn test_clean_html_text_strips_script_and_style() {
+        let raw = "<style>.a{color:red}</style><script>alert(1)</script><p>Hello <b>Rust</b> &amp; Math!</p>";
+        assert_eq!(clean_html_text(raw), "Hello Rust & Math!");
+    }
 }
