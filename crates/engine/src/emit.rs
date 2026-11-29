@@ -780,7 +780,8 @@ pub fn asset_version(root_dir: &Path) -> String {
             h = h.wrapping_mul(0x0000_0100_0000_01b3);
         }
         if let Ok(bytes) = fs::read(root_dir.join(name)) {
-            for b in bytes {
+            // Ignore CR so CRLF (autocrlf) and LF checkouts hash identically.
+            for b in bytes.into_iter().filter(|b| *b != 0x0d) {
                 h ^= u64::from(b);
                 h = h.wrapping_mul(0x0000_0100_0000_01b3);
             }
