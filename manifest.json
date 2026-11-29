@@ -1,19 +1,23 @@
 {
-  "name": "Ahbar — Günlük Teknik & Bilimsel Bülten",
+  "name": "Ahbar — Günlük Bilim, Mühendislik ve Strateji Gazetesi",
   "short_name": "Ahbar",
-  "description": "Yazılım, yapay zekâ, matematik, fizik, sistem ve bilim alanlarında günlük teknik bülten ve fihrist.",
+  "description": "Yazılım, yapay zekâ, matematik, fizik, sistem, biyoteknoloji, kriptografi, ekonomi, jeopolitik ve bilim felsefesinde her sabah iki dilli günlük bülten.",
+  "lang": "tr",
+  "dir": "ltr",
+  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#f6f1e7",
-  "theme_color": "#f6f1e7",
+  "background_color": "#f8f6f0",
+  "theme_color": "#f8f6f0",
+  "categories": ["news", "education", "productivity"],
   "icons": [
-    {
-      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'><rect width='60' height='60' rx='12' fill='%23f6f1e7'/><path d='M43 12A22 22 0 1 0 51 30' fill='none' stroke='%23a8321f' stroke-width='6' stroke-linecap='round'/></svg>",
-      "sizes": "192x192 512x512",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
+    { "src": "icons/icon-192.svg", "sizes": "192x192", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/icon-512.svg", "sizes": "512x512", "type": "image/svg+xml", "purpose": "any maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Tüm kayıtlar", "url": "./?all=1" },
+    { "name": "Kaydedilenler", "url": "./?saved=1" }
   ]
 }
