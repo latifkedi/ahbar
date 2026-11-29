@@ -706,7 +706,7 @@ fn build_static_directory_html(issue: &DailyIssue, is_tr: bool, version: &str) -
             html.push_str(&format!(
                 "<p class=\"dl\"><span class=\"src\">{}</span>{}</p>",
                 escape_xml(&item.source_name),
-                if stripped {
+                if is_extractive_flag(item, stripped) {
                     if is_tr {
                         "<span class=\"xq\">otomatik çıkarım</span>"
                     } else {
@@ -1371,5 +1371,50 @@ mod tests {
         assert_ne!(asset_version(&root), version);
 
         let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn static_directory_pages_flag_extractive_summary_quality_without_boilerplate() {
+        let mut issue = sample_issue();
+        // Clean summaries (no boilerplate prefix), one Extractive and two Llm.
+        for it in &mut issue.items {
+            it.summary = "Clean technical summary without boilerplate.".to_string();
+            it.summary_tr = Some("Dolgusuz temiz teknik özet.".to_string());
+            it.summary_quality = SummaryQuality::Llm;
+        }
+        issue.items[1].summary_quality = SummaryQuality::Extractive;
+
+        let html_tr = build_static_directory_html(&issue, true, "abc123");
+        let html_en = build_static_directory_html(&issue, false, "abc123");
+
+        assert_eq!(
+            html_tr.matches("<span class=\"xq\">otomatik çıkarım</span>").count(),
+            1,
+            "k/index.html must flag exactly the Extractive item even without boilerplate"
+        );
+        assert_eq!(
+            html_en.matches("<span class=\"xq\">extractive</span>").count(),
+            1,
+            "k/en/index.html must flag exactly the Extractive item even without boilerplate"
+        );
+    }
+
+    #[test]
+    fn committed_sw_and_index_match_current_asset_version() {
+        let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let expected = asset_version(&root);
+        let sw = fs::read_to_string(root.join("sw.js")).expect("read sw.js");
+        let index = fs::read_to_string(root.join("index.html")).expect("read index.html");
+
+        assert!(
+            sw.contains(&format!("const VERSION = \"{expected}\";")),
+            "sw.js VERSION must match asset_version() = {expected}"
+        );
+        for asset in ["style.css", "boot.js", "app.js"] {
+            assert!(
+                index.contains(&format!("{asset}?v={expected}")),
+                "index.html must reference {asset}?v={expected}"
+            );
+        }
     }
 }

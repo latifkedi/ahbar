@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import {
   hasControlChars,
   isValidEmail,
@@ -12,6 +13,7 @@ import {
   isHoneypotTriggered,
   sanitizeAreas,
   sanitizeTags,
+  sanitizeLang,
   escapeHtml,
   escapeXml,
   sanitizeHttpUrl,
@@ -62,7 +64,7 @@ function createMockD1() {
         },
         async run() {
           if (sql.startsWith("INSERT INTO subscribers")) {
-            const [email, mode, density, frequency, content_filter, areas_json, tags_json] = args;
+            const [email, mode, density, frequency, content_filter, areas_json, tags_json, lang = "tr"] = args;
             subscribers.set(email, {
               email,
               mode,
@@ -71,15 +73,16 @@ function createMockD1() {
               content_filter,
               areas_json,
               tags_json,
+              lang,
               verified: 0,
               created_at: "2026-11-29T00:00:00Z",
               updated_at: "2026-11-29T00:00:00Z"
             });
           } else if (sql.startsWith("UPDATE subscribers\n") || sql.includes("SET mode = ?2")) {
-            const [email, mode, density, frequency, content_filter, areas_json, tags_json] = args;
+            const [email, mode, density, frequency, content_filter, areas_json, tags_json, lang = "tr"] = args;
             const cur = subscribers.get(email);
             if (cur) {
-              Object.assign(cur, { mode, density, frequency, content_filter, areas_json, tags_json });
+              Object.assign(cur, { mode, density, frequency, content_filter, areas_json, tags_json, lang });
             }
           } else if (sql.includes("SET verified = 1")) {
             const cur = subscribers.get(args[0]);
@@ -603,4 +606,84 @@ test("/api/vote rejects invalid vote value and enforces rate limit", async () =>
     env
   );
   assert.equal(limited.status, 429);
+});
+
+test("subscribers schema defines lang column (default 'tr') and worker persists/updates lang", async () => {
+  const schema = fs.readFileSync(new URL("./schema.sql", import.meta.url), "utf8");
+  assert.match(schema, /lang\s+TEXT\s+NOT\s+NULL\s+DEFAULT\s+'tr'/i);
+
+  assert.equal(sanitizeLang("en"), "en");
+  assert.equal(sanitizeLang(" TR "), "tr");
+  assert.equal(sanitizeLang("de"), "tr");
+  assert.equal(sanitizeLang(undefined), "tr");
+
+  const now = 1764380000;
+  const db = createMockD1();
+  const worker = createWorkerHandler({ limiter: createMemoryRateLimiter(), nowFn: () => now });
+  const env = { AHBAR_HMAC_SECRET: TEST_SECRET, DB: db };
+
+  // Subscribe with lang="en" and another with omitted lang (defaults to "tr")
+  const rEn = await worker.fetch(
+    new Request("https://api.example.org/api/subscribe", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "CF-Connecting-IP": "198.51.100.31" },
+      body: JSON.stringify({ email: "en-user@example.org", lang: "en" })
+    }),
+    env
+  );
+  assert.equal(rEn.status, 202);
+  assert.equal(db.subscribers.get("en-user@example.org").lang, "en");
+
+  const rDef = await worker.fetch(
+    new Request("https://api.example.org/api/subscribe", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "CF-Connecting-IP": "198.51.100.32" },
+      body: JSON.stringify({ email: "tr-user@example.org" })
+    }),
+    env
+  );
+  assert.equal(rDef.status, 202);
+  assert.equal(db.subscribers.get("tr-user@example.org").lang, "tr");
+
+  // Confirm both and check /api/subscribers returns lang
+  const exp = now + 3600;
+  for (const em of ["en-user@example.org", "tr-user@example.org"]) {
+    const tok = await signConfirmToken(em, TEST_SECRET, exp);
+    const c = await worker.fetch(
+      new Request("https://api.example.org/api/confirm", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: em, exp, token: tok })
+      }),
+      env
+    );
+    assert.equal(c.status, 200);
+  }
+
+  const listResp = await worker.fetch(
+    new Request("https://api.example.org/api/subscribers", {
+      headers: { Authorization: `Bearer ${TEST_SECRET}` }
+    }),
+    env
+  );
+  assert.equal(listResp.status, 200);
+  const { subscribers } = await listResp.json();
+  const byEmail = Object.fromEntries(subscribers.map((s) => [s.email, s.lang]));
+  assert.deepEqual(byEmail, {
+    "en-user@example.org": "en",
+    "tr-user@example.org": "tr"
+  });
+
+  // Update lang via valid magic-link token
+  const subTok = await signSubscriberToken("en-user@example.org", TEST_SECRET);
+  const upd = await worker.fetch(
+    new Request("https://api.example.org/api/subscribe", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "CF-Connecting-IP": "198.51.100.33" },
+      body: JSON.stringify({ email: "en-user@example.org", token: subTok, lang: "tr" })
+    }),
+    env
+  );
+  assert.equal(upd.status, 200);
+  assert.equal(db.subscribers.get("en-user@example.org").lang, "tr");
 });

@@ -1,7 +1,8 @@
 use crate::emit::escape_xml;
 use ahbar_shared::{
-    latex_to_email_unicode, sanitize_http_url, sign_subscriber_token, Area, ContentFilter,
-    DailyIssue, DigestFrequency, DigestMode, EditionType, NewsItem, SubscriptionPreferences,
+    env_nonempty, latex_to_email_unicode, sanitize_http_url, sign_subscriber_token, Area,
+    ContentFilter, DailyIssue, DigestFrequency, DigestMode, EditionType, NewsItem,
+    SubscriptionPreferences,
 };
 use lettre::message::header::{HeaderName, HeaderValue};
 use lettre::message::MultiPart;
@@ -9,7 +10,6 @@ use lettre::transport::smtp::authentication::Credentials;
 use lettre::{AsyncSmtpTransport, AsyncTransport, Message, Tokio1Executor};
 use reqwest::Client;
 use std::collections::HashSet;
-use std::env;
 
 /// Hard HTML byte ceiling to stay comfortably below Gmail's 102 KB clipping limit.
 pub const MAX_EMAIL_HTML_BYTES: usize = 90_000;
@@ -152,7 +152,7 @@ pub fn render_digest_email_bundle(
     hmac_secret: &str,
     lang: &str,
 ) -> RenderedEmail {
-    let api_base = env::var("AHBAR_API_URL").ok();
+    let api_base = env_nonempty("AHBAR_API_URL");
     let unsubscribe_url = build_unsubscribe_url_with_api(
         site_base_url,
         api_base.as_deref(),
@@ -1487,6 +1487,46 @@ pub fn build_resend_payload(
 }
 
 /// Dispatches a `multipart/alternative` (plain text + HTML) email with RFC 8058
+fn resolve_smtp_host_with<F>(smtp_user: &str, lookup: F) -> String
+where
+    F: Fn(&str) -> Option<String>,
+{
+    lookup("SMTP_HOST").unwrap_or_else(|| {
+        if smtp_user.ends_with("@gmail.com") {
+            "smtp.gmail.com".to_string()
+        } else {
+            "localhost".to_string()
+        }
+    })
+}
+
+fn resolve_smtp_from_with<F>(smtp_user: &str, lookup: F) -> String
+where
+    F: Fn(&str) -> Option<String>,
+{
+    lookup("AHBAR_FROM_EMAIL")
+        .or_else(|| lookup("AHBAR_FROM_ADDRESS"))
+        .unwrap_or_else(|| format!("Ahbar Bülten <{}>", smtp_user))
+}
+
+fn resolve_brevo_from_with<F>(lookup: F) -> String
+where
+    F: Fn(&str) -> Option<String>,
+{
+    lookup("AHBAR_FROM_EMAIL")
+        .or_else(|| lookup("AHBAR_FROM_ADDRESS"))
+        .unwrap_or_else(|| "digest@ahbar.dev".to_string())
+}
+
+fn resolve_resend_from_with<F>(lookup: F) -> String
+where
+    F: Fn(&str) -> Option<String>,
+{
+    lookup("AHBAR_FROM_EMAIL")
+        .or_else(|| lookup("AHBAR_FROM_ADDRESS"))
+        .unwrap_or_else(|| "Ahbar Digest <onboarding@resend.dev>".to_string())
+}
+
 /// `List-Unsubscribe` and `List-Unsubscribe-Post` headers via SMTP, Brevo, or Resend.
 pub async fn dispatch_email_multipart(
     client: &Client,
@@ -1499,73 +1539,62 @@ pub async fn dispatch_email_multipart(
     let safe_to = validate_recipient_email(to_email)?;
     let safe_subject = sanitize_header_value(subject);
 
-    let provider_pref = env::var("EMAIL_PROVIDER").unwrap_or_default().to_lowercase();
-    let has_smtp = env::var("SMTP_USER").map(|u| !u.is_empty()).unwrap_or(false)
-        && env::var("SMTP_PASS").map(|p| !p.is_empty()).unwrap_or(false);
-    let has_brevo = env::var("BREVO_API_KEY")
-        .map(|k| !k.is_empty())
-        .unwrap_or(false);
-    let has_resend = env::var("RESEND_API_KEY")
-        .map(|k| !k.is_empty())
-        .unwrap_or(false);
+    let provider_pref = env_nonempty("EMAIL_PROVIDER")
+        .unwrap_or_default()
+        .to_lowercase();
+    let smtp_creds = env_nonempty("SMTP_USER").zip(env_nonempty("SMTP_PASS"));
+    let brevo_key = env_nonempty("BREVO_API_KEY");
+    let resend_key = env_nonempty("RESEND_API_KEY");
+    let has_smtp = smtp_creds.is_some();
+    let has_brevo = brevo_key.is_some();
+    let has_resend = resend_key.is_some();
 
     // 1. Direct SMTP (Gmail SMTP with App Password, custom mailserver, or self-hosted)
     if provider_pref == "smtp"
         || provider_pref == "gmail"
         || (has_smtp && provider_pref != "brevo" && provider_pref != "resend")
     {
-        if let (Ok(smtp_user), Ok(smtp_pass)) = (env::var("SMTP_USER"), env::var("SMTP_PASS")) {
-            if !smtp_user.is_empty() && !smtp_pass.is_empty() {
-                let smtp_host = env::var("SMTP_HOST").unwrap_or_else(|_| {
-                    if smtp_user.ends_with("@gmail.com") {
-                        "smtp.gmail.com".to_string()
-                    } else {
-                        "localhost".to_string()
-                    }
-                });
-                let smtp_port: u16 = env::var("SMTP_PORT")
-                    .ok()
-                    .and_then(|p| p.parse().ok())
-                    .unwrap_or(587);
+        if let Some((smtp_user, smtp_pass)) = smtp_creds {
+            let smtp_host = resolve_smtp_host_with(&smtp_user, env_nonempty);
+            let smtp_port: u16 = env_nonempty("SMTP_PORT")
+                .and_then(|p| p.parse().ok())
+                .unwrap_or(587);
 
-                let from_header = env::var("AHBAR_FROM_EMAIL")
-                    .unwrap_or_else(|_| format!("Ahbar Bülten <{}>", smtp_user));
+            let from_header = resolve_smtp_from_with(&smtp_user, env_nonempty);
 
-                let email_msg = build_smtp_message(
-                    &from_header,
-                    &smtp_user,
-                    &safe_to,
-                    &safe_subject,
-                    text_body,
-                    html_body,
-                    unsubscribe_url,
-                )?;
+            let email_msg = build_smtp_message(
+                &from_header,
+                &smtp_user,
+                &safe_to,
+                &safe_subject,
+                text_body,
+                html_body,
+                unsubscribe_url,
+            )?;
 
-                let creds = Credentials::new(smtp_user.clone(), smtp_pass.replace(' ', ""));
-                let transport_res: Result<AsyncSmtpTransport<Tokio1Executor>, _> =
-                    if smtp_port == 465 {
-                        AsyncSmtpTransport::<Tokio1Executor>::relay(&smtp_host)
-                            .map(|b| b.credentials(creds).port(smtp_port).build())
-                    } else {
-                        AsyncSmtpTransport::<Tokio1Executor>::starttls_relay(&smtp_host)
-                            .map(|b| b.credentials(creds).port(smtp_port).build())
-                    };
+            let creds = Credentials::new(smtp_user.clone(), smtp_pass.replace(' ', ""));
+            let transport_res: Result<AsyncSmtpTransport<Tokio1Executor>, _> = if smtp_port == 465 {
+                AsyncSmtpTransport::<Tokio1Executor>::relay(&smtp_host)
+                    .map(|b| b.credentials(creds).port(smtp_port).build())
+            } else {
+                AsyncSmtpTransport::<Tokio1Executor>::starttls_relay(&smtp_host)
+                    .map(|b| b.credentials(creds).port(smtp_port).build())
+            };
 
-                let transport = match transport_res {
-                    Ok(t) => t,
-                    Err(e) => {
-                        return Err(format!(
-                            "Failed to configure SMTP transport for {}: {}",
-                            smtp_host, e
-                        ))
-                    }
-                };
+            let transport = match transport_res {
+                Ok(t) => t,
+                Err(e) => {
+                    return Err(format!(
+                        "Failed to configure SMTP transport for {}: {}",
+                        smtp_host, e
+                    ))
+                }
+            };
 
-                match transport.send(email_msg).await {
-                    Ok(_) => return Ok("smtp".to_string()),
-                    Err(e) => {
-                        return Err(format!("SMTP delivery error via {}: {}", smtp_host, e))
-                    }
+            match transport.send(email_msg).await {
+                Ok(_) => return Ok("smtp".to_string()),
+                Err(e) => {
+                    return Err(format!("SMTP delivery error via {}: {}", smtp_host, e))
                 }
             }
         }
@@ -1573,67 +1602,60 @@ pub async fn dispatch_email_multipart(
 
     // 2. Brevo Free Tier API
     if provider_pref == "brevo" || (has_brevo && provider_pref != "resend" && !has_smtp) {
-        if let Ok(brevo_key) = env::var("BREVO_API_KEY") {
-            if !brevo_key.is_empty() {
-                let raw_from = env::var("AHBAR_FROM_EMAIL")
-                    .or_else(|_| env::var("AHBAR_FROM_ADDRESS"))
-                    .unwrap_or_else(|_| "digest@ahbar.dev".to_string());
-                let (sender_name, sender_email) = parse_sender_info(&raw_from, "Ahbar Bülten");
-                let payload = build_brevo_payload(
-                    &sender_name,
-                    &sender_email,
-                    &safe_to,
-                    &safe_subject,
-                    text_body,
-                    html_body,
-                    unsubscribe_url,
-                );
-                let resp = client
-                    .post("https://api.brevo.com/v3/smtp/email")
-                    .header("api-key", brevo_key)
-                    .json(&payload)
-                    .send()
-                    .await
-                    .map_err(|e| e.to_string())?;
-                if resp.status().is_success() {
-                    return Ok("brevo".to_string());
-                } else {
-                    let status = resp.status();
-                    let err_text = resp.text().await.unwrap_or_default();
-                    return Err(format!("Brevo API error (HTTP {}): {}", status, err_text));
-                }
+        if let Some(brevo_key) = brevo_key {
+            let raw_from = resolve_brevo_from_with(env_nonempty);
+            let (sender_name, sender_email) = parse_sender_info(&raw_from, "Ahbar Bülten");
+            let payload = build_brevo_payload(
+                &sender_name,
+                &sender_email,
+                &safe_to,
+                &safe_subject,
+                text_body,
+                html_body,
+                unsubscribe_url,
+            );
+            let resp = client
+                .post("https://api.brevo.com/v3/smtp/email")
+                .header("api-key", brevo_key)
+                .json(&payload)
+                .send()
+                .await
+                .map_err(|e| e.to_string())?;
+            if resp.status().is_success() {
+                return Ok("brevo".to_string());
+            } else {
+                let status = resp.status();
+                let err_text = resp.text().await.unwrap_or_default();
+                return Err(format!("Brevo API error (HTTP {}): {}", status, err_text));
             }
         }
     }
 
     // 3. Resend Free Tier API
     if has_resend && provider_pref != "brevo" && !has_smtp {
-        if let Ok(resend_key) = env::var("RESEND_API_KEY") {
-            if !resend_key.is_empty() {
-                let from_addr = env::var("AHBAR_FROM_EMAIL")
-                    .unwrap_or_else(|_| "Ahbar Digest <onboarding@resend.dev>".to_string());
-                let payload = build_resend_payload(
-                    &from_addr,
-                    &safe_to,
-                    &safe_subject,
-                    text_body,
-                    html_body,
-                    unsubscribe_url,
-                );
-                let resp = client
-                    .post("https://api.resend.com/emails")
-                    .bearer_auth(resend_key)
-                    .json(&payload)
-                    .send()
-                    .await
-                    .map_err(|e| e.to_string())?;
-                if resp.status().is_success() {
-                    return Ok("resend".to_string());
-                } else {
-                    let status = resp.status();
-                    let err_text = resp.text().await.unwrap_or_default();
-                    return Err(format!("Resend API error (HTTP {}): {}", status, err_text));
-                }
+        if let Some(resend_key) = resend_key {
+            let from_addr = resolve_resend_from_with(env_nonempty);
+            let payload = build_resend_payload(
+                &from_addr,
+                &safe_to,
+                &safe_subject,
+                text_body,
+                html_body,
+                unsubscribe_url,
+            );
+            let resp = client
+                .post("https://api.resend.com/emails")
+                .bearer_auth(resend_key)
+                .json(&payload)
+                .send()
+                .await
+                .map_err(|e| e.to_string())?;
+            if resp.status().is_success() {
+                return Ok("resend".to_string());
+            } else {
+                let status = resp.status();
+                let err_text = resp.text().await.unwrap_or_default();
+                return Err(format!("Resend API error (HTTP {}): {}", status, err_text));
             }
         }
     }
@@ -2382,5 +2404,54 @@ mod tests {
                 assert!(sample.contains("#b83a24"));
             }
         }
+    }
+
+    #[test]
+    fn test_blank_sender_and_smtp_host_env_fall_back_to_defaults() {
+        let empty_lookup = |k: &str| match k {
+            "AHBAR_FROM_EMAIL" | "AHBAR_FROM_ADDRESS" | "SMTP_HOST" => {
+                let raw = "   ";
+                let trimmed = raw.trim();
+                (!trimmed.is_empty()).then(|| trimmed.to_string())
+            }
+            _ => None,
+        };
+
+        assert_eq!(
+            resolve_resend_from_with(empty_lookup),
+            "Ahbar Digest <onboarding@resend.dev>"
+        );
+        assert_eq!(resolve_brevo_from_with(empty_lookup), "digest@ahbar.dev");
+        assert_eq!(
+            resolve_smtp_from_with("sender@example.org", empty_lookup),
+            "Ahbar Bülten <sender@example.org>"
+        );
+        assert_eq!(
+            resolve_smtp_host_with("sender@gmail.com", empty_lookup),
+            "smtp.gmail.com"
+        );
+        assert_eq!(
+            resolve_smtp_host_with("sender@example.org", empty_lookup),
+            "localhost"
+        );
+
+        // When AHBAR_FROM_EMAIL is blank but AHBAR_FROM_ADDRESS is set, fallback works
+        let addr_only = |k: &str| match k {
+            "AHBAR_FROM_EMAIL" => None,
+            "AHBAR_FROM_ADDRESS" => Some("Ahbar <news@example.org>".to_string()),
+            _ => None,
+        };
+        assert_eq!(
+            resolve_resend_from_with(addr_only),
+            "Ahbar <news@example.org>"
+        );
+        assert_eq!(
+            resolve_brevo_from_with(addr_only),
+            "Ahbar <news@example.org>"
+        );
+        assert_eq!(
+            resolve_smtp_from_with("sender@example.org", addr_only),
+            "Ahbar <news@example.org>"
+        );
     }
 }

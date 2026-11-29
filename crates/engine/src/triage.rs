@@ -1,15 +1,14 @@
 use crate::ingest::{clean_html_text, normalize_whitespace, RawCandidate};
 use ahbar_shared::{
-    canonicalize_url, compute_base_score, extract_canonical_arxiv_id, hamming_distance,
-    is_sponsored_or_clickbait, normalize_tags, sanitize_and_validate_latex, simhash_64,
-    token_jaccard_similarity, Area, ClusteredSource, ItemLinks, ItemMetrics, NewsItem,
+    canonicalize_url, compute_base_score, env_nonempty, extract_canonical_arxiv_id,
+    hamming_distance, is_sponsored_or_clickbait, normalize_tags, sanitize_and_validate_latex,
+    simhash_64, token_jaccard_similarity, Area, ClusteredSource, ItemLinks, ItemMetrics, NewsItem,
     SummaryQuality, TechnicalDetail,
 };
 use regex::Regex;
 use reqwest::{Client, StatusCode};
 use serde::{Deserialize, Serialize};
 use std::collections::{HashMap, HashSet};
-use std::env;
 use std::sync::OnceLock;
 use std::time::Duration;
 
@@ -232,20 +231,20 @@ struct FreeLlmRouter {
 
 impl FreeLlmRouter {
     fn from_env() -> Self {
-        let non_empty = |k: &str| env::var(k).ok().filter(|v| !v.trim().is_empty());
         let mut providers = Vec::new();
 
-        if let Some(base_url) = non_empty("FREELLMAPI_URL").or_else(|| non_empty("OPENAI_BASE_URL"))
+        if let Some(base_url) =
+            env_nonempty("FREELLMAPI_URL").or_else(|| env_nonempty("OPENAI_BASE_URL"))
         {
             let endpoint = if base_url.ends_with("/chat/completions") {
                 base_url
             } else {
                 format!("{}/v1/chat/completions", base_url.trim_end_matches('/'))
             };
-            let api_key = non_empty("FREELLMAPI_KEY")
-                .or_else(|| non_empty("OPENAI_API_KEY"))
+            let api_key = env_nonempty("FREELLMAPI_KEY")
+                .or_else(|| env_nonempty("OPENAI_API_KEY"))
                 .unwrap_or_else(|| "freellmapi".to_string());
-            let model = env::var("FREELLMAPI_MODEL").unwrap_or_else(|_| "auto".to_string());
+            let model = env_nonempty("FREELLMAPI_MODEL").unwrap_or_else(|| "auto".to_string());
             providers.push(LlmProvider {
                 kind: ProviderKind::OpenAiCompatible,
                 endpoint,
@@ -254,7 +253,7 @@ impl FreeLlmRouter {
             });
         }
 
-        if let Some(key) = non_empty("GEMINI_API_KEY") {
+        if let Some(key) = env_nonempty("GEMINI_API_KEY") {
             providers.push(LlmProvider {
                 kind: ProviderKind::Gemini,
                 endpoint: format!(
@@ -266,7 +265,7 @@ impl FreeLlmRouter {
             });
         }
 
-        if let Some(key) = non_empty("GROQ_API_KEY") {
+        if let Some(key) = env_nonempty("GROQ_API_KEY") {
             providers.push(LlmProvider {
                 kind: ProviderKind::OpenAiCompatible,
                 endpoint: "https://api.groq.com/openai/v1/chat/completions".to_string(),
@@ -275,7 +274,7 @@ impl FreeLlmRouter {
             });
         }
 
-        if let Some(key) = non_empty("CEREBRAS_API_KEY") {
+        if let Some(key) = env_nonempty("CEREBRAS_API_KEY") {
             providers.push(LlmProvider {
                 kind: ProviderKind::OpenAiCompatible,
                 endpoint: "https://api.cerebras.ai/v1/chat/completions".to_string(),
@@ -284,7 +283,7 @@ impl FreeLlmRouter {
             });
         }
 
-        if let Some(key) = non_empty("OPENROUTER_API_KEY") {
+        if let Some(key) = env_nonempty("OPENROUTER_API_KEY") {
             providers.push(LlmProvider {
                 kind: ProviderKind::OpenAiCompatible,
                 endpoint: "https://openrouter.ai/api/v1/chat/completions".to_string(),
@@ -293,7 +292,7 @@ impl FreeLlmRouter {
             });
         }
 
-        if let Some(key) = non_empty("MISTRAL_API_KEY") {
+        if let Some(key) = env_nonempty("MISTRAL_API_KEY") {
             providers.push(LlmProvider {
                 kind: ProviderKind::OpenAiCompatible,
                 endpoint: "https://api.mistral.ai/v1/chat/completions".to_string(),
@@ -302,7 +301,7 @@ impl FreeLlmRouter {
             });
         }
 
-        if let Some(key) = non_empty("GITHUB_MODELS_TOKEN") {
+        if let Some(key) = env_nonempty("GITHUB_MODELS_TOKEN") {
             providers.push(LlmProvider {
                 kind: ProviderKind::OpenAiCompatible,
                 endpoint: "https://models.inference.ai.azure.com/chat/completions".to_string(),

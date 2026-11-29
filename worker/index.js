@@ -28,6 +28,7 @@ const ALLOWED_MODES = new Set(["standard", "personalized", "hybrid"]);
 const ALLOWED_DENSITIES = new Set(["three-per-area", "three_per_area", "compact", "comprehensive"]);
 const ALLOWED_FREQUENCIES = new Set(["daily", "weekdays_only", "weekend_only"]);
 const ALLOWED_CONTENT_FILTERS = new Set(["all", "papers_only", "code_only"]);
+const ALLOWED_LANGS = new Set(["tr", "en"]);
 
 const HONEYPOT_FIELDS = ["website", "company", "hp", "_gotcha"];
 
@@ -248,6 +249,12 @@ export function sanitizeTags(raw) {
     }
   }
   return out;
+}
+
+export function sanitizeLang(raw) {
+  if (typeof raw !== "string") return "tr";
+  const normalized = raw.trim().toLowerCase();
+  return ALLOWED_LANGS.has(normalized) ? normalized : "tr";
 }
 
 export function escapeHtml(str) {
@@ -641,6 +648,7 @@ export function createWorkerHandler({ limiter = defaultMemoryLimiter, nowFn = ()
         const safeTags = sanitizeTags(body.tags);
         const areasJson = JSON.stringify(safeAreas);
         const tagsJson = JSON.stringify(safeTags);
+        const lang = sanitizeLang(body.lang);
 
         if (env.DB) {
           const existing = await env.DB.prepare("SELECT email, verified FROM subscribers WHERE email = ?1")
@@ -663,10 +671,10 @@ export function createWorkerHandler({ limiter = defaultMemoryLimiter, nowFn = ()
             await env.DB.prepare(
               `UPDATE subscribers
                SET mode = ?2, density = ?3, frequency = ?4, content_filter = ?5,
-                   areas_json = ?6, tags_json = ?7, updated_at = datetime('now')
+                   areas_json = ?6, tags_json = ?7, lang = ?8, updated_at = datetime('now')
                WHERE email = ?1`
             )
-              .bind(email, mode, density, frequency, contentFilter, areasJson, tagsJson)
+              .bind(email, mode, density, frequency, contentFilter, areasJson, tagsJson, lang)
               .run();
 
             return Response.json(
@@ -682,10 +690,10 @@ export function createWorkerHandler({ limiter = defaultMemoryLimiter, nowFn = ()
 
           if (!existing) {
             await env.DB.prepare(
-              `INSERT INTO subscribers (email, mode, density, frequency, content_filter, areas_json, tags_json, verified, updated_at)
-               VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, 0, datetime('now'))`
+              `INSERT INTO subscribers (email, mode, density, frequency, content_filter, areas_json, tags_json, lang, verified, updated_at)
+               VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, 0, datetime('now'))`
             )
-              .bind(email, mode, density, frequency, contentFilter, areasJson, tagsJson)
+              .bind(email, mode, density, frequency, contentFilter, areasJson, tagsJson, lang)
               .run();
           }
         }
@@ -1040,7 +1048,7 @@ export function createWorkerHandler({ limiter = defaultMemoryLimiter, nowFn = ()
           return Response.json({ ok: true, subscribers: [] }, { headers: API_SECURITY_HEADERS });
         }
         const { results } = await env.DB.prepare(
-          "SELECT email, mode, density, frequency, content_filter, areas_json, tags_json, verified FROM subscribers WHERE verified = 1"
+          "SELECT email, mode, density, frequency, content_filter, areas_json, tags_json, lang, verified FROM subscribers WHERE verified = 1"
         ).all();
         return Response.json({ ok: true, subscribers: results || [] }, { headers: API_SECURITY_HEADERS });
       }

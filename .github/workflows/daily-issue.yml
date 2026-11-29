@@ -93,7 +93,51 @@ jobs:
           else
             ISSUE_DATE=$(TZ=Europe/Istanbul date +"%Y-%m-%d")
             git commit -m "chore(issue): publish daily dispatch for ${ISSUE_DATE}"
-            git pull --rebase origin "${GITHUB_REF_NAME}"
-            git push origin HEAD
+            PUSHED=0
+            for ATTEMPT in 1 2 3; do
+              echo "Sync & push attempt ${ATTEMPT}/3..."
+              if ! git fetch origin "${GITHUB_REF_NAME}"; then
+                echo "::warning::git fetch failed on attempt ${ATTEMPT}/3"
+                sleep 2
+                continue
+              fi
+              # During rebase, 'theirs' is our freshly generated commit while 'ours' is upstream.
+              if ! git rebase -X theirs "origin/${GITHUB_REF_NAME}"; then
+                CONFLICTS=$(git diff --name-only --diff-filter=U)
+                SAFE_ONLY=1
+                if [ -n "$CONFLICTS" ]; then
+                  while IFS= read -r f; do
+                    case "$f" in
+                      data/*|feed.xml|feed/*|k/*|index.html|sw.js)
+                        git checkout --theirs -- "$f" && git add -- "$f"
+                        ;;
+                      *)
+                        SAFE_ONLY=0
+                        ;;
+                    esac
+                  done <<< "$CONFLICTS"
+                else
+                  SAFE_ONLY=0
+                fi
+                if [ "$SAFE_ONLY" -eq 1 ] && GIT_EDITOR=true git rebase --continue; then
+                  echo "Resolved generated artifact conflict in favor of current dispatch."
+                else
+                  echo "::warning::Unresolvable rebase conflict on attempt ${ATTEMPT}/3"
+                  git rebase --abort || true
+                  sleep 2
+                  continue
+                fi
+              fi
+              if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+                PUSHED=1
+                break
+              fi
+              echo "::warning::git push rejected on attempt ${ATTEMPT}/3; retrying..."
+              sleep 2
+            done
+            if [ "$PUSHED" -ne 1 ]; then
+              echo "::error::Failed to push daily issue artifacts after 3 attempts."
+              exit 1
+            fi
           fi
 

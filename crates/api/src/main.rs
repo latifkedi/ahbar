@@ -7,11 +7,10 @@
 //! - Implements a bounded, Content-Length-aware HTTP/1.1 request reader with timeouts
 
 use ahbar_shared::{
-    is_valid_email, verify_subscriber_token, SignalVote, SubscriptionPreferences,
+    env_nonempty, is_valid_email, verify_subscriber_token, SignalVote, SubscriptionPreferences,
 };
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
-use std::env;
 use std::fs;
 use std::net::SocketAddr;
 use std::path::{Path, PathBuf};
@@ -334,17 +333,15 @@ async fn read_http_request_inner<R: AsyncRead + Unpin>(
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let bind_addr_raw =
-        env::var("AHBAR_API_ADDR").unwrap_or_else(|_| "127.0.0.1:8787".to_string());
-    let allow_non_loopback = env::var("AHBAR_API_ALLOW_NON_LOOPBACK")
-        .map(|v| v == "1" || v.eq_ignore_ascii_case("true"))
-        .unwrap_or(false);
+        env_nonempty("AHBAR_API_ADDR").unwrap_or_else(|| "127.0.0.1:8787".to_string());
+    let allow_non_loopback = env_nonempty("AHBAR_API_ALLOW_NON_LOOPBACK")
+        .is_some_and(|v| v == "1" || v.eq_ignore_ascii_case("true"));
     let bind_addr = validate_bind_addr(&bind_addr_raw, allow_non_loopback)?;
 
-    let allow_dev_secret = env::var("AHBAR_ALLOW_DEV_SECRET")
-        .map(|v| v == "1" || v.eq_ignore_ascii_case("true"))
-        .unwrap_or(false);
+    let allow_dev_secret = env_nonempty("AHBAR_ALLOW_DEV_SECRET")
+        .is_some_and(|v| v == "1" || v.eq_ignore_ascii_case("true"));
     let secret = resolve_hmac_secret(
-        env::var("AHBAR_HMAC_SECRET").ok().as_deref(),
+        env_nonempty("AHBAR_HMAC_SECRET").as_deref(),
         allow_dev_secret,
     )?;
 

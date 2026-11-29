@@ -505,8 +505,28 @@ pub fn sanitize_http_url(raw: &str) -> Option<String> {
     Some(trimmed.to_string())
 }
 
-/// Validates an email address with strict RFC 5321 length limits and character checks.
+/// Reads an environment variable, trimming surrounding whitespace and treating
+/// missing, empty, or whitespace-only values as unset (`None`).
+pub fn env_nonempty(key: &str) -> Option<String> {
+    std::env::var(key).ok().and_then(|v| {
+        let trimmed = v.trim();
+        if trimmed.is_empty() {
+            None
+        } else {
+            Some(trimmed.to_string())
+        }
+    })
+}
+
+/// Validates an email address with strict RFC 5321 length limits and character checks,
+/// rejecting control characters before trimming and consecutive dots in local/domain parts.
 pub fn is_valid_email(raw: &str) -> bool {
+    if raw
+        .chars()
+        .any(|c| c.is_control() || matches!(c, '\u{2028}' | '\u{2029}'))
+    {
+        return false;
+    }
     let s = raw.trim();
     if s.len() < 5 || s.len() > 254 {
         return false;
@@ -524,21 +544,31 @@ pub fn is_valid_email(raw: &str) -> bool {
     if parts.next().is_some() {
         return false;
     }
-    if local.is_empty() || local.len() > 64 || local.starts_with('.') || local.ends_with('.') {
+    if local.is_empty()
+        || local.len() > 64
+        || local.starts_with('.')
+        || local.ends_with('.')
+        || local.contains("..")
+    {
         return false;
     }
     if domain.len() < 3
         || !domain.contains('.')
         || domain.starts_with('.')
         || domain.ends_with('.')
-        || domain.starts_with('-')
-        || domain.ends_with('-')
+        || domain.contains("..")
     {
         return false;
     }
-    domain
-        .chars()
-        .all(|c| c.is_ascii_alphanumeric() || c == '.' || c == '-')
+    domain.split('.').all(|label| {
+        !label.is_empty()
+            && label.len() <= 63
+            && !label.starts_with('-')
+            && !label.ends_with('-')
+            && label
+                .chars()
+                .all(|c| c.is_ascii_alphanumeric() || c == '-')
+    })
 }
 
 /// Extracts a version-stripped canonical arXiv paper ID (e.g. `2610.12345` or `hep-th/9901001`)
@@ -549,8 +579,9 @@ pub fn extract_canonical_arxiv_id(raw: &str) -> Option<String> {
     if !matches!(parsed.scheme(), "http" | "https") {
         return None;
     }
-    let host = parsed.host_str()?.to_ascii_lowercase();
-    let host = host.strip_prefix("www.").unwrap_or(&host);
+    let lower_host = parsed.host_str()?.to_ascii_lowercase();
+    let trimmed_host = lower_host.trim_end_matches('.');
+    let host = trimmed_host.strip_prefix("www.").unwrap_or(trimmed_host);
     let is_arxiv_host = matches!(
         host,
         "arxiv.org" | "export.arxiv.org" | "m.arxiv.org" | "ar5iv.labs.arxiv.org" | "ar5iv.org"
@@ -660,7 +691,8 @@ pub fn canonicalize_url(raw: &str) -> String {
         return String::new();
     };
     let lower_host = raw_host.to_ascii_lowercase();
-    let host = lower_host.strip_prefix("www.").unwrap_or(&lower_host);
+    let trimmed_host = lower_host.trim_end_matches('.');
+    let host = trimmed_host.strip_prefix("www.").unwrap_or(trimmed_host);
     if host.is_empty() {
         return String::new();
     }
@@ -696,27 +728,10 @@ pub fn canonicalize_url(raw: &str) -> String {
     out
 }
 
-/// Extracts an arXiv paper ID (e.g., `2610.12345`) from an arXiv URL or identifier,
-/// and derives its direct PDF and `ar5iv` HTML5 links.
+/// Extracts a canonical arXiv paper ID (e.g., `2610.12345`) from a validated arXiv / ar5iv URL,
+/// and derives its canonical abstract, direct PDF, and `ar5iv` HTML5 links.
 pub fn extract_arxiv_links(url: &str) -> Option<(String, String, String)> {
-    let cleaned = url.trim().trim_end_matches('/');
-    let id_part = if let Some(idx) = cleaned.find("arxiv.org/abs/") {
-        &cleaned[idx + "arxiv.org/abs/".len()..]
-    } else {
-        let idx = cleaned.find("arxiv.org/pdf/")?;
-        let tail = &cleaned[idx + "arxiv.org/pdf/".len()..];
-        tail.strip_suffix(".pdf").unwrap_or(tail)
-    };
-
-    let paper_id = id_part.split('?').next().unwrap_or(id_part).trim();
-    if paper_id.is_empty()
-        || !paper_id
-            .chars()
-            .all(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '-' | '/' | '_'))
-    {
-        return None;
-    }
-
+    let paper_id = extract_canonical_arxiv_id(url)?;
     let abs_url = format!("https://arxiv.org/abs/{}", paper_id);
     let pdf_url = format!("https://arxiv.org/pdf/{}.pdf", paper_id);
     let ar5iv_url = format!("https://ar5iv.labs.arxiv.org/html/{}", paper_id);
@@ -796,18 +811,83 @@ mod tests {
         assert!(sanitize_http_url("https://localhost/admin").is_none());
 
         assert!(is_valid_email("researcher@university.edu"));
+        assert!(is_valid_email("  researcher@university.edu  "));
         assert!(!is_valid_email("bad@@example.com"));
         assert!(!is_valid_email("user@localhost"));
         assert!(!is_valid_email("user name@example.com"));
+        // Consecutive dots in domain or local part
+        assert!(!is_valid_email("a@b..com"));
+        assert!(!is_valid_email("a..b@example.com"));
+        assert!(!is_valid_email("a@sub.-example.com"));
+        assert!(!is_valid_email("a@sub-.example.com"));
+        // Control characters BEFORE trim must be rejected
+        assert!(!is_valid_email("a@b.com\r\n"));
+        assert!(!is_valid_email("a@b.com\n"));
+        assert!(!is_valid_email("\ta@b.com"));
+        assert!(!is_valid_email("a@b.com\0"));
+        assert!(!is_valid_email("a@b.com\u{2028}"));
+        assert!(!is_valid_email("a@b.com\u{2029}"));
+    }
+
+    #[test]
+    fn test_env_nonempty_helper() {
+        let k_empty = "AHBAR_TEST_ENV_NONEMPTY_EMPTY";
+        let k_ws = "AHBAR_TEST_ENV_NONEMPTY_WS";
+        let k_val = "AHBAR_TEST_ENV_NONEMPTY_VAL";
+        let k_missing = "AHBAR_TEST_ENV_NONEMPTY_MISSING";
+        std::env::remove_var(k_missing);
+        std::env::set_var(k_empty, "");
+        std::env::set_var(k_ws, "   \t\r\n  ");
+        std::env::set_var(k_val, "  hello-world  ");
+
+        assert_eq!(env_nonempty(k_missing), None);
+        assert_eq!(env_nonempty(k_empty), None);
+        assert_eq!(env_nonempty(k_ws), None);
+        assert_eq!(env_nonempty(k_val).as_deref(), Some("hello-world"));
+
+        std::env::remove_var(k_empty);
+        std::env::remove_var(k_ws);
+        std::env::remove_var(k_val);
     }
 
     #[test]
     fn test_arxiv_link_extraction() {
         let (abs, pdf, ar5iv) =
             extract_arxiv_links("http://arxiv.org/abs/2610.12345v1").expect("valid arxiv url");
-        assert_eq!(abs, "https://arxiv.org/abs/2610.12345v1");
-        assert_eq!(pdf, "https://arxiv.org/pdf/2610.12345v1.pdf");
-        assert_eq!(ar5iv, "https://ar5iv.labs.arxiv.org/html/2610.12345v1");
+        assert_eq!(abs, "https://arxiv.org/abs/2610.12345");
+        assert_eq!(pdf, "https://arxiv.org/pdf/2610.12345.pdf");
+        assert_eq!(ar5iv, "https://ar5iv.labs.arxiv.org/html/2610.12345");
+
+        // Trailing dot on host is stripped
+        let (abs2, _, _) =
+            extract_arxiv_links("https://arxiv.org./abs/2610.12345v2").expect("trailing dot");
+        assert_eq!(abs2, "https://arxiv.org/abs/2610.12345");
+        assert_eq!(
+            canonicalize_url("https://arxiv.org./abs/2610.12345v2"),
+            "https://arxiv.org/abs/2610.12345"
+        );
+        assert_eq!(
+            canonicalize_url("https://www.Example.COM./blog/post/"),
+            "https://example.com/blog/post"
+        );
+
+        // Spoofed hosts and query-embedded arxiv.org strings must be rejected
+        assert_eq!(
+            extract_arxiv_links("https://evil-arxiv.org/abs/2610.12345"),
+            None
+        );
+        assert_eq!(
+            extract_arxiv_links("https://evil.example/?q=arxiv.org/abs/2610.12345"),
+            None
+        );
+        assert_eq!(
+            extract_arxiv_links("https://evil.example/redirect/arxiv.org/pdf/2610.12345.pdf"),
+            None
+        );
+        assert_eq!(
+            extract_arxiv_links("javascript:arxiv.org/abs/2610.12345"),
+            None
+        );
     }
 
     #[test]
