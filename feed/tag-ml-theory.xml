@@ -5,21 +5,37 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-ml-theory.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-ml-theory.xml</id>
-  <updated>2026-11-29T12:23:00.502699116+00:00</updated>
+  <updated>2026-11-30T15:53:26.924017006+00:00</updated>
   <entry>
-    <title>DiversePlace: Diversity-Seeking Curriculum Reinforcement Learning for Macro Placement</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-29-39-diverseplace-diversity-seeking-curriculum-reinforcement"/>
-    <link rel="related" href="https://arxiv.org/abs/2611.34472"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-29-39-diverseplace-diversity-seeking-curriculum-reinforcement</id>
-    <updated>2026-11-25T14:39:59+00:00</updated>
-    <summary type="html">&lt;p&gt;Macro placement is a critical early-stage decision in physical design because macro locations strongly constrain subsequent implementation stages. The task is difficult because these high-impact discrete decisions must be made before downstream quality can be measured accurately, forcing training to rely on fast but imperfect training-time oracles such as half-perimeter wirelength (HPWL).&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.34472&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #ml-theory #reinforcement-learning&lt;/p&gt;</summary>
+    <title>Config But Verify! ReGeNet: A Reflective Multi-Agent Framework for Multimodal Intent-Based Networking</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-30-41-config-but-verify-regenet-a"/>
+    <link rel="related" href="https://arxiv.org/abs/2611.36629"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-30-41-config-but-verify-regenet-a</id>
+    <updated>2026-11-26T20:36:42+00:00</updated>
+    <summary type="html">&lt;p&gt;Communication network engineering in enterprise environments is complex and error-prone, since configuration mistakes or overlooked topology changes can disrupt operations and introduce security risks. Automation research has mainly targeted textual, device-level configuration, giving less attention to topology updates.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.36629&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #networking #ml-theory&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Any-Rate: Half-Bit Multi-Precision LLM Quantization with Coded Bit-Planes</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-29-40-any-rate-half-bit-multi"/>
-    <link rel="related" href="https://arxiv.org/abs/2611.34402"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-29-40-any-rate-half-bit-multi</id>
-    <updated>2026-11-25T14:01:05+00:00</updated>
-    <summary type="html">&lt;p&gt;Nested multi-precision quantization derives multiple precisions from a single checkpoint by reading only the leading bits of each weight, which makes it attractive for on-device deployment under varying memory and energy budgets. However, existing methods offer only integer bits, leaving large accuracy gaps between adjacent precisions and severe degradation at 2 bits.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.34402&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #ml-theory #llm&lt;/p&gt;</summary>
+    <title>QiMeng-TheoremV: Agentic Theorem Proving with Speculated IRs for Large-Scale RTL Formal Verification</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-30-23-qimeng-theoremv-agentic-theorem-proving"/>
+    <link rel="related" href="https://arxiv.org/abs/2611.36857"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-30-23-qimeng-theoremv-agentic-theorem-proving</id>
+    <updated>2026-11-27T03:52:26+00:00</updated>
+    <summary type="html">&lt;p&gt;As LLMs speed up automated Register-Transfer Level (RTL) code generation, verifying that generated designs meet their specs has become a key bottleneck. We present TheoremV, an agentic framework that uses Lean 4 theorem proving to automatically build complete proofs of end-to-end functional equivalence between large-scale RTL designs and high-level reference models.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.36857&quot;&gt;arXiv CS (Formal Languages, Logic &amp;amp; Verification)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #formal-proofs #compilers #computer-architecture #ml-theory&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Resolving Multi-Goal Trade-Offs in Single-Pass Decision Models: Selten&apos;s Aspiration Adaptation and the Bartleby Refusal</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-30-24-resolving-multi-goal-trade-offs"/>
+    <link rel="related" href="https://arxiv.org/abs/2611.36690"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-30-24-resolving-multi-goal-trade-offs</id>
+    <updated>2026-11-26T22:09:52+00:00</updated>
+    <summary type="html">&lt;p&gt;Single-pass decision models evaluate typed readout heads (choice, noul, score) in one O(1) forward pass. We prove and show empirically that training unconditioned heads under proper scoring rules over conflicting goals forces the Bayes-optimal predictor to average across latent priority orders (\hat{p}^* \approx 0.50), inducing Trade-Off Paralysis and 0% policy…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.36690&quot;&gt;arXiv CS (Formal Languages, Logic &amp;amp; Verification)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #formal-proofs #compilers #ml-theory #cryptography&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Defending FCG-Based Malware Detectors Against Metamorphic Android Variants via LLM-Powered Code Refactoring</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-30-58-defending-fcg-based-malware-detectors"/>
+    <link rel="related" href="https://arxiv.org/abs/2611.36820"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-11-30-58-defending-fcg-based-malware-detectors</id>
+    <updated>2026-11-27T02:45:54+00:00</updated>
+    <summary type="html">&lt;p&gt;LLM-generated malwares pose a mounting threat to automated detection systems, as rewritten malicious code shifts beyond what classifiers learned from static corpora. While graph-based Android malware classifiers operating on function call graphs, especially when enriched with LLM features, have established strong detection accuracy; they remain brittle against this emerging attack surface, dropping up to over 60%…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.36820&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #ml-theory #combinatorics&lt;/p&gt;</summary>
   </entry>
 </feed>
