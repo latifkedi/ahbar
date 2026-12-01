@@ -5,36 +5,52 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-genomics-proteins.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-genomics-proteins.xml</id>
-  <updated>2026-11-30T15:53:26.924017006+00:00</updated>
+  <updated>2026-12-01T22:56:04.306425444+00:00</updated>
   <entry>
-    <title>MKC: Exact k-mer Counting into a Compact Cache-Line Cuckoo Index</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-30-40-mkc-exact-k-mer-counting"/>
-    <link rel="related" href="https://arxiv.org/abs/2611.37221"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-30-40-mkc-exact-k-mer-counting</id>
-    <updated>2026-11-27T10:39:36+00:00</updated>
-    <summary type="html">&lt;p&gt;Querying the counts of individual k-mers is an essential step of assembly evaluation and metagenomic classification. Disk-based counters such as KMC 3 count in bounded memory but write sorted lists that are slow to query, whereas hash-based counters such as Hackgap hold large in-memory tables for all distinct k-mers.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.37221&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #algorithms #genomics-proteins&lt;/p&gt;</summary>
+    <title>GRACER: fast, reproducible HMM-based numbering of antibody and T-cell receptor sequences</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-02-46-gracer-fast-reproducible-hmm-based"/>
+    <link rel="related" href="https://www.biorxiv.org/content/10.64898/2026.11.30.770188v1?rss=1"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-02-46-gracer-fast-reproducible-hmm-based</id>
+    <updated>2026-12-01T00:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;Motivation: Numbering antibody and T-cell receptor variable domains is the first step of repertoire analysis and of building training data for antibody and TCR language models. Public archives now hold billions of these sequences.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.biorxiv.org/content/10.64898/2026.11.30.770188v1?rss=1&quot;&gt;bioRxiv Bioinformatics Preprints&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #bioinformatics #genomics-proteins #databases&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>CubaTrie: A mapper for ultra-short reference sequences</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-30-46-cubatrie-a-mapper-for-ultra"/>
-    <link rel="related" href="https://www.biorxiv.org/content/10.64898/2026.11.19.767779v1?rss=1"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-30-46-cubatrie-a-mapper-for-ultra</id>
-    <updated>2026-11-28T00:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;BackgroundAligning reads to ultra-short reference sequences is an important step for many genomics and sequencing applications. Conventional aligners are primarily designed for the alignment to genome-scale references.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.biorxiv.org/content/10.64898/2026.11.19.767779v1?rss=1&quot;&gt;bioRxiv Bioinformatics Preprints&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #bioinformatics #genomics-proteins&lt;/p&gt;</summary>
+    <title>HybriTE: Unifying RNA Secondary Structure and Biochemical Priors for Translation Efficiency Prediction via Graph Neural Networks</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-02-47-hybrite-unifying-rna-secondary-structure"/>
+    <link rel="related" href="https://www.biorxiv.org/content/10.64898/2026.11.30.770136v1?rss=1"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-02-47-hybrite-unifying-rna-secondary-structure</id>
+    <updated>2026-12-01T00:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;Accurate prediction of mRNA translation efficiency (TE) remains challenging because regulatory information is distributed across transcript regions and depends on both sequence context and transcript-associated biochemical features. We introduce HybriTE (Hybrid Translation Efficiency), a structure-informed multimodal graph model that represents each transcript with region-aware bins connected by sequential and…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.biorxiv.org/content/10.64898/2026.11.30.770136v1?rss=1&quot;&gt;bioRxiv Bioinformatics Preprints&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #bioinformatics #genomics-proteins #distributed-systems #combinatorics&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>vepyr: composable, query-optimised variant effect prediction for interactive analysis in the Python DataFrame ecosystem</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-02-48-vepyr-composable-query-optimised-variant"/>
+    <link rel="related" href="https://www.biorxiv.org/content/10.64898/2026.11.29.769998v1?rss=1"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-02-48-vepyr-composable-query-optimised-variant</id>
+    <updated>2026-12-01T00:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;Motivation: The Ensembl Variant Effect Predictor (VEP) is widely used to annotate genetic variants, and many pipelines depend on its exact output. Recent reimplementations of VEP in Rust, fastVEP and vep-rs, reduce annotation time from hours to minutes but do not reproduce all of its output.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.biorxiv.org/content/10.64898/2026.11.29.769998v1?rss=1&quot;&gt;bioRxiv Bioinformatics Preprints&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #bioinformatics #genomics-proteins #rust #clean-tech&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>ExprDecay: Source-Specific Rank-Calibrated Integration of Cross-Context Expression Profiles for Gene-Level Relative RNA Half-Life Ranking</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-02-49-exprdecay-source-specific-rank-calibrated"/>
+    <link rel="related" href="https://www.biorxiv.org/content/10.64898/2026.11.30.770108v1?rss=1"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-02-49-exprdecay-source-specific-rank-calibrated</id>
+    <updated>2026-12-01T00:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;Background: Cross-context expression profiles may capture gene-level correlates of RNA stability, but heterogeneous sources and scales complicate integration. We developed ExprDecay to integrate public expression atlases and test whether they predict a separately derived, unitless consensus ranking of gene-level RNA half-life.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.biorxiv.org/content/10.64898/2026.11.30.770108v1?rss=1&quot;&gt;bioRxiv Bioinformatics Preprints&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #bioinformatics #genomics-proteins #consensus&lt;/p&gt;</summary>
   </entry>
   <entry>
     <title>Richer data improve predictions of T cell receptor binding to specific antigens</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-30-47-richer-data-improve-predictions-of"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-02-50-richer-data-improve-predictions-of"/>
     <link rel="related" href="https://www.nature.com/articles/s43588-026-01109-3"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-30-47-richer-data-improve-predictions-of</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-02-50-richer-data-improve-predictions-of</id>
     <updated>2026-11-23T00:00:00+00:00</updated>
     <summary type="html">&lt;p&gt;Nature Computational Science, Published online: 23 November 2026; doi:10.1038/s43588-026-01109-3 We introduce Hi-TPH, a large-scale hierarchical dataset with more complete molecular sequences for predicting T cell receptor–antigen binding. Protein language models trained on Hi-TPH outperform existing tools on an external experimental benchmark and reveal how molecular components jointly contribute to binding…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.nature.com/articles/s43588-026-01109-3&quot;&gt;Nature Computational Science&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #bioinformatics #materials-science #genomics-proteins&lt;/p&gt;</summary>
   </entry>
   <entry>
     <title>Designing functional proteins from natural language</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-11-30-50-designing-functional-proteins-from-natural"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-02-53-designing-functional-proteins-from-natural"/>
     <link rel="related" href="https://www.nature.com/articles/s43588-026-01099-2"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-11-30-50-designing-functional-proteins-from-natural</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-02-53-designing-functional-proteins-from-natural</id>
     <updated>2026-11-19T00:00:00+00:00</updated>
     <summary type="html">&lt;p&gt;Nature Computational Science, Published online: 19 November 2026; doi:10.1038/s43588-026-01099-2 Designing functional proteins from natural language&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.nature.com/articles/s43588-026-01099-2&quot;&gt;Nature Computational Science&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #bioinformatics #materials-science #genomics-proteins&lt;/p&gt;</summary>
   </entry>
