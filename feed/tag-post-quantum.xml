@@ -5,85 +5,61 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-post-quantum.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-post-quantum.xml</id>
-  <updated>2026-12-04T05:25:39.961930878+00:00</updated>
+  <updated>2026-12-05T13:33:41.853331570+00:00</updated>
   <entry>
-    <title>Cloudflare will be fully post-quantum in 2027</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-04-28-cloudflare-will-be-fully-post"/>
-    <link rel="related" href="https://blog.cloudflare.com/project-quantum-leap/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-04-28-cloudflare-will-be-fully-post</id>
-    <updated>2026-12-03T12:26:38Z</updated>
-    <summary type="html">&lt;p&gt;Cloudflare spent almost a decade helping push the industry to post-quantum cryptography. Now that AI-accelerated research has made the move to post-quantum even more urgent we’ve moved our deadline to be fully post-quantum from 2029 to 2027.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://blog.cloudflare.com/project-quantum-leap/&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #software-architecture #open-source #post-quantum&lt;/p&gt;</summary>
+    <title>A ground-truth lab dataset containing 12 OpenSSL 3.5 endpoints and 1,764 handshakes was introduced to benchmark TLS scanners reporting ML-KEM post-quantum key exchange capabilities.</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-05-16-a-ground-truth-lab-dataset"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.05462"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-05-16-a-ground-truth-lab-dataset</id>
+    <updated>2026-12-02T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;Organizations transitioning to post-quantum cryptography rely on TLS scanners to verify server support for ML-KEM key exchanges, yet these scanners lack standardized ground-truth verification. This work constructs a controlled regression dataset of 12 Nginx/OpenSSL 3.5 endpoints validated via traffic captures across 1,764 TLS handshakes. Benchmarking four popular scanners ($sslscan$, $testssl.sh$, $SSLyze$, and $pqaudit$) uncovered malformed ClientHello messages in $sslscan$ and $testssl.sh$, while identifying coverage gaps in $SSLyze\ 6.x$ and accuracy issues in $pqaudit$.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.05462&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #post-quantum #combinatorics&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Post-quantum key exchange in Tailscale v1.106</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-04-29-post-quantum-key-exchange-in"/>
-    <link rel="related" href="https://tailscale.com/blog/pqc-key-exchange"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-04-29-post-quantum-key-exchange-in</id>
-    <updated>2026-12-03T18:29:02Z</updated>
-    <summary type="html">&lt;p&gt;Post-quantum key exchange in Tailscale v1.106&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://tailscale.com/blog/pqc-key-exchange&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #software-architecture #open-source #post-quantum&lt;/p&gt;</summary>
+    <title>NSA, NIST, and post-quantum cryptography</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-05-56-nsa-nist-and-post-quantum"/>
+    <link rel="related" href="https://blog.cr.yp.to/20220805-nsa.html"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-05-56-nsa-nist-and-post-quantum</id>
+    <updated>2026-12-05T06:29:36Z</updated>
+    <summary type="html">&lt;p&gt;NSA, NIST, and post-quantum cryptography&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://blog.cr.yp.to/20220805-nsa.html&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #software-architecture #open-source #post-quantum #combinatorics&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>The post-quantum right answers for December 2026</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-04-32-the-post-quantum-right-answers"/>
-    <link rel="related" href="https://www.latacora.com/blog/post-quantum-right-answers-december-2026/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-04-32-the-post-quantum-right-answers</id>
-    <updated>2026-12-04T00:33:40Z</updated>
-    <summary type="html">&lt;p&gt;The post-quantum right answers for December 2026&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.latacora.com/blog/post-quantum-right-answers-december-2026/&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #software-architecture #open-source #post-quantum&lt;/p&gt;</summary>
+    <title>Post-Quantum GitHub SSH</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-05-28-post-quantum-github-ssh"/>
+    <link rel="related" href="https://bauer.codes/post/2026/12/post-quantum-github-ssh/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-05-28-post-quantum-github-ssh</id>
+    <updated>2026-12-04T20:34:00+00:00</updated>
+    <summary type="html">&lt;p&gt;Comments&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://bauer.codes/post/2026/12/post-quantum-github-ssh/&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #rust #compilers #infosec #post-quantum&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Rust, Post-Quantum Cryptography, and You</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-05-57-rust-post-quantum-cryptography-and"/>
+    <link rel="related" href="https://rustfoundation.org/media/rust-post-quantum-cryptography-and-you/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-05-57-rust-post-quantum-cryptography-and</id>
+    <updated>2026-12-05T08:24:22+00:00</updated>
+    <summary type="html">&lt;p&gt;Comments&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://rustfoundation.org/media/rust-post-quantum-cryptography-and-you/&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #rust #compilers #cryptography #post-quantum&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Improved quantum algorithm for factoring integers with Jacobi symbol</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-05-35-improved-quantum-algorithm-for-factoring"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.06046"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-05-35-improved-quantum-algorithm-for-factoring</id>
+    <updated>2026-12-03T16:44:22+00:00</updated>
+    <summary type="html">&lt;p&gt;Integer factorization is a central example of the computational advantage offered by quantum algorithms. This motivates the study of opportunities for resource reduction in structured factoring problems that retain a demanding classical computational task.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.06046&quot;&gt;arXiv Quantum &amp;amp; Condensed Matter (quant-ph, cond-mat)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #quantum-computing #condensed-matter #cryptography #post-quantum&lt;/p&gt;</summary>
   </entry>
   <entry>
     <title>Anonymous credentials: an illustrated primer (Part 2)</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-04-56-anonymous-credentials-an-illustrated-primer"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-05-58-anonymous-credentials-an-illustrated-primer"/>
     <link rel="related" href="https://blog.cryptographyengineering.com/2026/04/17/anonymous-credentials-an-illustrated-primer-part-2/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-04-56-anonymous-credentials-an-illustrated-primer</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-05-58-anonymous-credentials-an-illustrated-primer</id>
     <updated>2026-04-17T17:19:15+00:00</updated>
     <summary type="html">&lt;p&gt;This is the second in a series of posts about anonymous credentials. You can find the first part here.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://blog.cryptographyengineering.com/2026/04/17/anonymous-credentials-an-illustrated-primer-part-2/&quot;&gt;Cryptography Engineering (Matthew Green)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #post-quantum #infosec #number-theory&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>New website: estimating human cryptanalytic work</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-04-58-new-website-estimating-human-cryptanalytic"/>
-    <link rel="related" href="https://blog.cryptographyengineering.com/2026/10/11/new-website-estimating-human-cryptanalytic-work/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-04-58-new-website-estimating-human-cryptanalytic</id>
-    <updated>2026-10-11T14:14:03+00:00</updated>
-    <summary type="html">&lt;p&gt;This is not so much a full post as it is an advertisement. I’ve been working with Claude and GPT 6 Astra to conduct a survey of historical cryptanalysis results, in an effort to determine how many human-hours have been spent attempting to cryptanalyze the problems we use in public-key encryption schemes.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://blog.cryptographyengineering.com/2026/10/11/new-website-estimating-human-cryptanalytic-work/&quot;&gt;Cryptography Engineering (Matthew Green)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #post-quantum&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Is sandboxing sufficient to contain rogue agents?</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-04-59-is-sandboxing-sufficient-to-contain"/>
-    <link rel="related" href="https://blog.cryptographyengineering.com/2026/09/30/is-sandboxing-sufficient-to-contain-rogue-agents/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-04-59-is-sandboxing-sufficient-to-contain</id>
-    <updated>2026-09-30T18:30:13+00:00</updated>
-    <summary type="html">&lt;p&gt;Quick caveats: this is a post on AI safety, written by a cryptography professor. If that troubles you, you should read something else.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://blog.cryptographyengineering.com/2026/09/30/is-sandboxing-sufficient-to-contain-rogue-agents/&quot;&gt;Cryptography Engineering (Matthew Green)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #post-quantum #llm #infosec&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Everything is about to “go dark”</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-04-60-everything-is-about-to-go"/>
-    <link rel="related" href="https://blog.cryptographyengineering.com/2026/08/14/everything-is-about-to-go-dark/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-04-60-everything-is-about-to-go</id>
-    <updated>2026-08-14T20:17:59+00:00</updated>
-    <summary type="html">&lt;p&gt;I’m coming down from spending a few days at Usenix Security, right here in my hometown of Baltimore. This means that my days have been taken up with two kinds of conversation: first, explaining to colleagues why Baltimore isn’t actually like The Wire.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://blog.cryptographyengineering.com/2026/08/14/everything-is-about-to-go-dark/&quot;&gt;Cryptography Engineering (Matthew Green)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #post-quantum&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Some thoughts about Anthropic’s new cryptanalysis results</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-04-61-some-thoughts-about-anthropic-s"/>
-    <link rel="related" href="https://blog.cryptographyengineering.com/2026/07/29/some-notes-about-anthropics-new-results/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-04-61-some-thoughts-about-anthropic-s</id>
-    <updated>2026-07-29T14:23:30+00:00</updated>
-    <summary type="html">&lt;p&gt;Yesterday Anthropic published two new cryptanalysis results, both outputs of Claude Mythos, their (still) unreleased advanced model. The first of these results attacks a signature scheme called HAWK, while the second is an improved attack against reduced-round AES.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://blog.cryptographyengineering.com/2026/07/29/some-notes-about-anthropics-new-results/&quot;&gt;Cryptography Engineering (Matthew Green)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #post-quantum #llm&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>The future of Siri, or: why private inference isn’t private enough</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-04-62-the-future-of-siri-or"/>
-    <link rel="related" href="https://blog.cryptographyengineering.com/2026/06/09/apples-siri-ai-or-more-shouting-into-the-void-about-private-agents/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-04-62-the-future-of-siri-or</id>
-    <updated>2026-06-09T19:00:02+00:00</updated>
-    <summary type="html">&lt;p&gt;Yesterday Apple announced a big step towards deploying real AI in their Siri ecosystem. In most ways this is good and inevitable: Siri is one of the world’s most widely-used voice agents, and it would be good if it didn’t suck.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://blog.cryptographyengineering.com/2026/06/09/apples-siri-ai-or-more-shouting-into-the-void-about-private-agents/&quot;&gt;Cryptography Engineering (Matthew Green)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #post-quantum #llm #agents&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Let’s talk about encrypted reasoning</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-04-63-let-s-talk-about-encrypted"/>
-    <link rel="related" href="https://blog.cryptographyengineering.com/2026/05/29/fooling-around-with-encrypted-reasoning-blobs/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-04-63-let-s-talk-about-encrypted</id>
-    <updated>2026-05-29T03:52:19+00:00</updated>
-    <summary type="html">&lt;p&gt;Update August 11, 2026: A group of researchers from all over Europe were inspired by this post, and actually turned it into a real working attack! Check out their writeup and paper here.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://blog.cryptographyengineering.com/2026/05/29/fooling-around-with-encrypted-reasoning-blobs/&quot;&gt;Cryptography Engineering (Matthew Green)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #post-quantum&lt;/p&gt;</summary>
+    <title>On the Complexity of the F4 Algorithm for MQ Systems</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-05-60-on-the-complexity-of-the"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/3150"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-05-60-on-the-complexity-of-the</id>
+    <updated>2026-12-01T12:28:06+00:00</updated>
+    <summary type="html">&lt;p&gt;The complexity of computing Gröbner bases with the F4 algorithm is important for the security analysis of multivariate signatures. For m regular homogeneous quadrics in m variables, the dense Macaulay bound is O*(2^(2ωm)).&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3150&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #post-quantum&lt;/p&gt;</summary>
   </entry>
 </feed>

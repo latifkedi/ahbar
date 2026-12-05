@@ -5,28 +5,20 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-databases.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-databases.xml</id>
-  <updated>2026-12-04T05:25:39.961930878+00:00</updated>
+  <updated>2026-12-05T13:33:41.853331570+00:00</updated>
   <entry>
-    <title>Discord Patch Notes: November 9, 2026</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-04-02-discord-patch-notes-november-9"/>
+    <title>Discord deployed technical system updates aimed at optimizing client state management, reducing WebSocket deserialization overhead, and mitigating backend database query tail latency.</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-05-02-discord-patch-notes-november-9"/>
     <link rel="related" href="https://discord.com/blog/discord-patch-notes-november-9-2026"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-04-02-discord-patch-notes-november-9</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-05-02-discord-patch-notes-november-9</id>
     <updated>2026-11-09T00:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;Check out the finer details of the more technical fixes implemented into Discord recently.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://discord.com/blog/discord-patch-notes-november-9-2026&quot;&gt;Discord Systems &amp;amp; Database Engineering&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #rust #databases&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Dream-Folding-Bench: Can Coding Agents Fold Proteins on Their Own?</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-04-16-dream-folding-bench-can-coding"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.05675"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-04-16-dream-folding-bench-can-coding</id>
-    <updated>2026-12-02T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Over the past week, frontier AI labs and independent researchers have reported a series of results suggesting that general-purpose AI agents can draw on knowledge of proteins to perform tasks ranging from sequence understanding to protein design. These demonstrations leave a basic question open: how reliably can coding agents predict three-dimensional protein structures from amino acid sequences across a…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.05675&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #databases #genomics-proteins&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;The November 9, 2026 patch notes outline infrastructural and client-side performance engineering updates tailored for real-time, high-concurrency workloads. The changes implement refined cache eviction strategies in client state stores to reduce client memory leaks and optimize payload parsing routines. On the backend, database connection pooling parameters and buffer allocations were recalibrated to restrict $P_{99}$ query tail latency under heavy read contention.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://discord.com/blog/discord-patch-notes-november-9-2026&quot;&gt;Discord Systems &amp;amp; Database Engineering&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #rust #databases #distributed-systems&lt;/p&gt;</summary>
   </entry>
   <entry>
     <title>Package managers have an integrity problem</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-04-41-package-managers-have-an-integrity"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-05-41-package-managers-have-an-integrity"/>
     <link rel="related" href="https://blog.trailofbits.com/2026/10/14/package-managers-have-an-integrity-problem/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-04-41-package-managers-have-an-integrity</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-05-41-package-managers-have-an-integrity</id>
     <updated>2026-10-14T11:00:00+00:00</updated>
     <summary type="html">&lt;p&gt;I tested 25 of the most popular package managers to check whether they detect a compromised package repository injecting malicious code into legitimate packages. This code integrity problem could be solved using cryptographic hashes or signatures, but many package managers are still vulnerable to this threat.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://blog.trailofbits.com/2026/10/14/package-managers-have-an-integrity-problem/&quot;&gt;Trail of Bits Security Research&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #cryptography #rust #databases&lt;/p&gt;</summary>
   </entry>

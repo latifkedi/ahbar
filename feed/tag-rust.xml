@@ -5,36 +5,44 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-rust.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-rust.xml</id>
-  <updated>2026-12-04T05:25:39.961930878+00:00</updated>
+  <updated>2026-12-05T13:33:41.853331570+00:00</updated>
   <entry>
-    <title>Discord Patch Notes: November 9, 2026</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-04-02-discord-patch-notes-november-9"/>
+    <title>Discord deployed technical system updates aimed at optimizing client state management, reducing WebSocket deserialization overhead, and mitigating backend database query tail latency.</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-05-02-discord-patch-notes-november-9"/>
     <link rel="related" href="https://discord.com/blog/discord-patch-notes-november-9-2026"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-04-02-discord-patch-notes-november-9</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-05-02-discord-patch-notes-november-9</id>
     <updated>2026-11-09T00:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;Check out the finer details of the more technical fixes implemented into Discord recently.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://discord.com/blog/discord-patch-notes-november-9-2026&quot;&gt;Discord Systems &amp;amp; Database Engineering&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #rust #databases&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;The November 9, 2026 patch notes outline infrastructural and client-side performance engineering updates tailored for real-time, high-concurrency workloads. The changes implement refined cache eviction strategies in client state stores to reduce client memory leaks and optimize payload parsing routines. On the backend, database connection pooling parameters and buffer allocations were recalibrated to restrict $P_{99}$ query tail latency under heavy read contention.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://discord.com/blog/discord-patch-notes-november-9-2026&quot;&gt;Discord Systems &amp;amp; Database Engineering&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #rust #databases #distributed-systems&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Post Quantum WireGuard, WireGuard v2, ongoing AI discoveries, and so forth</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-04-31-post-quantum-wireguard-wireguard-v2"/>
-    <link rel="related" href="https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-04-31-post-quantum-wireguard-wireguard-v2</id>
-    <updated>2026-12-02T22:25:01+00:00</updated>
-    <summary type="html">&lt;p&gt;Comments&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #rust #compilers #infosec #cryptography&lt;/p&gt;</summary>
+    <title>Post-Quantum GitHub SSH</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-05-28-post-quantum-github-ssh"/>
+    <link rel="related" href="https://bauer.codes/post/2026/12/post-quantum-github-ssh/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-05-28-post-quantum-github-ssh</id>
+    <updated>2026-12-04T20:34:00+00:00</updated>
+    <summary type="html">&lt;p&gt;Comments&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://bauer.codes/post/2026/12/post-quantum-github-ssh/&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #rust #compilers #infosec #post-quantum&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-04-55-nsa-advises-immediate-transition-to"/>
-    <link rel="related" href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-04-55-nsa-advises-immediate-transition-to</id>
-    <updated>2026-12-02T16:29:47+00:00</updated>
-    <summary type="html">&lt;p&gt;Comments&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #rust #compilers #infosec #cryptography&lt;/p&gt;</summary>
+    <title>A Statement on Replacing Ed25519, and on Quantum-Secure polyproto</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-05-29-a-statement-on-replacing-ed25519"/>
+    <link rel="related" href="https://polyproto.org/blog/2026/12/04/pqc-situation"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-05-29-a-statement-on-replacing-ed25519</id>
+    <updated>2026-12-04T21:51:50+00:00</updated>
+    <summary type="html">&lt;p&gt;Comments&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://polyproto.org/blog/2026/12/04/pqc-situation&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #rust #compilers #infosec #distributed-systems&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Rust, Post-Quantum Cryptography, and You</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-05-57-rust-post-quantum-cryptography-and"/>
+    <link rel="related" href="https://rustfoundation.org/media/rust-post-quantum-cryptography-and-you/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-05-57-rust-post-quantum-cryptography-and</id>
+    <updated>2026-12-05T08:24:22+00:00</updated>
+    <summary type="html">&lt;p&gt;Comments&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://rustfoundation.org/media/rust-post-quantum-cryptography-and-you/&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #rust #compilers #cryptography #post-quantum&lt;/p&gt;</summary>
   </entry>
   <entry>
     <title>Package managers have an integrity problem</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-04-41-package-managers-have-an-integrity"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-05-41-package-managers-have-an-integrity"/>
     <link rel="related" href="https://blog.trailofbits.com/2026/10/14/package-managers-have-an-integrity-problem/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-04-41-package-managers-have-an-integrity</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-05-41-package-managers-have-an-integrity</id>
     <updated>2026-10-14T11:00:00+00:00</updated>
     <summary type="html">&lt;p&gt;I tested 25 of the most popular package managers to check whether they detect a compromised package repository injecting malicious code into legitimate packages. This code integrity problem could be solved using cryptographic hashes or signatures, but many package managers are still vulnerable to this threat.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://blog.trailofbits.com/2026/10/14/package-managers-have-an-integrity-problem/&quot;&gt;Trail of Bits Security Research&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #cryptography #rust #databases&lt;/p&gt;</summary>
   </entry>

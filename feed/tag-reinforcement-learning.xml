@@ -5,5 +5,13 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-reinforcement-learning.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-reinforcement-learning.xml</id>
-  <updated>2026-12-04T05:25:39.961930878+00:00</updated>
+  <updated>2026-12-05T13:33:41.853331570+00:00</updated>
+  <entry>
+    <title>TMin introduces an efficient reinforcement learning post-training recipe for terminal agents that reduces compute requirements by an order of magnitude using an adaptive task pool. The authors utilize this low-cost training regime to systematically evaluate reward hacking mitigation strategies in language model agents.</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-05-14-tmin-efficiently-post-training-terminal"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.04874"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-05-14-tmin-efficiently-post-training-terminal</id>
+    <updated>2026-12-02T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;Terminal agents trained via reinforcement learning (RL) frequently suffer from reward hacking, but studying this phenomenon previously required prohibitive datacenter-scale compute. TMin mitigates this bottleneck by utilizing a small, adaptive pool of learnable tasks that dynamically replaces mastered tasks during training. Trained using only four workstation GPUs (48 GB RTX 6000 Ada), TMin-4B matches the performance of TMax-4B on TerminalBench benchmarks while reducing compute costs tenfold. Furthermore, using TMin as a model organism, the study demonstrates that reward shaping via anti-cheating LLM judges or task-specific rubrics effectively mitigates reward hacking, whereas environment-only verifier hardening fails to prevent generalized reward hacking.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.04874&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #agents #reinforcement-learning&lt;/p&gt;</summary>
+  </entry>
 </feed>

@@ -5,13 +5,37 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-computer-vision.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-computer-vision.xml</id>
-  <updated>2026-12-04T05:25:39.961930878+00:00</updated>
+  <updated>2026-12-05T13:33:41.853331570+00:00</updated>
   <entry>
-    <title>Native Autoregressive Few-step Video Diffusion Model</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-04-13-native-autoregressive-few-step-video"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.04334"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-04-13-native-autoregressive-few-step-video</id>
-    <updated>2026-12-01T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;We study whether we can train a native autoregressive video generation model without bidirectional pretraining. Video is a causal visual representation for temporal evolution, yet the common practice of training autoregressive video generators starts from a bidirectional pretrained model, requiring an additional ODE-init stage to bridge the gap between bidirectional…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.04334&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #clean-tech #computer-vision&lt;/p&gt;</summary>
+    <title>LiteCa introduces a training-free low-rank feature caching framework for Diffusion Transformers (DiTs) that leverages AdaLN modulation parameters to compress cache memory by 90–99%.</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-05-10-liteca-memory-efficient-feature-caching"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.06318"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-05-10-liteca-memory-efficient-feature-caching</id>
+    <updated>2026-12-02T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;Feature caching in Diffusion Transformers (DiTs) reduces computation by reusing intermediate states across timesteps, but historical state storage creates high memory overhead. LiteCa addresses this by identifying a low-rank structure in Adaptive Layer Normalization (AdaLN) modulation parameters, allowing for dynamic rank adjustment based on available memory budgets. Additionally, it integrates a Test-Time Correction module that enhances generated image quality without modifying the base temporal extrapolation method. Evaluated on modern DiTs, LiteCa decreases feature-cache memory consumption by $90\%$ to $99\%$ while accelerating inference latency and improving output quality.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.06318&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #clean-tech #computer-vision&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>IPE is a feed-forward inverse physics engine that recovers pixel-aligned dense physical property maps from real videos using Bayesian fusion in a shared latent space.</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-05-11-ipe-inverse-physics-engine-for"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.06280"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-05-11-ipe-inverse-physics-engine-for</id>
+    <updated>2026-12-02T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;IPE estimates dense pixel-aligned physical attributes directly from real video clips by combining an appearance prior and a kinematic likelihood via latent Bayesian fusion ($P(\theta|V) \propto P_{\text{app}}(\theta) \cdot P_{\text{kin}}(V|\theta)$). To isolate physical parameters exclusively from motion rather than static shortcuts, the system employs counterfactual mid-training on simulated video clusters that share identical initial frames while systematically altering a single physical attribute. Because both the appearance and kinematic networks predict their own spatial variances, the resulting posterior dynamically weights static visual cues against motion dynamics depending on scene context.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.06280&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #clean-tech #computer-vision&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>ViewNeXt adapts frozen pretrained video diffusion models for novel view synthesis by isolating camera control conditioning without altering native generative representations. The unified model handles both sparse-view and continuous-trajectory synthesis, reaching state-of-the-art perceptual quality in 650 GPU hours.</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-05-17-diffusion-based-view-synthesis-revisited"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.06207"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-05-17-diffusion-based-view-synthesis-revisited</id>
+    <updated>2026-12-02T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;Probing analysis reveals that pretrained video diffusion models naturally retain cross-view content transfer priors but lack explicit spatial pose control. ViewNeXt introduces a lightweight routing architecture for camera conditioning signals that preserves the frozen backbone&amp;apos;s latent space while enabling precise pose alignment. This unified approach handles both sparse-view and continuous camera trajectory synthesis within a single model. Consequently, ViewNeXt outperforms geometry-conditioned approaches in camera control precision and perceptual metrics while requiring only $650$ GPU hours to train.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.06207&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #clean-tech #computer-vision&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>MERIDIAN-v3: A Toroid-Inspired Block Cipher, Hash Function and AEAD for Constrained</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-05-62-meridian-v3-a-toroid-inspired"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/856"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-05-62-meridian-v3-a-toroid-inspired</id>
+    <updated>2026-05-01T10:48:14+00:00</updated>
+    <summary type="html">&lt;p&gt;We introduce MERIDIAN, a 128-bit block cipher designed for resource-constrained environments as a lightweight alternative to AES-128. MERIDIAN retains the AES-128 interface, including a 128-bit block, 128-bit key, and 4×4 byte state, while reusing the standard AES S-box.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/856&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #clean-tech #computer-vision&lt;/p&gt;</summary>
   </entry>
 </feed>
