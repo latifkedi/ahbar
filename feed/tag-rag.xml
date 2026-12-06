@@ -5,20 +5,20 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-rag.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-rag.xml</id>
-  <updated>2026-12-05T13:33:41.853331570+00:00</updated>
+  <updated>2026-12-06T13:47:00.266226616+00:00</updated>
   <entry>
-    <title>Atomic Proposition Embeddings (APE) replaces fixed-size sentence vectors with dynamic, variable-size bags of proposition vectors using a slot mechanism. The model matches or outperforms sentence encoders up to 15x larger on PAWS-Wiki and SNLI without task-specific fine-tuning.</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-05-15-variable-size-discovery-and-representation"/>
+    <title>Variable-size Discovery and Representation of Atomic Propositions</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-06-15-variable-size-discovery-and-representation"/>
     <link rel="related" href="https://arxiv.org/abs/2612.04123"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-05-15-variable-size-discovery-and-representation</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-06-15-variable-size-discovery-and-representation</id>
     <updated>2026-12-01T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Fixed-size sentence embeddings compress multi-proposition semantic structures into single vectors, leading to the loss of fine-grained internal relations. The proposed Atomic Proposition Embeddings (APE) framework addresses this by employing a slot-attention mechanism over an encoder backbone to extract and represent atomic propositions as variable-size bags of vectors. Trained on a proposition-decomposed version of WikiSplit, APE evaluates sentences at inference time using proposition-level scoring functions without fine-tuning. Experiments demonstrate superior or competitive performance on PAWS-Wiki, SNLI, and the newly introduced PropSearch benchmark, with gains scaling positively with sentence complexity.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.04123&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #rag&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;Sentence embeddings represent meaning as a single fixed-size vector, regardless of the complexity of the input sentence. This design compresses all propositional structure into a single point, losing part of the internal structure of the sentence in the process.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.04123&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #rag&lt;/p&gt;</summary>
   </entry>
   <entry>
     <title>MESH: Towards Efficient and Accurate Multi-Hop Retrieval of Enterprise Information for Confidential AI Systems</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-05-38-mesh-towards-efficient-and-accurate"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-06-40-mesh-towards-efficient-and-accurate"/>
     <link rel="related" href="https://arxiv.org/abs/2612.05915"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-05-38-mesh-towards-efficient-and-accurate</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-06-40-mesh-towards-efficient-and-accurate</id>
     <updated>2026-12-03T15:30:01+00:00</updated>
     <summary type="html">&lt;p&gt;Enterprise AI applications often require connecting information that is distributed across multiple confidential documents to third-party AI systems. To mitigate privacy and security risks, we advocate trusted execution environments (TEEs) for protecting this knowledge during Agentic AI processing, but TEEs come with memory constraints and higher latency for retrieval and inference.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.05915&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #rag #cryptography&lt;/p&gt;</summary>
   </entry>

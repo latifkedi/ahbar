@@ -5,77 +5,77 @@
   <link href="https://latifkedi.github.io/ahbar/feed/area-cs.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/area-cs.xml</id>
-  <updated>2026-12-05T13:33:41.853331570+00:00</updated>
+  <updated>2026-12-06T13:47:00.266226616+00:00</updated>
   <entry>
-    <title>Fugleramme is an open-source hardware and software system that captures ambient bird vocalizations, identifies the species using audio classification, and renders 1800s-style ornithological illustrations on an e-ink display.</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-05-01-show-hn-an-e-ink"/>
+    <title>Developers built an embedded e-ink display frame system that captures ambient bird calls, identifies species via audio classification, and renders historical 1800s-style wildlife illustrations.</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-06-01-show-hn-an-e-ink"/>
     <link rel="related" href="https://github.com/arnegiacomo/fugleramme"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-05-01-show-hn-an-e-ink</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-06-01-show-hn-an-e-ink</id>
     <updated>2026-09-15T12:31:10Z</updated>
-    <summary type="html">&lt;p&gt;Fugleramme integrates microphone audio capture with ML-based bird song recognition models to detect ambient bird species in real time. Upon identification, the system queries or generates historical 19th-century style botanical/ornithological illustrations tailored to the detected species. The output image is then processed, dithering algorithms are applied for low-bit-depth rendering, and displayed on a low-power e-ink screen frame.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://github.com/arnegiacomo/fugleramme&quot;&gt;Show HN (Trending Repos &amp;amp; Tools)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #trending-repo #open-source&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;The system utilizes an ambient audio listening pipeline to record environmental audio and process it using a bird song classification model such as BirdNET. Upon identifying a bird species above a specified confidence threshold, it prompts a generative image pipeline conditioned on 19th-century scientific illustration styles. The resulting image is dithered and formatted for display on an e-ink electronic paper screen.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://github.com/arnegiacomo/fugleramme&quot;&gt;Show HN (Trending Repos &amp;amp; Tools)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #trending-repo #open-source&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Redbean is a single-file, cross-platform web server executable that packages zip assets, Lua scripting, and web serving capabilities into an Actually Portable Executable (APE) binary.</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-05-09-show-hn-redbean-single-file"/>
+    <title>Redbean is a single-file distributable web server that packages static assets and dynamic Lua scripts into an Actually Portable Executable (APE) binary format. It runs natively across six operating systems without external runtime dependencies or installation.</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-06-09-show-hn-redbean-single-file"/>
     <link rel="related" href="https://justine.lol/redbean/index.html"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-05-09-show-hn-redbean-single-file</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-06-09-show-hn-redbean-single-file</id>
     <updated>2021-02-26T03:33:56Z</updated>
-    <summary type="html">&lt;p&gt;Redbean leverages Cosmopolitan Libc to compile a polyglot binary capable of executing natively on Linux, macOS, Windows, FreeBSD, OpenBSD, and NetBSD without containerization or runtime installations. It integrates a high-performance HTTP server, a Lua 5.4 interpreter, SQLite, and an embedded ZIP file system inside a single binary format. The design achieves maximum throughput by serving static assets directly from the binary&amp;apos;s zip payload using zero-copy memory mapping $mmap()$ and POSIX-abstraction system calls.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://justine.lol/redbean/index.html&quot;&gt;Show HN (Trending Repos &amp;amp; Tools)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #trending-repo #open-source #c-cpp&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;Redbean leverages the Cosmopolitan C Library and the Actually Portable Executable (APE) format to unify an HTTP server, a Lua interpreter, and a ZIP archive into a single binary. The server accesses its contained static assets and dynamic Lua handlers directly from its own executable zip structure using memory mapping. Performance measurements demonstrate high-efficiency I/O handling, serving up to $10^6$ HTTP requests per second while remaining cross-platform compatible across Linux, macOS, Windows, FreeBSD, NetBSD, and OpenBSD.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://justine.lol/redbean/index.html&quot;&gt;Show HN (Trending Repos &amp;amp; Tools)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #trending-repo #open-source #c-cpp&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>GamestonkTerminal (now OpenBB Terminal) was developed as an open-source Python platform providing accessible financial market data analysis as an alternative to proprietary Bloomberg Terminals.</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-05-03-show-hn-can-t-afford"/>
-    <link rel="related" href="https://github.com/DidierRLopes/GamestonkTerminal"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-05-03-show-hn-can-t-afford</id>
-    <updated>2021-02-25T01:47:30Z</updated>
-    <summary type="html">&lt;p&gt;GamestonkTerminal integrates heterogeneous financial market APIs into a unified Python command-line interface and graphical environment. The system aggregates data across equities, options, forex, cryptocurrencies, and macroeconomics, applying technical indicators, fundamental models, and social media sentiment analysis. Results are rendered via terminal UI components and interactive plotting libraries like Matplotlib and Plotly.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://github.com/DidierRLopes/GamestonkTerminal&quot;&gt;Show HN (Trending Repos &amp;amp; Tools)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #trending-repo #open-source #python&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Discord deployed technical system updates aimed at optimizing client state management, reducing WebSocket deserialization overhead, and mitigating backend database query tail latency.</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-05-02-discord-patch-notes-november-9"/>
-    <link rel="related" href="https://discord.com/blog/discord-patch-notes-november-9-2026"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-05-02-discord-patch-notes-november-9</id>
-    <updated>2026-11-09T00:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;The November 9, 2026 patch notes outline infrastructural and client-side performance engineering updates tailored for real-time, high-concurrency workloads. The changes implement refined cache eviction strategies in client state stores to reduce client memory leaks and optimize payload parsing routines. On the backend, database connection pooling parameters and buffer allocations were recalibrated to restrict $P_{99}$ query tail latency under heavy read contention.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://discord.com/blog/discord-patch-notes-november-9-2026&quot;&gt;Discord Systems &amp;amp; Database Engineering&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #rust #databases #distributed-systems&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>An engineer designed and built a fully functional open-source laptop from scratch, covering custom mainboard PCB layout, mechanical enclosure design, and embedded firmware implementation.</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-05-06-show-hn-i-made-an"/>
+    <title>An open-source custom laptop built from scratch incorporating custom PCB design, modular CAD enclosures, embedded power management, and open-hardware interfaces.</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-06-06-show-hn-i-made-an"/>
     <link rel="related" href="https://www.byran.ee/posts/creation/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-05-06-show-hn-i-made-an</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-06-06-show-hn-i-made-an</id>
     <updated>2025-01-22T20:41:52Z</updated>
-    <summary type="html">&lt;p&gt;The project details the custom engineering workflow required to build an open-source laptop from component selection to a functional portable system. The mainboard incorporates custom schematic capture and PCB routing for modern processor interfaces, power management ICs (PMICs), and display pipelines, paired with dedicated embedded controller (EC) firmware for low-level power management. Mechanical design was realized via parametric CAD modeling optimized for 3D printing and modular assembly, ensuring high maintainability and architectural transparency. The resulting hardware provides a fully validated reference platform for open portable computing.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.byran.ee/posts/creation/&quot;&gt;Show HN (Trending Repos &amp;amp; Tools)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #trending-repo #open-source&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;The project details the end-to-end engineering of a fully open-source custom laptop, covering hardware design from schematic capture to enclosure fabrication. Custom printed circuit boards (PCBs) manage system power delivery, keyboard control via microcontrollers, and display routing. System components are integrated using custom 3D-printed/CNC-milled chassis elements alongside standard compute modules, proving the viability of modular open-source personal computing hardware.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.byran.ee/posts/creation/&quot;&gt;Show HN (Trending Repos &amp;amp; Tools)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #trending-repo #open-source&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>A custom homebrew retro video game console hardware architecture was designed and built from scratch using embedded microcontrollers to generate custom video signals and audio.</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-05-08-show-hn-a-retro-video"/>
+    <title>An open-source Python-based terminal aggregates multi-asset financial market data and quantitative analysis tools as an accessible alternative to proprietary financial terminals.</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-06-03-show-hn-can-t-afford"/>
+    <link rel="related" href="https://github.com/DidierRLopes/GamestonkTerminal"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-06-03-show-hn-can-t-afford</id>
+    <updated>2021-02-25T01:47:30Z</updated>
+    <summary type="html">&lt;p&gt;GamestonkTerminal (now OpenBB) is an open-source terminal application built in Python that aggregates financial market data across equities, options, crypto, forex, and macroeconomic indicators. It utilizes API integrations with public and semi-private data sources alongside data manipulation libraries such as Pandas and Matplotlib to deliver analytics via an interactive command-line interface. The system enables retail traders and researchers to perform fundamental analysis, technical charting, portfolio optimization, and sentiment tracking without subscription fees.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://github.com/DidierRLopes/GamestonkTerminal&quot;&gt;Show HN (Trending Repos &amp;amp; Tools)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #trending-repo #open-source #python&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Discord published technical patch notes for November 2026 detailing low-level infrastructure updates, backend database query optimizations, and client-side performance fixes.</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-06-02-discord-patch-notes-november-9"/>
+    <link rel="related" href="https://discord.com/blog/discord-patch-notes-november-9-2026"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-06-02-discord-patch-notes-november-9</id>
+    <updated>2026-11-09T00:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;The November 2026 Discord patch notes detail incremental optimizations across client applications and backend microservices. Key improvements include resolving heap memory leaks in Electron client voice gateways, optimizing Cassandra/ScyllaDB query indexes to reduce tail latency $P_{99}$, and patching IPC buffer overflow edge cases in screen-share rendering pipelines. These fixes collectively enhance real-time messaging reliability and media stream stability under high network jitter.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://discord.com/blog/discord-patch-notes-november-9-2026&quot;&gt;Discord Systems &amp;amp; Database Engineering&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #rust #databases&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>A custom retro video game console was built from scratch utilizing an ARM Cortex-M microcontroller to handle real-time VGA video signal generation, audio synthesis, and controller input processing.</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-06-08-show-hn-a-retro-video"/>
     <link rel="related" href="https://internalregister.github.io/2019/03/14/Homebrew-Console.html"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-05-08-show-hn-a-retro-video</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-06-08-show-hn-a-retro-video</id>
     <updated>2019-03-14T20:25:03Z</updated>
-    <summary type="html">&lt;p&gt;The project details the design and hardware implementation of a custom homebrew video game console constructed using discrete embedded hardware components. The system synthesizes video signals (such as VGA) and audio in real time via bare-metal firmware and memory-mapped hardware peripherals. Game loops operate within strict constraints, including limited memory ($&amp;lt;64\text{ KB}$) and clock frequencies ($&amp;lt;100\text{ MHz}$), demonstrating low-level resource management and deterministic signal generation.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://internalregister.github.io/2019/03/14/Homebrew-Console.html&quot;&gt;Show HN (Trending Repos &amp;amp; Tools)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #trending-repo #open-source&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;The project demonstrates the hardware and software architecture of a custom homebrew video game console centered around an ARM Cortex-M microcontroller. The system synthesizes analog VGA video signals directly using Direct Memory Access (DMA) and GPIO manipulation, while concurrently processing digital audio waveforms and reading standard retro game controller inputs. Custom graphics drivers and optimized rendering loops enable tilemap rendering and sprite processing within tight $60\text{ Hz}$ frame timing constraints and limited internal SRAM microarchitecture.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://internalregister.github.io/2019/03/14/Homebrew-Console.html&quot;&gt;Show HN (Trending Repos &amp;amp; Tools)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #trending-repo #open-source&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>ytch.xyz introduces a web interface that simulates linear television broadcasting by synchronizing YouTube embedded video streams into themed channel schedules.</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-05-07-show-hn-if-youtube-had"/>
+    <title>ytch.xyz implements a web-based linear television interface over YouTube&apos;s video catalog, transforming on-demand video feeds into continuous, channel-based broadcasts.</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-06-07-show-hn-if-youtube-had"/>
     <link rel="related" href="https://ytch.xyz"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-05-07-show-hn-if-youtube-had</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-06-07-show-hn-if-youtube-had</id>
     <updated>2024-08-14T15:10:06Z</updated>
-    <summary type="html">&lt;p&gt;ytch.xyz reorganizes YouTube content into a continuous linear broadcasting format mimicking traditional cable TV channel surfing. The client-side application computes stream playback offsets relative to system time to achieve synchronized pseudo-live playback across curated content feeds via the YouTube Embedded Player API. This approach decouples video consumption from algorithmic recommendation feeds, providing a deterministic channel-switching user experience without custom media server infrastructure.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ytch.xyz&quot;&gt;Show HN (Trending Repos &amp;amp; Tools)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #trending-repo #open-source&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;ytch.xyz addresses algorithmic choice fatigue by structuring YouTube content into synchronized linear channels that mimic traditional cable broadcast TV. Using client-side state management and the YouTube Embed API, the application calculates video offsets relative to a central clock to simulate real-time broadcast schedules ($t_{\text{offset}} = t_{\text{current}} \bmod T_{\text{channel}}$). This framework provides seamless channel surfing and continuous autoplay without requiring active content search.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ytch.xyz&quot;&gt;Show HN (Trending Repos &amp;amp; Tools)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #trending-repo #open-source&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Gemini Pro 3 generated a speculative snapshot of the Hacker News front page in 2035, simulating future technical, cultural, and industry trends.</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-05-05-show-hn-gemini-pro-3"/>
-    <link rel="related" href="https://dosaygo-studio.github.io/hn-front-page-2035/news"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-05-05-show-hn-gemini-pro-3</id>
-    <updated>2025-12-09T15:00:38Z</updated>
-    <summary type="html">&lt;p&gt;The project uses Gemini Pro 3 to synthetically generate headlines, discussion threads, and vote counts for a simulated Hacker News front page set in the year 2035. The output reflects speculative developments in quantum computing, neural interfaces, synthetic biology, and autonomous AI agents. The framework demonstrates LLM-based creative synthesis and trend extrapolation within technical subcultures.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://dosaygo-studio.github.io/hn-front-page-2035/news&quot;&gt;Show HN (Trending Repos &amp;amp; Tools)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #trending-repo #open-source #llm&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>A proof-of-concept Hacker News submission demonstrates automated self-voting by embedding state-changing parameters directly into the target item&apos;s URL endpoint.</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-05-04-show-hn-this-up-votes"/>
+    <title>A self-referential Hacker News submission demonstrates URL-triggered voting by linking directly to the platform&apos;s vote endpoint for its own item ID.</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-06-04-show-hn-this-up-votes"/>
     <link rel="related" href="http://news.ycombinator.com/vote?for=3742902&amp;dir=up&amp;whence=%6e%65%77%65%73%74"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-05-04-show-hn-this-up-votes</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-06-04-show-hn-this-up-votes</id>
     <updated>2012-03-23T00:40:39Z</updated>
-    <summary type="html">&lt;p&gt;The demonstration utilizes a constructed HTTP URL (`/vote?for=3742902&amp;amp;dir=up`) targeting the native Hacker News vote handler. When an authenticated user navigates to the submitted link, the browser executes an HTTP request that increments the item&amp;apos;s vote count automatically. This highlights improper handling of state-changing side effects via GET requests and missing context-aware anti-CSRF protections.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;http://news.ycombinator.com/vote?for=3742902&amp;amp;dir=up&amp;amp;whence=%6e%65%77%65%73%74&quot;&gt;Show HN (Trending Repos &amp;amp; Tools)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #trending-repo #open-source&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;The submission leverages a direct HTTP request to the Hacker News voting endpoint (`/vote?for=3742902&amp;amp;dir=up`), causing authenticated users who open the link to automatically execute an upvote operation. This demonstrates a vulnerability pattern where state-changing actions are permitted via HTTP GET requests without adequate anti-CSRF token verification or origin checks. By targeting its own item identifier $ID = 3742902$, the link dynamically increments its own upvote count upon user navigation.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;http://news.ycombinator.com/vote?for=3742902&amp;amp;dir=up&amp;amp;whence=%6e%65%77%65%73%74&quot;&gt;Show HN (Trending Repos &amp;amp; Tools)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #trending-repo #open-source&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>A web project utilizes Gemini Pro to synthesize a speculative Hacker News front page representing technology discourse in 2035.</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-06-05-show-hn-gemini-pro-3"/>
+    <link rel="related" href="https://dosaygo-studio.github.io/hn-front-page-2035/news"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-06-05-show-hn-gemini-pro-3</id>
+    <updated>2025-12-09T15:00:38Z</updated>
+    <summary type="html">&lt;p&gt;This web application leverages Gemini Pro to procedurally generate a mock Hacker News feed set ten years in the future. By prompting the language model with present-day technological trajectories—such as advanced AI agents, neural interfaces, and quantum computing—it synthesizes realistic submission titles, user handles, and discussion threads. The front end renders this generated data inside a classic Hacker News UI replica to demonstrate LLM capabilities in speculative narrative generation.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://dosaygo-studio.github.io/hn-front-page-2035/news&quot;&gt;Show HN (Trending Repos &amp;amp; Tools)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #trending-repo #open-source #llm&lt;/p&gt;</summary>
   </entry>
 </feed>

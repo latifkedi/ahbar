@@ -5,61 +5,61 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-post-quantum.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-post-quantum.xml</id>
-  <updated>2026-12-05T13:33:41.853331570+00:00</updated>
+  <updated>2026-12-06T13:47:00.266226616+00:00</updated>
   <entry>
-    <title>A ground-truth lab dataset containing 12 OpenSSL 3.5 endpoints and 1,764 handshakes was introduced to benchmark TLS scanners reporting ML-KEM post-quantum key exchange capabilities.</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-05-16-a-ground-truth-lab-dataset"/>
+    <title>A Ground-Truth Lab Dataset for Testing How TLS Scanners Report ML-KEM Key Exchange</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-06-16-a-ground-truth-lab-dataset"/>
     <link rel="related" href="https://arxiv.org/abs/2612.05462"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-05-16-a-ground-truth-lab-dataset</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-06-16-a-ground-truth-lab-dataset</id>
     <updated>2026-12-02T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Organizations transitioning to post-quantum cryptography rely on TLS scanners to verify server support for ML-KEM key exchanges, yet these scanners lack standardized ground-truth verification. This work constructs a controlled regression dataset of 12 Nginx/OpenSSL 3.5 endpoints validated via traffic captures across 1,764 TLS handshakes. Benchmarking four popular scanners ($sslscan$, $testssl.sh$, $SSLyze$, and $pqaudit$) uncovered malformed ClientHello messages in $sslscan$ and $testssl.sh$, while identifying coverage gaps in $SSLyze\ 6.x$ and accuracy issues in $pqaudit$.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.05462&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #post-quantum #combinatorics&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>NSA, NIST, and post-quantum cryptography</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-05-56-nsa-nist-and-post-quantum"/>
-    <link rel="related" href="https://blog.cr.yp.to/20220805-nsa.html"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-05-56-nsa-nist-and-post-quantum</id>
-    <updated>2026-12-05T06:29:36Z</updated>
-    <summary type="html">&lt;p&gt;NSA, NIST, and post-quantum cryptography&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://blog.cr.yp.to/20220805-nsa.html&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #software-architecture #open-source #post-quantum #combinatorics&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Post-Quantum GitHub SSH</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-05-28-post-quantum-github-ssh"/>
-    <link rel="related" href="https://bauer.codes/post/2026/12/post-quantum-github-ssh/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-05-28-post-quantum-github-ssh</id>
-    <updated>2026-12-04T20:34:00+00:00</updated>
-    <summary type="html">&lt;p&gt;Comments&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://bauer.codes/post/2026/12/post-quantum-github-ssh/&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #rust #compilers #infosec #post-quantum&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Rust, Post-Quantum Cryptography, and You</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-05-57-rust-post-quantum-cryptography-and"/>
-    <link rel="related" href="https://rustfoundation.org/media/rust-post-quantum-cryptography-and-you/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-05-57-rust-post-quantum-cryptography-and</id>
-    <updated>2026-12-05T08:24:22+00:00</updated>
-    <summary type="html">&lt;p&gt;Comments&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://rustfoundation.org/media/rust-post-quantum-cryptography-and-you/&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #rust #compilers #cryptography #post-quantum&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;Organisations migrating to post-quantum cryptography use TLS scanners to check whether their servers negotiate hybrid or post-quantum key exchange, but the scanners are rarely tested against servers whose behaviour is known. We present a small regression dataset: twelve lab endpoints (nginx with OpenSSL 3.5) whose behaviour labels were confirmed by two capture parsers and, where possible, two client implementations…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.05462&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #post-quantum #combinatorics&lt;/p&gt;</summary>
   </entry>
   <entry>
     <title>Improved quantum algorithm for factoring integers with Jacobi symbol</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-05-35-improved-quantum-algorithm-for-factoring"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-06-33-improved-quantum-algorithm-for-factoring"/>
     <link rel="related" href="https://arxiv.org/abs/2612.06046"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-05-35-improved-quantum-algorithm-for-factoring</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-06-33-improved-quantum-algorithm-for-factoring</id>
     <updated>2026-12-03T16:44:22+00:00</updated>
     <summary type="html">&lt;p&gt;Integer factorization is a central example of the computational advantage offered by quantum algorithms. This motivates the study of opportunities for resource reduction in structured factoring problems that retain a demanding classical computational task.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.06046&quot;&gt;arXiv Quantum &amp;amp; Condensed Matter (quant-ph, cond-mat)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #quantum-computing #condensed-matter #cryptography #post-quantum&lt;/p&gt;</summary>
   </entry>
   <entry>
     <title>Anonymous credentials: an illustrated primer (Part 2)</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-05-58-anonymous-credentials-an-illustrated-primer"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-06-56-anonymous-credentials-an-illustrated-primer"/>
     <link rel="related" href="https://blog.cryptographyengineering.com/2026/04/17/anonymous-credentials-an-illustrated-primer-part-2/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-05-58-anonymous-credentials-an-illustrated-primer</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-06-56-anonymous-credentials-an-illustrated-primer</id>
     <updated>2026-04-17T17:19:15+00:00</updated>
     <summary type="html">&lt;p&gt;This is the second in a series of posts about anonymous credentials. You can find the first part here.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://blog.cryptographyengineering.com/2026/04/17/anonymous-credentials-an-illustrated-primer-part-2/&quot;&gt;Cryptography Engineering (Matthew Green)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #post-quantum #infosec #number-theory&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>On the Complexity of the F4 Algorithm for MQ Systems</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-05-60-on-the-complexity-of-the"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/3150"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-05-60-on-the-complexity-of-the</id>
-    <updated>2026-12-01T12:28:06+00:00</updated>
-    <summary type="html">&lt;p&gt;The complexity of computing Gröbner bases with the F4 algorithm is important for the security analysis of multivariate signatures. For m regular homogeneous quadrics in m variables, the dense Macaulay bound is O*(2^(2ωm)).&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3150&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #post-quantum&lt;/p&gt;</summary>
+    <title>State of stealth payment readiness across 22 Ethereum wallets</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-06-58-state-of-stealth-payment-readiness"/>
+    <link rel="related" href="https://ethresear.ch/t/state-of-stealth-payment-readiness-across-22-ethereum-wallets/26345"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-06-58-state-of-stealth-payment-readiness</id>
+    <updated>2026-12-05T19:09:01+00:00</updated>
+    <summary type="html">&lt;p&gt;Snapshot date: 5 Dec 2026 Thanks in advance to anyone who checks the data below. Errors are mine, and I will correct them in public with a date.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/state-of-stealth-payment-readiness-across-22-ethereum-wallets/26345&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #zkp #consensus #rust #post-quantum&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Lattice Group Signatures, Revisited</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-06-59-lattice-group-signatures-revisited"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/847"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-06-59-lattice-group-signatures-revisited</id>
+    <updated>2026-04-30T12:12:33+00:00</updated>
+    <summary type="html">&lt;p&gt;Group signatures are one of the central privacy-preserving authentication mechanisms, offering an interesting trade-off between accountability and anonymity. Their versatility has led to many applications and even standardization at ISO/IEC.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/847&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #post-quantum&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Tag-Friendly Lattice Sampler and Applications</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-06-60-tag-friendly-lattice-sampler-and"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/083"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-06-60-tag-friendly-lattice-sampler-and</id>
+    <updated>2026-01-19T10:23:12+00:00</updated>
+    <summary type="html">&lt;p&gt;The NIST lattice-based cryptographic standards are set to be widely adopted, offering solutions to the most common cryptographic needs, namely key establishment and authentication (signature). This shifted the attention to more advanced primitives such as threshold cryptography as well as privacy-enhanced technologies, where the transition is expected to be more complex.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/083&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #post-quantum #combinatorics&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>LeOPaRd: Towards Practical Post-Quantum Oblivious PRFs via 2HashDH Paradigm</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-06-63-leopard-towards-practical-post-quantum"/>
+    <link rel="related" href="https://eprint.iacr.org/2024/1615"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-06-63-leopard-towards-practical-post-quantum</id>
+    <updated>2024-10-10T08:12:56+00:00</updated>
+    <summary type="html">&lt;p&gt;In this work, we introduce a more efficient post-quantum oblivious PRF (OPRF) design, called LeOPaRd. Our proposal is round-optimal and supports verifiability and partial obliviousness, all of which are important for practical applications.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2024/1615&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #post-quantum #infosec&lt;/p&gt;</summary>
   </entry>
 </feed>
