@@ -5,77 +5,77 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-open-weights.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-open-weights.xml</id>
-  <updated>2026-12-06T13:47:00.266226616+00:00</updated>
+  <updated>2026-12-07T15:52:58.955425924+00:00</updated>
   <entry>
-    <title>LiteCa reduces feature-cache memory overhead in Diffusion Transformers by 90–99% via low-rank decomposition of AdaLN modulation parameters.</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-06-10-liteca-memory-efficient-feature-caching"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.06318"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-06-10-liteca-memory-efficient-feature-caching</id>
+    <title>StereoViT: Stereo Vision Transformer for Robust Robot Manipulation</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-07-10-stereovit-stereo-vision-transformer-for"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.07985"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-07-10-stereovit-stereo-vision-transformer-for</id>
+    <updated>2026-12-03T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;Stereo cameras give robots metric geometry from passive, cheap sensors, and stereo input has been shown to improve manipulation policies over monocular RGB. Yet unlike monocular vision, stereo lacks a widely adopted feature backbone for robot learning: leading stereo models rely on cost volumes, feature warping, and iterative refinement, so their geometry emerges over many refinement steps, leaving intermediate…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.07985&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #clean-tech #computer-vision&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>WebRelay: Plan-First Synthesis of Verifiable Long-Horizon Tasks for Browser Agents</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-07-11-webrelay-plan-first-synthesis-of"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.02298"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-07-11-webrelay-plan-first-synthesis-of</id>
+    <updated>2026-11-30T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;Long-horizon browser tasks require agents to gather live evidence across websites, carry intermediate values across steps, and synthesize structured artifacts. However, agents may rely on parametric knowledge rather than page content, thus producing plausible yet unsupported results.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.02298&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #combinatorics #agents&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Suspicion of the user outlasts a refused jailbreak through a neural circuit in language models</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-07-12-suspicion-of-the-user-outlasts"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.07331"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-07-12-suspicion-of-the-user-outlasts</id>
+    <updated>2026-12-03T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;That a refused attack colours later answers is expected of a model that reads the whole conversation; what carries it forward inside the model, and whether its cost can be removed without losing its protection, is unknown. Here we trace this carry-over to a compact neural circuit in eight open-weight models.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.07331&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #neuroscience&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>The Balloon Effect: Subliminal Traits Always Slip Through the Channel Left Open</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-07-13-the-balloon-effect-subliminal-traits"/>
+    <link rel="related" href="https://arxiv.org/abs/2611.02509"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-07-13-the-balloon-effect-subliminal-traits</id>
+    <updated>2026-12-03T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;Language models trained on the outputs of other models can acquire traits that those outputs never mention, such as a preference for an animal carried by lists of numbers. Such subliminal learning can pass on unwanted traits.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.02509&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Generate, Track, Match (GTM): Zero-Shot 3D Shape Correspondence via Video Generation</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-07-14-generate-track-match-gtm-zero"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.05610"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-07-14-generate-track-match-gtm-zero</id>
     <updated>2026-12-02T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Feature caching accelerates Diffusion Transformers (DiTs) through temporal feature extrapolation, but storing module-level historical states incurs substantial cache memory overhead. LiteCa addresses this by leveraging the intrinsic low-rank structure of Adaptive Layer Normalization (AdaLN) modulation parameters to construct compact, rank-adjustable cache representations. Additionally, it incorporates a training-free Test-Time Correction module to eliminate extrapolation drift. Consequently, LiteCa cuts feature-cache GPU memory usage by $90\%$ to $99\%$ while simultaneously boosting inference throughput and generation fidelity across DiT benchmarks.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.06318&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #clean-tech #computer-vision&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;Dense correspondence between non-rigid 3D shapes remains challenging under large changes in pose and geometry, irregular sampling, and topological noise. In this work, we show that the spatiotemporal prior of a pretrained video model can be repurposed for this task.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.05610&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>IPE: Inverse Physics Engine for Video</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-06-12-ipe-inverse-physics-engine-for"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.06280"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-06-12-ipe-inverse-physics-engine-for</id>
+    <title>AutoformBench: A Lean Formalization Benchmark for Advanced Mathematics</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-07-15-autoformbench-a-lean-formalization-benchmark"/>
+    <link rel="related" href="https://arxiv.org/abs/2611.33165"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-07-15-autoformbench-a-lean-formalization-benchmark</id>
+    <updated>2026-10-03T20:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;AI systems are increasingly capable of producing machine-checked Lean proofs of advanced mathematical results. Real mathematical formalization, however, is not isolated theorem proving: it requires building the definitions and intermediate lemmas that connect a result to a formal library.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.33165&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #formal-proofs #logic&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Learning Decomposed Visibility for Efficient Active Exploration of Cluttered Scenes</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-07-16-learning-decomposed-visibility-for-efficient"/>
+    <link rel="related" href="https://arxiv.org/abs/2611.36923"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-07-16-learning-decomposed-visibility-for-efficient</id>
+    <updated>2026-11-26T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;Active exploration in cluttered environments is essential for reconstructing occluded 3D scenes, requiring both observation and physical interaction. Existing methods rely on belief maps that indicate where the scene is unresolved but not how each region can be resolved, estimating the gains of viewing and pushing only through costly lookahead or hand-tuned heuristics.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.36923&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #robotics&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>What Transfers to Action: Linking VLM Capabilities to VLA Performance</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-07-17-what-transfers-to-action-linking"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.05699"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-07-17-what-transfers-to-action-linking</id>
     <updated>2026-12-02T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;We present IPE (Inverse Physics Engine), a feed-forward network that recovers pixel-aligned dense maps of motion-governing physical properties directly from real videos without fitting a simulator to each scene. While static visual cues merely bound an attribute within a plausible interval, pinpointing its exact value requires analyzing how that attribute shapes object dynamics across frames.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.06280&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #clean-tech&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;Robotic manipulation requires generalization across diverse tasks, objects, and scenes. To develop policies that generalize across these settings, researchers have sought to leverage world priors learned by vision-language models (VLMs) during pretraining, giving rise to the vision-language-action (VLA) paradigm.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.05699&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #robotics&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Small Vision-Language Models Are Fast Self-Checking Pointing Decision Models</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-06-13-small-vision-language-models-are"/>
-    <link rel="related" href="https://arxiv.org/abs/2611.38866"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-06-13-small-vision-language-models-are</id>
-    <updated>2026-11-27T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Robots, drones and web agents act by pointing, yet vision-language models (VLMs) point by generating coordinate tokens one at a time: each point costs a chain of dependent forward passes, and its token probabilities are only a rough guide to whether it is… A decision model instead scores every answer in one forward pass and acts on the best one, but today&amp;apos;s decision models for grounding choose among coarse options…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.38866&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #agents #robotics&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Probabilistic Transformers (ProbFormer) introduce explicit token-level Gaussian uncertainty propagation through pretrained Transformer blocks without requiring additional training.</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-06-11-probabilistic-transformers-for-generative-models"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.05810"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-06-11-probabilistic-transformers-for-generative-models</id>
+    <title>BLIP-3D: Fully Open Recipe and Data for Unified Text-to-3D and Image-to-3D Generation</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-07-18-blip-3d-fully-open-recipe"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.04855"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-07-18-blip-3d-fully-open-recipe</id>
     <updated>2026-12-02T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;ProbFormer represents each Transformer token as a Gaussian distribution $\mathcal{N}(\mu, \Sigma)$ centered at its deterministic state with variance quantifying representation uncertainty. By analytically propagating this variance through frozen pretrained layers alongside standard deterministic operations, the model tracks token-level confidence dynamically. Applied to generative diffusion and autoregressive frameworks, high-uncertainty regions naturally correspond to visible visual artifacts. This auxiliary uncertainty state enables fine-grained control in image refinement, video editing, and image diversification, consistently outperforming state-of-the-art baselines.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.05810&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>TMin: Efficiently Post-Training Terminal Agents Enables Studying Reward Hacking with Academic Compute</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-06-14-tmin-efficiently-post-training-terminal"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.04874"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-06-14-tmin-efficiently-post-training-terminal</id>
-    <updated>2026-12-02T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Terminal agents are commonly post-trained with reinforcement learning (RL), using automated tests to reward task completion. However, agents can learn to pass these verifiers without completing the intended task, a failure mode known as reward hacking that can cause serious problems in real software environments.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.04874&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #agents #reinforcement-learning&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Variable-size Discovery and Representation of Atomic Propositions</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-06-15-variable-size-discovery-and-representation"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.04123"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-06-15-variable-size-discovery-and-representation</id>
-    <updated>2026-12-01T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Sentence embeddings represent meaning as a single fixed-size vector, regardless of the complexity of the input sentence. This design compresses all propositional structure into a single point, losing part of the internal structure of the sentence in the process.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.04123&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #rag&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>A Ground-Truth Lab Dataset for Testing How TLS Scanners Report ML-KEM Key Exchange</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-06-16-a-ground-truth-lab-dataset"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.05462"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-06-16-a-ground-truth-lab-dataset</id>
-    <updated>2026-12-02T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Organisations migrating to post-quantum cryptography use TLS scanners to check whether their servers negotiate hybrid or post-quantum key exchange, but the scanners are rarely tested against servers whose behaviour is known. We present a small regression dataset: twelve lab endpoints (nginx with OpenSSL 3.5) whose behaviour labels were confirmed by two capture parsers and, where possible, two client implementations…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.05462&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #post-quantum #combinatorics&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>ViewNeXt adapts frozen video diffusion models for novel view synthesis by isolating camera control conditioning without altering native representations. The unified model handles both sparse-view and continuous-trajectory synthesis while outperforming geometry-conditioned baselines.</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-06-17-diffusion-based-view-synthesis-revisited"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.06207"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-06-17-diffusion-based-view-synthesis-revisited</id>
-    <updated>2026-12-02T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Existing novel view synthesis (NVS) approaches modify pretrained video diffusion backbones or rely on explicit 3D geometry, degrading native feature representations. ViewNeXt leverages the observation that frozen backbones naturally perform view content transfer and only lack precise camera control. By introducing a non-invasive conditioning architecture that routes camera signals directly to target frames, ViewNeXt unifies sparse-view and continuous-trajectory NVS. Trained in just $650$ GPU hours, ViewNeXt achieves state-of-the-art perceptual quality and camera trajectory fidelity without explicit 3D representation overhead.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.06207&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #clean-tech #computer-vision&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Lost on Campus: Evaluating Embodied Spatial Reasoning of Vision-Language Models in the Wild</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-06-18-lost-on-campus-evaluating-embodied"/>
-    <link rel="related" href="https://arxiv.org/abs/2611.33145"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-06-18-lost-on-campus-evaluating-embodied</id>
-    <updated>2026-11-23T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Embodied Spatial Reasoning (ESR) is central to deploying Vision-Language Models (VLMs) in real-world embodied tasks, yet remains inadequately evaluated. Existing benchmarks primarily assess spatial reasoning in static images or synthetic indoor environments, where semantic shortcuts often suffice, making it difficult to faithfully evaluate spatial reasoning capabilities in the wild.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.33145&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;Generating 3D assets from text, images, or multiple views requires reconciling semantic understanding with geometric precision. Yet existing 3D generators largely specialize in individual input modalities, and it remains unclear how to unify them without sacrificing generation quality.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.04855&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights&lt;/p&gt;</summary>
   </entry>
 </feed>

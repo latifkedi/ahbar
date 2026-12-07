@@ -5,29 +5,21 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-distributed-systems.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-distributed-systems.xml</id>
-  <updated>2026-12-06T13:47:00.266226616+00:00</updated>
+  <updated>2026-12-07T15:52:58.955425924+00:00</updated>
   <entry>
-    <title>Who Checks the Model Checkers: Hardened Testing of TLA+ Tools</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-06-26-who-checks-the-model-checkers"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.06013"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-06-26-who-checks-the-model-checkers</id>
-    <updated>2026-12-03T16:25:17+00:00</updated>
-    <summary type="html">&lt;p&gt;In 2026, frontier AI tools have adopted the TLA+ trifecta (TLC, Apalache, and TLAPS) for protocol verification, alongside Lean 4. As LLMs rely on the verdicts of model checkers and proof assistants to guide specification and verification, these formal verification tools must themselves be as free of bugs as possible.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.06013&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #software-architecture #logic&lt;/p&gt;</summary>
+    <title>Building an OWL 2 DL reasoner with coding agents: development method and system description</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-07-24-building-an-owl-2-dl"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.07506"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-07-24-building-an-owl-2-dl</id>
+    <updated>2026-12-04T13:55:36+00:00</updated>
+    <summary type="html">&lt;p&gt;Kobayashi-MaRust (KM) is an OWL 2 DL reasoner of about a million lines of Rust and Lean 4, written by coding agents under the direction of one researcher between June and December 2026. On the ORE 2015 corpus it classifies all but two of the ontologies that have a reference answer, with no wrong answer, in about half the time of Konclude.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.07506&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #logic #software-architecture&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Tracepiler: Reasoning Traces as Programs: A Language and Checked Verdicts for Natural-Language Reasoning</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-06-27-tracepiler-reasoning-traces-as-programs"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.05963"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-06-27-tracepiler-reasoning-traces-as-programs</id>
-    <updated>2026-12-03T15:51:09+00:00</updated>
-    <summary type="html">&lt;p&gt;Language models now write out their reasoning, and people act on it. Yet a right answer can rest on a step that is false, or on one that is true and does not follow from the reason it gives.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.05963&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #ml-theory #logic&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>PQCMigrate-Bench: Can LLM Agents perform Real-World Post-Quantum Cryptographic Migrations?</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-06-57-pqcmigrate-bench-can-llm-agents"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.06106"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-06-57-pqcmigrate-bench-can-llm-agents</id>
-    <updated>2026-12-03T17:23:41+00:00</updated>
-    <summary type="html">&lt;p&gt;Software that relies on public-key cryptography must migrate to post-quantum cryptography (PQC). Migration requires changes to how software generates and encodes keys, which algorithms it offers to peers, and how it derives shared secrets and produces signatures.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.06106&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #cryptography #software-architecture&lt;/p&gt;</summary>
+    <title>Short Signature-Free Transactions in Byzantine Consensus</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-07-35-short-signature-free-transactions-in"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.07696"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-07-35-short-signature-free-transactions-in</id>
+    <updated>2026-12-04T15:50:42+00:00</updated>
+    <summary type="html">&lt;p&gt;User signatures on transactions dominate the bandwidth of a post-quantum blockchain, as standardized signature schemes are over $10\times$ larger than their elliptic-curve counterparts. We revisit an idea that dates back to PBFT, in which a user shares a symmetric key with every validator and authenticates a transaction with one message authentication code (MAC) per validator.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.07696&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #cryptography #consensus&lt;/p&gt;</summary>
   </entry>
 </feed>

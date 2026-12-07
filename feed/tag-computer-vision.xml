@@ -5,29 +5,21 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-computer-vision.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-computer-vision.xml</id>
-  <updated>2026-12-06T13:47:00.266226616+00:00</updated>
+  <updated>2026-12-07T15:52:58.955425924+00:00</updated>
   <entry>
-    <title>LiteCa reduces feature-cache memory overhead in Diffusion Transformers by 90–99% via low-rank decomposition of AdaLN modulation parameters.</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-06-10-liteca-memory-efficient-feature-caching"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.06318"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-06-10-liteca-memory-efficient-feature-caching</id>
-    <updated>2026-12-02T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Feature caching accelerates Diffusion Transformers (DiTs) through temporal feature extrapolation, but storing module-level historical states incurs substantial cache memory overhead. LiteCa addresses this by leveraging the intrinsic low-rank structure of Adaptive Layer Normalization (AdaLN) modulation parameters to construct compact, rank-adjustable cache representations. Additionally, it incorporates a training-free Test-Time Correction module to eliminate extrapolation drift. Consequently, LiteCa cuts feature-cache GPU memory usage by $90\%$ to $99\%$ while simultaneously boosting inference throughput and generation fidelity across DiT benchmarks.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.06318&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #clean-tech #computer-vision&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>ViewNeXt adapts frozen video diffusion models for novel view synthesis by isolating camera control conditioning without altering native representations. The unified model handles both sparse-view and continuous-trajectory synthesis while outperforming geometry-conditioned baselines.</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-06-17-diffusion-based-view-synthesis-revisited"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.06207"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-06-17-diffusion-based-view-synthesis-revisited</id>
-    <updated>2026-12-02T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Existing novel view synthesis (NVS) approaches modify pretrained video diffusion backbones or rely on explicit 3D geometry, degrading native feature representations. ViewNeXt leverages the observation that frozen backbones naturally perform view content transfer and only lack precise camera control. By introducing a non-invasive conditioning architecture that routes camera signals directly to target frames, ViewNeXt unifies sparse-view and continuous-trajectory NVS. Trained in just $650$ GPU hours, ViewNeXt achieves state-of-the-art perceptual quality and camera trajectory fidelity without explicit 3D representation overhead.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.06207&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #clean-tech #computer-vision&lt;/p&gt;</summary>
+    <title>StereoViT: Stereo Vision Transformer for Robust Robot Manipulation</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-07-10-stereovit-stereo-vision-transformer-for"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.07985"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-07-10-stereovit-stereo-vision-transformer-for</id>
+    <updated>2026-12-03T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;Stereo cameras give robots metric geometry from passive, cheap sensors, and stereo input has been shown to improve manipulation policies over monocular RGB. Yet unlike monocular vision, stereo lacks a widely adopted feature backbone for robot learning: leading stereo models rely on cost volumes, feature warping, and iterative refinement, so their geometry emerges over many refinement steps, leaving intermediate…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.07985&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #clean-tech #computer-vision&lt;/p&gt;</summary>
   </entry>
   <entry>
     <title>MERIDIAN-v3: A Toroid-Inspired Block Cipher, Hash Function and AEAD for Constrained</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-06-61-meridian-v3-a-toroid-inspired"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-07-58-meridian-v3-a-toroid-inspired"/>
     <link rel="related" href="https://eprint.iacr.org/2026/856"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-06-61-meridian-v3-a-toroid-inspired</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-07-58-meridian-v3-a-toroid-inspired</id>
     <updated>2026-05-01T10:48:14+00:00</updated>
-    <summary type="html">&lt;p&gt;We present MERIDIAN-v3, a 128-bit block cipher with a 128-bit key and 16 rounds, together with three constructions built from the same round: keyless permutations P₂ (256-bit) and P₄ (512-bit), the sponge hash functions MERIDIAN-v3-Hash-256/512, and the… The state is a 4×4 byte array read as the discrete torus ℤ₄×ℤ₄, and the cipher keeps the AES-128 interface and the FIPS-197 S-box, so it runs in…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/856&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #clean-tech #computer-vision&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;We present MERIDIAN-v3.1, a 128-bit block cipher with a 128-bit key and 16 rounds, together with constructions built from the same round: keyless permutations P₂ (256-bit), P₄ (512-bit) and P₄× (512-bit, 32 rounds), the sponge hash functions… The state is a 4×4 byte array read as the discrete torus ℤ₄×ℤ₄, and the cipher keeps the AES-128 interface and the FIPS-197 S-box, so it runs in every…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/856&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #clean-tech #computer-vision&lt;/p&gt;</summary>
   </entry>
 </feed>
