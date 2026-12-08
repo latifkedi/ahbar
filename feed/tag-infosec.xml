@@ -5,61 +5,53 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-infosec.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-infosec.xml</id>
-  <updated>2026-12-07T15:52:58.955425924+00:00</updated>
+  <updated>2026-12-08T15:45:33.542832119+00:00</updated>
   <entry>
-    <title>A self-executing link exploit on Hacker News demonstrated how direct GET request handling on web voting endpoints allows forced voting behavior upon navigation.</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-07-04-show-hn-this-up-votes"/>
-    <link rel="related" href="http://news.ycombinator.com/vote?for=3742902&amp;dir=up&amp;whence=%6e%65%77%65%73%74"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-07-04-show-hn-this-up-votes</id>
-    <updated>2012-03-23T00:40:39Z</updated>
-    <summary type="html">&lt;p&gt;The submission demonstrates a web application vulnerability by configuring a submission URL directly to an internal voting endpoint (`/vote?for=3742902&amp;amp;dir=up`). When an authenticated user navigates to the link, the browser automatically executes an HTTP request carrying the active session cookie to register an upvote for item ID 3742902. This highlights the security risks of performing state-changing operations via un-protected HTTP GET requests without anti-CSRF tokens or strict HTTP verb semantics.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;http://news.ycombinator.com/vote?for=3742902&amp;amp;dir=up&amp;amp;whence=%6e%65%77%65%73%74&quot;&gt;Show HN (Trending Repos &amp;amp; Tools)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #trending-repo #open-source #infosec&lt;/p&gt;</summary>
+    <title>Three Types of Cost-Aware LLM Routing</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-08-11-three-types-of-cost-aware"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.07500"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-08-11-three-types-of-cost-aware</id>
+    <updated>2026-12-03T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;Achieving comparable or higher levels of intelligence with fewer resources is a central goal of cost-aware artificial intelligence. Large language model (LLM) routing offers a simple and economical way to pursue this goal through dynamic model selection, exploiting heterogeneity in model capabilities and inference costs without modifying model parameters.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.07500&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #infosec&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Unprivileged Linux TCP port hijack (CVE-2026-143532)</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-08-40-unprivileged-linux-tcp-port-hijack"/>
+    <link rel="related" href="https://agus.red/writeups/tcp-port-hijack/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-08-40-unprivileged-linux-tcp-port-hijack</id>
+    <updated>2026-12-07T22:03:33+00:00</updated>
+    <summary type="html">&lt;p&gt;Comments&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://agus.red/writeups/tcp-port-hijack/&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #rust #compilers #infosec #kernel-os&lt;/p&gt;</summary>
   </entry>
   <entry>
     <title>Anonymous credentials: an illustrated primer (Part 2)</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-07-56-anonymous-credentials-an-illustrated-primer"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-08-56-anonymous-credentials-an-illustrated-primer"/>
     <link rel="related" href="https://blog.cryptographyengineering.com/2026/04/17/anonymous-credentials-an-illustrated-primer-part-2/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-07-56-anonymous-credentials-an-illustrated-primer</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-08-56-anonymous-credentials-an-illustrated-primer</id>
     <updated>2026-04-17T17:19:15+00:00</updated>
     <summary type="html">&lt;p&gt;This is the second in a series of posts about anonymous credentials. You can find the first part here.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://blog.cryptographyengineering.com/2026/04/17/anonymous-credentials-an-illustrated-primer-part-2/&quot;&gt;Cryptography Engineering (Matthew Green)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #post-quantum #infosec #number-theory&lt;/p&gt;</summary>
   </entry>
   <entry>
+    <title>Scaling Long-Horizon Cyber Red-Teaming Capabilities for Frontier LLMs</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-08-57-scaling-long-horizon-cyber-red"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.11046"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-08-57-scaling-long-horizon-cyber-red</id>
+    <updated>2026-12-07T13:24:56+00:00</updated>
+    <summary type="html">&lt;p&gt;In this paper, we provide the principled designs for scaling the red-teaming capabilities (e.g., long-horizon system penetration and exploitation) for frontier LLMs. Genuine cyber red-teaming requires an autonomous agent to operate strictly black-box against live production systems, chain vulnerabilities across segmented networks, disregard non-productive decoy surfaces, adapt exploits to deployment-specific logic,…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.11046&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #ml-theory #infosec&lt;/p&gt;</summary>
+  </entry>
+  <entry>
     <title>Package managers have an integrity problem</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-07-40-package-managers-have-an-integrity"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-08-43-package-managers-have-an-integrity"/>
     <link rel="related" href="https://blog.trailofbits.com/2026/10/14/package-managers-have-an-integrity-problem/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-07-40-package-managers-have-an-integrity</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-08-43-package-managers-have-an-integrity</id>
     <updated>2026-10-14T11:00:00+00:00</updated>
     <summary type="html">&lt;p&gt;I tested 25 of the most popular package managers to check whether they detect a compromised package repository injecting malicious code into legitimate packages. This code integrity problem could be solved using cryptographic hashes or signatures, but many package managers are still vulnerable to this threat.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://blog.trailofbits.com/2026/10/14/package-managers-have-an-integrity-problem/&quot;&gt;Trail of Bits Security Research&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #cryptography #rust #databases&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>VirtualBox Process Hardening on Windows 2026 Edition: What’s a Single Bit Between Friends?</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-07-42-virtualbox-process-hardening-on-windows"/>
-    <link rel="related" href="https://projectzero.google/2026/11/virtualbox-process-hardening.html"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-07-42-virtualbox-process-hardening-on-windows</id>
-    <updated>2026-11-23T08:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;Back in 2017 I did some research into Oracle VirtualBox on Windows. Specifically I focussed on their mechanism to protect their VM processes from the user on the host.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://projectzero.google/2026/11/virtualbox-process-hardening.html&quot;&gt;Google Project Zero&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #kernel-os&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Policy and Disclosure: 2026 Edition</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-07-43-policy-and-disclosure-2026-edition"/>
-    <link rel="related" href="https://projectzero.google/2026/11/disclosure-policy.html"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-07-43-policy-and-disclosure-2026-edition</id>
-    <updated>2026-11-13T08:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;Since 2021, Project Zero has followed a “90 + 30” vulnerability disclosure policy, allowing vendors up to 90 days to remediate a vulnerability plus an extra 30 days “soak time” for patch rollout. Our goal was to encourage faster patching and give vendors time to deliver patches to users.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://projectzero.google/2026/11/disclosure-policy.html&quot;&gt;Google Project Zero&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #kernel-os&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Fuzzers vs. AI: Comparing Fuzzilli and BigSleep on JavaScript Engines</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-07-44-fuzzers-vs-ai-comparing-fuzzilli"/>
-    <link rel="related" href="https://projectzero.google/2026/10/fuzzing-v-AI.html"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-07-44-fuzzers-vs-ai-comparing-fuzzilli</id>
-    <updated>2026-10-27T07:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;Summary Project Zero compared two automated tools used by Google to find vulnerabilities in Chrome’s JavaScript engine, V8, on a regular basis. Fuzzilli is a generative JavaScript engine fuzzer and BigSleep is an LLM-based bug finding system.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://projectzero.google/2026/10/fuzzing-v-AI.html&quot;&gt;Google Project Zero&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #kernel-os #agents&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>How to fix a bug in a fix</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-07-45-how-to-fix-a-bug"/>
-    <link rel="related" href="https://projectzero.google/2026/10/emergency-patching.html"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-07-45-how-to-fix-a-bug</id>
-    <updated>2026-10-06T07:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;Project Zero often works with software vendors to remediate the vulnerabilities we report and provide broader guidance on making software more secure. Some vendors express concern about potential scenarios in which they are unable to fix vulnerabilities that are causing immediate user harm, due to limitations in their patch delivery systems.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://projectzero.google/2026/10/emergency-patching.html&quot;&gt;Google Project Zero&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #kernel-os&lt;/p&gt;</summary>
+    <title>Generative molecular design needs oracle grounding</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-08-53-generative-molecular-design-needs-oracle"/>
+    <link rel="related" href="https://www.nature.com/articles/s43588-026-01082-x"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-08-53-generative-molecular-design-needs-oracle</id>
+    <updated>2026-11-19T00:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;Nature Computational Science, Published online: 19 November 2026; doi:10.1038/s43588-026-01082-x Generative molecular design is guided by oracles, computational proxies of experimental goals that models can exploit. We argue that oracle grounding, in which experiments diagnose and correct oracle failures, will allow generative models to discover not only new molecules but also new chemistry.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.nature.com/articles/s43588-026-01082-x&quot;&gt;Nature Computational Science&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #bioinformatics #materials-science #infosec&lt;/p&gt;</summary>
   </entry>
 </feed>

@@ -5,101 +5,109 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-cryptography.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-cryptography.xml</id>
-  <updated>2026-12-07T15:52:58.955425924+00:00</updated>
+  <updated>2026-12-08T15:45:33.542832119+00:00</updated>
   <entry>
-    <title>Nonlocal Sampling Games and Classical Verification of Quantum Sampling</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-07-30-nonlocal-sampling-games-and-classical"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.07873"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-07-30-nonlocal-sampling-games-and-classical</id>
-    <updated>2026-12-04T17:46:56+00:00</updated>
-    <summary type="html">&lt;p&gt;We introduce and study nonlocal sampling games, a variant of nonlocal games in which a classical verifier extracts a sample from a target distribution, rather than only an accept/reject bit. We define sampling self-tests, which certify that every sufficiently successful strategy induces an output distribution close in total variation distance to a prescribed target distribution.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.07873&quot;&gt;arXiv Quantum &amp;amp; Condensed Matter (quant-ph, cond-mat)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #quantum-computing #condensed-matter #algorithms #cryptography&lt;/p&gt;</summary>
+    <title>Modern cryptography is fast, so you have no excuse for continuing to use C and Assembly</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-08-55-modern-cryptography-is-fast-so"/>
+    <link rel="related" href="https://kerkour.com/rust-fast-cryptography"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-08-55-modern-cryptography-is-fast-so</id>
+    <updated>2026-12-07T20:22:45+00:00</updated>
+    <summary type="html">&lt;p&gt;Comments&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://kerkour.com/rust-fast-cryptography&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #rust #compilers #cryptography #combinatorics&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Quantum Advantage for All-or-nothing Oblivious Transfer</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-08-31-quantum-advantage-for-all-or"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.11461"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-08-31-quantum-advantage-for-all-or</id>
+    <updated>2026-12-07T16:50:57+00:00</updated>
+    <summary type="html">&lt;p&gt;All-or-nothing (Rabin) oblivious transfer lets a sender transmit a bit $x$ that the receiver obtains with probability $p$, while the sender does not learn whether it arrived. We prove that this primitive cannot be implemented with unconditional security, even approximately, and that for perfectly correct protocols at $p=1/2$ quantum protocols nevertheless outperform all classical ones.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.11461&quot;&gt;arXiv Quantum &amp;amp; Condensed Matter (quant-ph, cond-mat)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #quantum-computing #condensed-matter #cryptography&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Classical Eavesdroppers Break Public-Key Encryption from Quantum Random Oracles</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-08-32-classical-eavesdroppers-break-public-key"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.11454"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-08-32-classical-eavesdroppers-break-public-key</id>
+    <updated>2026-12-07T16:45:19+00:00</updated>
+    <summary type="html">&lt;p&gt;We study key agreement in which Alice and Bob query a random oracle in superposition but communicate classically, and quantum public-key encryption with classical keys, both with imperfect completeness. The oracle is either a random function or a random permutation with forward queries only.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.11454&quot;&gt;arXiv Quantum &amp;amp; Condensed Matter (quant-ph, cond-mat)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #quantum-computing #condensed-matter #cryptography #logic&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Harvest-Now, Forge-Later: Classical Trust Ends at Removal, Not Adoption</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-08-33-harvest-now-forge-later-classical"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.11354"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-08-33-harvest-now-forge-later-classical</id>
+    <updated>2026-12-07T15:56:41+00:00</updated>
+    <summary type="html">&lt;p&gt;Harvest-Now, Decrypt-Later has an integrity counterpart, Harvest-Now, Forge-Later (HNFL): once a cryptographically relevant quantum computer (CRQC) exists, an adversary forges signatures under classical trust anchors that verifiers still accept. We argue that post-quantum signature migration should be measured by removal of classical anchors, not adoption of new ones, and that the classical anchors most exposed to a…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.11354&quot;&gt;arXiv Quantum &amp;amp; Condensed Matter (quant-ph, cond-mat)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #quantum-computing #condensed-matter #cryptography #rust&lt;/p&gt;</summary>
   </entry>
   <entry>
     <title>Anonymous credentials: an illustrated primer (Part 2)</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-07-56-anonymous-credentials-an-illustrated-primer"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-08-56-anonymous-credentials-an-illustrated-primer"/>
     <link rel="related" href="https://blog.cryptographyengineering.com/2026/04/17/anonymous-credentials-an-illustrated-primer-part-2/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-07-56-anonymous-credentials-an-illustrated-primer</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-08-56-anonymous-credentials-an-illustrated-primer</id>
     <updated>2026-04-17T17:19:15+00:00</updated>
     <summary type="html">&lt;p&gt;This is the second in a series of posts about anonymous credentials. You can find the first part here.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://blog.cryptographyengineering.com/2026/04/17/anonymous-credentials-an-illustrated-primer-part-2/&quot;&gt;Cryptography Engineering (Matthew Green)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #post-quantum #infosec #number-theory&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Short Signature-Free Transactions in Byzantine Consensus</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-07-35-short-signature-free-transactions-in"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.07696"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-07-35-short-signature-free-transactions-in</id>
-    <updated>2026-12-04T15:50:42+00:00</updated>
-    <summary type="html">&lt;p&gt;User signatures on transactions dominate the bandwidth of a post-quantum blockchain, as standardized signature schemes are over $10\times$ larger than their elliptic-curve counterparts. We revisit an idea that dates back to PBFT, in which a user shares a symmetric key with every validator and authenticates a transaction with one message authentication code (MAC) per validator.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.07696&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #cryptography #consensus&lt;/p&gt;</summary>
+    <title>End-to-End Hardware Acceleration of GKR-Based Zero-Knowledge Proofs for Verifiable Inference</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-08-41-end-to-end-hardware-acceleration"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.11503"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-08-41-end-to-end-hardware-acceleration</id>
+    <updated>2026-12-07T17:06:52+00:00</updated>
+    <summary type="html">&lt;p&gt;Zero-knowledge proofs (ZKPs) enable verifiable inference without revealing private model weights, but generating proofs remains orders of magnitude slower than inference. Provers built on the GKR protocol and SumCheck are widely used for large, layered computations.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.11503&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #cryptography #compilers&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Exit Signs: a Deep Dive into the Backhaul Infrastructure of User-Installed Residential Proxies</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-07-37-exit-signs-a-deep-dive"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.07426"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-07-37-exit-signs-a-deep-dive</id>
-    <updated>2026-12-04T13:03:35+00:00</updated>
-    <summary type="html">&lt;p&gt;Demand for inconspicuous IP addresses has fueled the growth of residential proxy (RESIP) providers, which relay customer traffic through end-user devices (exits). Their addresses enable ad fraud, credential stuffing, large-scale scraping, and other abuse.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.07426&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #networking #cryptography&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>One Model Does Not Fit All Attacks: Sparse Expert Specialization for IEEE 802.11 Intrusion Detection</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-07-38-one-model-does-not-fit"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.07101"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-07-38-one-model-does-not-fit</id>
-    <updated>2026-12-04T08:55:26+00:00</updated>
-    <summary type="html">&lt;p&gt;Wireless Intrusion Detection Systems (WIDS) for IEEE 802.11 enterprise networks face two coupled challenges: severe class imbalance across attack families, and structural heterogeneity of the class-conditional feature distributions, in which volumetric,… Existing methods use a single shared model for all attack types, inducing inter-class gradient interference that degrades detection of low-prevalence families.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.07101&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #cryptography #ml-theory&lt;/p&gt;</summary>
+    <title>Scaling Long-Horizon Cyber Red-Teaming Capabilities for Frontier LLMs</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-08-57-scaling-long-horizon-cyber-red"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.11046"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-08-57-scaling-long-horizon-cyber-red</id>
+    <updated>2026-12-07T13:24:56+00:00</updated>
+    <summary type="html">&lt;p&gt;In this paper, we provide the principled designs for scaling the red-teaming capabilities (e.g., long-horizon system penetration and exploitation) for frontier LLMs. Genuine cyber red-teaming requires an autonomous agent to operate strictly black-box against live production systems, chain vulnerabilities across segmented networks, disregard non-productive decoy surfaces, adapt exploits to deployment-specific logic,…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.11046&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #ml-theory #infosec&lt;/p&gt;</summary>
   </entry>
   <entry>
     <title>Package managers have an integrity problem</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-07-40-package-managers-have-an-integrity"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-08-43-package-managers-have-an-integrity"/>
     <link rel="related" href="https://blog.trailofbits.com/2026/10/14/package-managers-have-an-integrity-problem/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-07-40-package-managers-have-an-integrity</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-08-43-package-managers-have-an-integrity</id>
     <updated>2026-10-14T11:00:00+00:00</updated>
     <summary type="html">&lt;p&gt;I tested 25 of the most popular package managers to check whether they detect a compromised package repository injecting malicious code into legitimate packages. This code integrity problem could be solved using cryptographic hashes or signatures, but many package managers are still vulnerable to this threat.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://blog.trailofbits.com/2026/10/14/package-managers-have-an-integrity-problem/&quot;&gt;Trail of Bits Security Research&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #cryptography #rust #databases&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>MERIDIAN-v3: A Toroid-Inspired Block Cipher, Hash Function and AEAD for Constrained</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-07-58-meridian-v3-a-toroid-inspired"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/856"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-07-58-meridian-v3-a-toroid-inspired</id>
-    <updated>2026-05-01T10:48:14+00:00</updated>
-    <summary type="html">&lt;p&gt;We present MERIDIAN-v3.1, a 128-bit block cipher with a 128-bit key and 16 rounds, together with constructions built from the same round: keyless permutations P₂ (256-bit), P₄ (512-bit) and P₄× (512-bit, 32 rounds), the sponge hash functions… The state is a 4×4 byte array read as the discrete torus ℤ₄×ℤ₄, and the cipher keeps the AES-128 interface and the FIPS-197 S-box, so it runs in every…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/856&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #clean-tech #computer-vision&lt;/p&gt;</summary>
+    <title>Notes on BulletProofs++ Range Proofs</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-08-59-notes-on-bulletproofs-range-proofs"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/2648"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-08-59-notes-on-bulletproofs-range-proofs</id>
+    <updated>2026-10-26T15:34:50+00:00</updated>
+    <summary type="html">&lt;p&gt;We review the Bulletproofs++ construction which replaces the bit-decomposition inner-product argument of Bulletproofs with a reciprocal set-membership argument over base-$16$ digits. We present a self-contained specification of the $64$-bit range proof as well as a general batched variant parametric in the batch size $M$ and bit width $b$ and prove honest-verifier zero-knowledge and exact-form knowledge soundness.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/2648&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #rust&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>That’s AmorE: Amortized Efficiency for Pairing Delegation</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-07-59-that-s-amore-amortized-efficiency"/>
-    <link rel="related" href="https://eprint.iacr.org/2025/542"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-07-59-that-s-amore-amortized-efficiency</id>
-    <updated>2025-03-24T08:16:00+00:00</updated>
-    <summary type="html">&lt;p&gt;Over two decades since their introduction in 2005, all major verifiable pairing delegation protocols for public inputs have been designed to ensure unconditional security. However, we note that a delegation protocol involving only ephemeral secret keys in the public view can achieve everlasting security, provided the server is unable to produce a pairing forgery ${\it within}$ the protocol&amp;apos;s execution time.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2025/542&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp&lt;/p&gt;</summary>
+    <title>The Algebraic One-More MISIS Problem and Applications to Threshold Signatures</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-08-60-the-algebraic-one-more-misis"/>
+    <link rel="related" href="https://eprint.iacr.org/2025/436"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-08-60-the-algebraic-one-more-misis</id>
+    <updated>2025-03-06T19:14:21+00:00</updated>
+    <summary type="html">&lt;p&gt;This paper introduces a new one-more computational problem for lattice-based cryptography, which we refer to as the Algebraic One-More MISIS problem, or AOM-MISIS for short. It is a modification of the AOM-MLWE problem recently introduced by Espitau et al. (CRYPTO &amp;apos;24) to prove security of new two-round threshold signatures.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2025/436&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #post-quantum #combinatorics&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>ZKPoSP: Post-Quantum Zero-Knowledge Proofs for Hierarchical Deterministic Wallets</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-07-60-zkposp-post-quantum-zero-knowledge"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/1508"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-07-60-zkposp-post-quantum-zero-knowledge</id>
-    <updated>2026-07-23T19:28:41+00:00</updated>
-    <summary type="html">&lt;p&gt;Hierarchical deterministic wallets (HDWs) derive multiple cryptographic keys from a single seed, but their elliptic-curve signatures are vulnerable to quantum adversaries. We present ZKPoSP (Zero-Knowledge Proof of Seed Provenance), a proof-based signature construction that preserves existing wallet public keys.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/1508&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #rust #post-quantum&lt;/p&gt;</summary>
+    <title>HyperSolver: Asymptotically and Concretely Accelerating the Delfs–Galbraith Attack using Isogeny Ladders</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-08-61-hypersolver-asymptotically-and-concretely-accelerating"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/1823"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-08-61-hypersolver-asymptotically-and-concretely-accelerating</id>
+    <updated>2026-08-27T17:29:45+00:00</updated>
+    <summary type="html">&lt;p&gt;We present a new variant of the memoryless Delfs–Galbraith algorithm for finding an isogeny path from any given supersingular elliptic curve to a curve with known endomorphism ring. Through existing polynomial-time reductions, our algorithm allows one to solve the supersingular endomorphism-ring problem which lies at the heart of isogeny-based cryptography.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/1823&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #combinatorics&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Frontdoors, Not Backdoors: Accountable Anonymity for National Digital Identity</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-07-61-frontdoors-not-backdoors-accountable-anonymity"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/389"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-07-61-frontdoors-not-backdoors-accountable-anonymity</id>
-    <updated>2026-02-25T13:22:45+00:00</updated>
-    <summary type="html">&lt;p&gt;Switzerland and the EU are about to deploy digital identity wallets, the Swiss e-ID and the EUDI wallet respectively. Both aim for unlinkable credential presentations, indicating the need for anonymous credentials (ACs).&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/389&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #combinatorics&lt;/p&gt;</summary>
+    <title>A Hybrid Post-Quantum Encryption Architecture with Self-Hosted Key Management for SME Cloud Data Protection</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-08-62-a-hybrid-post-quantum-encryption"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/1689"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-08-62-a-hybrid-post-quantum-encryption</id>
+    <updated>2026-08-14T10:11:37+00:00</updated>
+    <summary type="html">&lt;p&gt;Small and medium-sized enterprises (SMEs) keep long-lived data with public cloud providers under classical public-key protection, and few employ anyone able to migrate it before harvested ciphertext becomes readable. Quantum Cloud Guard (QCG) is a software-only architecture that separates key custody from data custody.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/1689&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #databases #post-quantum&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>HE-based On-the-Fly MPC, Revisited: Universal Composability, Approximate and Imperfect Computation, Circuit Privacy</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-07-62-he-based-on-the-fly"/>
-    <link rel="related" href="https://eprint.iacr.org/2025/1845"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-07-62-he-based-on-the-fly</id>
-    <updated>2025-10-06T14:10:50+00:00</updated>
-    <summary type="html">&lt;p&gt;On-the-fly multi-party computation (OtF-MPC, López-Alt, Tromer, and Vaikuntanathan, STOC 2012) allows clients to join a computation dynamically without remaining online, while outsourcing the computation to an untrusted but powerful server. Existing OtF-MPC constructions rely on composing multi-party homomorphic encryption with zero-knowledge or succinct arguments.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2025/1845&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #rust #compilers&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Witness Encryption from Merkle Puzzles</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-07-63-witness-encryption-from-merkle-puzzles"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/3124"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-07-63-witness-encryption-from-merkle-puzzles</id>
-    <updated>2026-11-30T08:54:56+00:00</updated>
-    <summary type="html">&lt;p&gt;Recent advances in cryptanalysis have drawn fresh attention to the assumptions underlying public-key cryptography, and we would like to base cryptography on the weakest assumptions we can. How much of public-key cryptography could we recover if the only primitive we trusted were a cryptographic hash function?&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3124&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #rust #combinatorics&lt;/p&gt;</summary>
+    <title>RoKoko: Lattice-based Succinct Arguments, a Committed Refinement</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-08-63-rokoko-lattice-based-succinct-arguments"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/575"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-08-63-rokoko-lattice-based-succinct-arguments</id>
+    <updated>2026-03-23T07:53:09+00:00</updated>
+    <summary type="html">&lt;p&gt;We present RoKoko, a new lattice-based succinct argument system that achieves a linear-time prover alongside polylogarithmic communication and verifier complexity. Asymptotically, our construction improves upon RoK and Roll (ASIACRYPT 2025), the first post-quantum SNARK with $\tilde{O}(\lambda)$ proof size, by a multiplicative factor of $\Theta(\log \lambda)$.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/575&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #post-quantum&lt;/p&gt;</summary>
   </entry>
 </feed>

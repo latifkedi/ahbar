@@ -5,37 +5,61 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-compilers.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-compilers.xml</id>
-  <updated>2026-12-07T15:52:58.955425924+00:00</updated>
+  <updated>2026-12-08T15:45:33.542832119+00:00</updated>
   <entry>
-    <title>Building an OWL 2 DL reasoner with coding agents: development method and system description</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-07-24-building-an-owl-2-dl"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.07506"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-07-24-building-an-owl-2-dl</id>
-    <updated>2026-12-04T13:55:36+00:00</updated>
-    <summary type="html">&lt;p&gt;Kobayashi-MaRust (KM) is an OWL 2 DL reasoner of about a million lines of Rust and Lean 4, written by coding agents under the direction of one researcher between June and December 2026. On the ORE 2015 corpus it classifies all but two of the ontologies that have a reference answer, with no wrong answer, in about half the time of Konclude.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.07506&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #logic #software-architecture&lt;/p&gt;</summary>
+    <title>MGraph: A Multi-Level Graph-Based System for Observing, Diagnosing, and Simulating Large-Scale LLM Training</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-08-12-mgraph-a-multi-level-graph"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.11421"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-08-12-mgraph-a-multi-level-graph</id>
+    <updated>2026-12-07T16:30:40+00:00</updated>
+    <summary type="html">&lt;p&gt;In large-scale LLM training, distributed synchronization and concurrent streams obscure what truly limits end-to-end performance: delays propagate across devices, while local speedups often fail to shorten step time. Disconnected workload, framework, and hardware measurements further hide whether slowdowns stem from load skew, execution stalls, or hardware faults.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.11421&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #ml-theory #combinatorics&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Short Signature-Free Transactions in Byzantine Consensus</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-07-35-short-signature-free-transactions-in"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.07696"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-07-35-short-signature-free-transactions-in</id>
-    <updated>2026-12-04T15:50:42+00:00</updated>
-    <summary type="html">&lt;p&gt;User signatures on transactions dominate the bandwidth of a post-quantum blockchain, as standardized signature schemes are over $10\times$ larger than their elliptic-curve counterparts. We revisit an idea that dates back to PBFT, in which a user shares a symmetric key with every validator and authenticates a transaction with one message authentication code (MAC) per validator.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.07696&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #cryptography #consensus&lt;/p&gt;</summary>
+    <title>Unprivileged Linux TCP port hijack (CVE-2026-143532)</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-08-40-unprivileged-linux-tcp-port-hijack"/>
+    <link rel="related" href="https://agus.red/writeups/tcp-port-hijack/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-08-40-unprivileged-linux-tcp-port-hijack</id>
+    <updated>2026-12-07T22:03:33+00:00</updated>
+    <summary type="html">&lt;p&gt;Comments&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://agus.red/writeups/tcp-port-hijack/&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #rust #compilers #infosec #kernel-os&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Modern cryptography is fast, so you have no excuse for continuing to use C and Assembly</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-08-55-modern-cryptography-is-fast-so"/>
+    <link rel="related" href="https://kerkour.com/rust-fast-cryptography"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-08-55-modern-cryptography-is-fast-so</id>
+    <updated>2026-12-07T20:22:45+00:00</updated>
+    <summary type="html">&lt;p&gt;Comments&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://kerkour.com/rust-fast-cryptography&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #rust #compilers #cryptography #combinatorics&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Batched Grover Search for Problems in Computational Geometry</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-08-35-batched-grover-search-for-problems"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.11694"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-08-35-batched-grover-search-for-problems</id>
+    <updated>2026-12-07T18:55:08+00:00</updated>
+    <summary type="html">&lt;p&gt;Many output-sensitive geometric algorithms maintain disjoint coordinate intervals and, in every round, need a random or an extreme input point from each interval. For $n$ input points in arbitrary order, the points of different intervals interleave, and separate Grover searches for $k$ intervals cost $Θ(k\sqrt n)$ quantum queries.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.11694&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #quantum-computing #algorithms&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>End-to-End Hardware Acceleration of GKR-Based Zero-Knowledge Proofs for Verifiable Inference</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-08-41-end-to-end-hardware-acceleration"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.11503"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-08-41-end-to-end-hardware-acceleration</id>
+    <updated>2026-12-07T17:06:52+00:00</updated>
+    <summary type="html">&lt;p&gt;Zero-knowledge proofs (ZKPs) enable verifiable inference without revealing private model weights, but generating proofs remains orders of magnitude slower than inference. Provers built on the GKR protocol and SumCheck are widely used for large, layered computations.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.11503&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #cryptography #compilers&lt;/p&gt;</summary>
   </entry>
   <entry>
     <title>Doom GPU Flame Graphs</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-07-39-doom-gpu-flame-graphs"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-08-42-doom-gpu-flame-graphs"/>
     <link rel="related" href="http://www.brendangregg.com/blog//2025-05-01/doom-gpu-flame-graphs.html"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-07-39-doom-gpu-flame-graphs</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-08-42-doom-gpu-flame-graphs</id>
     <updated>2025-04-30T14:00:00+00:00</updated>
     <summary type="html">&lt;p&gt;AI Flame Graphs are now open source and include Intel Battlemage GPU support, which means it can also generate full-stack GPU flame graphs for providing new insights into gaming performance, especially when coupled with FlameScope (an older open source… Here&amp;apos;s an example of GZDoom, and I&amp;apos;ll start with flame scopes for both CPU and GPU utilization, with details annotated: (Here are the raw CPU and GPU versions.)…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;http://www.brendangregg.com/blog//2025-05-01/doom-gpu-flame-graphs.html&quot;&gt;Brendan Gregg (Systems Performance &amp;amp; eBPF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance #compilers #combinatorics&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>HE-based On-the-Fly MPC, Revisited: Universal Composability, Approximate and Imperfect Computation, Circuit Privacy</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-07-62-he-based-on-the-fly"/>
-    <link rel="related" href="https://eprint.iacr.org/2025/1845"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-07-62-he-based-on-the-fly</id>
-    <updated>2025-10-06T14:10:50+00:00</updated>
-    <summary type="html">&lt;p&gt;On-the-fly multi-party computation (OtF-MPC, López-Alt, Tromer, and Vaikuntanathan, STOC 2012) allows clients to join a computation dynamically without remaining online, while outsourcing the computation to an untrusted but powerful server. Existing OtF-MPC constructions rely on composing multi-party homomorphic encryption with zero-knowledge or succinct arguments.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2025/1845&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #rust #compilers&lt;/p&gt;</summary>
+    <title>Repurposing Microcontroller Graphics Engines for Deep Learning Inference</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-08-44-repurposing-microcontroller-graphics-engines-for"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.10988"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-08-44-repurposing-microcontroller-graphics-engines-for</id>
+    <updated>2026-12-07T12:47:48+00:00</updated>
+    <summary type="html">&lt;p&gt;Modern wearable devices and home appliances increasingly incorporate display screens to visualize information. These displays are driven by a graphics engine on the device&amp;apos;s microcontroller (MCU), which primarily render the visual outputs.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.10988&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #ml-theory #compilers&lt;/p&gt;</summary>
   </entry>
 </feed>
