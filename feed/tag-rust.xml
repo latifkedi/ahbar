@@ -5,61 +5,61 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-rust.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-rust.xml</id>
-  <updated>2026-12-08T15:45:33.542832119+00:00</updated>
+  <updated>2026-12-09T18:09:12.115234389+00:00</updated>
   <entry>
-    <title>Discord released technical patch notes detailing low-level client optimizations, database latency reductions, and infrastructure stability fixes.</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-08-02-discord-patch-notes-november-9"/>
-    <link rel="related" href="https://discord.com/blog/discord-patch-notes-november-9-2026"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-08-02-discord-patch-notes-november-9</id>
-    <updated>2026-11-09T00:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;The engineering updates focus on resolving memory leaks in client rendering pipelines and reducing lock contention within distributed backend data stores. Query execution plans were refactored to lower tail latency ($p_{99}$) during peak concurrent user spikes. Additionally, WebSocket ping/pong keep-alive intervals were adjusted to stabilize connection persistence over lossy networks.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://discord.com/blog/discord-patch-notes-november-9-2026&quot;&gt;Discord Systems &amp;amp; Database Engineering&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #rust #databases&lt;/p&gt;</summary>
+    <title>Anneal – Formal verification for Rust programs in Lean 4</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-09-19-anneal-formal-verification-for-rust"/>
+    <link rel="related" href="https://github.com/google/anneal"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-09-19-anneal-formal-verification-for-rust</id>
+    <updated>2026-12-09T03:30:24Z</updated>
+    <summary type="html">&lt;p&gt;Comments&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://github.com/google/anneal&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #software-architecture #open-source #rust #formal-proofs&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Unprivileged Linux TCP port hijack (CVE-2026-143532)</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-08-40-unprivileged-linux-tcp-port-hijack"/>
-    <link rel="related" href="https://agus.red/writeups/tcp-port-hijack/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-08-40-unprivileged-linux-tcp-port-hijack</id>
-    <updated>2026-12-07T22:03:33+00:00</updated>
-    <summary type="html">&lt;p&gt;Comments&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://agus.red/writeups/tcp-port-hijack/&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #rust #compilers #infosec #kernel-os&lt;/p&gt;</summary>
+    <title>Finding a zero-day RCE in Zoom&apos;s custom video codec</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-09-37-finding-a-zero-day-rce"/>
+    <link rel="related" href="https://mrbruh.com/zoom/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-09-37-finding-a-zero-day-rce</id>
+    <updated>2026-12-08T01:29:41+00:00</updated>
+    <summary type="html">&lt;p&gt;Comments&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://mrbruh.com/zoom/&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #rust #compilers #infosec&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Modern cryptography is fast, so you have no excuse for continuing to use C and Assembly</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-08-55-modern-cryptography-is-fast-so"/>
-    <link rel="related" href="https://kerkour.com/rust-fast-cryptography"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-08-55-modern-cryptography-is-fast-so</id>
-    <updated>2026-12-07T20:22:45+00:00</updated>
-    <summary type="html">&lt;p&gt;Comments&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://kerkour.com/rust-fast-cryptography&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #rust #compilers #cryptography #combinatorics&lt;/p&gt;</summary>
+    <title>Post-Quantum Cryptography for Engineers (RFC 9958)</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-09-57-post-quantum-cryptography-for-engineers"/>
+    <link rel="related" href="https://www.rfc-editor.org/rfc/rfc9958.html"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-09-57-post-quantum-cryptography-for-engineers</id>
+    <updated>2026-12-09T16:15:47+00:00</updated>
+    <summary type="html">&lt;p&gt;Comments&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.rfc-editor.org/rfc/rfc9958.html&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #rust #compilers #cryptography #post-quantum&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Harvest-Now, Forge-Later: Classical Trust Ends at Removal, Not Adoption</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-08-33-harvest-now-forge-later-classical"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.11354"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-08-33-harvest-now-forge-later-classical</id>
-    <updated>2026-12-07T15:56:41+00:00</updated>
-    <summary type="html">&lt;p&gt;Harvest-Now, Decrypt-Later has an integrity counterpart, Harvest-Now, Forge-Later (HNFL): once a cryptographically relevant quantum computer (CRQC) exists, an adversary forges signatures under classical trust anchors that verifiers still accept. We argue that post-quantum signature migration should be measured by removal of classical anchors, not adoption of new ones, and that the classical anchors most exposed to a…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.11354&quot;&gt;arXiv Quantum &amp;amp; Condensed Matter (quant-ph, cond-mat)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #quantum-computing #condensed-matter #cryptography #rust&lt;/p&gt;</summary>
+    <title>Anomalous Low-Energy Thermal Transport in the 1/9 Magnetization Plateau of a Kagome Antiferromagnet</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-09-32-anomalous-low-energy-thermal-transport"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.13609"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-09-32-anomalous-low-energy-thermal-transport</id>
+    <updated>2026-12-08T18:02:17+00:00</updated>
+    <summary type="html">&lt;p&gt;The recently discovered 1/9 magnetization plateau in the kagome antiferromagnet YCu$_3$(OH)$_{6.5}$Br$_{2.5}$ represents a new regime of frustrated quantum magnetism whose microscopic nature remains largely unexplored. Here we report thermal-transport measurements within the lower portion of the 1/9 plateau (14--18 T).&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.13609&quot;&gt;arXiv Quantum &amp;amp; Condensed Matter (quant-ph, cond-mat)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #quantum-computing #condensed-matter #materials-science #rust&lt;/p&gt;</summary>
   </entry>
   <entry>
     <title>Package managers have an integrity problem</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-08-43-package-managers-have-an-integrity"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-09-42-package-managers-have-an-integrity"/>
     <link rel="related" href="https://blog.trailofbits.com/2026/10/14/package-managers-have-an-integrity-problem/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-08-43-package-managers-have-an-integrity</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-09-42-package-managers-have-an-integrity</id>
     <updated>2026-10-14T11:00:00+00:00</updated>
     <summary type="html">&lt;p&gt;I tested 25 of the most popular package managers to check whether they detect a compromised package repository injecting malicious code into legitimate packages. This code integrity problem could be solved using cryptographic hashes or signatures, but many package managers are still vulnerable to this threat.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://blog.trailofbits.com/2026/10/14/package-managers-have-an-integrity-problem/&quot;&gt;Trail of Bits Security Research&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #cryptography #rust #databases&lt;/p&gt;</summary>
   </entry>
   <entry>
     <title>State of stealth payment readiness across 22 Ethereum wallets</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-08-58-state-of-stealth-payment-readiness"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-09-61-state-of-stealth-payment-readiness"/>
     <link rel="related" href="https://ethresear.ch/t/state-of-stealth-payment-readiness-across-22-ethereum-wallets/26345"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-08-58-state-of-stealth-payment-readiness</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-09-61-state-of-stealth-payment-readiness</id>
     <updated>2026-12-05T19:09:01+00:00</updated>
     <summary type="html">&lt;p&gt;Snapshot date: 5 Dec 2026 Thanks in advance to anyone who checks the data below. Errors are mine, and I will correct them in public with a date.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/state-of-stealth-payment-readiness-across-22-ethereum-wallets/26345&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #zkp #consensus #rust #post-quantum&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Notes on BulletProofs++ Range Proofs</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-08-59-notes-on-bulletproofs-range-proofs"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/2648"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-08-59-notes-on-bulletproofs-range-proofs</id>
-    <updated>2026-10-26T15:34:50+00:00</updated>
-    <summary type="html">&lt;p&gt;We review the Bulletproofs++ construction which replaces the bit-decomposition inner-product argument of Bulletproofs with a reciprocal set-membership argument over base-$16$ digits. We present a self-contained specification of the $64$-bit range proof as well as a general batched variant parametric in the batch size $M$ and bit width $b$ and prove honest-verifier zero-knowledge and exact-form knowledge soundness.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/2648&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #rust&lt;/p&gt;</summary>
+    <title>Vordr: Verifiable, Scalable and Anonymous Remote Attestation for Confidential Virtual Machines</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-09-62-vordr-verifiable-scalable-and-anonymous"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/1472"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-09-62-vordr-verifiable-scalable-and-anonymous</id>
+    <updated>2026-07-18T20:47:36+00:00</updated>
+    <summary type="html">&lt;p&gt;Confidential virtual machines (CVMs) provide hardware-rooted attestation and isolation, protecting data in use from untrusted cloud infrastructure. However, current CVM attestation frameworks are limited to a two-party trust model between the cloud provider and the CVM owner, and primarily guarantee only the boot-time state.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/1472&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #rust #combinatorics&lt;/p&gt;</summary>
   </entry>
 </feed>

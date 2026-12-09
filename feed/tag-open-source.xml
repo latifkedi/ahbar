@@ -5,109 +5,117 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-open-source.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-open-source.xml</id>
-  <updated>2026-12-08T15:45:33.542832119+00:00</updated>
+  <updated>2026-12-09T18:09:12.115234389+00:00</updated>
   <entry>
-    <title>An e-ink digital display system integrates ambient bioacoustic audio classification with generative AI pipelines to depict recognized bird calls as 19th-century scientific illustrations.</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-08-01-show-hn-an-e-ink"/>
+    <title>Anneal – Formal verification for Rust programs in Lean 4</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-09-19-anneal-formal-verification-for-rust"/>
+    <link rel="related" href="https://github.com/google/anneal"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-09-19-anneal-formal-verification-for-rust</id>
+    <updated>2026-12-09T03:30:24Z</updated>
+    <summary type="html">&lt;p&gt;Comments&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://github.com/google/anneal&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #software-architecture #open-source #rust #formal-proofs&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Show HN: An e-ink frame that hears birds and draws them as 1800s illustrations</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-09-01-show-hn-an-e-ink"/>
     <link rel="related" href="https://github.com/arnegiacomo/fugleramme"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-08-01-show-hn-an-e-ink</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-09-01-show-hn-an-e-ink</id>
     <updated>2026-09-15T12:31:10Z</updated>
-    <summary type="html">&lt;p&gt;The project combines ambient microphone audio capture with a bioacoustic classification pipeline to continuously monitor local bird vocalizations. Upon high-confidence identification of an avian species, an automated generation pipeline creates vintage 1800s-style ornithological illustrations tailored for electrophoretic display rendering. The workflow manages image dithering, color palette optimization, and low-power e-paper screen refresh cycles to create a dynamic context-aware ambient artifact.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://github.com/arnegiacomo/fugleramme&quot;&gt;Show HN (Trending Repos &amp;amp; Tools)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #trending-repo #open-source&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;Show HN: An e-ink frame that hears birds and draws them as 1800s illustrations&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://github.com/arnegiacomo/fugleramme&quot;&gt;Show HN (Trending Repos &amp;amp; Tools)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #trending-repo #open-source&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Redbean is a single-file executable web server and application container that embeds Lua, SQLite, and a zip-based Virtual File System inside an Actually Portable Executable binary.</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-08-09-show-hn-redbean-single-file"/>
-    <link rel="related" href="https://justine.lol/redbean/index.html"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-08-09-show-hn-redbean-single-file</id>
-    <updated>2021-02-26T03:33:56Z</updated>
-    <summary type="html">&lt;p&gt;Redbean combines a high-performance web server, a Lua interpreter, SQLite database capabilities, and static assets into a single zip-executable binary leveraging the Actually Portable Executable (APE) format. By overlapping ELF, PE, Mach-O headers, and PKZIP central directories, the single file executes natively on Linux, macOS, Windows, FreeBSD, NetBSD, and OpenBSD without external runtime dependencies. Web requests are processed via asynchronous I/O and Lua scripts integrated into the embedded zip filesystem ($VFS$), enabling complete dynamic web applications to be distributed as standalone binary files.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://justine.lol/redbean/index.html&quot;&gt;Show HN (Trending Repos &amp;amp; Tools)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #trending-repo #open-source&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Show HN: Gemini Pro 3 imagines the HN front page 10 years from now</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-08-05-show-hn-gemini-pro-3"/>
-    <link rel="related" href="https://dosaygo-studio.github.io/hn-front-page-2035/news"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-08-05-show-hn-gemini-pro-3</id>
-    <updated>2025-12-09T15:00:38Z</updated>
-    <summary type="html">&lt;p&gt;Show HN: Gemini Pro 3 imagines the HN front page 10 years from now&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://dosaygo-studio.github.io/hn-front-page-2035/news&quot;&gt;Show HN (Trending Repos &amp;amp; Tools)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #trending-repo #open-source&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>GamestonkTerminal (now OpenBB) was developed as an open-source, CLI-based financial analytics workspace providing equity, options, forex, crypto, and macroeconomic data analysis. It integrates diverse free data APIs into a single Python terminal environment to democratize institutional-grade financial research.</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-08-03-show-hn-can-t-afford"/>
+    <title>Show HN: Can’t afford Bloomberg Terminal? No prob, I built the next best thing</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-09-02-show-hn-can-t-afford"/>
     <link rel="related" href="https://github.com/DidierRLopes/GamestonkTerminal"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-08-03-show-hn-can-t-afford</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-09-02-show-hn-can-t-afford</id>
     <updated>2021-02-25T01:47:30Z</updated>
-    <summary type="html">&lt;p&gt;GamestonkTerminal provides an open-source financial terminal interface built in Python that aggregates market data across equities, cryptocurrencies, options, and macroeconomic indicators. Using modular CLI menus integrated with popular data science tools such as `pandas` and `statsmodels`, it fetches data via REST APIs from public sources (e.g., Yahoo Finance, Finviz, SEC EDGAR, Reddit) for technical and sentiment analysis. The architecture leverages modular Python scripts to format, process, and render data visually within terminal windows or exported interactive charts.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://github.com/DidierRLopes/GamestonkTerminal&quot;&gt;Show HN (Trending Repos &amp;amp; Tools)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #trending-repo #open-source #python&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;Show HN: Can’t afford Bloomberg Terminal? No prob, I built the next best thing&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://github.com/DidierRLopes/GamestonkTerminal&quot;&gt;Show HN (Trending Repos &amp;amp; Tools)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #trending-repo #open-source&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>An open-source custom laptop was engineered from scratch, providing fully open schematic designs, PCB layouts, power management systems, and mechanical CAD models.</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-08-06-show-hn-i-made-an"/>
-    <link rel="related" href="https://www.byran.ee/posts/creation/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-08-06-show-hn-i-made-an</id>
-    <updated>2025-01-22T20:41:52Z</updated>
-    <summary type="html">&lt;p&gt;This project details the complete end-to-end design and assembly of a custom, open-source laptop spanning electronic and mechanical domains. Using KiCad for multi-layer PCB design alongside standard CAD tools for mechanical modeling, the system integrates a compute module, custom power distribution circuitry, battery management ICs, and display interfaces (e.g., eDP). The design emphasizes total hardware transparency, providing full access to Gerber files, bill of materials (BOM), firmware, and 3D printable enclosure files.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.byran.ee/posts/creation/&quot;&gt;Show HN (Trending Repos &amp;amp; Tools)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #trending-repo #open-source&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Finding a zero-day RCE in Zoom&apos;s custom video codec</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-08-37-finding-a-zero-day-rce"/>
-    <link rel="related" href="https://mrbruh.com/zoom/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-08-37-finding-a-zero-day-rce</id>
-    <updated>2026-12-08T01:32:55Z</updated>
-    <summary type="html">&lt;p&gt;Comments&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://mrbruh.com/zoom/&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #software-architecture #open-source&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>A custom homebrew retro video game console built from bare-metal embedded hardware, implementing custom display signal generation and dedicated peripheral control systems.</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-08-08-show-hn-a-retro-video"/>
-    <link rel="related" href="https://internalregister.github.io/2019/03/14/Homebrew-Console.html"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-08-08-show-hn-a-retro-video</id>
-    <updated>2019-03-14T20:25:03Z</updated>
-    <summary type="html">&lt;p&gt;This project details the hardware design and implementation of a custom retro gaming console constructed using embedded microcontrollers and discrete logic components. The system synthesizes analog video signals via strict timing routines operating at precise pixel frequencies $f_p$, while handling sound synthesis and peripheral I/O concurrently. The architecture demonstrates bare-metal hardware interfacing, frame-buffer management, and low-latency system integration without relying on pre-built modern graphics pipelines.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://internalregister.github.io/2019/03/14/Homebrew-Console.html&quot;&gt;Show HN (Trending Repos &amp;amp; Tools)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #trending-repo #open-source #hardware&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Unprivileged users can hijack TCP ports on Linux kernels since 4.11</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-08-38-unprivileged-users-can-hijack-tcp"/>
-    <link rel="related" href="https://www.openwall.com/lists/oss-security/2026/12/07/3"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-08-38-unprivileged-users-can-hijack-tcp</id>
-    <updated>2026-12-07T21:06:26Z</updated>
-    <summary type="html">&lt;p&gt;Unprivileged users can hijack TCP ports on Linux kernels since 4.11&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.openwall.com/lists/oss-security/2026/12/07/3&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #software-architecture #open-source #kernel-os&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Alpöge claims proofs for ABC, Vojta, and other major number theory conjectures</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-08-19-alp-ge-claims-proofs-for"/>
-    <link rel="related" href="https://twitter.com/__alpoge__/status/2130080183470411888"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-08-19-alp-ge-claims-proofs-for</id>
-    <updated>2026-12-07T23:34:06Z</updated>
-    <summary type="html">&lt;p&gt;Alpöge claims proofs for ABC, Vojta, and other major number theory conjectures&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://twitter.com/__alpoge__/status/2130080183470411888&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #software-architecture #open-source&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>ytch.xyz implements a web-based linear television interface for YouTube content, organizing video streams into synchronized broadcast-style channels.</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-08-07-show-hn-if-youtube-had"/>
-    <link rel="related" href="https://ytch.xyz"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-08-07-show-hn-if-youtube-had</id>
-    <updated>2024-08-14T15:10:06Z</updated>
-    <summary type="html">&lt;p&gt;ytch.xyz converts YouTube content into scheduled linear broadcast channels, simulating traditional television channel surfing. The web system maps video playlists to time-synchronized virtual channels using the YouTube Embedded Player API. Users navigate categorized continuous video streams without manual video selection or algorithmic feed intervention.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ytch.xyz&quot;&gt;Show HN (Trending Repos &amp;amp; Tools)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #trending-repo #open-source&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>21-year-old Linux kernel flaw enables firewall bypass via crafted IPv6 packets</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-08-39-21-year-old-linux-kernel"/>
-    <link rel="related" href="https://orca.security/resources/blog/21-year-old-linux-kernel-flaw-enables-firewall-bypass-via-crafted-ipv6-packets/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-08-39-21-year-old-linux-kernel</id>
-    <updated>2026-12-07T21:20:41Z</updated>
-    <summary type="html">&lt;p&gt;21-year-old Linux kernel flaw enables firewall bypass via crafted IPv6 packets&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://orca.security/resources/blog/21-year-old-linux-kernel-flaw-enables-firewall-bypass-via-crafted-ipv6-packets/&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #software-architecture #open-source #kernel-os&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>A self-voting link exploit on Hacker News demonstrates a Cross-Site Request Forgery (CSRF) vulnerability within early web forum voting endpoints.</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-08-04-show-hn-this-up-votes"/>
+    <title>Show HN: This up votes itself</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-09-03-show-hn-this-up-votes"/>
     <link rel="related" href="http://news.ycombinator.com/vote?for=3742902&amp;dir=up&amp;whence=%6e%65%77%65%73%74"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-08-04-show-hn-this-up-votes</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-09-03-show-hn-this-up-votes</id>
     <updated>2012-03-23T00:40:39Z</updated>
-    <summary type="html">&lt;p&gt;The submission utilizes an inline HTTP GET request endpoint (`/vote?for=...&amp;amp;dir=up`) directly embedded as a link target, triggering an upvote action upon navigation. The mechanism relies on browser session cookie persistence where the application fails to enforce anti-CSRF tokens or restrict state-changing requests to HTTP POST methods. Consequently, visiting the URL automatically increments the target post&amp;apos;s vote count using the active user&amp;apos;s session context.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;http://news.ycombinator.com/vote?for=3742902&amp;amp;dir=up&amp;amp;whence=%6e%65%77%65%73%74&quot;&gt;Show HN (Trending Repos &amp;amp; Tools)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #trending-repo #open-source&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;Show HN: This up votes itself&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;http://news.ycombinator.com/vote?for=3742902&amp;amp;dir=up&amp;amp;whence=%6e%65%77%65%73%74&quot;&gt;Show HN (Trending Repos &amp;amp; Tools)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #trending-repo #open-source&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Jeveration: A frozen vision-language model –&gt; 512 px image as one decision</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-08-17-jeveration-a-frozen-vision-language"/>
-    <link rel="related" href="https://carol-lyh.github.io/Jeveration/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-08-17-jeveration-a-frozen-vision-language</id>
-    <updated>2026-12-08T07:54:20Z</updated>
-    <summary type="html">&lt;p&gt;Jeveration: A frozen vision-language model –&amp;gt; 512 px image as one decision&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://carol-lyh.github.io/Jeveration/&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #software-architecture #open-source&lt;/p&gt;</summary>
+    <title>Show HN: I made an open-source laptop from scratch</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-09-05-show-hn-i-made-an"/>
+    <link rel="related" href="https://www.byran.ee/posts/creation/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-09-05-show-hn-i-made-an</id>
+    <updated>2025-01-22T20:41:52Z</updated>
+    <summary type="html">&lt;p&gt;Show HN: I made an open-source laptop from scratch&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.byran.ee/posts/creation/&quot;&gt;Show HN (Trending Repos &amp;amp; Tools)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #trending-repo #open-source&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Show HN: If YouTube had actual channels</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-09-06-show-hn-if-youtube-had"/>
+    <link rel="related" href="https://ytch.xyz"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-09-06-show-hn-if-youtube-had</id>
+    <updated>2024-08-14T15:10:06Z</updated>
+    <summary type="html">&lt;p&gt;Show HN: If YouTube had actual channels&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ytch.xyz&quot;&gt;Show HN (Trending Repos &amp;amp; Tools)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #trending-repo #open-source&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Un cri de Cœur chiffré: restricting LLM usage for cryptography research is bad</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-09-55-un-cri-de-c-ur"/>
+    <link rel="related" href="https://web.eecs.umich.edu/~paulgrub/essay.html"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-09-55-un-cri-de-c-ur</id>
+    <updated>2026-12-08T19:57:30Z</updated>
+    <summary type="html">&lt;p&gt;Comments&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://web.eecs.umich.edu/~paulgrub/essay.html&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #software-architecture #open-source #combinatorics&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Show HN: Redbean – Single-file distributable web server</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-09-08-show-hn-redbean-single-file"/>
+    <link rel="related" href="https://justine.lol/redbean/index.html"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-09-08-show-hn-redbean-single-file</id>
+    <updated>2021-02-26T03:33:56Z</updated>
+    <summary type="html">&lt;p&gt;Show HN: Redbean – Single-file distributable web server&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://justine.lol/redbean/index.html&quot;&gt;Show HN (Trending Repos &amp;amp; Tools)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #trending-repo #open-source&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Show HN: Non.io, a Reddit-like platform Ive been working on for the last 4 years</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-09-09-show-hn-non-io-a"/>
+    <link rel="related" href="https://non.io"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-09-09-show-hn-non-io-a</id>
+    <updated>2023-06-12T16:54:38Z</updated>
+    <summary type="html">&lt;p&gt;Show HN: Non.io, a Reddit-like platform Ive been working on for the last 4 years&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://non.io&quot;&gt;Show HN (Trending Repos &amp;amp; Tools)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #trending-repo #open-source&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Engineered a custom bare-metal retro video game console featuring custom hardware design, video signal synthesis, and low-latency input processing.</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-09-07-show-hn-a-retro-video"/>
+    <link rel="related" href="https://internalregister.github.io/2019/03/14/Homebrew-Console.html"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-09-07-show-hn-a-retro-video</id>
+    <updated>2019-03-14T20:25:03Z</updated>
+    <summary type="html">&lt;p&gt;This project presents a custom-built retro video game console designed from scratch at the hardware and low-level software layers. The system generates real-time video signals (such as VGA output at $640 \times 480$ resolution) using embedded microcontrollers, bypassing modern OS overhead to ensure deterministic frame rendering. Memory management and controller input handling are directly implemented via bare-metal code, enabling tight hardware control and minimal input latency.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://internalregister.github.io/2019/03/14/Homebrew-Console.html&quot;&gt;Show HN (Trending Repos &amp;amp; Tools)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #trending-repo #open-source #hardware&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Local LLM development is here?</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-09-13-local-llm-development-is-here"/>
+    <link rel="related" href="https://blog.klabbet.com/2026/12/07/local-llm-development-is-here/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-09-13-local-llm-development-is-here</id>
+    <updated>2026-12-08T11:43:29Z</updated>
+    <summary type="html">&lt;p&gt;Local LLM development is here?&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://blog.klabbet.com/2026/12/07/local-llm-development-is-here/&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #software-architecture #open-source&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>A web application utilizes Gemini Pro 3 to generate a speculative, interactive simulation of the Hacker News front page in the year 2035.</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-09-04-show-hn-gemini-pro-3"/>
+    <link rel="related" href="https://dosaygo-studio.github.io/hn-front-page-2035/news"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-09-04-show-hn-gemini-pro-3</id>
+    <updated>2025-12-09T15:00:38Z</updated>
+    <summary type="html">&lt;p&gt;The project uses the Gemini Pro 3 large language model to synthesize plausible future technology trends, speculative news, and community comment threads set ten years in the advance. By prompting the model to emulate the tone and structure of Hacker News, it generates dynamic content representing potential future developments in computing, hardware, and artificial intelligence. The resulting synthetic payload is rendered inside an interactive clone of the classic Hacker News user interface.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://dosaygo-studio.github.io/hn-front-page-2035/news&quot;&gt;Show HN (Trending Repos &amp;amp; Tools)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #trending-repo #open-source&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Chrome switched config signing from P-256 to hybrid post-quantum MLDSA and P-256</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-09-28-chrome-switched-config-signing-from"/>
+    <link rel="related" href="https://twitter.com/paulmillr/status/2129049156719427881"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-09-28-chrome-switched-config-signing-from</id>
+    <updated>2026-12-05T07:26:42Z</updated>
+    <summary type="html">&lt;p&gt;Chrome switched config signing from P-256 to hybrid post-quantum MLDSA and P-256&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://twitter.com/paulmillr/status/2129049156719427881&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #software-architecture #open-source #post-quantum&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Ed448 – Goldilocks and Elliptic Curve Cryptography</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-09-56-ed448-goldilocks-and-elliptic-curve"/>
+    <link rel="related" href="https://www.johndcook.com/blog/2026/12/06/ed448/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-09-56-ed448-goldilocks-and-elliptic-curve</id>
+    <updated>2026-12-06T22:25:11Z</updated>
+    <summary type="html">&lt;p&gt;Ed448 – Goldilocks and Elliptic Curve Cryptography&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.johndcook.com/blog/2026/12/06/ed448/&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #software-architecture #open-source #combinatorics&lt;/p&gt;</summary>
   </entry>
 </feed>

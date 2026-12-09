@@ -5,21 +5,21 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-computer-vision.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-computer-vision.xml</id>
-  <updated>2026-12-08T15:45:33.542832119+00:00</updated>
+  <updated>2026-12-09T18:09:12.115234389+00:00</updated>
   <entry>
-    <title>Unified Continuous Diffusion for Multimodal Modeling</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-08-14-unified-continuous-diffusion-for-multimodal"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.06732"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-08-14-unified-continuous-diffusion-for-multimodal</id>
-    <updated>2026-12-03T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Recent unified multimodal models (UMMs) unify the modalities but not how they are generated: they model language with autoregressive next-token prediction and vision with continuous diffusion, two distinct objectives that can compete during joint training. Advances in continuous diffusion language models have recently made it practical to generate text much like images, by denoising continuous text latents in…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.06732&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #clean-tech #computer-vision&lt;/p&gt;</summary>
+    <title>Fantastic Tokens and Where to Edit Them: Fast, Faithful Editing with Sparse Edit Maps</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-09-11-fantastic-tokens-and-where-to"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.11698"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-09-11-fantastic-tokens-and-where-to</id>
+    <updated>2026-12-06T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;Image and video editors regenerate every token, even for a local edit, so unedited content drifts and every edit pays the cost of a whole new image. We find that a local edit lives in a few latent tokens: pasting only these tokens into the input latent preserves the edit and leaves everything else intact.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.11698&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #clean-tech #computer-vision&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>VSurf introduces a feed-forward visual geometry framework that consolidates noisy multi-view predictions into sparse, spatially structured 3D scene states for coherent surface reconstruction.</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-08-16-vsurf-feed-forward-visual-surface"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.10398"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-08-16-vsurf-feed-forward-visual-surface</id>
-    <updated>2026-12-06T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;VSurf reconstructs detailed 3D surfaces from unposed multi-view images without relying on dense per-view pointmaps or unstructured global states. The architecture employs contractive voxelization to handle unbounded geometry, feeding into a voxel transformer that alternates global voxel self-attention with cross-attention to frontend context features. A parameter-free 3D positional embedding lifts context tokens into a unified coordinate space, after which a sparse convolutional surface decoder upsamples the structured scene states into surface-aligned oriented points. Experiments demonstrate state-of-the-art geometric accuracy and surface normal consistency across diverse datasets.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.10398&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #computer-vision&lt;/p&gt;</summary>
+    <title>DreamLite2: Efficient On-Device Image Generation and Editing with Hybrid Diffusion Transformer</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-09-18-dreamlite2-efficient-on-device-image"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.12225"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-09-18-dreamlite2-efficient-on-device-image</id>
+    <updated>2026-12-07T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;Despite recent progress in on-device image generation, supporting diverse generation and editing tasks while maintaining high visual quality remains challenging. We introduce DreamLite2, a compact Diffusion Transformer (DiT) that unifies text-to-image generation with instruction-guided single- and multi-image editing on mobile devices.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.12225&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #clean-tech #computer-vision&lt;/p&gt;</summary>
   </entry>
 </feed>
