@@ -5,52 +5,36 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-compilers.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-compilers.xml</id>
-  <updated>2026-12-09T18:09:12.115234389+00:00</updated>
+  <updated>2026-12-09T21:48:32.774867750+00:00</updated>
   <entry>
     <title>Blaze: Portable ML Compilation From Plain Loops for Humans and Agents</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-09-20-blaze-portable-ml-compilation-from"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-10-20-blaze-portable-ml-compilation-from"/>
     <link rel="related" href="https://arxiv.org/abs/2612.13627"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-09-20-blaze-portable-ml-compilation-from</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-10-20-blaze-portable-ml-compilation-from</id>
     <updated>2026-12-08T18:14:05+00:00</updated>
     <summary type="html">&lt;p&gt;Machine learning operators are simple mathematical loops, yet fast execution depends on hardware-specific memory hierarchies, matrix instructions, and thread synchronization. Existing kernel languages mix these hardware details directly into operator source code: changing a tile size forces coordinated edits across pointer math, shared-memory swizzles, and barriers, leaving memory safety and backward passes…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.13627&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #computer-architecture #ml-theory&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Finding a zero-day RCE in Zoom&apos;s custom video codec</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-09-37-finding-a-zero-day-rce"/>
-    <link rel="related" href="https://mrbruh.com/zoom/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-09-37-finding-a-zero-day-rce</id>
-    <updated>2026-12-08T01:29:41+00:00</updated>
-    <summary type="html">&lt;p&gt;Comments&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://mrbruh.com/zoom/&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #rust #compilers #infosec&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Post-Quantum Cryptography for Engineers (RFC 9958)</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-09-57-post-quantum-cryptography-for-engineers"/>
-    <link rel="related" href="https://www.rfc-editor.org/rfc/rfc9958.html"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-09-57-post-quantum-cryptography-for-engineers</id>
-    <updated>2026-12-09T16:15:47+00:00</updated>
-    <summary type="html">&lt;p&gt;Comments&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.rfc-editor.org/rfc/rfc9958.html&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #rust #compilers #cryptography #post-quantum&lt;/p&gt;</summary>
-  </entry>
-  <entry>
     <title>Proteus: A WebAssembly Analyzer Proved Sound Against Its Own Control-Flow Graph</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-09-26-proteus-a-webassembly-analyzer-proved"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-10-26-proteus-a-webassembly-analyzer-proved"/>
     <link rel="related" href="https://arxiv.org/abs/2612.13519"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-09-26-proteus-a-webassembly-analyzer-proved</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-10-26-proteus-a-webassembly-analyzer-proved</id>
     <updated>2026-12-08T17:08:32+00:00</updated>
     <summary type="html">&lt;p&gt;A WebAssembly branch can discard operands as it unwinds the runtime stack. A control-flow graph (CFG) that records only the branch target can therefore propagate an interval for the wrong operand, even when the solver returns a valid post-fixpoint for that graph.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.13519&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #logic #typescript&lt;/p&gt;</summary>
   </entry>
   <entry>
     <title>Doom GPU Flame Graphs</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-09-41-doom-gpu-flame-graphs"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-10-41-doom-gpu-flame-graphs"/>
     <link rel="related" href="http://www.brendangregg.com/blog//2025-05-01/doom-gpu-flame-graphs.html"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-09-41-doom-gpu-flame-graphs</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-10-41-doom-gpu-flame-graphs</id>
     <updated>2025-04-30T14:00:00+00:00</updated>
     <summary type="html">&lt;p&gt;AI Flame Graphs are now open source and include Intel Battlemage GPU support, which means it can also generate full-stack GPU flame graphs for providing new insights into gaming performance, especially when coupled with FlameScope (an older open source… Here&amp;apos;s an example of GZDoom, and I&amp;apos;ll start with flame scopes for both CPU and GPU utilization, with details annotated: (Here are the raw CPU and GPU versions.)…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;http://www.brendangregg.com/blog//2025-05-01/doom-gpu-flame-graphs.html&quot;&gt;Brendan Gregg (Systems Performance &amp;amp; eBPF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance #compilers #combinatorics&lt;/p&gt;</summary>
   </entry>
   <entry>
     <title>Bounded Linear Operators Without Non-Trivial Closed Invariant Subspaces on $L^{p}(\mathbb{N}\times[0,1),\mathbb{C})$ for $1</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-09-27-bounded-linear-operators-without-non"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-10-27-bounded-linear-operators-without-non"/>
     <link rel="related" href="https://arxiv.org/abs/2612.12033"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-09-27-bounded-linear-operators-without-non</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-10-27-bounded-linear-operators-without-non</id>
     <updated>2026-12-07T20:22:41+00:00</updated>
     <summary type="html">&lt;p&gt;We construct, for every $1 &amp;lt; p &amp;lt; \infty$, a bounded linear operator $T$ of norm at most $1$ on the complex Lebesgue space $L^{p}(\mathbb{N}\times[0,1),\mathbb{C})$ whose only closed invariant subspaces are $\{0\}$ and the whole space. This generalizes the recent Hilbert-space ($\ell^{2}$) counterexample of Anthropic (2026) to all reflexive Lebesgue spaces $1 &amp;lt; p &amp;lt; \infty$, recovering the…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.12033&quot;&gt;arXiv CS (Formal Languages, Logic &amp;amp; Verification)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #formal-proofs #compilers #analysis-pde #logic&lt;/p&gt;</summary>
   </entry>
