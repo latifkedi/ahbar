@@ -5,37 +5,13 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-computer-architecture.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-computer-architecture.xml</id>
-  <updated>2026-12-09T21:48:32.774867750+00:00</updated>
+  <updated>2026-12-10T23:37:25.222988861+00:00</updated>
   <entry>
-    <title>Blaze: Portable ML Compilation From Plain Loops for Humans and Agents</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-10-20-blaze-portable-ml-compilation-from"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.13627"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-10-20-blaze-portable-ml-compilation-from</id>
-    <updated>2026-12-08T18:14:05+00:00</updated>
-    <summary type="html">&lt;p&gt;Machine learning operators are simple mathematical loops, yet fast execution depends on hardware-specific memory hierarchies, matrix instructions, and thread synchronization. Existing kernel languages mix these hardware details directly into operator source code: changing a tile size forces coordinated edits across pointer math, shared-memory swizzles, and barriers, leaving memory safety and backward passes…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.13627&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #computer-architecture #ml-theory&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Securing the Lifeline: Enforcing Read and Write Access Control in Vehicular Safety Services</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-10-38-securing-the-lifeline-enforcing-read"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.13218"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-10-38-securing-the-lifeline-enforcing-read</id>
-    <updated>2026-12-08T14:03:32+00:00</updated>
-    <summary type="html">&lt;p&gt;Vehicular safety services increasingly rely on timely dissemination of safety messages among vehicles and roadside infrastructures to prevent accidents and enhance road safety. However, existing security solutions mainly emphasize on authentication and integrity, while offering limited support for fine-grained access control over who is authorized to transmit as well as access to the safety-critical information.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.13218&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #cryptography #networking&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>flowlint: Auditing network intrusion detection datasets from the feature table alone</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-10-39-flowlint-auditing-network-intrusion-detection"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.12931"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-10-39-flowlint-auditing-network-intrusion-detection</id>
-    <updated>2026-12-08T11:03:01+00:00</updated>
-    <summary type="html">&lt;p&gt;Intrusion detection research relies on a few public flow datasets, most produced by some version of CICFlowMeter. The extractor, its version and settings are rarely stated, yet each version&amp;apos;s faults change what the columns mean, and users usually have only the released feature table.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.12931&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #cryptography #networking&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>MatterProbe: Directed Greybox Fuzzing of Vendor-Specific Firmware Logic</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-10-40-matterprobe-directed-greybox-fuzzing-of"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.12917"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-10-40-matterprobe-directed-greybox-fuzzing-of</id>
-    <updated>2026-12-08T10:56:01+00:00</updated>
-    <summary type="html">&lt;p&gt;Matter is an application-layer protocol designed to enable interoperability among heterogeneous IoT devices and vendors. While the official Matter SDK is extensively tested, vendor-specific code that extends it with proprietary features and business logic represents an important security-testing surface that is not directly covered by standard SDK-level testing.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.12917&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #cryptography #networking&lt;/p&gt;</summary>
+    <title>Authorizing Agent Tool Calls on Clean Model State</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-37-authorizing-agent-tool-calls-on"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.15274"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-37-authorizing-agent-tool-calls-on</id>
+    <updated>2026-12-09T16:39:27+00:00</updated>
+    <summary type="html">&lt;p&gt;Large language model (LLM) agents read emails, documents, and web pages written by third parties, and then call tools, such as sending email or transferring money, with the user&amp;apos;s authority. Instructions hidden in that content, known as indirect prompt injection, can turn these tool calls against the user.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.15274&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #cryptography #ml-theory&lt;/p&gt;</summary>
   </entry>
 </feed>

@@ -5,61 +5,69 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-kernel-os.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-kernel-os.xml</id>
-  <updated>2026-12-09T21:48:32.774867750+00:00</updated>
+  <updated>2026-12-10T23:37:25.222988861+00:00</updated>
   <entry>
-    <title>Securing the Lifeline: Enforcing Read and Write Access Control in Vehicular Safety Services</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-10-38-securing-the-lifeline-enforcing-read"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.13218"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-10-38-securing-the-lifeline-enforcing-read</id>
-    <updated>2026-12-08T14:03:32+00:00</updated>
-    <summary type="html">&lt;p&gt;Vehicular safety services increasingly rely on timely dissemination of safety messages among vehicles and roadside infrastructures to prevent accidents and enhance road safety. However, existing security solutions mainly emphasize on authentication and integrity, while offering limited support for fine-grained access control over who is authorized to transmit as well as access to the safety-critical information.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.13218&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #cryptography #networking&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>flowlint: Auditing network intrusion detection datasets from the feature table alone</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-10-39-flowlint-auditing-network-intrusion-detection"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.12931"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-10-39-flowlint-auditing-network-intrusion-detection</id>
-    <updated>2026-12-08T11:03:01+00:00</updated>
-    <summary type="html">&lt;p&gt;Intrusion detection research relies on a few public flow datasets, most produced by some version of CICFlowMeter. The extractor, its version and settings are rarely stated, yet each version&amp;apos;s faults change what the columns mean, and users usually have only the released feature table.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.12931&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #cryptography #networking&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>MatterProbe: Directed Greybox Fuzzing of Vendor-Specific Firmware Logic</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-10-40-matterprobe-directed-greybox-fuzzing-of"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.12917"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-10-40-matterprobe-directed-greybox-fuzzing-of</id>
-    <updated>2026-12-08T10:56:01+00:00</updated>
-    <summary type="html">&lt;p&gt;Matter is an application-layer protocol designed to enable interoperability among heterogeneous IoT devices and vendors. While the official Matter SDK is extensively tested, vendor-specific code that extends it with proprietary features and business logic represents an important security-testing surface that is not directly covered by standard SDK-level testing.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.12917&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #cryptography #networking&lt;/p&gt;</summary>
+    <title>Authorizing Agent Tool Calls on Clean Model State</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-37-authorizing-agent-tool-calls-on"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.15274"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-37-authorizing-agent-tool-calls-on</id>
+    <updated>2026-12-09T16:39:27+00:00</updated>
+    <summary type="html">&lt;p&gt;Large language model (LLM) agents read emails, documents, and web pages written by third parties, and then call tools, such as sending email or transferring money, with the user&amp;apos;s authority. Instructions hidden in that content, known as indirect prompt injection, can turn these tool calls against the user.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.15274&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #cryptography #ml-theory&lt;/p&gt;</summary>
   </entry>
   <entry>
     <title>Doom GPU Flame Graphs</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-10-41-doom-gpu-flame-graphs"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-38-doom-gpu-flame-graphs"/>
     <link rel="related" href="http://www.brendangregg.com/blog//2025-05-01/doom-gpu-flame-graphs.html"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-10-41-doom-gpu-flame-graphs</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-38-doom-gpu-flame-graphs</id>
     <updated>2025-04-30T14:00:00+00:00</updated>
     <summary type="html">&lt;p&gt;AI Flame Graphs are now open source and include Intel Battlemage GPU support, which means it can also generate full-stack GPU flame graphs for providing new insights into gaming performance, especially when coupled with FlameScope (an older open source… Here&amp;apos;s an example of GZDoom, and I&amp;apos;ll start with flame scopes for both CPU and GPU utilization, with details annotated: (Here are the raw CPU and GPU versions.)…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;http://www.brendangregg.com/blog//2025-05-01/doom-gpu-flame-graphs.html&quot;&gt;Brendan Gregg (Systems Performance &amp;amp; eBPF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance #compilers #combinatorics&lt;/p&gt;</summary>
   </entry>
   <entry>
+    <title>Testing ubiquitous binary formats, Part 1: zlib(s)</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-40-testing-ubiquitous-binary-formats-part"/>
+    <link rel="related" href="https://projectzero.google/2026/12/ubiquitous-binary-zlib.html"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-40-testing-ubiquitous-binary-formats-part</id>
+    <updated>2026-12-10T08:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;Some of the most ubiquitous attack surfaces are in complex low-level binary parsers - like compression libraries and media decoders - that are tedious to manually audit and test. Over the past few years, I have spent a lot of time manually auditing and using LLMs to audit these codebases.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://projectzero.google/2026/12/ubiquitous-binary-zlib.html&quot;&gt;Google Project Zero&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #kernel-os #agents&lt;/p&gt;</summary>
+  </entry>
+  <entry>
     <title>VirtualBox Process Hardening on Windows 2026 Edition: What’s a Single Bit Between Friends?</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-10-43-virtualbox-process-hardening-on-windows"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-41-virtualbox-process-hardening-on-windows"/>
     <link rel="related" href="https://projectzero.google/2026/11/virtualbox-process-hardening.html"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-10-43-virtualbox-process-hardening-on-windows</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-41-virtualbox-process-hardening-on-windows</id>
     <updated>2026-11-23T08:00:00+00:00</updated>
     <summary type="html">&lt;p&gt;Back in 2017 I did some research into Oracle VirtualBox on Windows. Specifically I focussed on their mechanism to protect their VM processes from the user on the host.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://projectzero.google/2026/11/virtualbox-process-hardening.html&quot;&gt;Google Project Zero&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #kernel-os&lt;/p&gt;</summary>
   </entry>
   <entry>
     <title>Policy and Disclosure: 2026 Edition</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-10-44-policy-and-disclosure-2026-edition"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-42-policy-and-disclosure-2026-edition"/>
     <link rel="related" href="https://projectzero.google/2026/11/disclosure-policy.html"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-10-44-policy-and-disclosure-2026-edition</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-42-policy-and-disclosure-2026-edition</id>
     <updated>2026-11-13T08:00:00+00:00</updated>
     <summary type="html">&lt;p&gt;Since 2021, Project Zero has followed a “90 + 30” vulnerability disclosure policy, allowing vendors up to 90 days to remediate a vulnerability plus an extra 30 days “soak time” for patch rollout. Our goal was to encourage faster patching and give vendors time to deliver patches to users.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://projectzero.google/2026/11/disclosure-policy.html&quot;&gt;Google Project Zero&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #kernel-os&lt;/p&gt;</summary>
   </entry>
   <entry>
     <title>Fuzzers vs. AI: Comparing Fuzzilli and BigSleep on JavaScript Engines</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-10-45-fuzzers-vs-ai-comparing-fuzzilli"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-43-fuzzers-vs-ai-comparing-fuzzilli"/>
     <link rel="related" href="https://projectzero.google/2026/10/fuzzing-v-AI.html"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-10-45-fuzzers-vs-ai-comparing-fuzzilli</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-43-fuzzers-vs-ai-comparing-fuzzilli</id>
     <updated>2026-10-27T07:00:00+00:00</updated>
     <summary type="html">&lt;p&gt;Summary Project Zero compared two automated tools used by Google to find vulnerabilities in Chrome’s JavaScript engine, V8, on a regular basis. Fuzzilli is a generative JavaScript engine fuzzer and BigSleep is an LLM-based bug finding system.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://projectzero.google/2026/10/fuzzing-v-AI.html&quot;&gt;Google Project Zero&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #kernel-os #agents&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>How to fix a bug in a fix</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-44-how-to-fix-a-bug"/>
+    <link rel="related" href="https://projectzero.google/2026/10/emergency-patching.html"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-44-how-to-fix-a-bug</id>
+    <updated>2026-10-06T07:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;Project Zero often works with software vendors to remediate the vulnerabilities we report and provide broader guidance on making software more secure. Some vendors express concern about potential scenarios in which they are unable to fix vulnerabilities that are causing immediate user harm, due to limitations in their patch delivery systems.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://projectzero.google/2026/10/emergency-patching.html&quot;&gt;Google Project Zero&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #kernel-os&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Windows Exploitation Techniques: Dangling COM Object Registrations</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-45-windows-exploitation-techniques-dangling-com"/>
+    <link rel="related" href="https://projectzero.google/2026/09/windows-dangling-com.html"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-45-windows-exploitation-techniques-dangling-com</id>
+    <updated>2026-09-21T07:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;This short blog post is about abusing a privilege escalation bug that Microsoft recently fixed in Windows, CVE-2026-66804, that I and 14 others reported. This issue is an incomplete fix for CVE-2026-50343, a bug dubbed “Dark Elevator” by Calif.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://projectzero.google/2026/09/windows-dangling-com.html&quot;&gt;Google Project Zero&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #kernel-os&lt;/p&gt;</summary>
   </entry>
 </feed>

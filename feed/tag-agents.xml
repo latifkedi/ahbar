@@ -5,52 +5,68 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-agents.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-agents.xml</id>
-  <updated>2026-12-09T21:48:32.774867750+00:00</updated>
+  <updated>2026-12-10T23:37:25.222988861+00:00</updated>
   <entry>
-    <title>VLX-Decide: A System One Model for Multimodal Agents across Digital and Physical Environments</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-10-15-vlx-decide-a-system-one"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.11416"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-10-15-vlx-decide-a-system-one</id>
-    <updated>2026-12-06T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Multimodal agents operating in digital and physical environments must repeatedly choose among alternatives grounded in the current observation, from interface elements on a screen to feasible robot trajectories. We introduce VLX-Decide, a System 1 decision model that maps an instruction and multimodal context to a probability distribution over supplied candidates in a single forward pass.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.11416&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #agents #robotics&lt;/p&gt;</summary>
+    <title>SpatialRT introduces a standalone pure-CUDA rendering engine that decouples visual rendering from physics, achieving over 1 million FPS and 65,535 concurrent worlds on a single GPU.</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-10-spatialrt-over-200x-acceleration-for"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.14607"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-10-spatialrt-over-200x-acceleration-for</id>
+    <updated>2026-12-08T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;SpatialRT addresses the visual concurrency wall in embodied AI simulation by compiling static geometry and global illumination into a unified $O(1)$ GPU scene cache. Dynamic objects and agent states stepped by external physics backends are rasterized and fused directly within CUDA registers using metric depth, completely bypassing traditional heavy graphics pipelines. On the city-scale SpatialWorld environment, this pure-CUDA architecture scales render throughput to 1.01M FPS across 65,535 concurrent instances, delivering a $208\times$ to $2,466\times$ speedup over conventional simulators and accelerating online reinforcement learning by up to $140.9\times$.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.14607&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #combinatorics #agents&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Learning at and Beyond the Competence Boundary for On-Policy Post-Training</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-10-16-learning-at-and-beyond-the"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.06757"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-10-16-learning-at-and-beyond-the</id>
-    <updated>2026-12-03T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;On-policy post-training adapts learning to a model&amp;apos;s current behavior, while adaptive curriculum learning adjusts task selection to its evolving competence. Yet adapting responses and selecting from existing tasks still leaves a critical gap: persistent failures reveal capability deficits but do not by themselves create the new practice needed to overcome them.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.06757&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #agents&lt;/p&gt;</summary>
+    <title>Code2LiveDeck: Agentic Generation of Dynamic Presentations</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-14-code2livedeck-agentic-generation-of-dynamic"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.11425"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-14-code2livedeck-agentic-generation-of-dynamic</id>
+    <updated>2026-12-06T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;Existing presentation generation systems focus on static slide appearance, overlooking the animations and interactions of live presentations. While recent code-to-video agents use executable programs to create dynamic visuals, they produce non-interactive videos rather than decks that speakers and audiences can control live.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.11425&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #agents&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Learning with not Enough Data Part 3: Data Generation</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-17-learning-with-not-enough-data"/>
+    <link rel="related" href="https://lilianweng.github.io/posts/2022-04-15-data-gen/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-17-learning-with-not-enough-data</id>
+    <updated>2022-04-15T22:10:30+00:00</updated>
+    <summary type="html">&lt;p&gt;Here comes the Part 3 on learning with not enough data (Previous: Part 1 and Part 2 ). Let’s consider two approaches for generating synthetic data for training.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lilianweng.github.io/posts/2022-04-15-data-gen/&quot;&gt;Lilian Weng (Lil&amp;apos;Log)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #agents&lt;/p&gt;</summary>
   </entry>
   <entry>
     <title>When the unthinkable happens: perceptions of monetary policy in tail events</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-10-64-when-the-unthinkable-happens-perceptions"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-64-when-the-unthinkable-happens-perceptions"/>
     <link rel="related" href="https://www.bis.org/publications/working-paper-1398-when-unthinkable-happens-perceptions-monetary-policy-tail-events"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-10-64-when-the-unthinkable-happens-perceptions</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-64-when-the-unthinkable-happens-perceptions</id>
     <updated>2026-11-24T00:00:00+00:00</updated>
     <summary type="html">&lt;p&gt;Focus Public perceptions of monetary policy play a central role in determining the effectiveness of policy actions. Despite central banks’ efforts to improve communication, the public has an incomplete understanding of how policymakers respond to economic shocks.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.bis.org/publications/working-paper-1398-when-unthinkable-happens-perceptions-monetary-policy-tail-events&quot;&gt;Bank for International Settlements (BIS Research)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #monetary-policy #quant-finance #agents&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Folk Psychology as Mental Simulation</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-10-89-folk-psychology-as-mental-simulation"/>
-    <link rel="related" href="https://plato.stanford.edu/entries/folkpsych-simulation/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-10-89-folk-psychology-as-mental-simulation</id>
-    <updated>2026-11-28T05:55:42+00:00</updated>
-    <summary type="html">&lt;p&gt;[Revised entry by Luca Barlassina, Shannon Spaulding, and Robert M. Gordon on November 27, 2026.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://plato.stanford.edu/entries/folkpsych-simulation/&quot;&gt;Stanford Encyclopedia of Philosophy (SEP)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #philosophy-of-science #epistemology #combinatorics #agents&lt;/p&gt;</summary>
+    <title>Can interacting AI agents reproduce human behavior?</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-50-can-interacting-ai-agents-reproduce"/>
+    <link rel="related" href="https://www.nature.com/articles/s43588-026-01081-y"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-50-can-interacting-ai-agents-reproduce</id>
+    <updated>2026-12-10T00:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;Nature Computational Science, Published online: 10 December 2026; doi:10.1038/s43588-026-01081-y A classic supply chain game shows that language model agents often produce exaggerated ordering swings, while guidance based on human decision heuristics brings…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.nature.com/articles/s43588-026-01081-y&quot;&gt;Nature Computational Science&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #bioinformatics #materials-science #agents&lt;/p&gt;</summary>
   </entry>
   <entry>
     <title>System of agentic AI for the discovery of metal–organic frameworks</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-10-52-system-of-agentic-ai-for"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-53-system-of-agentic-ai-for"/>
     <link rel="related" href="https://www.nature.com/articles/s43588-026-01058-x"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-10-52-system-of-agentic-ai-for</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-53-system-of-agentic-ai-for</id>
     <updated>2026-11-20T00:00:00+00:00</updated>
     <summary type="html">&lt;p&gt;Nature Computational Science, Published online: 20 November 2026; doi:10.1038/s43588-026-01058-x An agentic AI system, MOFGen, is developed to accelerate the discovery of synthesizable metal–organic frameworks.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.nature.com/articles/s43588-026-01058-x&quot;&gt;Nature Computational Science&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #bioinformatics #materials-science #agents&lt;/p&gt;</summary>
   </entry>
   <entry>
+    <title>Testing ubiquitous binary formats, Part 1: zlib(s)</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-40-testing-ubiquitous-binary-formats-part"/>
+    <link rel="related" href="https://projectzero.google/2026/12/ubiquitous-binary-zlib.html"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-40-testing-ubiquitous-binary-formats-part</id>
+    <updated>2026-12-10T08:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;Some of the most ubiquitous attack surfaces are in complex low-level binary parsers - like compression libraries and media decoders - that are tedious to manually audit and test. Over the past few years, I have spent a lot of time manually auditing and using LLMs to audit these codebases.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://projectzero.google/2026/12/ubiquitous-binary-zlib.html&quot;&gt;Google Project Zero&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #kernel-os #agents&lt;/p&gt;</summary>
+  </entry>
+  <entry>
     <title>Fuzzers vs. AI: Comparing Fuzzilli and BigSleep on JavaScript Engines</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-10-45-fuzzers-vs-ai-comparing-fuzzilli"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-43-fuzzers-vs-ai-comparing-fuzzilli"/>
     <link rel="related" href="https://projectzero.google/2026/10/fuzzing-v-AI.html"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-10-45-fuzzers-vs-ai-comparing-fuzzilli</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-43-fuzzers-vs-ai-comparing-fuzzilli</id>
     <updated>2026-10-27T07:00:00+00:00</updated>
     <summary type="html">&lt;p&gt;Summary Project Zero compared two automated tools used by Google to find vulnerabilities in Chrome’s JavaScript engine, V8, on a regular basis. Fuzzilli is a generative JavaScript engine fuzzer and BigSleep is an LLM-based bug finding system.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://projectzero.google/2026/10/fuzzing-v-AI.html&quot;&gt;Google Project Zero&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #kernel-os #agents&lt;/p&gt;</summary>
   </entry>
