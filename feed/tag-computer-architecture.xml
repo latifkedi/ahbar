@@ -5,13 +5,45 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-computer-architecture.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-computer-architecture.xml</id>
-  <updated>2026-12-10T23:37:25.222988861+00:00</updated>
+  <updated>2026-12-11T21:09:11.593166371+00:00</updated>
   <entry>
-    <title>Authorizing Agent Tool Calls on Clean Model State</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-37-authorizing-agent-tool-calls-on"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.15274"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-37-authorizing-agent-tool-calls-on</id>
-    <updated>2026-12-09T16:39:27+00:00</updated>
-    <summary type="html">&lt;p&gt;Large language model (LLM) agents read emails, documents, and web pages written by third parties, and then call tools, such as sending email or transferring money, with the user&amp;apos;s authority. Instructions hidden in that content, known as indirect prompt injection, can turn these tool calls against the user.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.15274&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #cryptography #ml-theory&lt;/p&gt;</summary>
+    <title>Towards a Zero-Trust Communication Plane for Networked LLM Agent Systems</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-38-towards-a-zero-trust-communication"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.17184"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-38-towards-a-zero-trust-communication</id>
+    <updated>2026-12-10T17:44:19+00:00</updated>
+    <summary type="html">&lt;p&gt;Multi-agent large language model (LLM) systems now help operate networks, clouds, and edge platforms, yet the channel over which their agents, tools, and memories communicate carries no security semantics. A message records nothing about where its content came from, what actions it may trigger, or how to contain it once malicious.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17184&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #networking #cryptography&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Verifying Feedback Before Scheduling: Zero-Trust Link Adaptation under Adversarial CSI</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-39-verifying-feedback-before-scheduling-zero"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.17018"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-39-verifying-feedback-before-scheduling-zero</id>
+    <updated>2026-12-10T16:14:04+00:00</updated>
+    <summary type="html">&lt;p&gt;Modern cellular link adaptation uses channel state information (CSI) and retransmission feedback from user equipment to select transmission parameters. Falsified feedback can manipulate modulation, coding, spatial rank, precoding, and resource allocation without changing the channel, threatening reliability and latency.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17018&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #networking #cryptography&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>HESTIA: Storage-Centric Algorithm-Hardware Co-Design for Efficient Query Processing on Homomorphically Encrypted Databases</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-40-hestia-storage-centric-algorithm-hardware"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.16627"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-40-hestia-storage-centric-algorithm-hardware</id>
+    <updated>2026-12-10T12:12:41+00:00</updated>
+    <summary type="html">&lt;p&gt;Homomorphic encryption (HE) enables relational queries to run directly on an encrypted database without decryption, providing strong privacy for analytics over sensitive data. However, query processing on HE databases suffers from two key limitations.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.16627&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #cryptography #databases&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>PicoVMs: Agent Environments as Deterministic State Machines</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-43-picovms-agent-environments-as-deterministic"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.16603"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-43-picovms-agent-environments-as-deterministic</id>
+    <updated>2026-12-10T11:57:41+00:00</updated>
+    <summary type="html">&lt;p&gt;AI agents increasingly run untrusted commands in isolated, ephemeral Linux environments. These environments need to be lightweight, branchable, and reproducible.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.16603&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #distributed-systems #ml-theory&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>OptiLean: Trusted and Scalable Agentic Hardware Optimization under Formal Specifications</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-44-optilean-trusted-and-scalable-agentic"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.16515"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-44-optilean-trusted-and-scalable-agentic</id>
+    <updated>2026-12-10T10:39:09+00:00</updated>
+    <summary type="html">&lt;p&gt;LLM agents can optimize digital hardware rapidly, but their designs may exploit gaps in validation and violate specifications. We present OptiLean, an optimization loop with a trusted verification gate.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.16515&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #rust #infosec&lt;/p&gt;</summary>
   </entry>
 </feed>

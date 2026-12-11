@@ -5,85 +5,45 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-infosec.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-infosec.xml</id>
-  <updated>2026-12-10T23:37:25.222988861+00:00</updated>
+  <updated>2026-12-11T21:09:11.593166371+00:00</updated>
   <entry>
-    <title>Behavioral Hijacking of World Models</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-13-behavioral-hijacking-of-world-models"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.04135"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-13-behavioral-hijacking-of-world-models</id>
-    <updated>2026-12-01T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Video-generative world models have demonstrated remarkable capabilities in synthesizing realistic and physically plausible videos. Yet they can generate visually coherent futures that deviate from the conditioning instructions or control actions.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.04135&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #infosec #robotics&lt;/p&gt;</summary>
+    <title>A self-upvoting Hacker News submission exploited state-changing GET requests on the vote endpoint to automatically increment its vote count when clicked by logged-in users.</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-03-show-hn-this-up-votes"/>
+    <link rel="related" href="http://news.ycombinator.com/vote?for=3742902&amp;dir=up&amp;whence=%6e%65%77%65%73%74"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-03-show-hn-this-up-votes</id>
+    <updated>2012-03-23T00:40:39Z</updated>
+    <summary type="html">&lt;p&gt;The submission targeted the web platform&amp;apos;s internal endpoint `$vote?for=3742902&amp;amp;dir=up$` directly via a submitted URL, exploiting ambient cookie authentication. When an authenticated user navigated to the link, the browser automatically dispatched an HTTP request executing an upvote for the item without additional confirmation. This demonstrated a Cross-Site Request Forgery (CSRF) vulnerability arising from handling state mutations via GET-style URL parameters.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;http://news.ycombinator.com/vote?for=3742902&amp;amp;dir=up&amp;amp;whence=%6e%65%77%65%73%74&quot;&gt;Show HN (Trending Repos &amp;amp; Tools)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #trending-repo #open-source #infosec&lt;/p&gt;</summary>
   </entry>
   <entry>
     <title>Anonymous credentials: an illustrated primer (Part 2)</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-55-anonymous-credentials-an-illustrated-primer"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-57-anonymous-credentials-an-illustrated-primer"/>
     <link rel="related" href="https://blog.cryptographyengineering.com/2026/04/17/anonymous-credentials-an-illustrated-primer-part-2/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-55-anonymous-credentials-an-illustrated-primer</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-57-anonymous-credentials-an-illustrated-primer</id>
     <updated>2026-04-17T17:19:15+00:00</updated>
     <summary type="html">&lt;p&gt;This is the second in a series of posts about anonymous credentials. You can find the first part here.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://blog.cryptographyengineering.com/2026/04/17/anonymous-credentials-an-illustrated-primer-part-2/&quot;&gt;Cryptography Engineering (Matthew Green)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #post-quantum #infosec #number-theory&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Orchestrated Chaos: Transforming Stochastic Race Conditions into Deterministic Exploits</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-56-orchestrated-chaos-transforming-stochastic-race"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.14634"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-56-orchestrated-chaos-transforming-stochastic-race</id>
-    <updated>2026-12-09T09:26:50+00:00</updated>
-    <summary type="html">&lt;p&gt;Race conditions are traditionally viewed as unreliable, stochastic vulnerabilities limited by network jitter and protocol state. In this paper, we demonstrate how race conditions in HTTP/3 and extensible priorities in RFC 9218 can become near-deterministic server-side vulnerabilities.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.14634&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #databases #infosec&lt;/p&gt;</summary>
+    <title>OptiLean: Trusted and Scalable Agentic Hardware Optimization under Formal Specifications</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-44-optilean-trusted-and-scalable-agentic"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.16515"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-44-optilean-trusted-and-scalable-agentic</id>
+    <updated>2026-12-10T10:39:09+00:00</updated>
+    <summary type="html">&lt;p&gt;LLM agents can optimize digital hardware rapidly, but their designs may exploit gaps in validation and violate specifications. We present OptiLean, an optimization loop with a trusted verification gate.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.16515&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #rust #infosec&lt;/p&gt;</summary>
   </entry>
   <entry>
     <title>Package managers have an integrity problem</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-39-package-managers-have-an-integrity"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-42-package-managers-have-an-integrity"/>
     <link rel="related" href="https://blog.trailofbits.com/2026/10/14/package-managers-have-an-integrity-problem/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-39-package-managers-have-an-integrity</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-42-package-managers-have-an-integrity</id>
     <updated>2026-10-14T11:00:00+00:00</updated>
     <summary type="html">&lt;p&gt;I tested 25 of the most popular package managers to check whether they detect a compromised package repository injecting malicious code into legitimate packages. This code integrity problem could be solved using cryptographic hashes or signatures, but many package managers are still vulnerable to this threat.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://blog.trailofbits.com/2026/10/14/package-managers-have-an-integrity-problem/&quot;&gt;Trail of Bits Security Research&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #cryptography #rust #databases&lt;/p&gt;</summary>
   </entry>
   <entry>
     <title>Testing ubiquitous binary formats, Part 1: zlib(s)</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-40-testing-ubiquitous-binary-formats-part"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-45-testing-ubiquitous-binary-formats-part"/>
     <link rel="related" href="https://projectzero.google/2026/12/ubiquitous-binary-zlib.html"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-40-testing-ubiquitous-binary-formats-part</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-45-testing-ubiquitous-binary-formats-part</id>
     <updated>2026-12-10T08:00:00+00:00</updated>
     <summary type="html">&lt;p&gt;Some of the most ubiquitous attack surfaces are in complex low-level binary parsers - like compression libraries and media decoders - that are tedious to manually audit and test. Over the past few years, I have spent a lot of time manually auditing and using LLMs to audit these codebases.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://projectzero.google/2026/12/ubiquitous-binary-zlib.html&quot;&gt;Google Project Zero&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #kernel-os #agents&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>VirtualBox Process Hardening on Windows 2026 Edition: What’s a Single Bit Between Friends?</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-41-virtualbox-process-hardening-on-windows"/>
-    <link rel="related" href="https://projectzero.google/2026/11/virtualbox-process-hardening.html"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-41-virtualbox-process-hardening-on-windows</id>
-    <updated>2026-11-23T08:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;Back in 2017 I did some research into Oracle VirtualBox on Windows. Specifically I focussed on their mechanism to protect their VM processes from the user on the host.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://projectzero.google/2026/11/virtualbox-process-hardening.html&quot;&gt;Google Project Zero&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #kernel-os&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Policy and Disclosure: 2026 Edition</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-42-policy-and-disclosure-2026-edition"/>
-    <link rel="related" href="https://projectzero.google/2026/11/disclosure-policy.html"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-42-policy-and-disclosure-2026-edition</id>
-    <updated>2026-11-13T08:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;Since 2021, Project Zero has followed a “90 + 30” vulnerability disclosure policy, allowing vendors up to 90 days to remediate a vulnerability plus an extra 30 days “soak time” for patch rollout. Our goal was to encourage faster patching and give vendors time to deliver patches to users.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://projectzero.google/2026/11/disclosure-policy.html&quot;&gt;Google Project Zero&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #kernel-os&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Fuzzers vs. AI: Comparing Fuzzilli and BigSleep on JavaScript Engines</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-43-fuzzers-vs-ai-comparing-fuzzilli"/>
-    <link rel="related" href="https://projectzero.google/2026/10/fuzzing-v-AI.html"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-43-fuzzers-vs-ai-comparing-fuzzilli</id>
-    <updated>2026-10-27T07:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;Summary Project Zero compared two automated tools used by Google to find vulnerabilities in Chrome’s JavaScript engine, V8, on a regular basis. Fuzzilli is a generative JavaScript engine fuzzer and BigSleep is an LLM-based bug finding system.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://projectzero.google/2026/10/fuzzing-v-AI.html&quot;&gt;Google Project Zero&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #kernel-os #agents&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>How to fix a bug in a fix</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-44-how-to-fix-a-bug"/>
-    <link rel="related" href="https://projectzero.google/2026/10/emergency-patching.html"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-44-how-to-fix-a-bug</id>
-    <updated>2026-10-06T07:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;Project Zero often works with software vendors to remediate the vulnerabilities we report and provide broader guidance on making software more secure. Some vendors express concern about potential scenarios in which they are unable to fix vulnerabilities that are causing immediate user harm, due to limitations in their patch delivery systems.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://projectzero.google/2026/10/emergency-patching.html&quot;&gt;Google Project Zero&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #kernel-os&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Windows Exploitation Techniques: Dangling COM Object Registrations</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-45-windows-exploitation-techniques-dangling-com"/>
-    <link rel="related" href="https://projectzero.google/2026/09/windows-dangling-com.html"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-45-windows-exploitation-techniques-dangling-com</id>
-    <updated>2026-09-21T07:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;This short blog post is about abusing a privilege escalation bug that Microsoft recently fixed in Windows, CVE-2026-66804, that I and 14 others reported. This issue is an incomplete fix for CVE-2026-50343, a bug dubbed “Dark Elevator” by Calif.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://projectzero.google/2026/09/windows-dangling-com.html&quot;&gt;Google Project Zero&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #kernel-os&lt;/p&gt;</summary>
   </entry>
 </feed>

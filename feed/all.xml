@@ -5,325 +5,325 @@
   <link href="https://latifkedi.github.io/ahbar/feed/all.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/all.xml</id>
-  <updated>2026-12-10T23:37:25.222988861+00:00</updated>
+  <updated>2026-12-11T21:09:11.593166371+00:00</updated>
   <entry>
-    <title>Cloudflare&apos;s forced withdrawal of 1.1.1.1 from Belgium</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-01-cloudflare-s-forced-withdrawal-of"/>
-    <link rel="related" href="https://blog.cloudflare.com/1111-withdrawal-from-belgium/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-01-cloudflare-s-forced-withdrawal-of</id>
-    <updated>2026-12-10T10:10:33Z</updated>
-    <summary type="html">&lt;p&gt;On January 2, 2027, as a result of a recent court order, Cloudflare will stop offering its public DNS resolver 1.1.1.1 to users in Belgium. We have serious concerns about the impact this will have on Internet users in Belgium, and about the broader implications for the open Internet.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://blog.cloudflare.com/1111-withdrawal-from-belgium/&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #software-architecture #open-source&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Show HN: An e-ink frame that hears birds and draws them as 1800s illustrations</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-02-show-hn-an-e-ink"/>
+    <title>Fugleramme is an open-source ambient device that captures outdoor bird calls, classifies species via audio ML, and displays 1800s-style natural history illustrations on an e-ink screen.</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-01-show-hn-an-e-ink"/>
     <link rel="related" href="https://github.com/arnegiacomo/fugleramme"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-02-show-hn-an-e-ink</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-01-show-hn-an-e-ink</id>
     <updated>2026-09-15T12:31:10Z</updated>
-    <summary type="html">&lt;p&gt;Show HN: An e-ink frame that hears birds and draws them as 1800s illustrations&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://github.com/arnegiacomo/fugleramme&quot;&gt;Show HN (Trending Repos &amp;amp; Tools)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #trending-repo #open-source&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;The system continuously captures surrounding audio using an embedded microphone and processes audio chunks through a bioacoustic classification model like BirdNET. Upon confident species detection, it queries an AI generation model or curated asset database to fetch an 1800s vintage ornithological illustration. The image is optimized via spatial dithering algorithms for the target e-ink display palette and rendered over SPI, creating a low-power aesthetic display synchronized with local ecology.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://github.com/arnegiacomo/fugleramme&quot;&gt;Show HN (Trending Repos &amp;amp; Tools)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #trending-repo #open-source&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Show HN: This up votes itself</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-04-show-hn-this-up-votes"/>
-    <link rel="related" href="http://news.ycombinator.com/vote?for=3742902&amp;dir=up&amp;whence=%6e%65%77%65%73%74"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-04-show-hn-this-up-votes</id>
-    <updated>2012-03-23T00:40:39Z</updated>
-    <summary type="html">&lt;p&gt;Show HN: This up votes itself&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;http://news.ycombinator.com/vote?for=3742902&amp;amp;dir=up&amp;amp;whence=%6e%65%77%65%73%74&quot;&gt;Show HN (Trending Repos &amp;amp; Tools)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #trending-repo #open-source&lt;/p&gt;</summary>
+    <title>An agentic framework for text-driven video motion editing transforms source motion into explicit point track trajectory modifications using a coding agent prior to track-conditioned video generation.</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-10-agentic-video-motion-editing-with"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.17336"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-10-agentic-video-motion-editing-with</id>
+    <updated>2026-12-09T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;Traditional text-driven video editing models struggle to modify fine-grained motion trajectories while preserving unchanged scene dynamics. This paper introduces an agentic framework where an LLM-driven coding agent extracts dense point tracks from a source video via vision tools and programmatically transforms them into target tracks representing the prompt. These target tracks $T_{tgt} \in \mathbb{R}^{N \times F \times 2}$ are conditioned into a video-to-video diffusion architecture to explicitly control target motion while using unchanged trajectories to preserve scene background. An iterative agentic loop enables a secondary agent session to critique generated videos and refine track parameters dynamically.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17336&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #agents&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Show HN: Gemini Pro 3 imagines the HN front page 10 years from now</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-05-show-hn-gemini-pro-3"/>
-    <link rel="related" href="https://dosaygo-studio.github.io/hn-front-page-2035/news"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-05-show-hn-gemini-pro-3</id>
-    <updated>2025-12-09T15:00:38Z</updated>
-    <summary type="html">&lt;p&gt;Show HN: Gemini Pro 3 imagines the HN front page 10 years from now&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://dosaygo-studio.github.io/hn-front-page-2035/news&quot;&gt;Show HN (Trending Repos &amp;amp; Tools)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #trending-repo #open-source&lt;/p&gt;</summary>
+    <title>Stop the STOP CSAM Act</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-55-stop-the-stop-csam-act"/>
+    <link rel="related" href="https://blog.cryptographyengineering.com/2026/12/11/stop-the-stop-csam-act/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-55-stop-the-stop-csam-act</id>
+    <updated>2026-12-11T15:49:40Z</updated>
+    <summary type="html">&lt;p&gt;This is a slightly expanded version of a Twitter/Bluesky thread, and reads like one. I wanted to put it somewhere more permanent.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://blog.cryptographyengineering.com/2026/12/11/stop-the-stop-csam-act/&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #software-architecture #open-source #combinatorics&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Show HN: I made an open-source laptop from scratch</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-06-show-hn-i-made-an"/>
-    <link rel="related" href="https://www.byran.ee/posts/creation/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-06-show-hn-i-made-an</id>
-    <updated>2025-01-22T20:41:52Z</updated>
-    <summary type="html">&lt;p&gt;Show HN: I made an open-source laptop from scratch&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.byran.ee/posts/creation/&quot;&gt;Show HN (Trending Repos &amp;amp; Tools)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #trending-repo #open-source&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Gamestonk Terminal (now OpenBB Terminal) is an open-source Python-based financial research platform providing an accessible CLI alternative to proprietary systems like Bloomberg Terminal.</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-03-show-hn-can-t-afford"/>
+    <title>GamestonkTerminal (now OpenBB Terminal) provides an open-source, Python-based terminal interface that aggregates financial market data, macroeconomic indicators, and quantitative analytics across equities, options, crypto, and forex.</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-02-show-hn-can-t-afford"/>
     <link rel="related" href="https://github.com/DidierRLopes/GamestonkTerminal"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-03-show-hn-can-t-afford</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-02-show-hn-can-t-afford</id>
     <updated>2021-02-25T01:47:30Z</updated>
-    <summary type="html">&lt;p&gt;Gamestonk Terminal aggregates financial data across equities, crypto, forex, options, and macroeconomic feeds by unifying disparate REST APIs into a standardized CLI application. The platform leverages Python libraries ($pandas$, $Plotly$, $statsmodels$) to perform automated technical analysis, sentiment mining from social channels, and portfolio optimization via quantitative financial models. By abstracting API key management and data ingestion pipelines into modular command structures, it provides zero-cost financial analytics without relying on closed proprietary infrastructure.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://github.com/DidierRLopes/GamestonkTerminal&quot;&gt;Show HN (Trending Repos &amp;amp; Tools)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #trending-repo #open-source #python&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;GamestonkTerminal integrates diverse financial APIs—including Yahoo Finance, Alpha Vantage, FRED, and SEC EDGAR—into an extensible command-line and Python-driven analytical environment. The system normalizes heterogeneous data feeds into structured DataFrames to execute quantitative modeling, options pricing via Black-Scholes ($C = S_0 N(d_1) - K e^{-rT} N(d_2)$), and technical analysis indicators. By offering modular command menus, the software democratizes access to institutional-grade equity research and portfolio analysis tools without subscription fees.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://github.com/DidierRLopes/GamestonkTerminal&quot;&gt;Show HN (Trending Repos &amp;amp; Tools)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #trending-repo #open-source #python&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Show HN: A retro video game console I&apos;ve been working on in my free time</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-08-show-hn-a-retro-video"/>
+    <title>This paper presents a unified taxonomy and formulation for 3D coding—representing spatial content as executable programs—cataloging 71 benchmarks and introducing a counterfactual protocol to evaluate programmatic design intent.</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-11-3d-coding-foundations-representations-methods"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.17181"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-11-3d-coding-foundations-representations-methods</id>
+    <updated>2026-12-09T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;3D coding represents spatial and dynamic content as executable programs rather than static explicit representations, enabling structural editability, simulation, and manufacturing. This survey unifies diverse 3D code modalities—ranging from parametric CAD and procedural geometry to shaders and physics scripts—under a single taxonomy, connecting generation methods such as execution-guided reinforcement learning and Code World Models. The authors catalog 50 datasets and 71 benchmarks, exposing critical evaluation inconsistencies such as execution filtering and procedural template leaks. To resolve these evaluation pitfalls, they introduce a counterfactual protocol that assesses whether generated programs preserve design intent under parametric edits.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17181&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #agents #robotics&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>A developer designed and built a fully open-source laptop from scratch, encompassing custom multi-layer PCB routing, power management, low-level firmware, and custom chassis design.</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-05-show-hn-i-made-an"/>
+    <link rel="related" href="https://www.byran.ee/posts/creation/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-05-show-hn-i-made-an</id>
+    <updated>2025-01-22T20:41:52Z</updated>
+    <summary type="html">&lt;p&gt;The project documents the end-to-end engineering of a fully functional open-source laptop built around a custom mainboard. The hardware features custom power management IC (PMIC) integration, high-speed differential signal routing for display interfaces like eDP, and an embedded microcontroller acting as a system controller. Embedded C firmware manages keyboard matrix scanning, power sequencing, and battery telemetry, while all CAD models, gerber files, and source code are released under open-source licenses.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.byran.ee/posts/creation/&quot;&gt;Show HN (Trending Repos &amp;amp; Tools)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #trending-repo #open-source #hardware&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>A conceptual framework categorizes latent knowledge in Large Foundation Models, defining methodologies to distinguish genuine internal representation access from prompt-cued online learning.</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-12-understanding-and-harnessing-latent-knowledge"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.17246"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-12-understanding-and-harnessing-latent-knowledge</id>
+    <updated>2026-12-09T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;Large foundation models often acquire internal facts and regularities that remain unexpressed or unreliable during standard generation. This paper synthesizes approaches for identifying and tracing latent knowledge via linear probing, causal path interventions, and representation analysis while establishing guards to differentiate knowledge elicitation from downstream task learning. The authors systematically review metrics for knowledge accessibility, stability, and computational overhead, highlighting open challenges in validating non-verbalizable perceptual or action representations in multimodal agents.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17246&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #agents&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>A Statement from Cryptography Researchers</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-56-a-statement-from-cryptography-researchers"/>
+    <link rel="related" href="https://cryptography-letter.ai"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-56-a-statement-from-cryptography-researchers</id>
+    <updated>2026-12-11T13:13:34Z</updated>
+    <summary type="html">&lt;p&gt;Comments&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://cryptography-letter.ai&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #software-architecture #open-source #combinatorics&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>OpenAI announced GPT-6.3 Astra, a new flagship foundation model designed for high-complexity reasoning, advanced coding, and heavy technical workloads.</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-06-gpt-6-3-astra"/>
+    <link rel="related" href="https://openai.com/index/introducing-gpt-6-3-astra/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-06-gpt-6-3-astra</id>
+    <updated>2026-12-11T18:57:48Z</updated>
+    <summary type="html">&lt;p&gt;OpenAI has introduced GPT-6.3 Astra as its latest flagship frontier model targeted at high-difficulty tasks. The model architecture incorporates advanced multi-step reasoning capabilities and optimized inference scaling to handle complex code generation, mathematical problem solving, and long-context analysis. Preliminary evaluations aim to surpass prior frontier models in logical consistency and multi-domain problem solving across complex benchmarks.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://openai.com/index/introducing-gpt-6-3-astra/&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #software-architecture #open-source #llm #ml-theory&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>A security audit of international border control and visa processing infrastructure revealed critical authorization and authentication vulnerabilities enabling unauthenticated administrative control over global passenger databases.</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-09-compromising-global-passport-visa-and"/>
+    <link rel="related" href="https://eaton-works.com/2026/12/10/god-mode-at-the-border/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-09-compromising-global-passport-visa-and</id>
+    <updated>2026-12-11T08:17:03Z</updated>
+    <summary type="html">&lt;p&gt;The research evaluated web application endpoints and API integrations powering national immigration, visa, and passport administration portals. By exploiting missing function-level access control (FLAC), broken object-level authorization (BOLA), and unauthenticated management endpoints, security controls were bypassed to achieve full read and write access to sensitive traveler records. The study demonstrates systemic web application security failures in sovereign infrastructure, permitting unauthorized visa approvals and arbitrary passport record manipulation.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eaton-works.com/2026/12/10/god-mode-at-the-border/&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #software-architecture #open-source&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>MiDiVLA: Pretraining Vision-Language-Action Models with Multi-Scale Decoupled Latent Actions from Internet Videos</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-14-midivla-pretraining-vision-language-action"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.16918"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-14-midivla-pretraining-vision-language-action</id>
+    <updated>2026-12-09T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;Vision-language-action (VLA) models are promising for general-purpose robotic manipulation, but their reliance on large-scale teleoperated trajectories limits scalability. We propose MiDiVLA, a framework for learning latent actions from unlabeled Internet videos through multi-scale decoupled dynamics modeling.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.16918&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #distributed-systems #inference&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>A custom homebrew retro video game console design featuring hardware-level video signal generation, audio synthesis, and custom system architecture.</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-08-show-hn-a-retro-video"/>
     <link rel="related" href="https://internalregister.github.io/2019/03/14/Homebrew-Console.html"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-08-show-hn-a-retro-video</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-08-show-hn-a-retro-video</id>
     <updated>2019-03-14T20:25:03Z</updated>
-    <summary type="html">&lt;p&gt;Show HN: A retro video game console I&amp;apos;ve been working on in my free time&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://internalregister.github.io/2019/03/14/Homebrew-Console.html&quot;&gt;Show HN (Trending Repos &amp;amp; Tools)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #trending-repo #open-source&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;The project details the design and implementation of a custom retro video game console built around a microcontroller-based architecture with custom hardware peripherals. It achieves low-latency video signal output through direct memory access and timer interrupts, alongside dedicated audio synthesis routines. The resulting embedded platform supports low-level game loop execution under strict RAM ($&amp;lt;128\text{ KB}$) and clock frequency constraints.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://internalregister.github.io/2019/03/14/Homebrew-Console.html&quot;&gt;Show HN (Trending Repos &amp;amp; Tools)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #trending-repo #open-source #hardware&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>GitHub Sponsors took a $1k fee on a $1k donation</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-09-github-sponsors-took-a-1k"/>
-    <link rel="related" href="https://hyperknot.com/blog/github-sponsors-fee-bug/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-09-github-sponsors-took-a-1k</id>
-    <updated>2026-12-10T12:11:35Z</updated>
-    <summary type="html">&lt;p&gt;GitHub Sponsors took a $1k fee on a $1k donation&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://hyperknot.com/blog/github-sponsors-fee-bug/&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #software-architecture #open-source&lt;/p&gt;</summary>
+    <title>Video and World Models Should Understand the Arrow of Time, but Can Secretly Cheat with Compression Artifacts Instead</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-16-video-and-world-models-should"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.17284"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-16-video-and-world-models-should</id>
+    <updated>2026-12-09T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;Telling whether a video plays forward or backward, the Arrow of Time (AoT), is a natural test of temporal understanding in video and world models. We revisit evaluations of AoT and reveal that asymmetric video codec artifacts persist in videos and their embeddings, providing shortcuts to solving the AoT.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17284&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>SpatialRT introduces a standalone pure-CUDA rendering engine that decouples visual rendering from physics, achieving over 1 million FPS and 65,535 concurrent worlds on a single GPU.</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-10-spatialrt-over-200x-acceleration-for"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.14607"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-10-spatialrt-over-200x-acceleration-for</id>
-    <updated>2026-12-08T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;SpatialRT addresses the visual concurrency wall in embodied AI simulation by compiling static geometry and global illumination into a unified $O(1)$ GPU scene cache. Dynamic objects and agent states stepped by external physics backends are rasterized and fused directly within CUDA registers using metric depth, completely bypassing traditional heavy graphics pipelines. On the city-scale SpatialWorld environment, this pure-CUDA architecture scales render throughput to 1.01M FPS across 65,535 concurrent instances, delivering a $208\times$ to $2,466\times$ speedup over conventional simulators and accelerating online reinforcement learning by up to $140.9\times$.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.14607&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #combinatorics #agents&lt;/p&gt;</summary>
+    <title>Planopolis: From a Single Layout to a Realistic 3D Urban World</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-15-planopolis-from-a-single-layout"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.16851"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-15-planopolis-from-a-single-layout</id>
+    <updated>2026-12-09T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;Generating realistic 3D urban scenes from top-down layouts remains challenging, as existing approaches struggle to produce detailed geometry while faithfully preserving the input layout. Moreover, realistic appearance generation benefits from semantic guidance that is not readily available for newly generated geometry.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.16851&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #clean-tech #computer-vision&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>A web application, ytch.xyz, was developed to simulate traditional linear television broadcasting using YouTube content feeds.</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-07-show-hn-if-youtube-had"/>
+    <title>A self-upvoting Hacker News submission exploited state-changing GET requests on the vote endpoint to automatically increment its vote count when clicked by logged-in users.</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-03-show-hn-this-up-votes"/>
+    <link rel="related" href="http://news.ycombinator.com/vote?for=3742902&amp;dir=up&amp;whence=%6e%65%77%65%73%74"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-03-show-hn-this-up-votes</id>
+    <updated>2012-03-23T00:40:39Z</updated>
+    <summary type="html">&lt;p&gt;The submission targeted the web platform&amp;apos;s internal endpoint `$vote?for=3742902&amp;amp;dir=up$` directly via a submitted URL, exploiting ambient cookie authentication. When an authenticated user navigated to the link, the browser automatically dispatched an HTTP request executing an upvote for the item without additional confirmation. This demonstrated a Cross-Site Request Forgery (CSRF) vulnerability arising from handling state mutations via GET-style URL parameters.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;http://news.ycombinator.com/vote?for=3742902&amp;amp;dir=up&amp;amp;whence=%6e%65%77%65%73%74&quot;&gt;Show HN (Trending Repos &amp;amp; Tools)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #trending-repo #open-source #infosec&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>WM4VLA integrates world-model foresight into asynchronous VLA inference to eliminate observation-execution misalignment in real-time robot control.</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-17-real-time-vlas-with-world"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.17132"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-17-real-time-vlas-with-world</id>
+    <updated>2026-12-09T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;High inference latency in Vision-Language-Action (VLA) models often causes visual observations to become stale during asynchronous execution. WM4VLA addresses this by introducing a horizon-conditioned world model that directly forecasts the future observation $o_{t+H}$ at the scheduled execution horizon without generating intermediate video frames. This predicted observation is immediately fed into the VLA policy to plan future action chunks that remain perfectly aligned with real-time motion. Operating with an optimized latency of just $31.3\text{ ms}$, WM4VLA demonstrates superior task completion rates in both simulated benchmarks and dynamic real-world conveyor-picking tasks.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17132&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #robotics&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>ytch.xyz implements a web-based client that rearchitects YouTube video consumption into scheduled, linear television channels using client-side playback synchronization.</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-07-show-hn-if-youtube-had"/>
     <link rel="related" href="https://ytch.xyz"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-07-show-hn-if-youtube-had</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-07-show-hn-if-youtube-had</id>
     <updated>2024-08-14T15:10:06Z</updated>
-    <summary type="html">&lt;p&gt;The ytch.xyz platform transforms video-on-demand content from YouTube into synchronized, continuous TV-style linear channels. By aggregating YouTube API video metadata, the client-side scheduler maps video durations into scheduled time slots $T_i = [t_{\text{start}}, t_{\text{end}}]$ to maintain concurrent timeline synchronization across users. The interface provides lean-back consumption without manual video selection, serving simulated cable TV channels via embedded player controls. The resulting application reduces decision fatigue associated with modern algorithmic recommendation interfaces.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ytch.xyz&quot;&gt;Show HN (Trending Repos &amp;amp; Tools)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #trending-repo #open-source&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;ytch.xyz transforms the algorithmic, on-demand video selection of YouTube into a continuous, linear channel-surfing interface. The platform programmatically aggregates YouTube metadata and applies deterministic timeline mappings to emulate traditional broadcast schedules. Front-end state management synchronizes video playback timestamps across virtual channels via iframe embedded players. This yields a passive background media stream that mitigates decision fatigue associated with dynamic recommendation systems.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ytch.xyz&quot;&gt;Show HN (Trending Repos &amp;amp; Tools)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #trending-repo #open-source&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Conformal Uncertainty Calibration for 3D Gaussian Splatting</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-11-conformal-uncertainty-calibration-for-3d"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.15426"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-11-conformal-uncertainty-calibration-for-3d</id>
-    <updated>2026-12-08T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;3D reconstruction from images is a fundamentally ambiguous task. Ground-truth 3D representations are rarely available, and reconstructions are vulnerable to errors and uncertainties arising from multiple sources, including sparse views, occlusions, and optimization effects.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.15426&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights&lt;/p&gt;</summary>
+    <title>KTransformers-FineTune: Beyond Offload with Layout-Aware and Schedule-Optimized Heterogeneous MoE Fine-Tuning</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-18-ktransformers-finetune-beyond-offload-with"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.13730"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-18-ktransformers-finetune-beyond-offload-with</id>
+    <updated>2026-08-10T20:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;Fine-tuning trillion-parameter Mixture-of-Experts (MoE) models locally is essential for privacy-sensitive adaptation, but existing GPU-CPU offloading systems are bottlenecked by PCIe bandwidth and memory bloat in sparse MoE fine-tuning. We present KTransformers-FineTune (KT-FT), a heterogeneous fine-tuning system that replaces offloading with co-compute, turning the host CPU into an active participant in MoE…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.13730&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Action Decision Models for Computer Use</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-12-action-decision-models-for-computer"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.11711"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-12-action-decision-models-for-computer</id>
-    <updated>2026-12-06T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Choosing a plausible action does not guarantee progress toward a computer-use task. We introduce Action Decision Models (ADMs), which learn action preferences reusable for both test-time scaling and actor improvement.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.11711&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights&lt;/p&gt;</summary>
+    <title>RISC-V ISA Manuals Ratified as ISO/IEC 26791 International Standards</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-37-risc-v-isa-manuals-ratified"/>
+    <link rel="related" href="https://riscv.org/blog/riscv-isa-iso-iec-26791-international-standard/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-37-risc-v-isa-manuals-ratified</id>
+    <updated>2026-12-11T18:23:01Z</updated>
+    <summary type="html">&lt;p&gt;Comments&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://riscv.org/blog/riscv-isa-iso-iec-26791-international-standard/&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #software-architecture #open-source #semiconductors&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Behavioral Hijacking of World Models</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-13-behavioral-hijacking-of-world-models"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.04135"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-13-behavioral-hijacking-of-world-models</id>
-    <updated>2026-12-01T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Video-generative world models have demonstrated remarkable capabilities in synthesizing realistic and physically plausible videos. Yet they can generate visually coherent futures that deviate from the conditioning instructions or control actions.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.04135&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #infosec #robotics&lt;/p&gt;</summary>
+    <title>A speculative web application leverages Gemini to simulate the Hacker News front page in 2035, extrapolating current technological discourse into fictional future posts.</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-04-show-hn-gemini-pro-3"/>
+    <link rel="related" href="https://dosaygo-studio.github.io/hn-front-page-2035/news"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-04-show-hn-gemini-pro-3</id>
+    <updated>2025-12-09T15:00:38Z</updated>
+    <summary type="html">&lt;p&gt;The project utilizes Google&amp;apos;s Gemini model to procedurally generate a hypothetical Hacker News front page set a decade into the future. By prompting the model to generate structured JSON data containing future technology trends, submitter personas, and nested comment chains, the system creates a plausible simulation of future developer discussions. The resulting output is rendered via a minimalist frontend mimicking the classic Hacker News user interface.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://dosaygo-studio.github.io/hn-front-page-2035/news&quot;&gt;Show HN (Trending Repos &amp;amp; Tools)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #trending-repo #open-source #llm&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Code2LiveDeck: Agentic Generation of Dynamic Presentations</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-14-code2livedeck-agentic-generation-of-dynamic"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.11425"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-14-code2livedeck-agentic-generation-of-dynamic</id>
-    <updated>2026-12-06T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Existing presentation generation systems focus on static slide appearance, overlooking the animations and interactions of live presentations. While recent code-to-video agents use executable programs to create dynamic visuals, they produce non-interactive videos rather than decks that speakers and audiences can control live.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.11425&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #agents&lt;/p&gt;</summary>
+    <title>An analysis of proposed AI regulatory legislation examines potential policy pressures on open-source LLM development driven by corporate lobbying. It highlights how mandatory hardware tracking and reporting requirements could disproportionately affect open-weight models.</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-13-dario-amodei-wants-to-destroy"/>
+    <link rel="related" href="https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-13-dario-amodei-wants-to-destroy</id>
+    <updated>2026-12-11T12:28:05Z</updated>
+    <summary type="html">&lt;p&gt;The article evaluates policy proposals surrounding AI governance, focusing on claims that legislative frameworks like the TRACE Act could curtail open-source AI. It analyzes the operational mechanics of mandated compute tracking, weight provenance verification, and developer liability protocols. The text discusses the systemic trade-off between mitigating catastrophic risks associated with unconstrained open-weight model deployment and preserving decentralized AI research innovation.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #software-architecture #open-source&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Edit the Shoot, Not the Shot: Aesthetic Portrait Reshooting with Video Action Simulators</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-15-edit-the-shoot-not-the"/>
-    <link rel="related" href="https://arxiv.org/abs/2611.37825"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-15-edit-the-shoot-not-the</id>
-    <updated>2026-11-26T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Aesthetic portrait reshooting aims to improve portrait aesthetics through adjustments available during a photoshoot, including camera control, pose, expression, and lighting. Existing image editors can produce appealing outputs without realizing the requested photographic changes, and their single-image outputs make the extent of each adjustment hard to control.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.37825&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #combinatorics #clean-tech&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Scene-Graph Steering for Video Diffusion Models</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-16-scene-graph-steering-for-video"/>
-    <link rel="related" href="https://arxiv.org/abs/2611.37241"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-16-scene-graph-steering-for-video</id>
-    <updated>2026-11-26T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Text-to-video diffusion models can generate remarkable videos, but still struggle when prompts involve multiple relations between objects, often missing or misplacing some of them. Existing approaches tackle this problem using box-based guidance to enforce the desired relations.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2611.37241&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #combinatorics #clean-tech&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Learning with not Enough Data Part 3: Data Generation</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-17-learning-with-not-enough-data"/>
-    <link rel="related" href="https://lilianweng.github.io/posts/2022-04-15-data-gen/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-17-learning-with-not-enough-data</id>
-    <updated>2022-04-15T22:10:30+00:00</updated>
-    <summary type="html">&lt;p&gt;Here comes the Part 3 on learning with not enough data (Previous: Part 1 and Part 2 ). Let’s consider two approaches for generating synthetic data for training.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lilianweng.github.io/posts/2022-04-15-data-gen/&quot;&gt;Lilian Weng (Lil&amp;apos;Log)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #agents&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Mind the Floor: How Much of a Temporal Video Benchmark Needs No Video?</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-18-mind-the-floor-how-much"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.11940"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-18-mind-the-floor-how-much</id>
-    <updated>2026-12-06T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Temporal video benchmarks are meant to reward models that watch the video. We show that, to a large degree, they reward two statistics of the annotations instead: how long the annotated moments last, and how evenly event boundaries are spaced.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.11940&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights&lt;/p&gt;</summary>
+    <title>Nanocavity-enabled anti-Stokes initialisation of trions in quantum dots</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-28-nanocavity-enabled-anti-stokes-initialisation"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.17341"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-28-nanocavity-enabled-anti-stokes-initialisation</id>
+    <updated>2026-12-10T18:59:51+00:00</updated>
+    <summary type="html">&lt;p&gt;Anti-Stokes photoluminescence (asPL) from colloidal semiconductor quantum dots (QDs), where light appears at higher photon energy than an optical pump, has application in upconversion light harvesting, optical cooling, and sub-bandgap LED pumping. This phenomenon is important for both technological applications and fundamental understanding of QD defect states and photophysics.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17341&quot;&gt;arXiv Quantum &amp;amp; Condensed Matter (quant-ph, cond-mat)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #quantum-computing #condensed-matter #materials-science #optics-photonics&lt;/p&gt;</summary>
   </entry>
   <entry>
     <title>Tevatür Podcast: Bölüm 58</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-73-tevat-r-podcast-b-l"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-73-tevat-r-podcast-b-l"/>
     <link rel="related" href="https://www.globalpanorama.org/2026/12/tevatur-podcast-bolum-58/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-73-tevat-r-podcast-b-l</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-73-tevat-r-podcast-b-l</id>
     <updated>2026-12-08T11:42:57+00:00</updated>
     <summary type="html">&lt;p&gt;Türkiye ve dünya gündemine dair gelişmelerin Mustafa Aydın ve Yüksel Alper Ecevit tarafından değerlendirildiği “Tevatür Podcast” serimizin 58. bölümünü dinlemek için:&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.globalpanorama.org/2026/12/tevatur-podcast-bolum-58/&quot;&gt;UIK Panorama (Uluslararası İlişkiler Konseyi — TR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #geopolitics #defense-strategy&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Post-quantum MLS</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-28-post-quantum-mls"/>
-    <link rel="related" href="https://blog.phoenixrd.com/post-quantum-mls/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-28-post-quantum-mls</id>
-    <updated>2026-12-10T16:48:06+00:00</updated>
-    <summary type="html">&lt;p&gt;Comments&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://blog.phoenixrd.com/post-quantum-mls/&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #rust #compilers #cryptography #post-quantum&lt;/p&gt;</summary>
+    <title>UChicago and Northwestern Build Molecular Qubits on the Surface of a 2D Material</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-29-uchicago-and-northwestern-build-molecular"/>
+    <link rel="related" href="https://www.hpcwire.com/off-the-wire/uchicago-and-northwestern-build-molecular-qubits-on-the-surface-of-a-2d-material/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-29-uchicago-and-northwestern-build-molecular</id>
+    <updated>2026-12-11T15:56:55Z</updated>
+    <summary type="html">&lt;p&gt;UChicago and Northwestern Build Molecular Qubits on the Surface of a 2D Material&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.hpcwire.com/off-the-wire/uchicago-and-northwestern-build-molecular-qubits-on-the-surface-of-a-2d-material/&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #software-architecture #open-source #quantum-computing&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Resolves several core cases of Zimmer&apos;s conjecture by proving optimal regularity transfer theorems for measure-preserving actions of Property (T) groups on compact manifolds.</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-21-groups-with-property-t-and"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.17293"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-21-groups-with-property-t-and</id>
+    <updated>2026-12-10T18:50:51+00:00</updated>
+    <summary type="html">&lt;p&gt;This paper demonstrates that continuous measure-preserving $C^r$-actions of second-countable Hausdorff groups with Property (T) on closed connected $d$-manifolds admit a $C^{r-1-\delta}$ (or smooth if $r=\infty$) invariant Riemannian metric whenever $r \ge r_0(d)$ and a measurable invariant metric exists. The mechanism constructs almost invariant probability measures on local metric configurations, using Kazhdan&amp;apos;s Property (T) in a local-to-global argument to synthesize a continuous invariant metric that is subsequently smoothed. This resolves Zimmer&amp;apos;s surface conjecture for $r \ge 9$ discrete Property (T) group actions and completely solves Zimmer&amp;apos;s conjecture for volume-preserving actions of higher-rank real and $p$-adic Lie group lattices.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17293&quot;&gt;arXiv Mathematics (NT, CO, AG, LO, AT, GR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #number-theory #combinatorics #analysis-pde #algebra-geometry&lt;/p&gt;</summary>
   </entry>
   <entry>
     <title>When the unthinkable happens: perceptions of monetary policy in tail events</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-64-when-the-unthinkable-happens-perceptions"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-64-when-the-unthinkable-happens-perceptions"/>
     <link rel="related" href="https://www.bis.org/publications/working-paper-1398-when-unthinkable-happens-perceptions-monetary-policy-tail-events"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-64-when-the-unthinkable-happens-perceptions</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-64-when-the-unthinkable-happens-perceptions</id>
     <updated>2026-11-24T00:00:00+00:00</updated>
     <summary type="html">&lt;p&gt;Focus Public perceptions of monetary policy play a central role in determining the effectiveness of policy actions. Despite central banks’ efforts to improve communication, the public has an incomplete understanding of how policymakers respond to economic shocks.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.bis.org/publications/working-paper-1398-when-unthinkable-happens-perceptions-monetary-policy-tail-events&quot;&gt;Bank for International Settlements (BIS Research)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #monetary-policy #quant-finance #agents&lt;/p&gt;</summary>
   </entry>
   <entry>
+    <title>Gaussian limit profiles for cut-and-paste processes</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-20-gaussian-limit-profiles-for-cut"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.17338"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-20-gaussian-limit-profiles-for-cut</id>
+    <updated>2026-12-10T18:59:44+00:00</updated>
+    <summary type="html">&lt;p&gt;We consider the mixing time of the cut-and-paste process. Under a mild hypothesis, we prove that the total variation limit profile is Gaussian, with a $\sqrt{\log n}$ cutoff window.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17338&quot;&gt;arXiv Mathematics (NT, CO, AG, LO, AT, GR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #number-theory #combinatorics #probability-stats&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Strong convergence of the degree regular block model by the polynomial method</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-22-strong-convergence-of-the-degree"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.17118"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-22-strong-convergence-of-the-degree</id>
+    <updated>2026-12-10T17:08:22+00:00</updated>
+    <summary type="html">&lt;p&gt;We study the degree regular block model (DRBM): a random graph on $N$ vertices, built from $d$ random permutations, in which the vertices are colored, with a prescribed number of vertices of each color and a prescribed number of edges between each pair of… Every vertex has degree $2d$.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17118&quot;&gt;arXiv Mathematics (NT, CO, AG, LO, AT, GR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #number-theory #combinatorics #probability-stats&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Coarse Learning in Markov Decision Problems</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-65-coarse-learning-in-markov-decision"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.17088"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-65-coarse-learning-in-markov-decision</id>
+    <updated>2026-12-10T16:55:00+00:00</updated>
+    <summary type="html">&lt;p&gt;We study coarse Q-learning in finite communicating Markov decision processes. A decision maker partitions state-action pairs into similarity classes and updates the chosen class&amp;apos;s valuation using its realized reward and the discounted continuation value she assigns to the next menu.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17088&quot;&gt;arXiv Economics (econ.EM, econ.GN, econ.TH)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #econometrics #macroeconomics #market-design #decision-theory&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>AIpocalypse Now? Software Adoption When AI Accelerates Vulnerability Discovery</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-66-aipocalypse-now-software-adoption-when"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.16331"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-66-aipocalypse-now-software-adoption-when</id>
+    <updated>2026-12-10T08:23:00+00:00</updated>
+    <summary type="html">&lt;p&gt;In 2026, vulnerability disclosures multiplied as AI-assisted search spread, while AI coding promised software nearly free for anyone to build; we find neither apocalypse nor paradise. In our model attackers and defenders share one discovery capability, early users&amp;apos; incidents produce the repairs that protect later users, and we compare environments differing only in that capability.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.16331&quot;&gt;arXiv Economics (econ.EM, econ.GN, econ.TH)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #econometrics #macroeconomics #cryptography #decision-theory&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Two-commodity kinetic exchange: suppressed condensation, heavy tails</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-67-two-commodity-kinetic-exchange-suppressed"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.15920"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-67-two-commodity-kinetic-exchange-suppressed</id>
+    <updated>2026-12-10T00:00:10+00:00</updated>
+    <summary type="html">&lt;p&gt;We introduce an autonomous two-commodity kinetic exchange model. A simple geometric condition couples two conserved inventories, suppressing the wealth condensation of one-dimensional models and yielding a bounded, non-ergodic stationary state.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.15920&quot;&gt;arXiv Economics (econ.EM, econ.GN, econ.TH)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #econometrics #macroeconomics #complex-systems&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Don&apos;t Differentiate Your Future Self: Deep Learning with Best-Response Gradients for a Markov Perfect Equilibrium</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-68-don-t-differentiate-your-future"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.15847"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-68-don-t-differentiate-your-future</id>
+    <updated>2026-12-09T22:17:37+00:00</updated>
+    <summary type="html">&lt;p&gt;The optimal growth model with quasi-geometric discounting, as a dynamic game, has resisted reliable computation for a quarter century. We solve it with two ingredients, the best-response gradient and the spectral bias of neural networks.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.15847&quot;&gt;arXiv Economics (econ.EM, econ.GN, econ.TH)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #econometrics #macroeconomics #decision-theory #ml-theory&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Portfolio Selection Forecasts Are a Belle Art, Not Economics or Finance</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-69-portfolio-selection-forecasts-are-a"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.15702"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-69-portfolio-selection-forecasts-are-a</id>
+    <updated>2026-12-09T19:17:38+00:00</updated>
+    <summary type="html">&lt;p&gt;We discuss three obstacles that forbid deriving economically justified forecasts of portfolio variance and risks and thus bar optimal portfolio selection. 1. We show that Markowitz&amp;apos;s variance describes the portfolios traded at the exchange only in the approximation of constant volumes of consecutive trades.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.15702&quot;&gt;arXiv Economics (econ.EM, econ.GN, econ.TH)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #econometrics #macroeconomics #quant-finance&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Would Firms Adopt LLM Pricing Agents? Algorithm-Choice Equilibria, Punishment Tests and Finite-Horizon Play</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-70-would-firms-adopt-llm-pricing"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.15329"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-70-would-firms-adopt-llm-pricing</id>
+    <updated>2026-12-09T17:17:39+00:00</updated>
+    <summary type="html">&lt;p&gt;Large language model (LLM) agents are entering algorithmic pricing. We study specific LLM deployments, each defined by a model, an objective prompt and a market-history format, in repeated Bertrand duopolies with homogeneous goods, and ask three game-theoretic questions.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.15329&quot;&gt;arXiv Economics (econ.EM, econ.GN, econ.TH)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #econometrics #macroeconomics #decision-theory #ml-theory&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Spin Connection Can Switch Interaction-Driven Mass Generation on Hyperbolic Lattices</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-30-spin-connection-can-switch-interaction"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.17328"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-30-spin-connection-can-switch-interaction</id>
+    <updated>2026-12-10T18:58:52+00:00</updated>
+    <summary type="html">&lt;p&gt;On a half-filled bipartite lattice, the tendency of repulsive electrons to develop staggered order depends on the spectral weight near the Fermi energy. We show that the geometric phase a spinor acquires around a plaquette, encoded in the spin connection, can redistribute this weight and thereby determine whether repulsion generates a fermion mass.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17328&quot;&gt;arXiv Quantum &amp;amp; Condensed Matter (quant-ph, cond-mat)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #quantum-computing #condensed-matter #high-energy #post-quantum&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Relaxing axial charge in two dimensions: $(-1)$-form symmetry and holography</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-31-relaxing-axial-charge-in-two"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.17264"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-31-relaxing-axial-charge-in-two</id>
+    <updated>2026-12-10T18:35:35+00:00</updated>
+    <summary type="html">&lt;p&gt;We study the relaxation of axial charge in $(1+1)$-dimensions, which is governed by the chiral anomaly: $\partial_i j^i_A=(q/π)E$ where $E$, the electric field, is the current of a $(-1)$-form symmetry with the $θ$-angle as its background field. This is the sector of the $(3+1)$-dimensional problem which survives in a strong magnetic field, in the lowest Landau level.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17264&quot;&gt;arXiv Quantum &amp;amp; Condensed Matter (quant-ph, cond-mat)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #quantum-computing #condensed-matter #high-energy #astrophysics&lt;/p&gt;</summary>
+  </entry>
+  <entry>
     <title>AI Comes for Quantum Field Theory, Partially Solving Yang-Mills Millennium Problem</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-19-ai-comes-for-quantum-field"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-19-ai-comes-for-quantum-field"/>
     <link rel="related" href="https://www.quantamagazine.org/ai-comes-for-quantum-field-theory-partially-solving-yang-mills-millennium-problem-20261209/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-19-ai-comes-for-quantum-field</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-19-ai-comes-for-quantum-field</id>
     <updated>2026-12-09T17:05:25+00:00</updated>
     <summary type="html">&lt;p&gt;A pair of dramatic breakthroughs have revived a dormant area of mathematical physics. Now the researchers scrambling to keep up are reinventing the way they work as they go.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.quantamagazine.org/ai-comes-for-quantum-field-theory-partially-solving-yang-mills-millennium-problem-20261209/&quot;&gt;Quanta Magazine (Mathematics)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #number-theory #combinatorics&lt;/p&gt;</summary>
   </entry>
   <entry>
     <title>Anonymous credentials: an illustrated primer (Part 2)</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-55-anonymous-credentials-an-illustrated-primer"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-57-anonymous-credentials-an-illustrated-primer"/>
     <link rel="related" href="https://blog.cryptographyengineering.com/2026/04/17/anonymous-credentials-an-illustrated-primer-part-2/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-55-anonymous-credentials-an-illustrated-primer</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-57-anonymous-credentials-an-illustrated-primer</id>
     <updated>2026-04-17T17:19:15+00:00</updated>
     <summary type="html">&lt;p&gt;This is the second in a series of posts about anonymous credentials. You can find the first part here.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://blog.cryptographyengineering.com/2026/04/17/anonymous-credentials-an-illustrated-primer-part-2/&quot;&gt;Cryptography Engineering (Matthew Green)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #post-quantum #infosec #number-theory&lt;/p&gt;</summary>
   </entry>
   <entry>
+    <title>The New York Fed DSGE Model Forecast— December 2026</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-71-the-new-york-fed-dsge"/>
+    <link rel="related" href="https://libertystreeteconomics.newyorkfed.org/2026/12/the-new-york-fed-dsge-model-forecast-december-2026/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-71-the-new-york-fed-dsge</id>
+    <updated>2026-12-11T14:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;This post presents an update of the economic forecasts generated by the Federal Reserve Bank of New York’s dynamic stochastic general equilibrium (DSGE) model, which has undergone a few changes. Compared to the September 2026 forecast , the model now projects considerably higher growth and a slower decline in inflation—differences that mostly reflect the adjustments made to the model.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://libertystreeteconomics.newyorkfed.org/2026/12/the-new-york-fed-dsge-model-forecast-december-2026/&quot;&gt;Federal Reserve Bank of New York — Liberty Street Economics&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #monetary-policy #macroeconomics #quant-finance&lt;/p&gt;</summary>
+  </entry>
+  <entry>
     <title>The Climate Briefing: Where next for climate progress after COP31?</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-74-the-climate-briefing-where-next"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-74-the-climate-briefing-where-next"/>
     <link rel="related" href="https://www.chathamhouse.org/2026/12/climate-briefing-where-next-climate-progress-after-cop31"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-74-the-climate-briefing-where-next</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-74-the-climate-briefing-where-next</id>
     <updated>2026-12-10T13:25:57+00:00</updated>
     <summary type="html">&lt;p&gt;The Climate Briefing: Where next for climate progress after COP31? Audio LToremark 10 December 2026 This episode captures a recent Chatham House event on the geopolitics of climate change and what progress can be made after COP31.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.chathamhouse.org/2026/12/climate-briefing-where-next-climate-progress-after-cop31&quot;&gt;Chatham House (International Affairs &amp;amp; Strategy)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #geopolitics #tech-policy #energy-security&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Authorizing Agent Tool Calls on Clean Model State</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-37-authorizing-agent-tool-calls-on"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.15274"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-37-authorizing-agent-tool-calls-on</id>
-    <updated>2026-12-09T16:39:27+00:00</updated>
-    <summary type="html">&lt;p&gt;Large language model (LLM) agents read emails, documents, and web pages written by third parties, and then call tools, such as sending email or transferring money, with the user&amp;apos;s authority. Instructions hidden in that content, known as indirect prompt injection, can turn these tool calls against the user.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.15274&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #cryptography #ml-theory&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Doom GPU Flame Graphs</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-38-doom-gpu-flame-graphs"/>
-    <link rel="related" href="http://www.brendangregg.com/blog//2025-05-01/doom-gpu-flame-graphs.html"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-38-doom-gpu-flame-graphs</id>
-    <updated>2025-04-30T14:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;AI Flame Graphs are now open source and include Intel Battlemage GPU support, which means it can also generate full-stack GPU flame graphs for providing new insights into gaming performance, especially when coupled with FlameScope (an older open source… Here&amp;apos;s an example of GZDoom, and I&amp;apos;ll start with flame scopes for both CPU and GPU utilization, with details annotated: (Here are the raw CPU and GPU versions.)…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;http://www.brendangregg.com/blog//2025-05-01/doom-gpu-flame-graphs.html&quot;&gt;Brendan Gregg (Systems Performance &amp;amp; eBPF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance #compilers #combinatorics&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>time-ordVAE: improved temporal ordering of cells from single-cell gene expression time course data</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-46-time-ordvae-improved-temporal-ordering"/>
-    <link rel="related" href="https://www.biorxiv.org/content/10.64898/2026.12.08.772290v1?rss=1"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-46-time-ordvae-improved-temporal-ordering</id>
-    <updated>2026-12-10T00:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;Motivation:Temporal labels provide valuable supervision for cellular time inference from single-cell RNA-sequencing time courses. These labels are assigned at the sample rather than individual-cell level and may be noisy, coarse or overlapping.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.biorxiv.org/content/10.64898/2026.12.08.772290v1?rss=1&quot;&gt;bioRxiv Bioinformatics Preprints&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #bioinformatics #genomics-proteins&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>SATIVA-epang: Rapid &amp; Accurate Phylogeny-aware Taxonomic Annotation of Molecular Sequences via EPA-ng</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-47-sativa-epang-rapid-accurate-phylogeny"/>
-    <link rel="related" href="https://www.biorxiv.org/content/10.64898/2026.12.08.772175v1?rss=1"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-47-sativa-epang-rapid-accurate-phylogeny</id>
-    <updated>2026-12-10T00:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;Motivation: Sequences in reference databases are typically labelled by their authors, yet some of these labels are incorrect. Detecting such mislabels requires comparing each sequence with the phylogeny of the remaining sequences.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.biorxiv.org/content/10.64898/2026.12.08.772175v1?rss=1&quot;&gt;bioRxiv Bioinformatics Preprints&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #bioinformatics #genomics-proteins #databases&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>PixiGEMs -- From metagenomic reads to genome scale metabolic models</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-48-pixigems-from-metagenomic-reads-to"/>
-    <link rel="related" href="https://www.biorxiv.org/content/10.64898/2026.12.07.771989v1?rss=1"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-48-pixigems-from-metagenomic-reads-to</id>
-    <updated>2026-12-09T00:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;We present PixiGEMs (https://github.com/ParkinsonLab/PixiGEMs), a pipeline for the generation of genome scale metabolic models from metagenomic sequence data for use in constraints-based modelling. Starting with raw sequence data, PixiGEMs automates quality and host filtering, contig assembly, binning, taxonomic and functional annotation, enzyme prediction and generation of simulation-ready models.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.biorxiv.org/content/10.64898/2026.12.07.771989v1?rss=1&quot;&gt;bioRxiv Bioinformatics Preprints&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #bioinformatics #genomics-proteins&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>PlastBurstAlign: Parallel marker extraction and alignment across thousands of plastid genomes</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-49-plastburstalign-parallel-marker-extraction-and"/>
-    <link rel="related" href="https://www.biorxiv.org/content/10.64898/2026.12.07.772078v1?rss=1"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-49-plastburstalign-parallel-marker-extraction-and</id>
-    <updated>2026-12-09T00:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;Premise: Complete plastid genomes remain widely used in plant phylogenomics. However, existing tools for automated plastid marker extraction and alignment lack the parallelization and memory management needed to process thousands of plastomes efficiently.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.biorxiv.org/content/10.64898/2026.12.07.772078v1?rss=1&quot;&gt;bioRxiv Bioinformatics Preprints&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #bioinformatics #genomics-proteins&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Orchestrated Chaos: Transforming Stochastic Race Conditions into Deterministic Exploits</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-56-orchestrated-chaos-transforming-stochastic-race"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.14634"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-56-orchestrated-chaos-transforming-stochastic-race</id>
-    <updated>2026-12-09T09:26:50+00:00</updated>
-    <summary type="html">&lt;p&gt;Race conditions are traditionally viewed as unreliable, stochastic vulnerabilities limited by network jitter and protocol state. In this paper, we demonstrate how race conditions in HTTP/3 and extensible priorities in RFC 9218 can become near-deterministic server-side vulnerabilities.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.14634&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #databases #infosec&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Package managers have an integrity problem</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-39-package-managers-have-an-integrity"/>
-    <link rel="related" href="https://blog.trailofbits.com/2026/10/14/package-managers-have-an-integrity-problem/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-39-package-managers-have-an-integrity</id>
-    <updated>2026-10-14T11:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;I tested 25 of the most popular package managers to check whether they detect a compromised package repository injecting malicious code into legitimate packages. This code integrity problem could be solved using cryptographic hashes or signatures, but many package managers are still vulnerable to this threat.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://blog.trailofbits.com/2026/10/14/package-managers-have-an-integrity-problem/&quot;&gt;Trail of Bits Security Research&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #cryptography #rust #databases&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Sequential Unwrapped Permutation Combiners vs. Salted XOR for Post-Quantum Hash Signatures: Lean 4 Proofs and ARMv8 Hardware Benchmarks</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-57-sequential-unwrapped-permutation-combiners-vs"/>
-    <link rel="related" href="https://ethresear.ch/t/sequential-unwrapped-permutation-combiners-vs-salted-xor-for-post-quantum-hash-signatures-lean-4-proofs-and-armv8-hardware-benchmarks/26389"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-57-sequential-unwrapped-permutation-combiners-vs</id>
-    <updated>2026-12-10T01:05:22+00:00</updated>
-    <summary type="html">&lt;p&gt;Motivation In a recent discussion on future-proofing post-quantum hash-based signatures (such as SLH-DSA, leanSPHINCS, and leanXMSS) against single-family cryptanalytic breaks or trapdoors, Arthur Breitman asked why not use a salted XOR combiner:… Vitalik Buterin suggested an alternative : unwrap the hashes to their underlying inner permutations, compose the permutations sequentially inside a single outer wrapper…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/sequential-unwrapped-permutation-combiners-vs-salted-xor-for-post-quantum-hash-signatures-lean-4-proofs-and-armv8-hardware-benchmarks/26389&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #zkp #consensus #cryptography #rust&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Empirical Tests of Width-Based Reversible-Circuit Obfuscation (Part 2): From Ancilla-Only Cayley Expanders to Structural Share-Collapse</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-58-empirical-tests-of-width-based"/>
-    <link rel="related" href="https://ethresear.ch/t/empirical-tests-of-width-based-reversible-circuit-obfuscation-part-2-from-ancilla-only-cayley-expanders-to-structural-share-collapse/26380"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-58-empirical-tests-of-width-based</id>
-    <updated>2026-12-09T00:30:10+00:00</updated>
-    <summary type="html">&lt;p&gt;Follow-Up Summary (Experiments 5-8) In Part 1 (Experiments 1-4D) , we built a small toy reversible-circuit obfuscation harness ( Crypto Forge , https://github.com/CruzMolina/crypto-forge , n = 16 inputs, |C| = 36 base gates) and observed two obstructions… That left a natural follow-up question for the prototype: can deterministic expander mixing and active carrier diffusion close the small-cone tail, and if so,…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/empirical-tests-of-width-based-reversible-circuit-obfuscation-part-2-from-ancilla-only-cayley-expanders-to-structural-share-collapse/26380&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #zkp #consensus #cryptography #post-quantum&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>State of stealth payment readiness across 22 Ethereum wallets</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-59-state-of-stealth-payment-readiness"/>
-    <link rel="related" href="https://ethresear.ch/t/state-of-stealth-payment-readiness-across-22-ethereum-wallets/26345"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-59-state-of-stealth-payment-readiness</id>
-    <updated>2026-12-05T19:09:01+00:00</updated>
-    <summary type="html">&lt;p&gt;Snapshot date: 5 Dec 2026 Thanks in advance to anyone who checks the data below. Errors are mine, and I will correct them in public with a date.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/state-of-stealth-payment-readiness-across-22-ethereum-wallets/26345&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #zkp #consensus #rust #post-quantum&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>BAKSHEESH: Similar Yet Different From GIFT</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-60-baksheesh-similar-yet-different-from"/>
-    <link rel="related" href="https://eprint.iacr.org/2023/750"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-60-baksheesh-similar-yet-different-from</id>
-    <updated>2023-05-24T12:28:09+00:00</updated>
-    <summary type="html">&lt;p&gt;We propose a lightweight block cipher named BAKSHEESH, which draws inspiration from GIFT (CHES&amp;apos;17). BAKSHEESH runs for 35 rounds, which is 12.5 per cent fewer rounds compared to GIFT-128 whilst maintaining the same security claims against classical attacks.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2023/750&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>MARS: Low-Leakage Multi Adversarial Owner and Reader Replication-free Searchable Encryption from Private Information Retrieval</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-61-mars-low-leakage-multi-adversarial"/>
-    <link rel="related" href="https://eprint.iacr.org/2025/2013"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-61-mars-low-leakage-multi-adversarial</id>
-    <updated>2025-10-28T16:58:03+00:00</updated>
-    <summary type="html">&lt;p&gt;In searchable encryption, a data owner outsources data to a server with the goal of allowing efficient search by clients. A multimap associates keywords with a variable number of documents.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2025/2013&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #rag&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Private Delegation of (Non-)Membership Proof Updates in Cryptographic Accumulators</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-62-private-delegation-of-non-membership"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/832"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-62-private-delegation-of-non-membership</id>
-    <updated>2026-04-28T10:36:03+00:00</updated>
-    <summary type="html">&lt;p&gt;Cryptographic accumulators are fundamental building blocks in privacy-preserving applications, including anonymous credential revocation, stateless blockchains, and registration-based encryption. As the underlying sets evolve, users must update their (non-)membership proofs to maintain their validity.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/832&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #rust #combinatorics&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Concurrently Secure Compact Blind Signatures from Standard Lattice Assumptions</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-63-concurrently-secure-compact-blind-signatures"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/1690"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-63-concurrently-secure-compact-blind-signatures</id>
-    <updated>2026-08-14T12:07:14+00:00</updated>
-    <summary type="html">&lt;p&gt;A blind signature scheme allows a user to interact with a signer to obtain a valid signature on a message, while ensuring that the signer cannot learn any information on the message being signed, nor link a given couple message-signature to the specific… In round-optimal (i.e., two-move) blind signature schemes, a user sends a request (typically a commitment) for a message, and the signer responds with a signature.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/1690&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #post-quantum&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Legal Probabilism</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-82-legal-probabilism"/>
-    <link rel="related" href="https://plato.stanford.edu/entries/legal-probabilism/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-82-legal-probabilism</id>
-    <updated>2026-12-11T01:47:51+00:00</updated>
-    <summary type="html">&lt;p&gt;[Revised entry by Rafal Urbaniak and Marcello Di Bello on December 10, 2026. Changes to: Main text, Bibliography, figdesc.html] Legal probabilism is a research program that relies on probability theory to analyze, model and improve the evaluation of evidence and the process of decision-making in trial proceedings.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://plato.stanford.edu/entries/legal-probabilism/&quot;&gt;Stanford Encyclopedia of Philosophy (SEP)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #philosophy-of-science #epistemology #combinatorics&lt;/p&gt;</summary>
   </entry>
 </feed>

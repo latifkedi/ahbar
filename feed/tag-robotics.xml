@@ -5,13 +5,21 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-robotics.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-robotics.xml</id>
-  <updated>2026-12-10T23:37:25.222988861+00:00</updated>
+  <updated>2026-12-11T21:09:11.593166371+00:00</updated>
   <entry>
-    <title>Behavioral Hijacking of World Models</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-13-behavioral-hijacking-of-world-models"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.04135"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-13-behavioral-hijacking-of-world-models</id>
-    <updated>2026-12-01T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Video-generative world models have demonstrated remarkable capabilities in synthesizing realistic and physically plausible videos. Yet they can generate visually coherent futures that deviate from the conditioning instructions or control actions.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.04135&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #infosec #robotics&lt;/p&gt;</summary>
+    <title>This paper presents a unified taxonomy and formulation for 3D coding—representing spatial content as executable programs—cataloging 71 benchmarks and introducing a counterfactual protocol to evaluate programmatic design intent.</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-11-3d-coding-foundations-representations-methods"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.17181"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-11-3d-coding-foundations-representations-methods</id>
+    <updated>2026-12-09T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;3D coding represents spatial and dynamic content as executable programs rather than static explicit representations, enabling structural editability, simulation, and manufacturing. This survey unifies diverse 3D code modalities—ranging from parametric CAD and procedural geometry to shaders and physics scripts—under a single taxonomy, connecting generation methods such as execution-guided reinforcement learning and Code World Models. The authors catalog 50 datasets and 71 benchmarks, exposing critical evaluation inconsistencies such as execution filtering and procedural template leaks. To resolve these evaluation pitfalls, they introduce a counterfactual protocol that assesses whether generated programs preserve design intent under parametric edits.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17181&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #agents #robotics&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>WM4VLA integrates world-model foresight into asynchronous VLA inference to eliminate observation-execution misalignment in real-time robot control.</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-17-real-time-vlas-with-world"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.17132"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-17-real-time-vlas-with-world</id>
+    <updated>2026-12-09T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;High inference latency in Vision-Language-Action (VLA) models often causes visual observations to become stale during asynchronous execution. WM4VLA addresses this by introducing a horizon-conditioned world model that directly forecasts the future observation $o_{t+H}$ at the scheduled execution horizon without generating intermediate video frames. This predicted observation is immediately fed into the VLA policy to plan future action chunks that remain perfectly aligned with real-time motion. Operating with an optimized latency of just $31.3\text{ ms}$, WM4VLA demonstrates superior task completion rates in both simulated benchmarks and dynamic real-world conveyor-picking tasks.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17132&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #robotics&lt;/p&gt;</summary>
   </entry>
 </feed>

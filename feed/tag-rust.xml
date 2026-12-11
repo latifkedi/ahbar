@@ -5,45 +5,37 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-rust.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-rust.xml</id>
-  <updated>2026-12-10T23:37:25.222988861+00:00</updated>
+  <updated>2026-12-11T21:09:11.593166371+00:00</updated>
   <entry>
-    <title>Post-quantum MLS</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-28-post-quantum-mls"/>
-    <link rel="related" href="https://blog.phoenixrd.com/post-quantum-mls/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-28-post-quantum-mls</id>
-    <updated>2026-12-10T16:48:06+00:00</updated>
-    <summary type="html">&lt;p&gt;Comments&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://blog.phoenixrd.com/post-quantum-mls/&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #rust #compilers #cryptography #post-quantum&lt;/p&gt;</summary>
+    <title>OptiLean: Trusted and Scalable Agentic Hardware Optimization under Formal Specifications</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-44-optilean-trusted-and-scalable-agentic"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.16515"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-44-optilean-trusted-and-scalable-agentic</id>
+    <updated>2026-12-10T10:39:09+00:00</updated>
+    <summary type="html">&lt;p&gt;LLM agents can optimize digital hardware rapidly, but their designs may exploit gaps in validation and violate specifications. We present OptiLean, an optimization loop with a trusted verification gate.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.16515&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #rust #infosec&lt;/p&gt;</summary>
   </entry>
   <entry>
     <title>Package managers have an integrity problem</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-39-package-managers-have-an-integrity"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-42-package-managers-have-an-integrity"/>
     <link rel="related" href="https://blog.trailofbits.com/2026/10/14/package-managers-have-an-integrity-problem/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-39-package-managers-have-an-integrity</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-42-package-managers-have-an-integrity</id>
     <updated>2026-10-14T11:00:00+00:00</updated>
     <summary type="html">&lt;p&gt;I tested 25 of the most popular package managers to check whether they detect a compromised package repository injecting malicious code into legitimate packages. This code integrity problem could be solved using cryptographic hashes or signatures, but many package managers are still vulnerable to this threat.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://blog.trailofbits.com/2026/10/14/package-managers-have-an-integrity-problem/&quot;&gt;Trail of Bits Security Research&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #cryptography #rust #databases&lt;/p&gt;</summary>
   </entry>
   <entry>
     <title>Sequential Unwrapped Permutation Combiners vs. Salted XOR for Post-Quantum Hash Signatures: Lean 4 Proofs and ARMv8 Hardware Benchmarks</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-57-sequential-unwrapped-permutation-combiners-vs"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-60-sequential-unwrapped-permutation-combiners-vs"/>
     <link rel="related" href="https://ethresear.ch/t/sequential-unwrapped-permutation-combiners-vs-salted-xor-for-post-quantum-hash-signatures-lean-4-proofs-and-armv8-hardware-benchmarks/26389"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-57-sequential-unwrapped-permutation-combiners-vs</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-60-sequential-unwrapped-permutation-combiners-vs</id>
     <updated>2026-12-10T01:05:22+00:00</updated>
     <summary type="html">&lt;p&gt;Motivation In a recent discussion on future-proofing post-quantum hash-based signatures (such as SLH-DSA, leanSPHINCS, and leanXMSS) against single-family cryptanalytic breaks or trapdoors, Arthur Breitman asked why not use a salted XOR combiner:… Vitalik Buterin suggested an alternative : unwrap the hashes to their underlying inner permutations, compose the permutations sequentially inside a single outer wrapper…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/sequential-unwrapped-permutation-combiners-vs-salted-xor-for-post-quantum-hash-signatures-lean-4-proofs-and-armv8-hardware-benchmarks/26389&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #zkp #consensus #cryptography #rust&lt;/p&gt;</summary>
   </entry>
   <entry>
     <title>State of stealth payment readiness across 22 Ethereum wallets</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-59-state-of-stealth-payment-readiness"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-62-state-of-stealth-payment-readiness"/>
     <link rel="related" href="https://ethresear.ch/t/state-of-stealth-payment-readiness-across-22-ethereum-wallets/26345"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-59-state-of-stealth-payment-readiness</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-62-state-of-stealth-payment-readiness</id>
     <updated>2026-12-05T19:09:01+00:00</updated>
     <summary type="html">&lt;p&gt;Snapshot date: 5 Dec 2026 Thanks in advance to anyone who checks the data below. Errors are mine, and I will correct them in public with a date.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/state-of-stealth-payment-readiness-across-22-ethereum-wallets/26345&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #zkp #consensus #rust #post-quantum&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Private Delegation of (Non-)Membership Proof Updates in Cryptographic Accumulators</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-11-62-private-delegation-of-non-membership"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/832"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-11-62-private-delegation-of-non-membership</id>
-    <updated>2026-04-28T10:36:03+00:00</updated>
-    <summary type="html">&lt;p&gt;Cryptographic accumulators are fundamental building blocks in privacy-preserving applications, including anonymous credential revocation, stateless blockchains, and registration-based encryption. As the underlying sets evolve, users must update their (non-)membership proofs to maintain their validity.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/832&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #rust #combinatorics&lt;/p&gt;</summary>
   </entry>
 </feed>
