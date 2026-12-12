@@ -227,6 +227,7 @@ enum ProviderFailure {
 struct ProviderState {
     last_call: Option<tokio::time::Instant>,
     consecutive_rate_limits: usize,
+    consecutive_failures: usize,
     disabled: bool,
 }
 
@@ -237,6 +238,9 @@ const DEFAULT_LLM_MIN_INTERVAL_MS: u64 = 6_500;
 const MAX_RATE_LIMIT_WAIT: Duration = Duration::from_secs(65);
 /// After this many 429s in a row, a provider is skipped for the rest of the run.
 const RATE_LIMIT_TRIP: usize = 4;
+/// After this many failed calls in a row of any kind (three items' worth of retries), a provider
+/// is skipped for the rest of the run, so a broken one can't add half an hour of retries.
+const FAILURE_TRIP: usize = 9;
 
 #[derive(Debug)]
 struct FreeLlmRouter {
@@ -426,6 +430,20 @@ impl FreeLlmRouter {
                         self.max_retries + 1,
                         detail
                     );
+                    let tripped = self.with_state(idx, |st| {
+                        st.consecutive_failures += 1;
+                        if st.consecutive_failures >= FAILURE_TRIP {
+                            st.disabled = true;
+                        }
+                        st.disabled
+                    });
+                    if tripped {
+                        eprintln!(
+                            "[Ahbar Engine] LLM provider {} skipped for the rest of this run ({} failed calls in a row).",
+                            provider.name, FAILURE_TRIP
+                        );
+                        break;
+                    }
                 }
                 if let Err((ProviderFailure::RateLimited, detail)) = &outcome {
                     let tripped = self.with_state(idx, |st| {
@@ -457,7 +475,10 @@ impl FreeLlmRouter {
                         }
                     }
                 } else if outcome.is_ok() {
-                    self.with_state(idx, |st| st.consecutive_rate_limits = 0);
+                    self.with_state(idx, |st| {
+                        st.consecutive_rate_limits = 0;
+                        st.consecutive_failures = 0;
+                    });
                 }
                 let outcome = outcome.map_err(|(failure, _)| failure);
 
@@ -599,6 +620,7 @@ pub async fn stage2_evaluate_with_quality(
 
     let router = FreeLlmRouter::from_env();
     let http_client = Client::builder()
+        .user_agent(ENGINE_USER_AGENT)
         .timeout(Duration::from_secs(18))
         .build()
         .ok();
@@ -883,6 +905,51 @@ fn transport_error(e: reqwest::Error) -> EvalError {
     (ProviderFailure::Transient, format!("transport error: {}", e.without_url()))
 }
 
+const GITHUB_API_VERSION: &str = "2022-11-28";
+const ENGINE_USER_AGENT: &str = concat!("ahbar-engine/", env!("CARGO_PKG_VERSION"));
+
+fn is_github_models_endpoint(endpoint: &str) -> bool {
+    endpoint.starts_with("https://models.github.ai/")
+}
+
+/// Reads a 2xx body as JSON. When it is not JSON, the error says what came back (status,
+/// content type, the first characters), so a misbehaving provider can be diagnosed from the log.
+async fn read_json_body(resp: reqwest::Response, api_key: &str) -> Result<serde_json::Value, EvalError> {
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get(reqwest::header::CONTENT_TYPE)
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("none")
+        .to_string();
+    let final_url = resp.url().clone();
+    let text = resp.text().await.map_err(transport_error)?;
+    serde_json::from_str(&text).map_err(|_| {
+        (
+            ProviderFailure::Transient,
+            describe_unreadable_body(status, &content_type, final_url.host_str(), &text, api_key),
+        )
+    })
+}
+
+fn describe_unreadable_body(
+    status: StatusCode,
+    content_type: &str,
+    host: Option<&str>,
+    body: &str,
+    api_key: &str,
+) -> String {
+    let snippet = sanitize_snippet(body, api_key);
+    format!(
+        "unreadable JSON response (HTTP {}, content-type {}, host {}, {} bytes): {}",
+        status.as_u16(),
+        content_type,
+        host.unwrap_or("?"),
+        body.len(),
+        if snippet.is_empty() { "<empty body>".to_string() } else { snippet }
+    )
+}
+
 async fn http_failure(resp: reqwest::Response, api_key: &str) -> EvalError {
     let status = resp.status();
     let body = resp.text().await.unwrap_or_default();
@@ -951,10 +1018,7 @@ async fn call_gemini_eval(
     if !resp.status().is_success() {
         return Err(http_failure(resp, api_key).await);
     }
-    let body: serde_json::Value = resp
-        .json()
-        .await
-        .map_err(|_| (ProviderFailure::Transient, "unreadable JSON response".to_string()))?;
+    let body = read_json_body(resp, api_key).await?;
     let text = body["candidates"][0]["content"]["parts"][0]["text"]
         .as_str()
         .ok_or((ProviderFailure::Transient, "no candidate text in response".to_string()))?;
@@ -985,20 +1049,20 @@ async fn call_openai_compatible_eval(
         ]
     });
 
-    let resp = client
-        .post(endpoint)
-        .bearer_auth(api_key)
-        .json(&payload)
-        .send()
-        .await
-        .map_err(transport_error)?;
+    let mut req = client.post(endpoint).bearer_auth(api_key);
+    if is_github_models_endpoint(endpoint) {
+        // GitHub's REST conventions (Accept + API version), as its docs show for this endpoint.
+        req = req
+            .header(reqwest::header::ACCEPT, "application/vnd.github+json")
+            .header("X-GitHub-Api-Version", GITHUB_API_VERSION);
+    } else {
+        req = req.header(reqwest::header::ACCEPT, "application/json");
+    }
+    let resp = req.json(&payload).send().await.map_err(transport_error)?;
     if !resp.status().is_success() {
         return Err(http_failure(resp, api_key).await);
     }
-    let body: serde_json::Value = resp
-        .json()
-        .await
-        .map_err(|_| (ProviderFailure::Transient, "unreadable JSON response".to_string()))?;
+    let body = read_json_body(resp, api_key).await?;
     let text = body["choices"][0]["message"]["content"]
         .as_str()
         .ok_or((ProviderFailure::Transient, "no message content in response".to_string()))?;
@@ -2392,6 +2456,59 @@ mod tests {
         let fallback = extractive_summary_synthesis(None, &cluster).await;
         assert_eq!(fallback.quality, SummaryQuality::Extractive);
         assert!(fallback.summary.contains("Memory bandwidth drops by 42%"));
+    }
+
+    #[tokio::test]
+    async fn non_json_success_body_is_described_and_trips_the_provider() {
+        let html = "<!DOCTYPE html><html><body>Sign in</body></html>".to_string();
+        let (ep, hits) = spawn_mock_http_server(vec![("200 OK", html); FAILURE_TRIP + 3]).await;
+        let router = FreeLlmRouter {
+            providers: vec![LlmProvider {
+                name: "test",
+                kind: ProviderKind::OpenAiCompatible,
+                endpoint: ep.clone(),
+                api_key: "k1".to_string(),
+                model: "m1".to_string(),
+            }],
+            max_retries: 2,
+            backoff_base: Duration::from_millis(1),
+            ..FreeLlmRouter::bare()
+        };
+        let cluster = ClusteredCandidate {
+            primary: make_candidate(
+                Area::Ai,
+                "Sparse Attention Benchmarks on ARM64",
+                "We benchmark sparse attention kernels across three ARM64 server chips.",
+                "https://example.org/sparse",
+            ),
+            fingerprint: 0,
+            cross_source_count: 1,
+            total_community_points: 0,
+            clustered_sources: Vec::new(),
+            base_score: 5.0,
+        };
+        let client = Client::builder().timeout(Duration::from_secs(5)).build().unwrap();
+
+        let err = call_openai_compatible_eval(&client, &ep, "k1", "m1", &cluster)
+            .await
+            .unwrap_err();
+        assert_eq!(err.0, ProviderFailure::Transient);
+        assert!(err.1.contains("HTTP 200"), "{}", err.1);
+        assert!(err.1.contains("content-type application/json"), "{}", err.1);
+        assert!(err.1.contains("<!DOCTYPE html>"), "{}", err.1);
+
+        // After FAILURE_TRIP failed calls in a row the provider is skipped, not retried forever.
+        for _ in 0..4 {
+            assert!(router.evaluate(&client, &cluster).await.is_none());
+        }
+        assert_eq!(hits.load(Ordering::SeqCst), 1 + FAILURE_TRIP);
+    }
+
+    #[test]
+    fn only_the_github_models_endpoint_gets_github_headers() {
+        assert!(is_github_models_endpoint("https://models.github.ai/inference/chat/completions"));
+        assert!(!is_github_models_endpoint("https://api.groq.com/openai/v1/chat/completions"));
+        assert!(!is_github_models_endpoint("https://models.github.ai.evil.example/x"));
     }
 
     #[tokio::test]
