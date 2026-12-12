@@ -6,7 +6,7 @@
    - JS / CSS / manifest: stale-while-revalidate (index.html also pins them with ?v=<hash>).
    - Fonts / icons: cache-first (immutable).
    - Cross-origin requests are never intercepted. */
-const VERSION = "2cc8e1159872";
+const VERSION = "533cc7266f7f";
 const STATIC_CACHE = "ahbar-static-" + VERSION;
 const DATA_CACHE = "ahbar-data-v2";
 const KEEP = [STATIC_CACHE, DATA_CACHE];

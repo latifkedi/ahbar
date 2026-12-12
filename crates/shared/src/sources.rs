@@ -63,7 +63,9 @@ pub const SOURCES: &[SourceDescriptor] = &[
         name: "Show HN (Trending Repos & Tools)",
         area: Area::Cs,
         kind: SourceKind::HackerNewsApi,
-        url: "https://hn.algolia.com/api/v1/search?tags=show_hn&hitsPerPage=25",
+        // `search` ranks by all-time popularity and returned 2012-2021 posts every day;
+        // `search_by_date` with a points floor returns this week's well-received Show HN.
+        url: "https://hn.algolia.com/api/v1/search_by_date?tags=show_hn&numericFilters=points%3E%3D40&hitsPerPage=30",
         authority_weight: 8.5,
         is_academic_paper: false,
         default_tags: &["trending-repo", "open-source"],
@@ -963,6 +965,166 @@ pub const SOURCES: &[SourceDescriptor] = &[
         authority_weight: 9.1,
         is_academic_paper: false,
         default_tags: &["philosophy-of-science", "cognitive-science"],
+    },    // 12.12.2026: diversification — one more voice per field so no single feed dominates.
+    SourceDescriptor {
+        id: "jvns-blog",
+        name: "Julia Evans (jvns.ca)",
+        area: Area::Cs,
+        kind: SourceKind::RssAtom,
+        url: "https://jvns.ca/atom.xml",
+        authority_weight: 8.0,
+        is_academic_paper: false,
+        default_tags: &["software-architecture", "networking"],
+    },
+    SourceDescriptor {
+        id: "mozilla-hacks",
+        name: "Mozilla Hacks",
+        area: Area::Cs,
+        kind: SourceKind::RssAtom,
+        url: "https://hacks.mozilla.org/feed/",
+        authority_weight: 8.0,
+        is_academic_paper: false,
+        default_tags: &["open-source", "software-architecture"],
+    },
+    SourceDescriptor {
+        id: "google-research-blog",
+        name: "Google Research Blog",
+        area: Area::Ai,
+        kind: SourceKind::RssAtom,
+        url: "https://research.google/blog/rss/",
+        authority_weight: 8.6,
+        is_academic_paper: false,
+        default_tags: &["ml-theory", "llm"],
+    },
+    SourceDescriptor {
+        id: "import-ai",
+        name: "Import AI (Jack Clark)",
+        area: Area::Ai,
+        kind: SourceKind::RssAtom,
+        url: "https://importai.substack.com/feed",
+        authority_weight: 8.2,
+        is_academic_paper: false,
+        default_tags: &["llm", "agents"],
+    },
+    SourceDescriptor {
+        id: "physics-world",
+        name: "Physics World (IOP)",
+        area: Area::Physics,
+        kind: SourceKind::RssAtom,
+        url: "https://physicsworld.com/feed/",
+        authority_weight: 8.4,
+        is_academic_paper: false,
+        default_tags: &["quantum-physics", "astrophysics"],
+    },
+    SourceDescriptor {
+        id: "nasa-news",
+        name: "NASA News Releases",
+        area: Area::Physics,
+        kind: SourceKind::RssAtom,
+        url: "https://www.nasa.gov/news-release/feed/",
+        authority_weight: 8.5,
+        is_academic_paper: false,
+        default_tags: &["astrophysics", "high-energy"],
+    },
+    SourceDescriptor {
+        id: "the-register",
+        name: "The Register",
+        area: Area::Systems,
+        kind: SourceKind::RssAtom,
+        url: "https://www.theregister.com/headlines.atom",
+        authority_weight: 7.6,
+        is_academic_paper: false,
+        default_tags: &["infosec", "hardware"],
+    },
+    SourceDescriptor {
+        id: "elife-recent",
+        name: "eLife (latest research)",
+        area: Area::Bio,
+        kind: SourceKind::RssAtom,
+        url: "https://elifesciences.org/rss/recent.xml",
+        authority_weight: 8.7,
+        is_academic_paper: true,
+        default_tags: &["neuroscience", "genomics-proteins"],
+    },
+    SourceDescriptor {
+        id: "stat-news",
+        name: "STAT News",
+        area: Area::Bio,
+        kind: SourceKind::RssAtom,
+        url: "https://www.statnews.com/feed/",
+        authority_weight: 8.0,
+        is_academic_paper: false,
+        default_tags: &["genomics-proteins", "bioinformatics"],
+    },
+    SourceDescriptor {
+        id: "schneier-security",
+        name: "Schneier on Security",
+        area: Area::Crypto,
+        kind: SourceKind::RssAtom,
+        url: "https://www.schneier.com/feed/atom/",
+        authority_weight: 8.8,
+        is_academic_paper: false,
+        default_tags: &["cryptography", "post-quantum"],
+    },
+    SourceDescriptor {
+        id: "bitcoin-optech",
+        name: "Bitcoin Optech",
+        area: Area::Crypto,
+        kind: SourceKind::RssAtom,
+        url: "https://bitcoinops.org/feed.xml",
+        authority_weight: 8.3,
+        is_academic_paper: false,
+        default_tags: &["consensus", "cryptography"],
+    },
+    SourceDescriptor {
+        id: "marginal-revolution",
+        name: "Marginal Revolution",
+        area: Area::Econ,
+        kind: SourceKind::RssAtom,
+        url: "https://marginalrevolution.com/feed",
+        authority_weight: 8.0,
+        is_academic_paper: false,
+        default_tags: &["macroeconomics", "market-design"],
+    },
+    SourceDescriptor {
+        id: "the-diplomat",
+        name: "The Diplomat",
+        area: Area::Geopolitics,
+        kind: SourceKind::RssAtom,
+        url: "https://thediplomat.com/feed/",
+        authority_weight: 8.2,
+        is_academic_paper: false,
+        default_tags: &["geopolitics", "defense-strategy"],
+    },
+    SourceDescriptor {
+        id: "brookings",
+        name: "Brookings Institution",
+        area: Area::Geopolitics,
+        kind: SourceKind::RssAtom,
+        url: "https://www.brookings.edu/feed/",
+        authority_weight: 8.5,
+        is_academic_paper: false,
+        default_tags: &["geopolitics", "tech-policy"],
+    },
+    SourceDescriptor {
+        id: "nautilus",
+        name: "Nautilus",
+        area: Area::Philosophy,
+        kind: SourceKind::RssAtom,
+        url: "https://nautil.us/feed/",
+        authority_weight: 8.1,
+        is_academic_paper: false,
+        default_tags: &["philosophy-of-science", "cognitive-science"],
+    },
+    SourceDescriptor {
+        id: "psyche-essays",
+        name: "Psyche (Aeon)",
+        area: Area::Philosophy,
+        kind: SourceKind::RssAtom,
+        url: "https://psyche.co/feed",
+        authority_weight: 8.0,
+        is_academic_paper: false,
+        default_tags: &["cognitive-science", "epistemology"],
     },
 ];
 
@@ -1175,7 +1337,7 @@ mod tests {
             total += c;
         }
         assert_eq!(total, SOURCES.len());
-        assert_eq!(SOURCES.len(), 90);
+        assert_eq!(SOURCES.len(), 106);
     }
 
     #[test]
@@ -1225,7 +1387,7 @@ mod tests {
         assert!(source_by_id("").is_none());
 
         let geo: Vec<_> = sources_by_area(Area::Geopolitics).collect();
-        assert_eq!(geo.len(), 8);
+        assert_eq!(geo.len(), 10);
         assert!(geo.iter().any(|s| s.id == "meduza-en"));
         assert!(geo.iter().any(|s| s.id == "uik-panorama"));
     }

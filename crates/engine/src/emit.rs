@@ -387,6 +387,9 @@ fn is_weak_lead(item: &NewsItem) -> bool {
 /// Front-page selection: one pick per area (first top pick, else first item; weak leads only as a
 /// last resort), then ordered: non-weak leads first, LLM summaries first, papers first, then by
 /// final score (stable). Mirrors `frontPagePicks` in app.js.
+/// Lead + two seconds + four briefs. Mirrors `FRONT_PAGE_SLOTS` in app.js.
+const FRONT_PAGE_SLOTS: usize = 7;
+
 fn front_page_picks(issue: &DailyIssue) -> Vec<&NewsItem> {
     let mut picks: Vec<&NewsItem> = Area::ALL
         .iter()
@@ -439,12 +442,32 @@ fn is_extractive_flag(item: &NewsItem, stripped: bool) -> bool {
     item.summary_quality == SummaryQuality::Extractive || stripped
 }
 
+/// True when a card's dek would add nothing: empty, a few characters, or the headline again
+/// (common for extractive summaries of title-only posts). Mirrors `dekAddsNothing` in app.js.
+pub fn dek_adds_nothing(dek: &str, headline: &str) -> bool {
+    let norm = |s: &str| -> String {
+        s.chars()
+            .filter(|c| c.is_alphanumeric())
+            .flat_map(char::to_lowercase)
+            .collect()
+    };
+    let d = norm(dek);
+    d.chars().count() < 12 || d == norm(headline)
+}
+
+fn dek_html(sum: &str, head: &str, clamp: &str) -> String {
+    if dek_adds_nothing(sum, head) {
+        return String::new();
+    }
+    format!("<p class=\"dek {clamp}\">{}</p>", latex_to_html_math(sum))
+}
+
 fn story_html(item: &NewsItem, cls: &str, clamp_head: &str, clamp_dek: &str) -> String {
     let area = item.area;
     let (sum, stripped) = card_summary(item);
     let head = clean_headline(&item.headline, &item.source_name);
     format!(
-        "<article class=\"{cls}\"><p class=\"dl\"><a class=\"rn\" href=\"?area={slug}\" data-area=\"{slug}\">{num} · {short}</a><span class=\"src\">{src}</span>{paper}{xq}</p><h3 class=\"hl {clamp_head}\"><a href=\"?item={id_enc}\" data-item=\"{id}\">{head}</a></h3><p class=\"dek {clamp_dek}\">{sum}</p></article>",
+        "<article class=\"{cls}\"><p class=\"dl\"><a class=\"rn\" href=\"?area={slug}\" data-area=\"{slug}\">{num} · {short}</a><span class=\"src\">{src}</span>{paper}{xq}</p><h3 class=\"hl {clamp_head}\"><a href=\"?item={id_enc}\" data-item=\"{id}\">{head}</a></h3>{dek}</article>",
         slug = area.slug(),
         num = area.numeral(),
         short = escape_xml(area.short_label(true)),
@@ -453,8 +476,8 @@ fn story_html(item: &NewsItem, cls: &str, clamp_head: &str, clamp_dek: &str) -> 
         xq = if is_extractive_flag(item, stripped) { XQ_TR } else { "" },
         id_enc = encode_uri_component(&item.id),
         id = escape_xml(&item.id),
+        dek = dek_html(&sum, &head, clamp_dek),
         head = latex_to_html_math(&head),
-        sum = latex_to_html_math(&sum),
     )
 }
 
@@ -483,12 +506,12 @@ fn rec_card_html(item: &NewsItem, seq: usize) -> String {
         })
         .unwrap_or_default();
     format!(
-        "<article class=\"rec\" data-item-id=\"{id}\"><p class=\"dl\"><span class=\"rn\">{seq:02}</span><span class=\"src\">{src}</span>{badges}</p><h3 class=\"hl clamp4\"><a class=\"name\" href=\"?item={id_enc}\" data-item=\"{id}\">{head}</a></h3><p class=\"dek clamp4\">{sum}</p><div class=\"rec-f\"><a href=\"?item={id_enc}\" class=\"act go\" data-item=\"{id}\">Analiz</a>{source_link}<button type=\"button\" class=\"act\" data-cmp=\"{id}\" aria-pressed=\"false\">karşılaştır</button><button type=\"button\" class=\"act save\" data-save=\"{id}\" aria-pressed=\"false\" aria-label=\"Okuma listesine kaydet (s)\" title=\"Okuma listesine kaydet (s)\">☆</button></div></article>",
+        "<article class=\"rec\" data-item-id=\"{id}\"><p class=\"dl\"><span class=\"rn\">{seq:02}</span><span class=\"src\">{src}</span>{badges}</p><h3 class=\"hl clamp4\"><a class=\"name\" href=\"?item={id_enc}\" data-item=\"{id}\">{head}</a></h3>{dek}<div class=\"rec-f\"><a href=\"?item={id_enc}\" class=\"act go\" data-item=\"{id}\">Analiz</a>{source_link}<button type=\"button\" class=\"act\" data-cmp=\"{id}\" aria-pressed=\"false\">karşılaştır</button><button type=\"button\" class=\"act save\" data-save=\"{id}\" aria-pressed=\"false\" aria-label=\"Okuma listesine kaydet (s)\" title=\"Okuma listesine kaydet (s)\">☆</button></div></article>",
         id = escape_xml(&item.id),
         id_enc = encode_uri_component(&item.id),
         src = escape_xml(&item.source_name),
+        dek = dek_html(&sum, &head, "clamp4"),
         head = latex_to_html_math(&head),
-        sum = latex_to_html_math(&sum),
     )
 }
 
@@ -513,6 +536,7 @@ pub fn render_prerendered_home_html(issue: &DailyIssue) -> String {
     out.push_str("<div class=\"home\" data-pre=\"1\">");
 
     let picks = front_page_picks(issue);
+    let on_front: Vec<&str> = picks.iter().take(FRONT_PAGE_SLOTS).map(|i| i.id.as_str()).collect();
     if let Some(lead) = picks.first() {
         out.push_str("<section class=\"front\" aria-labelledby=\"h-front\"><h2 class=\"kicker\" id=\"h-front\">Manşet<span>her alanın en güçlü kaydı, puana göre</span></h2><div class=\"front-grid\">");
         out.push_str(&story_html(lead, "lead", "clamp5", "clamp5"));
@@ -521,7 +545,7 @@ pub fn render_prerendered_home_html(issue: &DailyIssue) -> String {
             out.push_str(&story_html(it, "second", "clamp4", "clamp4"));
         }
         out.push_str("</div></div>");
-        let briefs: Vec<&&NewsItem> = picks.iter().skip(3).take(4).collect();
+        let briefs: Vec<&&NewsItem> = picks.iter().skip(3).take(FRONT_PAGE_SLOTS - 3).collect();
         if !briefs.is_empty() {
             out.push_str("<ol class=\"briefs\">");
             for it in briefs {
@@ -535,7 +559,7 @@ pub fn render_prerendered_home_html(issue: &DailyIssue) -> String {
     }
 
     out.push_str(&format!(
-        "<p class=\"tally\"><span><b>{}</b> kayıt tarandı</span><span><b>{}</b> birincil kaynak</span><span><b>{}</b> kayıt seçildi</span><span><b>{}</b> seçki</span><span>her gün <b>08:00</b> TSİ</span></p>",
+        "<p class=\"tally\"><span><b>{}</b> kayıt tarandı</span><span><b>{}</b> birincil kaynak</span><span><b>{}</b> kayıt seçildi</span><span><b>{}</b> seçki</span><span>her gün yenilenir</span></p>",
         group_thousands_tr(issue.stats.raw_items_scanned),
         issue.stats.sources_checked,
         issue.items.len(),
@@ -581,7 +605,12 @@ pub fn render_prerendered_home_html(issue: &DailyIssue) -> String {
             desc = escape_xml(area_desc_tr(area)),
             cnt = area_items.len(),
         ));
-        for item in area_items.iter().take(3) {
+        // Items already on the front page are not repeated in their field's preview.
+        let preview = area_items
+            .iter()
+            .filter(|i| !on_front.contains(&i.id.as_str()))
+            .take(3);
+        for item in preview {
             out.push_str(&rec_card_html(item, seq));
             seq += 1;
         }
@@ -1286,6 +1315,22 @@ mod tests {
         let ids: Vec<&str> = front_page_picks(&issue).iter().map(|i| i.id.as_str()).collect();
         // ai-1 is the AI top pick (ai-2 has a higher score but is not a top pick).
         assert_eq!(ids, vec!["ai-1", "cs-1"]);
+    }
+
+    #[test]
+    fn front_page_items_are_not_repeated_in_field_previews() {
+        let issue = sample_issue();
+        let html = render_prerendered_home_html(&issue);
+        let sections = html.split("<section class=\"area\"").skip(1).collect::<String>();
+        assert!(!sections.contains("data-item-id=\"ai-1\""), "front-page lead repeated in its field");
+        assert!(sections.contains("data-item-id=\"ai-2\""), "the rest of the field is still shown");
+    }
+
+    #[test]
+    fn dek_that_repeats_the_headline_is_dropped() {
+        assert!(dek_adds_nothing("UChicago qubits hold state longer.", "UChicago qubits hold state longer"));
+        assert!(dek_adds_nothing("Comments", "Some headline"));
+        assert!(!dek_adds_nothing("The team kept a qubit coherent for a second.", "UChicago qubits"));
     }
 
     #[test]

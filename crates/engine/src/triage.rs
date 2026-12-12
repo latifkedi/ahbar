@@ -223,11 +223,29 @@ enum ProviderFailure {
 /// Stacks free tiers across FreeLLMAPI proxy, Google Gemini, Groq, Cerebras, OpenRouter `:free`,
 /// Mistral La Plateforme, and GitHub Models with exponential backoff on transient failures
 /// and immediate failover on rate-limit (`429`).
-#[derive(Debug, Clone)]
+#[derive(Debug, Default)]
+struct ProviderState {
+    last_call: Option<tokio::time::Instant>,
+    consecutive_rate_limits: usize,
+    disabled: bool,
+}
+
+/// Free tiers allow only a handful of requests per minute. Without pacing, 90 back-to-back
+/// calls burned the Gemini quota after ~18 items and every later item fell back to extractive.
+const DEFAULT_LLM_MIN_INTERVAL_MS: u64 = 6_500;
+/// Longest wait we honour from a provider's `retryDelay` before giving up on that call.
+const MAX_RATE_LIMIT_WAIT: Duration = Duration::from_secs(65);
+/// After this many 429s in a row, a provider is skipped for the rest of the run.
+const RATE_LIMIT_TRIP: usize = 4;
+
+#[derive(Debug)]
 struct FreeLlmRouter {
     providers: Vec<LlmProvider>,
     max_retries: usize,
     backoff_base: Duration,
+    min_interval: Duration,
+    max_rate_limit_wait: Duration,
+    state: std::sync::Mutex<Vec<ProviderState>>,
 }
 
 impl FreeLlmRouter {
@@ -317,16 +335,69 @@ impl FreeLlmRouter {
             });
         }
 
+        let min_interval_ms = env_nonempty("AHBAR_LLM_MIN_INTERVAL_MS")
+            .and_then(|v| v.trim().parse::<u64>().ok())
+            .unwrap_or(DEFAULT_LLM_MIN_INTERVAL_MS);
+
         Self {
             providers,
             max_retries: DEFAULT_MAX_RETRIES_PER_PROVIDER,
             backoff_base: DEFAULT_BACKOFF_BASE,
+            min_interval: Duration::from_millis(min_interval_ms),
+            max_rate_limit_wait: MAX_RATE_LIMIT_WAIT,
+            state: std::sync::Mutex::new(Vec::new()),
         }
     }
 
+    /// Router with no pacing; tests fill in `providers` and the retry settings.
+    #[cfg(test)]
+    fn bare() -> Self {
+        Self {
+            providers: Vec::new(),
+            max_retries: 0,
+            backoff_base: Duration::ZERO,
+            min_interval: Duration::ZERO,
+            max_rate_limit_wait: Duration::ZERO,
+            state: std::sync::Mutex::new(Vec::new()),
+        }
+    }
+
+    fn with_state<R>(&self, idx: usize, f: impl FnOnce(&mut ProviderState) -> R) -> R {
+        let mut guard = self.state.lock().unwrap_or_else(|e| e.into_inner());
+        if guard.len() < self.providers.len() {
+            guard.resize_with(self.providers.len(), ProviderState::default);
+        }
+        f(&mut guard[idx])
+    }
+
+    /// Sleeps until `min_interval` has passed since this provider's previous call.
+    async fn pace(&self, idx: usize) {
+        if self.min_interval.is_zero() {
+            return;
+        }
+        let wait = self.with_state(idx, |st| {
+            st.last_call.and_then(|t| {
+                let next = t + self.min_interval;
+                next.checked_duration_since(tokio::time::Instant::now())
+            })
+        });
+        if let Some(w) = wait {
+            tokio::time::sleep(w).await;
+        }
+        self.with_state(idx, |st| st.last_call = Some(tokio::time::Instant::now()));
+    }
+
+    fn any_provider_left_after(&self, idx: usize) -> bool {
+        (idx + 1..self.providers.len()).any(|j| !self.with_state(j, |st| st.disabled))
+    }
+
     async fn evaluate(&self, client: &Client, cluster: &ClusteredCandidate) -> Option<LlmEvalOutput> {
-        for provider in &self.providers {
+        for (idx, provider) in self.providers.iter().enumerate() {
+            if self.with_state(idx, |st| st.disabled) {
+                continue;
+            }
             for attempt in 0..=self.max_retries {
+                self.pace(idx).await;
                 let outcome = match provider.kind {
                     ProviderKind::Gemini => {
                         call_gemini_eval(client, &provider.endpoint, &provider.api_key, cluster)
@@ -352,6 +423,38 @@ impl FreeLlmRouter {
                         self.max_retries + 1,
                         detail
                     );
+                }
+                if let Err((ProviderFailure::RateLimited, detail)) = &outcome {
+                    let tripped = self.with_state(idx, |st| {
+                        st.consecutive_rate_limits += 1;
+                        if detail.contains("[daily-quota]")
+                            || st.consecutive_rate_limits >= RATE_LIMIT_TRIP
+                        {
+                            st.disabled = true;
+                        }
+                        st.disabled
+                    });
+                    if tripped {
+                        eprintln!(
+                            "[Ahbar Engine] LLM provider {} skipped for the rest of this run (quota exhausted).",
+                            provider.name
+                        );
+                        break;
+                    }
+                    // Last provider standing: wait as long as it asks (bounded) instead of
+                    // dropping straight to an extractive summary.
+                    if !self.any_provider_left_after(idx) && attempt < self.max_retries {
+                        let wait = parse_hint_retry_after(detail)
+                            .map(Duration::from_secs)
+                            .unwrap_or(self.min_interval.saturating_mul(2))
+                            .min(self.max_rate_limit_wait);
+                        if !wait.is_zero() {
+                            tokio::time::sleep(wait).await;
+                            continue;
+                        }
+                    }
+                } else if outcome.is_ok() {
+                    self.with_state(idx, |st| st.consecutive_rate_limits = 0);
                 }
                 let outcome = outcome.map_err(|(failure, _)| failure);
 
@@ -384,6 +487,80 @@ impl FreeLlmRouter {
     }
 }
 
+/// Longest headline we accept from the model; past this it reads as a paragraph.
+const MAX_HEADLINE_CHARS: usize = 140;
+
+/// Keeps the model's headline when it is headline-sized, otherwise the source's own title.
+fn fit_headline(llm_headline: &str, original_title: &str) -> String {
+    let h = llm_headline.trim().trim_end_matches('.').trim();
+    if !h.is_empty() && h.chars().count() <= MAX_HEADLINE_CHARS {
+        return h.to_string();
+    }
+    let t = original_title.trim();
+    if t.is_empty() {
+        h.to_string()
+    } else {
+        t.to_string()
+    }
+}
+
+/// Items kept per area in each issue (10 areas × 9 = 90).
+const ITEMS_PER_AREA: usize = 9;
+/// No single source may fill more than this many of an area's slots. Without it, one feed
+/// with big community scores (e.g. Show HN) took every Computer Science slot.
+const MAX_PER_SOURCE_PER_AREA: usize = 3;
+
+/// Takes up to `limit` clusters from a score-sorted list, at most `per_source` per source.
+/// If the cap leaves slots empty (an area with few sources), the best skipped items fill them.
+fn select_diverse(
+    sorted: Vec<ClusteredCandidate>,
+    limit: usize,
+    per_source: usize,
+) -> Vec<ClusteredCandidate> {
+    let mut chosen = Vec::new();
+    let mut overflow = Vec::new();
+    let mut per_source_count: HashMap<String, usize> = HashMap::new();
+    for c in sorted {
+        if chosen.len() >= limit {
+            break;
+        }
+        let n = per_source_count.entry(c.primary.source_name.clone()).or_insert(0);
+        if *n < per_source {
+            *n += 1;
+            chosen.push(c);
+        } else {
+            overflow.push(c);
+        }
+    }
+    for c in overflow {
+        if chosen.len() >= limit {
+            break;
+        }
+        chosen.push(c);
+    }
+    chosen
+}
+
+/// Reorders clusters (already grouped by area, best first) to rank-major order.
+fn interleave_by_area_rank(clusters: Vec<ClusteredCandidate>) -> Vec<ClusteredCandidate> {
+    let mut rank_in_area: HashMap<Area, usize> = HashMap::new();
+    let mut keyed: Vec<(usize, usize, ClusteredCandidate)> = clusters
+        .into_iter()
+        .map(|c| {
+            let r = rank_in_area.entry(c.primary.area).or_insert(0);
+            let rank = *r;
+            *r += 1;
+            let area_idx = Area::ALL
+                .iter()
+                .position(|a| *a == c.primary.area)
+                .unwrap_or(usize::MAX);
+            (rank, area_idx, c)
+        })
+        .collect();
+    keyed.sort_by_key(|(rank, area_idx, _)| (*rank, *area_idx));
+    keyed.into_iter().map(|(_, _, c)| c).collect()
+}
+
 /// Stage 2: Selects top candidates per Area across all 10 areas (`I` – `X`),
 /// runs bilingual LLM technical evaluation & synthesis via `FreeLlmRouter` with clean
 /// extractive fallback (zero template filler), validates canonical tags & LaTeX,
@@ -407,11 +584,15 @@ pub async fn stage2_evaluate_with_quality(
                     .partial_cmp(&a.base_score)
                     .unwrap_or(std::cmp::Ordering::Equal)
             });
-            for item in list.into_iter().take(9) {
+            for item in select_diverse(list, ITEMS_PER_AREA, MAX_PER_SOURCE_PER_AREA) {
                 selected_clusters.push(item);
             }
         }
     }
+
+    // Summarize in rank order across areas (every area's #1 first, then every #2, …) so that
+    // if the free LLM quota runs out mid-run, the stories that lead the page still got the LLM.
+    selected_clusters = interleave_by_area_rank(selected_clusters);
 
     let router = FreeLlmRouter::from_env();
     let http_client = Client::builder()
@@ -479,7 +660,10 @@ pub async fn stage2_evaluate_with_quality(
             area: cluster.primary.area,
             is_top_pick: false,
             is_paper: cluster.primary.is_paper,
-            headline: sanitize_and_validate_latex(&llm_eval.headline),
+            headline: sanitize_and_validate_latex(&fit_headline(
+                &llm_eval.headline,
+                &cluster.primary.title,
+            )),
             summary: sanitize_and_validate_latex(&llm_eval.summary),
             headline_tr: llm_eval
                 .headline_tr
@@ -699,7 +883,44 @@ fn transport_error(e: reqwest::Error) -> EvalError {
 async fn http_failure(resp: reqwest::Response, api_key: &str) -> EvalError {
     let status = resp.status();
     let body = resp.text().await.unwrap_or_default();
-    (classify_http_failure(status), describe_http_failure(status, &body, api_key))
+    let failure = classify_http_failure(status);
+    let mut detail = describe_http_failure(status, &body, api_key);
+    if failure == ProviderFailure::RateLimited {
+        // The snippet is cut at 200 chars, so surface the quota facts before it.
+        let (per_day, retry) = rate_limit_hints(&body);
+        let mut prefix = String::new();
+        if per_day {
+            prefix.push_str("[daily-quota] ");
+        }
+        if let Some(secs) = retry {
+            prefix.push_str(&format!("[retry-after={}s] ", secs));
+        }
+        detail = format!("{}{}", prefix, detail);
+    }
+    (failure, detail)
+}
+
+/// Reads a provider's 429 body: is it a per-day quota, and how long does it ask us to wait?
+fn rate_limit_hints(body: &str) -> (bool, Option<u64>) {
+    let lower = body.to_ascii_lowercase();
+    let per_day = lower.contains("perday") || lower.contains("per_day") || lower.contains("per day");
+    let retry = lower.find("retrydelay").and_then(|pos| {
+        let tail = &lower[pos..];
+        let digits_start = tail.find(|c: char| c.is_ascii_digit())?;
+        let digits: String = tail[digits_start..]
+            .chars()
+            .take_while(|c| c.is_ascii_digit())
+            .collect();
+        digits.parse::<u64>().ok()
+    });
+    (per_day, retry)
+}
+
+fn parse_hint_retry_after(detail: &str) -> Option<u64> {
+    let pos = detail.find("[retry-after=")?;
+    let tail = &detail[pos + "[retry-after=".len()..];
+    let digits: String = tail.chars().take_while(|c| c.is_ascii_digit()).collect();
+    digits.parse().ok()
 }
 
 async fn call_gemini_eval(
@@ -784,11 +1005,11 @@ async fn call_openai_compatible_eval(
 fn build_llm_prompt(cluster: &ClusteredCandidate) -> String {
     format!(
         r#"Analyze this technical/scientific/strategic entry and return a JSON object with keys:
-- "headline": 1-2 sharp technical sentences in English stating what was proved, built, measured, or analyzed (zero hype).
+- "headline": a short newspaper-style headline in English, at most 12 words and 90 characters, one clause, no trailing period, stating what was proved, built, measured, or analyzed (zero hype). Put the details in "summary", not here.
 - "summary": 1 concise technical paragraph in English (3-4 sentences) explaining the mechanism, method, and result (use $...$ for math formulas).
 - "summary_simple": 1-2 plain, accessible, layman sentences in English explaining what this means in practice, its real-world impact, or why it matters to everyday users and developers (no heavy jargon).
 - "summary_technical": 2-3 precise sentences in English detailing the specific mechanism, mathematical model, architecture, or benchmark metric.
-- "headline_tr": 1-2 sharp technical sentences in natural Turkish stating what was proved, built, measured, or analyzed.
+- "headline_tr": a short newspaper-style headline in natural Turkish, at most 12 words and 90 characters, one clause, no trailing period, stating what was proved, built, measured, or analyzed.
 - "summary_tr": 1 concise technical paragraph in natural Turkish explaining the mechanism, method, and result.
 - "summary_simple_tr": 1-2 plain, accessible, layman sentences in Turkish explaining the real-world impact (halka ve sektöre yansıyan sade özet, jargonsuz).
 - "summary_technical_tr": 2-3 precise sentences in Turkish on the technical mechanism, architecture, and metric.
@@ -1447,7 +1668,28 @@ pub fn clean_extractive_text(raw: &str) -> String {
         text = re.replace(&text, "").into_owned();
     }
 
-    normalize_whitespace(&text)
+    // Editorial notes some feeds put before the text, e.g. the Stanford Encyclopedia's
+    // "[Revised entry by X on December 11, 2026. Changes to: ...]" and BIS's "Focus" label.
+    static SOURCE_NOTE_RE: OnceLock<Option<Regex>> = OnceLock::new();
+    if let Some(re) = SOURCE_NOTE_RE.get_or_init(|| {
+        Regex::new(r"(?i)^\s*\[(?:revised|new|substantive revision|first published)[^\]]{0,300}\]\s*")
+            .ok()
+    }) {
+        text = re.replace(&text, "").into_owned();
+    }
+    static SECTION_LABEL_RE: OnceLock<Option<Regex>> = OnceLock::new();
+    if let Some(re) = SECTION_LABEL_RE.get_or_init(|| {
+        Regex::new(r"^\s*(?:Focus|Overview|Key takeaways)\s+(\p{Lu})").ok()
+    }) {
+        text = re.replace(&text, "$1").into_owned();
+    }
+
+    let text = normalize_whitespace(&text);
+    // A Hacker News link post without a text body has only its "Comments" link left.
+    if text.eq_ignore_ascii_case("comments") || text.eq_ignore_ascii_case("comments.") {
+        return String::new();
+    }
+    text
 }
 
 fn ends_with_abbreviation(s: &str) -> bool {
@@ -2012,6 +2254,7 @@ mod tests {
             ],
             max_retries: 2,
             backoff_base: Duration::from_millis(200),
+        ..FreeLlmRouter::bare()
         };
 
         let cluster = ClusteredCandidate {
@@ -2059,6 +2302,7 @@ mod tests {
             }],
             max_retries: 2,
             backoff_base: Duration::from_millis(15),
+        ..FreeLlmRouter::bare()
         };
 
         let cluster = ClusteredCandidate {
@@ -2122,6 +2366,7 @@ mod tests {
             ],
             max_retries: 1,
             backoff_base: Duration::from_millis(1),
+        ..FreeLlmRouter::bare()
         };
 
         let cluster = ClusteredCandidate {
@@ -2172,6 +2417,7 @@ mod tests {
             ],
             max_retries: 2,
             backoff_base: Duration::from_millis(100),
+        ..FreeLlmRouter::bare()
         };
 
         let tr_cluster = ClusteredCandidate {
@@ -2213,5 +2459,19 @@ mod tests {
             json["summary_quality"].as_str(),
             Some("llm") | Some("extractive")
         ));
+    }
+
+    #[test]
+    fn extractive_text_drops_feed_editorial_notes() {
+        assert_eq!(
+            clean_extractive_text("[Revised entry by Jeremy Heis on December 11, 2026. Changes to: Main text, Bibliography] Neo-Kantianism was the dominant movement."),
+            "Neo-Kantianism was the dominant movement."
+        );
+        assert_eq!(
+            clean_extractive_text("Focus Public perceptions of monetary policy matter."),
+            "Public perceptions of monetary policy matter."
+        );
+        assert_eq!(clean_extractive_text("<a href=\"https://news.ycombinator.com/item?id=1\">Comments</a>"), "");
+        assert_eq!(clean_extractive_text("Focused ion beams cut silicon."), "Focused ion beams cut silicon.");
     }
 }
