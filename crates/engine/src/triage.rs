@@ -325,13 +325,16 @@ impl FreeLlmRouter {
             });
         }
 
+        // GitHub Models works with the workflow's own GITHUB_TOKEN (`permissions: models: read`),
+        // so it is a free second provider that needs no extra account or secret.
         if let Some(key) = env_nonempty("GITHUB_MODELS_TOKEN") {
             providers.push(LlmProvider {
                 name: "github-models",
                 kind: ProviderKind::OpenAiCompatible,
-                endpoint: "https://models.inference.ai.azure.com/chat/completions".to_string(),
+                endpoint: "https://models.github.ai/inference/chat/completions".to_string(),
                 api_key: key,
-                model: "gpt-4o-mini".to_string(),
+                model: env_nonempty("GITHUB_MODELS_MODEL")
+                    .unwrap_or_else(|| "openai/gpt-4o-mini".to_string()),
             });
         }
 
