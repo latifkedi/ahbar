@@ -1,4 +1,5 @@
 mod emit;
+mod freshness;
 mod ingest;
 mod mailer;
 mod seed;
@@ -105,7 +106,27 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             }
         }
 
-        // Ensure every one of the 7 areas has at least 3 high-rigor dispatches
+        let fetched_count = raw_candidates.len();
+        // Drop stale items and anything a recent issue already ran, so the same story
+        // cannot sit on the front page day after day.
+        if !offline_mode {
+            let recent_urls = freshness::recent_issue_urls(
+                &root_dir,
+                &date_str,
+                freshness::REPEAT_LOOKBACK_DAYS,
+            );
+            let (kept, fstats) = freshness::filter_candidates(raw_candidates, now, &recent_urls);
+            println!(
+                "[Ahbar Engine] Freshness: kept {}, dropped {} stale, {} already published in the last {} days",
+                fstats.kept,
+                fstats.dropped_stale,
+                fstats.dropped_repeat,
+                freshness::REPEAT_LOOKBACK_DAYS
+            );
+            raw_candidates = kept;
+        }
+
+        // Ensure every one of the 10 areas has at least 3 high-rigor dispatches
         let baseline = seed::baseline_candidates(&now_iso);
         let mut area_counts: HashMap<Area, usize> = HashMap::new();
         for c in &raw_candidates {
@@ -118,7 +139,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             }
         }
 
-        let raw_items_scanned = raw_candidates.len();
+        let raw_items_scanned = fetched_count.max(raw_candidates.len());
         let clusters = triage::stage1_cluster_and_rank(raw_candidates);
         let clusters_formed = clusters.len();
 

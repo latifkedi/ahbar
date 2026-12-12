@@ -114,7 +114,7 @@
         return "<em>" + n + "</em> technical, scientific &amp; strategic dispatches in Issue #" + issueNo + ". Each one states what was proved, built, or measured.";
       },
       proof: function (n, date, sources, scanned) {
-        return n + " qualified dispatches · Issue " + date + " · " + scanned + " raw papers &amp; feeds triaged from " + sources + " primary sources · updated 05:00 UTC · no trackers";
+        return n + " qualified dispatches · Issue " + date + " · " + scanned + " raw papers &amp; feeds triaged from " + sources + " primary sources · updated daily · no trackers";
       },
       tryLbl: "Try:",
       tryQs: ["llm", "rust", "zkp", "quantum", "lean 4", "monetary-policy", "geopolitics", "epistemology"],
@@ -199,7 +199,7 @@
       clusteredHead: "Clustered Sources & Discussions",
       relatedHead: "Related Dispatches in This Issue",
       footText: function (date, sources) {
-        return "Autonomous daily technical, scientific &amp; strategic digest, last built <b>" + date + "</b> at <code>05:00 UTC</code> (08:00 TSİ) across <b>" + sources + "</b> primary feeds. Zero marketing copy; every dispatch states what was proved, built, or measured. <a href=\"data/health.json\" target=\"_blank\" rel=\"noopener\">Source health telemetry ↗</a>";
+        return "Autonomous daily technical, scientific &amp; strategic digest, last built <b>" + date + "</b> across <b>" + sources + "</b> primary feeds. Zero marketing copy; every dispatch states what was proved, built, or measured. <a href=\"data/health.json\" target=\"_blank\" rel=\"noopener\">Source health telemetry ↗</a>";
       },
       expLbl: "Export saved:",
       kbFoot: "<kbd>/</kbd> Search · <kbd>Ctrl K</kbd> Commands · <kbd>j</kbd>/<kbd>k</kbd> Navigate · <kbd>Enter</kbd> Analysis · <kbd>s</kbd> Save · <kbd>r</kbd> Random · <kbd>?</kbd> Shortcuts",
@@ -228,7 +228,7 @@
         return "Sayı #" + issueNo + " içinde <em>" + n + "</em> teknik, bilimsel ve stratejik bülten kaydı. Her biri neyin kanıtlandığını, inşa edildiğini veya ölçüldüğünü söyler.";
       },
       proof: function (n, date, sources, scanned) {
-        return n + " seçilmiş kayıt · " + date + " · " + sources + " birincil kaynaktan " + scanned + " makale ve besleme tarandı · her gün 08:00 TSİ · izleyici yok";
+        return n + " seçilmiş kayıt · " + date + " · " + sources + " birincil kaynaktan " + scanned + " makale ve besleme tarandı · her gün yenilenir · izleyici yok";
       },
       tryLbl: "Dene:",
       tryQs: ["llm", "rust", "zkp", "quantum", "lean 4", "monetary-policy", "geopolitics", "epistemology"],
@@ -313,7 +313,7 @@
       clusteredHead: "Kümelenmiş Kaynaklar & Tartışmalar",
       relatedHead: "Bu Sayıdaki İlgili Diğer Kayıtlar",
       footText: function (date, sources) {
-        return "Otonom günlük teknik, bilimsel ve stratejik bülten; son derleme <b>" + date + "</b> saat <code>08:00 TSİ</code> (<code>05:00 UTC</code>), <b>" + sources + "</b> birincil kaynak tarandı. Pazarlama dili içermez; her kayıt neyin kanıtlandığını veya inşa edildiğini belirtir. <a href=\"data/health.json\" target=\"_blank\" rel=\"noopener\">Kaynak sağlık telemetrisi ↗</a>";
+        return "Otonom günlük teknik, bilimsel ve stratejik bülten; son derleme <b>" + date + "</b>, <b>" + sources + "</b> birincil kaynak tarandı. Pazarlama dili içermez; her kayıt neyin kanıtlandığını veya inşa edildiğini belirtir. <a href=\"data/health.json\" target=\"_blank\" rel=\"noopener\">Kaynak sağlık telemetrisi ↗</a>";
       },
       expLbl: "Kaydedilenleri dışa aktar:",
       kbFoot: "<kbd>/</kbd> Ara · <kbd>Ctrl K</kbd> Komutlar · <kbd>j</kbd>/<kbd>k</kbd> Gezin · <kbd>Enter</kbd> Analiz · <kbd>s</kbd> Kaydet · <kbd>r</kbd> Rastgele · <kbd>?</kbd> Kısayollar",
@@ -345,6 +345,7 @@
     },
     motto: "<b>Bilim, mühendislik, ekonomi ve strateji</b> — her sabah, iki dilde, reklamsız ve izleyicisiz.",
     logoLbl: "Ahbar — ön sayfa",
+    actsLbl: "Araçlar",
     skip: "İçeriğe geç",
     searchLbl: "Bülten kayıtlarında ara",
     ph: "Ara: makale, teorem, #etiket, yazar:…",
@@ -354,7 +355,7 @@
     frontHead: "Manşet",
     frontNote: "her alanın en güçlü kaydı, puana göre",
     tally: function (scanned, sources, n, picks) {
-      return "<span><b>" + scanned.toLocaleString("tr-TR") + "</b> kayıt tarandı</span><span><b>" + sources + "</b> birincil kaynak</span><span><b>" + n + "</b> kayıt seçildi</span><span><b>" + picks + "</b> seçki</span><span>her gün <b>08:00</b> TSİ</span>";
+      return "<span><b>" + scanned.toLocaleString("tr-TR") + "</b> kayıt tarandı</span><span><b>" + sources + "</b> birincil kaynak</span><span><b>" + n + "</b> kayıt seçildi</span><span><b>" + picks + "</b> seçki</span><span>her gün yenilenir</span>";
     },
     fxHead: "Fihrist",
     fxNote: function (a, t) { return a + " alan · " + t + " kanonik etiket"; },
@@ -409,7 +410,7 @@
     kbHint: "<kbd>j</kbd><kbd>k</kbd> gez · <kbd>/</kbd> ara · <kbd>?</kbd> yardım",
     colophon: "Ahbar · sıfır çerez · sıfır izleyici · sıfır harici kaynak · içerik yapay zekâ destekli otomatik seçki",
     footText: function (date, sources) {
-      return "Otonom günlük bilim ve teknoloji bülteni. Son derleme <b>" + date + "</b>, <b>08:00 TSİ</b>; <b>" + sources + "</b> birincil kaynak tarandı. Pazarlama dili yok: her kayıt neyin kanıtlandığını, inşa edildiğini ya da ölçüldüğünü söyler. <a href=\"data/health.json\">Kaynak sağlığı ↗</a>";
+      return "Otonom günlük bilim ve teknoloji bülteni. Son derleme <b>" + date + "</b>; <b>" + sources + "</b> birincil kaynak tarandı. Pazarlama dili yok: her kayıt neyin kanıtlandığını, inşa edildiğini ya da ölçüldüğünü söyler. <a href=\"data/health.json\">Kaynak sağlığı ↗</a>";
     },
     expLbl: "Kaydedilenleri dışa aktar",
     kbFoot: "<kbd>/</kbd> ara · <kbd>Ctrl K</kbd> komutlar · <kbd>j</kbd>/<kbd>k</kbd> gez · <kbd>Enter</kbd> aç · <kbd>s</kbd> kaydet · <kbd>c</kbd> karşılaştır · <kbd>?</kbd> tüm kısayollar",
@@ -434,6 +435,7 @@
     },
     motto: "<b>Science, engineering, economics and strategy</b> — every morning, in two languages, with no ads and no trackers.",
     logoLbl: "Ahbar — front page",
+    actsLbl: "Tools",
     skip: "Skip to content",
     searchLbl: "Search dispatches",
     ph: "Search: paper, theorem, #tag, author:…",
@@ -443,7 +445,7 @@
     frontHead: "Front page",
     frontNote: "the strongest dispatch of each field, by score",
     tally: function (scanned, sources, n, picks) {
-      return "<span><b>" + scanned.toLocaleString("en-GB") + "</b> items scanned</span><span><b>" + sources + "</b> primary sources</span><span><b>" + n + "</b> selected</span><span><b>" + picks + "</b> top picks</span><span>daily at <b>05:00</b> UTC</span>";
+      return "<span><b>" + scanned.toLocaleString("en-GB") + "</b> items scanned</span><span><b>" + sources + "</b> primary sources</span><span><b>" + n + "</b> selected</span><span><b>" + picks + "</b> top picks</span><span>updated daily</span>";
     },
     fxHead: "Index",
     fxNote: function (a, t) { return a + " fields · " + t + " canonical tags"; },
@@ -495,7 +497,7 @@
     kbHint: "<kbd>j</kbd><kbd>k</kbd> move · <kbd>/</kbd> search · <kbd>?</kbd> help",
     colophon: "Ahbar · no cookies · no trackers · no third-party assets · AI-assisted automated selection",
     footText: function (date, sources) {
-      return "Autonomous daily science and technology digest. Last built <b>" + date + "</b> at <b>05:00 UTC</b> across <b>" + sources + "</b> primary sources. No marketing copy: every dispatch states what was proved, built or measured. <a href=\"data/health.json\">Source health ↗</a>";
+      return "Autonomous daily science and technology digest. Last built <b>" + date + "</b> across <b>" + sources + "</b> primary sources. No marketing copy: every dispatch states what was proved, built or measured. <a href=\"data/health.json\">Source health ↗</a>";
     },
     expLbl: "Export saved",
     kbFoot: "<kbd>/</kbd> search · <kbd>Ctrl K</kbd> commands · <kbd>j</kbd>/<kbd>k</kbd> move · <kbd>Enter</kbd> open · <kbd>s</kbd> save · <kbd>c</kbd> compare · <kbd>?</kbd> all shortcuts",
@@ -1358,6 +1360,20 @@
     return stripBoilerplate(itemSummarySimple(item)).text;
   }
 
+  // True when a card's dek would add nothing: empty, a few characters, or the headline again
+  // (common for extractive summaries of title-only posts). Mirrors `dek_adds_nothing` in emit.rs.
+  function dekAddsNothing(dek, headline) {
+    var norm = function (x) { return String(x == null ? "" : x).replace(/[^\p{L}\p{N}]/gu, "").toLowerCase(); };
+    var d = norm(dek);
+    return Array.from(d).length < 12 || d === norm(headline);
+  }
+
+  function dekHtml(item, clamp) {
+    var sum = cardSummary(item);
+    if (dekAddsNothing(sum, cleanHeadline(item))) return "";
+    return '<p class="dek ' + clamp + '">' + formatMathHtml(sum) + "</p>";
+  }
+
   function techSummary(item) {
     var s = stripBoilerplate(itemSummaryTechnical(item)).text;
     if (!s || JUNK_TECH.test(s)) return "";
@@ -1445,6 +1461,9 @@
   // Front-page selection: one pick per area (top pick, else first; weak leads only as a last
   // resort), then non-weak, LLM summaries and papers first, then by score.
   // Mirrored exactly by `front_page_picks` in crates/engine/src/emit.rs (prerender).
+  // Lead + two seconds + four briefs. Mirrors FRONT_PAGE_SLOTS in emit.rs.
+  var FRONT_PAGE_SLOTS = 7;
+
   function frontPagePicks(items) {
     var picks = [];
     AREAS.forEach(function (a) {
@@ -1488,6 +1507,8 @@
     if (heroEl) heroEl.innerHTML = t.hero(totalItems, issueNo);
     var logo = document.getElementById("logo");
     if (logo) logo.setAttribute("aria-label", t.logoLbl);
+    var actsNav = document.getElementById("acts");
+    if (actsNav) actsNav.setAttribute("aria-label", t.actsLbl);
     var skip = document.getElementById("skip");
     if (skip) skip.textContent = t.skip;
 
@@ -1734,7 +1755,7 @@
     var body =
       dateline(item, { seq: list ? 0 : seqIndex, area: !!opts.area }) +
       head +
-      '<p class="dek ' + (list ? "clamp5" : "clamp4") + '">' + formatMathHtml(cardSummary(item)) + "</p>" +
+      dekHtml(item, list ? "clamp5" : "clamp4") +
       (tech
         ? '<details class="tech"><summary>' + esc(t.techLbl) + '</summary><div class="tech-b">' + formatMathHtml(tech) + "</div></details>"
         : "") +
@@ -1760,7 +1781,7 @@
         "</p>" +
         "<h" + level + ' class="hl' + (opts.clampHead ? " " + opts.clampHead : "") + '"><a href="?item=' + encodeURIComponent(item.id) + '" data-item="' + esc(item.id) + '">' +
           formatMathHtml(cleanHeadline(item)) + "</a></h" + level + ">" +
-        '<p class="dek ' + opts.clampDek + '">' + formatMathHtml(cardSummary(item)) + "</p>" +
+        dekHtml(item, opts.clampDek) +
       "</article>"
     );
   }
@@ -1778,7 +1799,9 @@
     var picks = frontPagePicks(allItems);
     var lead = picks[0];
     var seconds = picks.slice(1, 3);
-    var briefs = picks.slice(3, 7);
+    var briefs = picks.slice(3, FRONT_PAGE_SLOTS);
+    var onFront = {};
+    picks.slice(0, FRONT_PAGE_SLOTS).forEach(function (it) { onFront[it.id] = true; });
 
     var frontHtml = "";
     if (lead) {
@@ -1830,7 +1853,8 @@
     var areasHtml = AREAS.map(function (a) {
       var areaItems = allItems.filter(function (i) { return i.area === a.slug; });
       if (!areaItems.length) return "";
-      var preview = areaItems.slice(0, 3);
+      // Items already on the front page are not repeated in their field's preview.
+      var preview = areaItems.filter(function (i) { return !onFront[i.id]; }).slice(0, 3);
       return (
         '<section class="area" id="sec-' + esc(a.slug) + '" aria-labelledby="h-' + esc(a.slug) + '">' +
           '<header class="area-h">' +
