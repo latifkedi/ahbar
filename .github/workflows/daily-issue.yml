@@ -2,12 +2,15 @@ name: Daily Issue & Digest Pipeline
 
 on:
   schedule:
-    # GitHub delays top-of-the-hour triggers by hours, so use off-peak minutes.
-    # 04:23 UTC = 07:23 TSİ (primary) + 06:53 UTC = 09:53 TSİ (backup).
-    # The engine is idempotent: if today's issue is already published the backup run is a no-op
-    # (it only delivers e-mail to subscribers not yet recorded in the dispatch ledger).
-    - cron: "23 4 * * *"
-    - cron: "53 6 * * *"
+    # GitHub runs scheduled workflows hours late (Dec 2026: the 04:23 UTC trigger fired between
+    # 15:00 and 24:00 UTC), so one or two daily triggers published the issue at night or skipped
+    # a day. An hourly trigger at an off-peak minute means some run lands every morning; the
+    # "gate" step below keeps the extra runs cheap:
+    #   - before 05:00 TSİ nothing is built (arXiv and the morning feeds are not in yet);
+    #   - the first run from 05:00 TSİ builds today's issue;
+    #   - later runs until 12:00 TSİ only resume e-mail delivery (the engine is idempotent);
+    #   - after 12:00 TSİ, with today's issue published, a run exits at once.
+    - cron: "17 * * * *"
   workflow_dispatch:
     inputs:
       send_emails:
@@ -17,6 +20,8 @@ on:
 
 permissions:
   contents: write
+  # Lets the engine use GitHub Models with the workflow token as a free second LLM provider.
+  models: read
 
 # One run at a time; never cancel a run that may be mid-delivery.
 concurrency:
@@ -31,16 +36,39 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Decide whether this run has work to do
+        id: gate
+        run: |
+          SKIP=false
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            HOUR=$(TZ=Europe/Istanbul date +%H)
+            TODAY=$(TZ=Europe/Istanbul date +%Y-%m-%d)
+            if [ -f "data/issues/${TODAY}.json" ]; then
+              if [ "$HOUR" -ge 12 ]; then
+                SKIP=true
+                echo "Issue ${TODAY} is already published and it is past 12:00 TSİ; nothing to do."
+              fi
+            elif [ "$HOUR" -lt 5 ]; then
+              SKIP=true
+              echo "Before 05:00 TSİ; ${TODAY} is built by the first run after 05:00."
+            fi
+          fi
+          echo "skip=${SKIP}" >> "$GITHUB_OUTPUT"
+
       - name: Install Rust toolchain
+        if: steps.gate.outputs.skip != 'true'
         uses: dtolnay/rust-toolchain@stable
 
       - name: Cache Cargo registry and build artifacts
+        if: steps.gate.outputs.skip != 'true'
         uses: Swatinem/rust-cache@v2
 
       - name: Run unit tests & guardrails verification
+        if: steps.gate.outputs.skip != 'true'
         run: cargo test --workspace
 
       - name: Run Ahbar Engine (Ingest + Triage + Emit Issue & Atom Feeds)
+        if: steps.gate.outputs.skip != 'true'
         env:
           FREELLMAPI_URL: ${{ secrets.FREELLMAPI_URL }}
           FREELLMAPI_KEY: ${{ secrets.FREELLMAPI_KEY }}
@@ -52,7 +80,8 @@ jobs:
           CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
-          GITHUB_MODELS_TOKEN: ${{ secrets.GITHUB_MODELS_TOKEN }}
+          GITHUB_MODELS_TOKEN: ${{ secrets.GITHUB_MODELS_TOKEN || github.token }}
+          GITHUB_MODELS_MODEL: ${{ secrets.GITHUB_MODELS_MODEL }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           RESEND_AUDIENCE_ID: ${{ secrets.RESEND_AUDIENCE_ID }}
           EMAIL_PROVIDER: ${{ secrets.EMAIL_PROVIDER }}
@@ -82,6 +111,7 @@ jobs:
 
 
       - name: Commit & push daily issue artifacts
+        if: steps.gate.outputs.skip != 'true'
         run: |
           git config user.name "ahbar-bot"
           git config user.email "actions@github.com"
