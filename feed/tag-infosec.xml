@@ -5,45 +5,37 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-infosec.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-infosec.xml</id>
-  <updated>2026-12-11T21:09:11.593166371+00:00</updated>
+  <updated>2026-12-12T02:21:20.150448112+00:00</updated>
   <entry>
-    <title>A self-upvoting Hacker News submission exploited state-changing GET requests on the vote endpoint to automatically increment its vote count when clicked by logged-in users.</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-03-show-hn-this-up-votes"/>
-    <link rel="related" href="http://news.ycombinator.com/vote?for=3742902&amp;dir=up&amp;whence=%6e%65%77%65%73%74"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-03-show-hn-this-up-votes</id>
-    <updated>2012-03-23T00:40:39Z</updated>
-    <summary type="html">&lt;p&gt;The submission targeted the web platform&amp;apos;s internal endpoint `$vote?for=3742902&amp;amp;dir=up$` directly via a submitted URL, exploiting ambient cookie authentication. When an authenticated user navigated to the link, the browser automatically dispatched an HTTP request executing an upvote for the item without additional confirmation. This demonstrated a Cross-Site Request Forgery (CSRF) vulnerability arising from handling state mutations via GET-style URL parameters.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;http://news.ycombinator.com/vote?for=3742902&amp;amp;dir=up&amp;amp;whence=%6e%65%77%65%73%74&quot;&gt;Show HN (Trending Repos &amp;amp; Tools)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #trending-repo #open-source #infosec&lt;/p&gt;</summary>
+    <title>Unpatched critical vulnerabilities in orjson</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-61-unpatched-critical-vulnerabilities-in-orjson"/>
+    <link rel="related" href="https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-61-unpatched-critical-vulnerabilities-in-orjson</id>
+    <updated>2026-12-10T15:16:49+00:00</updated>
+    <summary type="html">&lt;p&gt;Unpatched vulnerabilities in orjson , a Python library for working with JSON, can allow arbitrary code execution when serializing untrusted data and allow attackers to alter what an application reads when parsing untrusted JSON. Trail of Bits and OpenAI independently found vulnerabilities in the library, and both teams demonstrated code execution in their tests.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #rust #compilers #python #infosec&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Anonymous credentials: an illustrated primer (Part 2)</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-57-anonymous-credentials-an-illustrated-primer"/>
-    <link rel="related" href="https://blog.cryptographyengineering.com/2026/04/17/anonymous-credentials-an-illustrated-primer-part-2/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-57-anonymous-credentials-an-illustrated-primer</id>
-    <updated>2026-04-17T17:19:15+00:00</updated>
-    <summary type="html">&lt;p&gt;This is the second in a series of posts about anonymous credentials. You can find the first part here.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://blog.cryptographyengineering.com/2026/04/17/anonymous-credentials-an-illustrated-primer-part-2/&quot;&gt;Cryptography Engineering (Matthew Green)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #post-quantum #infosec #number-theory&lt;/p&gt;</summary>
+    <title>TEEBleed: Trust-Boundary Vulnerabilities in TEE-Protected DNN Frameworks</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-57-teebleed-trust-boundary-vulnerabilities-in"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/3245"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-57-teebleed-trust-boundary-vulnerabilities-in</id>
+    <updated>2026-12-07T09:19:18+00:00</updated>
+    <summary type="html">&lt;p&gt;On-device deep neural network (DNN) inference can use a Trusted Execution Environment (TEE) to protect model state from a compromised Rich Execution Environment (REE). Running an entire model in the resource-constrained TEE incurs performance and memory overhead; TEE-shielded DNN partitioning (TSDP) frameworks therefore partition computation between the REE and TEE.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3245&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #rust #infosec&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>OptiLean: Trusted and Scalable Agentic Hardware Optimization under Formal Specifications</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-44-optilean-trusted-and-scalable-agentic"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.16515"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-44-optilean-trusted-and-scalable-agentic</id>
-    <updated>2026-12-10T10:39:09+00:00</updated>
-    <summary type="html">&lt;p&gt;LLM agents can optimize digital hardware rapidly, but their designs may exploit gaps in validation and violate specifications. We present OptiLean, an optimization loop with a trusted verification gate.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.16515&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #rust #infosec&lt;/p&gt;</summary>
+    <title>Stop the STOP CSAM Act</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-77-stop-the-stop-csam-act"/>
+    <link rel="related" href="https://blog.cryptographyengineering.com/2026/12/11/stop-the-stop-csam-act/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-77-stop-the-stop-csam-act</id>
+    <updated>2026-12-11T15:48:04+00:00</updated>
+    <summary type="html">&lt;p&gt;This is a slightly expanded version of a Twitter/Bluesky thread, and reads like one. I wanted to put it somewhere more permanent.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://blog.cryptographyengineering.com/2026/12/11/stop-the-stop-csam-act/&quot;&gt;Cryptography Engineering (Matthew Green)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #post-quantum #infosec&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Package managers have an integrity problem</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-42-package-managers-have-an-integrity"/>
-    <link rel="related" href="https://blog.trailofbits.com/2026/10/14/package-managers-have-an-integrity-problem/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-42-package-managers-have-an-integrity</id>
-    <updated>2026-10-14T11:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;I tested 25 of the most popular package managers to check whether they detect a compromised package repository injecting malicious code into legitimate packages. This code integrity problem could be solved using cryptographic hashes or signatures, but many package managers are still vulnerable to this threat.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://blog.trailofbits.com/2026/10/14/package-managers-have-an-integrity-problem/&quot;&gt;Trail of Bits Security Research&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #cryptography #rust #databases&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Testing ubiquitous binary formats, Part 1: zlib(s)</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-45-testing-ubiquitous-binary-formats-part"/>
-    <link rel="related" href="https://projectzero.google/2026/12/ubiquitous-binary-zlib.html"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-45-testing-ubiquitous-binary-formats-part</id>
-    <updated>2026-12-10T08:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;Some of the most ubiquitous attack surfaces are in complex low-level binary parsers - like compression libraries and media decoders - that are tedious to manually audit and test. Over the past few years, I have spent a lot of time manually auditing and using LLMs to audit these codebases.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://projectzero.google/2026/12/ubiquitous-binary-zlib.html&quot;&gt;Google Project Zero&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #kernel-os #agents&lt;/p&gt;</summary>
+    <title>A patching playbook built from 500+ merged fixes</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-75-a-patching-playbook-built-from"/>
+    <link rel="related" href="https://blog.trailofbits.com/2026/12/08/a-patching-playbook-built-from-500-merged-fixes/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-75-a-patching-playbook-built-from</id>
+    <updated>2026-12-08T12:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;Agents can rapidly exploit unpatched vulnerabilities to compromise the systems you depend on. Today we’re sharing a patching playbook that helps you build, test, and review fixes more quickly, leading to faster merges that narrow the window for exploitation.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://blog.trailofbits.com/2026/12/08/a-patching-playbook-built-from-500-merged-fixes/&quot;&gt;Trail of Bits Security Research&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #cryptography #rust #databases&lt;/p&gt;</summary>
   </entry>
 </feed>

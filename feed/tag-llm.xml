@@ -5,85 +5,37 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-llm.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-llm.xml</id>
-  <updated>2026-12-11T21:09:11.593166371+00:00</updated>
+  <updated>2026-12-12T02:21:20.150448112+00:00</updated>
   <entry>
-    <title>An agentic framework for text-driven video motion editing transforms source motion into explicit point track trajectory modifications using a coding agent prior to track-conditioned video generation.</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-10-agentic-video-motion-editing-with"/>
+    <title>Agentic Video Motion Editing with Point Tracks</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-02-agentic-video-motion-editing-with"/>
     <link rel="related" href="https://arxiv.org/abs/2612.17336"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-10-agentic-video-motion-editing-with</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-02-agentic-video-motion-editing-with</id>
     <updated>2026-12-09T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Traditional text-driven video editing models struggle to modify fine-grained motion trajectories while preserving unchanged scene dynamics. This paper introduces an agentic framework where an LLM-driven coding agent extracts dense point tracks from a source video via vision tools and programmatically transforms them into target tracks representing the prompt. These target tracks $T_{tgt} \in \mathbb{R}^{N \times F \times 2}$ are conditioned into a video-to-video diffusion architecture to explicitly control target motion while using unchanged trajectories to preserve scene background. An iterative agentic loop enables a secondary agent session to critique generated videos and refine track parameters dynamically.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17336&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #agents&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;Many video edits change what happens rather than how things look: a pass should reach another player, or a ball should knock down all ten pins. Such motion edits must change the actions and the events they cause while keeping the rest of the video intact.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17336&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #agents&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>This paper presents a unified taxonomy and formulation for 3D coding—representing spatial content as executable programs—cataloging 71 benchmarks and introducing a counterfactual protocol to evaluate programmatic design intent.</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-11-3d-coding-foundations-representations-methods"/>
+    <title>3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-12-3d-coding-foundations-representations-methods"/>
     <link rel="related" href="https://arxiv.org/abs/2612.17181"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-11-3d-coding-foundations-representations-methods</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-12-3d-coding-foundations-representations-methods</id>
     <updated>2026-12-09T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;3D coding represents spatial and dynamic content as executable programs rather than static explicit representations, enabling structural editability, simulation, and manufacturing. This survey unifies diverse 3D code modalities—ranging from parametric CAD and procedural geometry to shaders and physics scripts—under a single taxonomy, connecting generation methods such as execution-guided reinforcement learning and Code World Models. The authors catalog 50 datasets and 71 benchmarks, exposing critical evaluation inconsistencies such as execution filtering and procedural template leaks. To resolve these evaluation pitfalls, they introduce a counterfactual protocol that assesses whether generated programs preserve design intent under parametric edits.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17181&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #agents #robotics&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;Modern 3D generative models produce realistic meshes, radiance fields, and Gaussian splats, but these outputs lack explicit structure for editing, simulation, and manufacturing. 3D coding instead represents spatial and dynamic content as executable programs that host software turns into geometry, appearance, and behavior.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17181&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #agents #robotics&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>A conceptual framework categorizes latent knowledge in Large Foundation Models, defining methodologies to distinguish genuine internal representation access from prompt-cued online learning.</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-12-understanding-and-harnessing-latent-knowledge"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.17246"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-12-understanding-and-harnessing-latent-knowledge</id>
-    <updated>2026-12-09T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Large foundation models often acquire internal facts and regularities that remain unexpressed or unreliable during standard generation. This paper synthesizes approaches for identifying and tracing latent knowledge via linear probing, causal path interventions, and representation analysis while establishing guards to differentiate knowledge elicitation from downstream task learning. The authors systematically review metrics for knowledge accessibility, stability, and computational overhead, highlighting open challenges in validating non-verbalizable perceptual or action representations in multimodal agents.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17246&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #agents&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>OpenAI announced GPT-6.3 Astra, a new flagship foundation model designed for high-complexity reasoning, advanced coding, and heavy technical workloads.</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-06-gpt-6-3-astra"/>
+    <title>OpenAI Releases Flagship Model GPT-6.3 Astra for Complex Workloads</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-01-gpt-6-3-astra"/>
     <link rel="related" href="https://openai.com/index/introducing-gpt-6-3-astra/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-06-gpt-6-3-astra</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-01-gpt-6-3-astra</id>
     <updated>2026-12-11T18:57:48Z</updated>
-    <summary type="html">&lt;p&gt;OpenAI has introduced GPT-6.3 Astra as its latest flagship frontier model targeted at high-difficulty tasks. The model architecture incorporates advanced multi-step reasoning capabilities and optimized inference scaling to handle complex code generation, mathematical problem solving, and long-context analysis. Preliminary evaluations aim to surpass prior frontier models in logical consistency and multi-domain problem solving across complex benchmarks.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://openai.com/index/introducing-gpt-6-3-astra/&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #software-architecture #open-source #llm #ml-theory&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;OpenAI has announced GPT-6.3 Astra, a flagship large language model engineered for high-complexity reasoning and demanding professional workflows. The model incorporates advanced architecture optimizations designed to enhance multi-step logical deduction, long-context retrieval fidelity, and task-oriented execution. Preliminary evaluations indicate substantial performance improvements across complex coding, mathematical reasoning, and multi-domain analysis benchmarks relative to prior iterations.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://openai.com/index/introducing-gpt-6-3-astra/&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #software-architecture #open-source #llm #ml-theory&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>MiDiVLA: Pretraining Vision-Language-Action Models with Multi-Scale Decoupled Latent Actions from Internet Videos</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-14-midivla-pretraining-vision-language-action"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.16918"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-14-midivla-pretraining-vision-language-action</id>
+    <title>Understanding and Harnessing Latent Knowledge in Large Foundation Models</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-22-understanding-and-harnessing-latent-knowledge"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.17246"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-22-understanding-and-harnessing-latent-knowledge</id>
     <updated>2026-12-09T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Vision-language-action (VLA) models are promising for general-purpose robotic manipulation, but their reliance on large-scale teleoperated trajectories limits scalability. We propose MiDiVLA, a framework for learning latent actions from unlabeled Internet videos through multi-scale decoupled dynamics modeling.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.16918&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #distributed-systems #inference&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Video and World Models Should Understand the Arrow of Time, but Can Secretly Cheat with Compression Artifacts Instead</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-16-video-and-world-models-should"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.17284"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-16-video-and-world-models-should</id>
-    <updated>2026-12-09T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Telling whether a video plays forward or backward, the Arrow of Time (AoT), is a natural test of temporal understanding in video and world models. We revisit evaluations of AoT and reveal that asymmetric video codec artifacts persist in videos and their embeddings, providing shortcuts to solving the AoT.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17284&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Planopolis: From a Single Layout to a Realistic 3D Urban World</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-15-planopolis-from-a-single-layout"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.16851"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-15-planopolis-from-a-single-layout</id>
-    <updated>2026-12-09T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Generating realistic 3D urban scenes from top-down layouts remains challenging, as existing approaches struggle to produce detailed geometry while faithfully preserving the input layout. Moreover, realistic appearance generation benefits from semantic guidance that is not readily available for newly generated geometry.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.16851&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #clean-tech #computer-vision&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>WM4VLA integrates world-model foresight into asynchronous VLA inference to eliminate observation-execution misalignment in real-time robot control.</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-17-real-time-vlas-with-world"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.17132"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-17-real-time-vlas-with-world</id>
-    <updated>2026-12-09T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;High inference latency in Vision-Language-Action (VLA) models often causes visual observations to become stale during asynchronous execution. WM4VLA addresses this by introducing a horizon-conditioned world model that directly forecasts the future observation $o_{t+H}$ at the scheduled execution horizon without generating intermediate video frames. This predicted observation is immediately fed into the VLA policy to plan future action chunks that remain perfectly aligned with real-time motion. Operating with an optimized latency of just $31.3\text{ ms}$, WM4VLA demonstrates superior task completion rates in both simulated benchmarks and dynamic real-world conveyor-picking tasks.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17132&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #robotics&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>KTransformers-FineTune: Beyond Offload with Layout-Aware and Schedule-Optimized Heterogeneous MoE Fine-Tuning</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-18-ktransformers-finetune-beyond-offload-with"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.13730"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-18-ktransformers-finetune-beyond-offload-with</id>
-    <updated>2026-08-10T20:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Fine-tuning trillion-parameter Mixture-of-Experts (MoE) models locally is essential for privacy-sensitive adaptation, but existing GPU-CPU offloading systems are bottlenecked by PCIe bandwidth and memory bloat in sparse MoE fine-tuning. We present KTransformers-FineTune (KT-FT), a heterogeneous fine-tuning system that replaces offloading with co-compute, turning the host CPU into an active participant in MoE…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.13730&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>A speculative web application leverages Gemini to simulate the Hacker News front page in 2035, extrapolating current technological discourse into fictional future posts.</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-04-show-hn-gemini-pro-3"/>
-    <link rel="related" href="https://dosaygo-studio.github.io/hn-front-page-2035/news"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-04-show-hn-gemini-pro-3</id>
-    <updated>2025-12-09T15:00:38Z</updated>
-    <summary type="html">&lt;p&gt;The project utilizes Google&amp;apos;s Gemini model to procedurally generate a hypothetical Hacker News front page set a decade into the future. By prompting the model to generate structured JSON data containing future technology trends, submitter personas, and nested comment chains, the system creates a plausible simulation of future developer discussions. The resulting output is rendered via a minimalist frontend mimicking the classic Hacker News user interface.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://dosaygo-studio.github.io/hn-front-page-2035/news&quot;&gt;Show HN (Trending Repos &amp;amp; Tools)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #trending-repo #open-source #llm&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;Large foundation models (LFMs) acquire knowledge that they do not always express or use reliably. For example, rephrasing a question can disrupt factual recall, while a model can answer a visual question correctly without using the image.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17246&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #agents&lt;/p&gt;</summary>
   </entry>
 </feed>

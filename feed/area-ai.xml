@@ -5,77 +5,77 @@
   <link href="https://latifkedi.github.io/ahbar/feed/area-ai.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/area-ai.xml</id>
-  <updated>2026-12-11T21:09:11.593166371+00:00</updated>
+  <updated>2026-12-12T02:21:20.150448112+00:00</updated>
   <entry>
-    <title>An agentic framework for text-driven video motion editing transforms source motion into explicit point track trajectory modifications using a coding agent prior to track-conditioned video generation.</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-10-agentic-video-motion-editing-with"/>
+    <title>Agentic Video Motion Editing with Point Tracks</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-02-agentic-video-motion-editing-with"/>
     <link rel="related" href="https://arxiv.org/abs/2612.17336"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-10-agentic-video-motion-editing-with</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-02-agentic-video-motion-editing-with</id>
     <updated>2026-12-09T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Traditional text-driven video editing models struggle to modify fine-grained motion trajectories while preserving unchanged scene dynamics. This paper introduces an agentic framework where an LLM-driven coding agent extracts dense point tracks from a source video via vision tools and programmatically transforms them into target tracks representing the prompt. These target tracks $T_{tgt} \in \mathbb{R}^{N \times F \times 2}$ are conditioned into a video-to-video diffusion architecture to explicitly control target motion while using unchanged trajectories to preserve scene background. An iterative agentic loop enables a secondary agent session to critique generated videos and refine track parameters dynamically.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17336&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #agents&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;Many video edits change what happens rather than how things look: a pass should reach another player, or a ball should knock down all ten pins. Such motion edits must change the actions and the events they cause while keeping the rest of the video intact.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17336&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #agents&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>This paper presents a unified taxonomy and formulation for 3D coding—representing spatial content as executable programs—cataloging 71 benchmarks and introducing a counterfactual protocol to evaluate programmatic design intent.</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-11-3d-coding-foundations-representations-methods"/>
+    <title>3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-12-3d-coding-foundations-representations-methods"/>
     <link rel="related" href="https://arxiv.org/abs/2612.17181"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-11-3d-coding-foundations-representations-methods</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-12-3d-coding-foundations-representations-methods</id>
     <updated>2026-12-09T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;3D coding represents spatial and dynamic content as executable programs rather than static explicit representations, enabling structural editability, simulation, and manufacturing. This survey unifies diverse 3D code modalities—ranging from parametric CAD and procedural geometry to shaders and physics scripts—under a single taxonomy, connecting generation methods such as execution-guided reinforcement learning and Code World Models. The authors catalog 50 datasets and 71 benchmarks, exposing critical evaluation inconsistencies such as execution filtering and procedural template leaks. To resolve these evaluation pitfalls, they introduce a counterfactual protocol that assesses whether generated programs preserve design intent under parametric edits.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17181&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #agents #robotics&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;Modern 3D generative models produce realistic meshes, radiance fields, and Gaussian splats, but these outputs lack explicit structure for editing, simulation, and manufacturing. 3D coding instead represents spatial and dynamic content as executable programs that host software turns into geometry, appearance, and behavior.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17181&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #agents #robotics&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>A conceptual framework categorizes latent knowledge in Large Foundation Models, defining methodologies to distinguish genuine internal representation access from prompt-cued online learning.</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-12-understanding-and-harnessing-latent-knowledge"/>
+    <title>Understanding and Harnessing Latent Knowledge in Large Foundation Models</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-22-understanding-and-harnessing-latent-knowledge"/>
     <link rel="related" href="https://arxiv.org/abs/2612.17246"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-12-understanding-and-harnessing-latent-knowledge</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-22-understanding-and-harnessing-latent-knowledge</id>
     <updated>2026-12-09T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Large foundation models often acquire internal facts and regularities that remain unexpressed or unreliable during standard generation. This paper synthesizes approaches for identifying and tracing latent knowledge via linear probing, causal path interventions, and representation analysis while establishing guards to differentiate knowledge elicitation from downstream task learning. The authors systematically review metrics for knowledge accessibility, stability, and computational overhead, highlighting open challenges in validating non-verbalizable perceptual or action representations in multimodal agents.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17246&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #agents&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;Large foundation models (LFMs) acquire knowledge that they do not always express or use reliably. For example, rephrasing a question can disrupt factual recall, while a model can answer a visual question correctly without using the image.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17246&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #agents&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>MiDiVLA: Pretraining Vision-Language-Action Models with Multi-Scale Decoupled Latent Actions from Internet Videos</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-14-midivla-pretraining-vision-language-action"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.16918"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-14-midivla-pretraining-vision-language-action</id>
-    <updated>2026-12-09T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Vision-language-action (VLA) models are promising for general-purpose robotic manipulation, but their reliance on large-scale teleoperated trajectories limits scalability. We propose MiDiVLA, a framework for learning latent actions from unlabeled Internet videos through multi-scale decoupled dynamics modeling.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.16918&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #distributed-systems #inference&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Video and World Models Should Understand the Arrow of Time, but Can Secretly Cheat with Compression Artifacts Instead</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-16-video-and-world-models-should"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.17284"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-16-video-and-world-models-should</id>
-    <updated>2026-12-09T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Telling whether a video plays forward or backward, the Arrow of Time (AoT), is a natural test of temporal understanding in video and world models. We revisit evaluations of AoT and reveal that asymmetric video codec artifacts persist in videos and their embeddings, providing shortcuts to solving the AoT.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17284&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Planopolis: From a Single Layout to a Realistic 3D Urban World</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-15-planopolis-from-a-single-layout"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.16851"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-15-planopolis-from-a-single-layout</id>
-    <updated>2026-12-09T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Generating realistic 3D urban scenes from top-down layouts remains challenging, as existing approaches struggle to produce detailed geometry while faithfully preserving the input layout. Moreover, realistic appearance generation benefits from semantic guidance that is not readily available for newly generated geometry.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.16851&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #clean-tech #computer-vision&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>WM4VLA integrates world-model foresight into asynchronous VLA inference to eliminate observation-execution misalignment in real-time robot control.</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-17-real-time-vlas-with-world"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.17132"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-17-real-time-vlas-with-world</id>
-    <updated>2026-12-09T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;High inference latency in Vision-Language-Action (VLA) models often causes visual observations to become stale during asynchronous execution. WM4VLA addresses this by introducing a horizon-conditioned world model that directly forecasts the future observation $o_{t+H}$ at the scheduled execution horizon without generating intermediate video frames. This predicted observation is immediately fed into the VLA policy to plan future action chunks that remain perfectly aligned with real-time motion. Operating with an optimized latency of just $31.3\text{ ms}$, WM4VLA demonstrates superior task completion rates in both simulated benchmarks and dynamic real-world conveyor-picking tasks.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17132&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #robotics&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>KTransformers-FineTune: Beyond Offload with Layout-Aware and Schedule-Optimized Heterogeneous MoE Fine-Tuning</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-18-ktransformers-finetune-beyond-offload-with"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.13730"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-18-ktransformers-finetune-beyond-offload-with</id>
-    <updated>2026-08-10T20:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Fine-tuning trillion-parameter Mixture-of-Experts (MoE) models locally is essential for privacy-sensitive adaptation, but existing GPU-CPU offloading systems are bottlenecked by PCIe bandwidth and memory bloat in sparse MoE fine-tuning. We present KTransformers-FineTune (KT-FT), a heterogeneous fine-tuning system that replaces offloading with co-compute, turning the host CPU into an active participant in MoE…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.13730&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>An analysis of proposed AI regulatory legislation examines potential policy pressures on open-source LLM development driven by corporate lobbying. It highlights how mandatory hardware tracking and reporting requirements could disproportionately affect open-weight models.</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-13-dario-amodei-wants-to-destroy"/>
+    <title>Dario Amodei wants to destroy open LLMs through the TRACE Act?</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-32-dario-amodei-wants-to-destroy"/>
     <link rel="related" href="https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-13-dario-amodei-wants-to-destroy</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-32-dario-amodei-wants-to-destroy</id>
     <updated>2026-12-11T12:28:05Z</updated>
-    <summary type="html">&lt;p&gt;The article evaluates policy proposals surrounding AI governance, focusing on claims that legislative frameworks like the TRACE Act could curtail open-source AI. It analyzes the operational mechanics of mandated compute tracking, weight provenance verification, and developer liability protocols. The text discusses the systemic trade-off between mitigating catastrophic risks associated with unconstrained open-weight model deployment and preserving decentralized AI research innovation.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #software-architecture #open-source&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;Dario Amodei wants to destroy open LLMs through the TRACE Act?&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #software-architecture #open-source&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Evolution strategies at scale: LLM fine-tuning beyond reinforcement learning</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-42-evolution-strategies-at-scale-llm"/>
+    <link rel="related" href="https://arxiv.org/abs/2509.24372"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-42-evolution-strategies-at-scale-llm</id>
+    <updated>2026-12-11T17:12:56Z</updated>
+    <summary type="html">&lt;p&gt;Evolution strategies at scale: LLM fine-tuning beyond reinforcement learning&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2509.24372&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #software-architecture #open-source #reinforcement-learning&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>When can entmax be sampled by additive score noise?</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-52-when-can-entmax-be-sampled"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.17151"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-52-when-can-entmax-be-sampled</id>
+    <updated>2026-12-10T17:27:12+00:00</updated>
+    <summary type="html">&lt;p&gt;Softmax probabilities are the law of an argmax after independent Gumbel perturbations. We ask when sparse entmax probabilities can be sampled by an argmax using one score-independent joint noise law, allowing dependence and singularity.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17151&quot;&gt;arXiv Statistical Machine Learning (stat.ML)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #probability-stats #distributed-systems&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Cost-Aware Distributionally Robust Optimization</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-62-cost-aware-distributionally-robust-optimization"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.17093"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-62-cost-aware-distributionally-robust-optimization</id>
+    <updated>2026-12-10T16:57:37+00:00</updated>
+    <summary type="html">&lt;p&gt;Distributionally robust optimization is a powerful framework to provide out-of-sample guarantees for data-driven decision making. However, using traditional ambiguity sets, it is overly conservative in practice.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17093&quot;&gt;arXiv Statistical Machine Learning (stat.ML)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #probability-stats #optimization&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Asymptotically optimal regret in stochastic bandits via log-optimal asymptotic e-values</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-72-asymptotically-optimal-regret-in-stochastic"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.15875"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-72-asymptotically-optimal-regret-in-stochastic</id>
+    <updated>2026-12-09T22:45:09+00:00</updated>
+    <summary type="html">&lt;p&gt;The Burnetas--Katehakis lower bound on expected regret in a stochastic bandit problem requires every consistent bandit policy to pull an inferior arm $i$ at least $(\log T)/I_i$ times to first order in expectation. Here $I_i$ is the infimum of the Kullback--Leibler divergence from the law of $i$ to a law that would make it strictly best (assumed nonzero).&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.15875&quot;&gt;arXiv Statistical Machine Learning (stat.ML)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #probability-stats #decision-theory&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>CLASSIX: A High-Performance Library for Explainable~Clustering</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-82-classix-a-high-performance-library"/>
+    <link rel="related" href="http://jmlr.org/papers/v27/26-1057.html"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-82-classix-a-high-performance-library</id>
+    <updated>2026-12-12T02:21:20.484641492+00:00</updated>
+    <summary type="html">&lt;p&gt;We present CLASSIX, an open-source Python library for fast and explainable clustering. The library provides a unified interface to three metric-specific implementations, compiled acceleration with portable Python fallbacks, and extensive user and developer documentation.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;http://jmlr.org/papers/v27/26-1057.html&quot;&gt;Journal of Machine Learning Research (JMLR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #reinforcement-learning&lt;/p&gt;</summary>
   </entry>
 </feed>

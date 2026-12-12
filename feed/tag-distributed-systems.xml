@@ -5,53 +5,61 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-distributed-systems.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-distributed-systems.xml</id>
-  <updated>2026-12-11T21:09:11.593166371+00:00</updated>
+  <updated>2026-12-12T02:21:20.150448112+00:00</updated>
   <entry>
-    <title>MiDiVLA: Pretraining Vision-Language-Action Models with Multi-Scale Decoupled Latent Actions from Internet Videos</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-14-midivla-pretraining-vision-language-action"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.16918"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-14-midivla-pretraining-vision-language-action</id>
-    <updated>2026-12-09T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Vision-language-action (VLA) models are promising for general-purpose robotic manipulation, but their reliance on large-scale teleoperated trajectories limits scalability. We propose MiDiVLA, a framework for learning latent actions from unlabeled Internet videos through multi-scale decoupled dynamics modeling.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.16918&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #distributed-systems #inference&lt;/p&gt;</summary>
+    <title>VIGIL: Variance-Informed Latent Guidance for Private Time Series Generation</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-71-vigil-variance-informed-latent-guidance"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.16803"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-71-vigil-variance-informed-latent-guidance</id>
+    <updated>2026-12-10T14:04:06+00:00</updated>
+    <summary type="html">&lt;p&gt;Hosting time series diffusion models on third-party servers offers ubiquitous client access. But sharing raw time series with servers raises privacy concerns.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.16803&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #ml-theory #cryptography&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>When can entmax be sampled by additive score noise?</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-52-when-can-entmax-be-sampled"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.17151"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-52-when-can-entmax-be-sampled</id>
+    <updated>2026-12-10T17:27:12+00:00</updated>
+    <summary type="html">&lt;p&gt;Softmax probabilities are the law of an argmax after independent Gumbel perturbations. We ask when sparse entmax probabilities can be sampled by an argmax using one score-independent joint noise law, allowing dependence and singularity.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17151&quot;&gt;arXiv Statistical Machine Learning (stat.ML)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #probability-stats #distributed-systems&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>PLINK: Verified Constraint Generation for the PLONK zkSNARK</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-17-plink-verified-constraint-generation-for"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.16964"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-17-plink-verified-constraint-generation-for</id>
+    <updated>2026-12-10T15:46:32+00:00</updated>
+    <summary type="html">&lt;p&gt;A zkSNARK is a cryptographic primitive that allows a \emph{prover} to convince a \emph{verifier} that they know some private piece of information satisfying a given mathematical relation $\R$; however, zkSNARKs require that this relation $\R$ is encoded… Such an encoding is as low-level and unintuitive as machine code, making writing the equations tedious and error-prone.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.16964&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #cryptography #zkp&lt;/p&gt;</summary>
   </entry>
   <entry>
     <title>From Vibe-Coding to Verified-Coding: A Case Study in Human-Architected, AI-Assisted, Human-Audited Verification of MoE-Inference Support in nano-vLLM</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-24-from-vibe-coding-to-verified"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-43-from-vibe-coding-to-verified"/>
     <link rel="related" href="https://arxiv.org/abs/2612.16993"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-24-from-vibe-coding-to-verified</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-43-from-vibe-coding-to-verified</id>
     <updated>2026-12-10T16:03:00+00:00</updated>
     <summary type="html">&lt;p&gt;AI4Code models have made &amp;quot;vibe-coding&amp;quot; routine, yet the correctness of AI-generated code still rests on testing, not verification. As agents grow able to draft proofs cheaply, a division of labor emerges: a domain expert architects the system and states each subcomponent&amp;apos;s properties, an AI agent drafts the proofs, a human expert audits them against a composition theorem, and an agent…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.16993&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #ml-theory #software-architecture&lt;/p&gt;</summary>
   </entry>
   <entry>
     <title>The Power of Depth in QAOA</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-32-the-power-of-depth-in"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-44-the-power-of-depth-in"/>
     <link rel="related" href="https://arxiv.org/abs/2612.17208"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-32-the-power-of-depth-in</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-44-the-power-of-depth-in</id>
     <updated>2026-12-10T17:59:29+00:00</updated>
     <summary type="html">&lt;p&gt;We establish a query-complexity hierarchy for the quantum approximate optimization algorithm (QAOA). For every fixed $p\geq1$, we construct a classically hard ensemble of oracle objectives $C$ on $N$-bit strings.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17208&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #quantum-computing #algorithms&lt;/p&gt;</summary>
   </entry>
   <entry>
     <title>QEdgeChainDB: Efficient Post-Quantum Edge Ledgers for Resilient IoT Telemetry Through Signed Batching and Asynchronous Finalization</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-33-qedgechaindb-efficient-post-quantum-edge"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-54-qedgechaindb-efficient-post-quantum-edge"/>
     <link rel="related" href="https://arxiv.org/abs/2612.16739"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-33-qedgechaindb-efficient-post-quantum-edge</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-54-qedgechaindb-efficient-post-quantum-edge</id>
     <updated>2026-12-10T13:17:42+00:00</updated>
     <summary type="html">&lt;p&gt;Long-lived Internet of Things (IoT) telemetry requires verifiable retention and recovery despite intermittent connectivity. Post-quantum signatures increase ledger overhead, while synchronous quorum finalization can delay recovery.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.16739&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #cryptography #post-quantum&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>PLINK: Verified Constraint Generation for the PLONK zkSNARK</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-58-plink-verified-constraint-generation-for"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.16964"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-58-plink-verified-constraint-generation-for</id>
-    <updated>2026-12-10T15:46:32+00:00</updated>
-    <summary type="html">&lt;p&gt;A zkSNARK is a cryptographic primitive that allows a \emph{prover} to convince a \emph{verifier} that they know some private piece of information satisfying a given mathematical relation $\R$; however, zkSNARKs require that this relation $\R$ is encoded… Such an encoding is as low-level and unintuitive as machine code, making writing the equations tedious and error-prone.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.16964&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #cryptography #zkp&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>PicoVMs: Agent Environments as Deterministic State Machines</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-43-picovms-agent-environments-as-deterministic"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.16603"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-43-picovms-agent-environments-as-deterministic</id>
-    <updated>2026-12-10T11:57:41+00:00</updated>
-    <summary type="html">&lt;p&gt;AI agents increasingly run untrusted commands in isolated, ephemeral Linux environments. These environments need to be lightweight, branchable, and reproducible.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.16603&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #distributed-systems #ml-theory&lt;/p&gt;</summary>
+    <title>Forecaster networks and the inflation expectations central banks read</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-68-forecaster-networks-and-the-inflation"/>
+    <link rel="related" href="https://cepr.org/voxeu/columns/forecaster-networks-and-inflation-expectations-central-banks-read"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-68-forecaster-networks-and-the-inflation</id>
+    <updated>2026-12-12T00:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;Conflicts move inflation expectations in countries far from the fighting. This column shows that how central banks read those expectations in their professional-forecaster consensus depends on who produces it.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://cepr.org/voxeu/columns/forecaster-networks-and-inflation-expectations-central-banks-read&quot;&gt;VoxEU / CEPR Economic Policy Research&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #macroeconomics #monetary-policy #distributed-systems #consensus&lt;/p&gt;</summary>
   </entry>
 </feed>

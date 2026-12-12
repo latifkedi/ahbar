@@ -5,69 +5,45 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-agents.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-agents.xml</id>
-  <updated>2026-12-11T21:09:11.593166371+00:00</updated>
+  <updated>2026-12-12T02:21:20.150448112+00:00</updated>
   <entry>
-    <title>An agentic framework for text-driven video motion editing transforms source motion into explicit point track trajectory modifications using a coding agent prior to track-conditioned video generation.</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-10-agentic-video-motion-editing-with"/>
+    <title>Agentic Video Motion Editing with Point Tracks</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-02-agentic-video-motion-editing-with"/>
     <link rel="related" href="https://arxiv.org/abs/2612.17336"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-10-agentic-video-motion-editing-with</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-02-agentic-video-motion-editing-with</id>
     <updated>2026-12-09T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Traditional text-driven video editing models struggle to modify fine-grained motion trajectories while preserving unchanged scene dynamics. This paper introduces an agentic framework where an LLM-driven coding agent extracts dense point tracks from a source video via vision tools and programmatically transforms them into target tracks representing the prompt. These target tracks $T_{tgt} \in \mathbb{R}^{N \times F \times 2}$ are conditioned into a video-to-video diffusion architecture to explicitly control target motion while using unchanged trajectories to preserve scene background. An iterative agentic loop enables a secondary agent session to critique generated videos and refine track parameters dynamically.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17336&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #agents&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;Many video edits change what happens rather than how things look: a pass should reach another player, or a ball should knock down all ten pins. Such motion edits must change the actions and the events they cause while keeping the rest of the video intact.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17336&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #agents&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>This paper presents a unified taxonomy and formulation for 3D coding—representing spatial content as executable programs—cataloging 71 benchmarks and introducing a counterfactual protocol to evaluate programmatic design intent.</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-11-3d-coding-foundations-representations-methods"/>
+    <title>3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-12-3d-coding-foundations-representations-methods"/>
     <link rel="related" href="https://arxiv.org/abs/2612.17181"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-11-3d-coding-foundations-representations-methods</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-12-3d-coding-foundations-representations-methods</id>
     <updated>2026-12-09T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;3D coding represents spatial and dynamic content as executable programs rather than static explicit representations, enabling structural editability, simulation, and manufacturing. This survey unifies diverse 3D code modalities—ranging from parametric CAD and procedural geometry to shaders and physics scripts—under a single taxonomy, connecting generation methods such as execution-guided reinforcement learning and Code World Models. The authors catalog 50 datasets and 71 benchmarks, exposing critical evaluation inconsistencies such as execution filtering and procedural template leaks. To resolve these evaluation pitfalls, they introduce a counterfactual protocol that assesses whether generated programs preserve design intent under parametric edits.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17181&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #agents #robotics&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;Modern 3D generative models produce realistic meshes, radiance fields, and Gaussian splats, but these outputs lack explicit structure for editing, simulation, and manufacturing. 3D coding instead represents spatial and dynamic content as executable programs that host software turns into geometry, appearance, and behavior.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17181&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #agents #robotics&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>A conceptual framework categorizes latent knowledge in Large Foundation Models, defining methodologies to distinguish genuine internal representation access from prompt-cued online learning.</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-12-understanding-and-harnessing-latent-knowledge"/>
+    <title>Understanding and Harnessing Latent Knowledge in Large Foundation Models</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-22-understanding-and-harnessing-latent-knowledge"/>
     <link rel="related" href="https://arxiv.org/abs/2612.17246"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-12-understanding-and-harnessing-latent-knowledge</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-22-understanding-and-harnessing-latent-knowledge</id>
     <updated>2026-12-09T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Large foundation models often acquire internal facts and regularities that remain unexpressed or unreliable during standard generation. This paper synthesizes approaches for identifying and tracing latent knowledge via linear probing, causal path interventions, and representation analysis while establishing guards to differentiate knowledge elicitation from downstream task learning. The authors systematically review metrics for knowledge accessibility, stability, and computational overhead, highlighting open challenges in validating non-verbalizable perceptual or action representations in multimodal agents.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17246&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #agents&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>When the unthinkable happens: perceptions of monetary policy in tail events</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-64-when-the-unthinkable-happens-perceptions"/>
-    <link rel="related" href="https://www.bis.org/publications/working-paper-1398-when-unthinkable-happens-perceptions-monetary-policy-tail-events"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-64-when-the-unthinkable-happens-perceptions</id>
-    <updated>2026-11-24T00:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;Focus Public perceptions of monetary policy play a central role in determining the effectiveness of policy actions. Despite central banks’ efforts to improve communication, the public has an incomplete understanding of how policymakers respond to economic shocks.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.bis.org/publications/working-paper-1398-when-unthinkable-happens-perceptions-monetary-policy-tail-events&quot;&gt;Bank for International Settlements (BIS Research)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #monetary-policy #quant-finance #agents&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;Large foundation models (LFMs) acquire knowledge that they do not always express or use reliably. For example, rephrasing a question can disrupt factual recall, while a model can answer a visual question correctly without using the image.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17246&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #agents&lt;/p&gt;</summary>
   </entry>
   <entry>
     <title>Sustained human-AI collaboration on complex biomedical research projects with BioGPT</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-46-sustained-human-ai-collaboration-on"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-06-sustained-human-ai-collaboration-on"/>
     <link rel="related" href="https://www.biorxiv.org/content/10.64898/2026.12.05.771581v1?rss=1"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-46-sustained-human-ai-collaboration-on</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-06-sustained-human-ai-collaboration-on</id>
     <updated>2026-12-11T00:00:00+00:00</updated>
     <summary type="html">&lt;p&gt;In multistage biomedical research, parallel analyses guide subsequent tasks. BioGPT (https://github.com/syr-team-co/BioGPT) provides three main workspaces.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.biorxiv.org/content/10.64898/2026.12.05.771581v1?rss=1&quot;&gt;bioRxiv Bioinformatics Preprints&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #bioinformatics #genomics-proteins #agents&lt;/p&gt;</summary>
   </entry>
   <entry>
     <title>Introducing Multi-Task Adaptations for Tabular Foundation Models to Predict HIV Resistance to Broadly Neutralizing Antibodies</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-47-introducing-multi-task-adaptations-for"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-16-introducing-multi-task-adaptations-for"/>
     <link rel="related" href="https://www.biorxiv.org/content/10.64898/2026.12.09.772267v1?rss=1"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-47-introducing-multi-task-adaptations-for</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-16-introducing-multi-task-adaptations-for</id>
     <updated>2026-12-10T00:00:00+00:00</updated>
     <summary type="html">&lt;p&gt;Motivation: Broadly neutralizing antibodies (bNAbs) are promising agents for the treatment and prevention of HIV infection. Therefore, predicting whether a given bNAb neutralizes a particular viral strain is valuable for personalized treatment recommendations.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.biorxiv.org/content/10.64898/2026.12.09.772267v1?rss=1&quot;&gt;bioRxiv Bioinformatics Preprints&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #bioinformatics #genomics-proteins #agents&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Can interacting AI agents reproduce human behavior?</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-53-can-interacting-ai-agents-reproduce"/>
-    <link rel="related" href="https://www.nature.com/articles/s43588-026-01081-y"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-53-can-interacting-ai-agents-reproduce</id>
-    <updated>2026-12-10T00:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;Nature Computational Science, Published online: 10 December 2026; doi:10.1038/s43588-026-01081-y A classic supply chain game shows that language model agents often produce exaggerated ordering swings, while guidance based on human decision heuristics brings…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.nature.com/articles/s43588-026-01081-y&quot;&gt;Nature Computational Science&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #bioinformatics #materials-science #agents&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Testing ubiquitous binary formats, Part 1: zlib(s)</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-45-testing-ubiquitous-binary-formats-part"/>
-    <link rel="related" href="https://projectzero.google/2026/12/ubiquitous-binary-zlib.html"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-45-testing-ubiquitous-binary-formats-part</id>
-    <updated>2026-12-10T08:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;Some of the most ubiquitous attack surfaces are in complex low-level binary parsers - like compression libraries and media decoders - that are tedious to manually audit and test. Over the past few years, I have spent a lot of time manually auditing and using LLMs to audit these codebases.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://projectzero.google/2026/12/ubiquitous-binary-zlib.html&quot;&gt;Google Project Zero&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #kernel-os #agents&lt;/p&gt;</summary>
   </entry>
 </feed>
