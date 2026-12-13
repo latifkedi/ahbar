@@ -5,53 +5,69 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-zkp.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-zkp.xml</id>
-  <updated>2026-12-12T02:21:20.150448112+00:00</updated>
+  <updated>2026-12-13T08:01:44.681588292+00:00</updated>
   <entry>
-    <title>PLINK: Verified Constraint Generation for the PLONK zkSNARK</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-17-plink-verified-constraint-generation-for"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.16964"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-17-plink-verified-constraint-generation-for</id>
-    <updated>2026-12-10T15:46:32+00:00</updated>
-    <summary type="html">&lt;p&gt;A zkSNARK is a cryptographic primitive that allows a \emph{prover} to convince a \emph{verifier} that they know some private piece of information satisfying a given mathematical relation $\R$; however, zkSNARKs require that this relation $\R$ is encoded… Such an encoding is as low-level and unintuitive as machine code, making writing the equations tedious and error-prone.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.16964&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #cryptography #zkp&lt;/p&gt;</summary>
+    <title>Optimization of 4-dimensional SQIsign reduces signature size and verification cost</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-13-17-improving-the-efficiency-of-4"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/2906"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-13-17-improving-the-efficiency-of-4</id>
+    <updated>2026-11-16T05:51:28+00:00</updated>
+    <summary type="html">&lt;p&gt;SQIsignHD replaces 2-dimensional isogenies with 4-dimensional ones to eliminate auxiliary curves, but introduces significant computational overhead during verification. This work exploits an order-4 automorphism in theta coordinates that acts as a fixed permutation, enabling the verifier to track only two kernel points instead of four. Additionally, utilizing half-chain evaluation and optimized primality testing lowers level-I signature sizes to 139 bytes, or 128 bytes in an aggressive variant. Consequently, verification costs drop from $6.7\times$ to $2.3\times$ that of 2D SQIsign, while signing latency is halved.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/2906&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #number-theory&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Windows Malware Analysis with Incomplete Evidence: Classifier Transfer Across Binaries, Sandbox Reports and Network Captures</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-27-windows-malware-analysis-with-incomplete"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.16544"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-27-windows-malware-analysis-with-incomplete</id>
-    <updated>2026-12-10T11:05:51+00:00</updated>
-    <summary type="html">&lt;p&gt;Malware evidence comes in three parts: the binary file, the behaviour report of a sandbox, and the network traffic (pcap) that the sandbox records. Most detectors use only one of these views, and benign samples are mostly available as binaries only.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.16544&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp&lt;/p&gt;</summary>
+    <title>Where the Cycles Go: SLH-DSA Verification on the ESP32-C3 and the Cost of the Hash Driver</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-13-27-where-the-cycles-go-slh"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/3265"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-13-27-where-the-cycles-go-slh</id>
+    <updated>2026-12-08T22:44:29+00:00</updated>
+    <summary type="html">&lt;p&gt;Hardware SHA-256 engines are common on microcontrollers, and the SHA2 instantiation of SLH-DSA (FIPS 205) is built from SHA-256, so one would expect them to make signature verification fast. A recent study on the ESP32-C6 found a speed-up of only 1.16x for SLH-DSA-SHA2-128s.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3265&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #formal-proofs&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Decoding Pseudorandom Code Obliviously</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-47-decoding-pseudorandom-code-obliviously"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/3164"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-47-decoding-pseudorandom-code-obliviously</id>
-    <updated>2026-12-02T06:16:10+00:00</updated>
-    <summary type="html">&lt;p&gt;Pseudorandom codes (PRCs) enable cryptographic watermarking for large language models (LLMs), but decoding, and so watermark detection, is designated-verifier: either the key goes to every verifier, or verification becomes a service to which verifiers submit… The exchange is lopsided given that most queried content carries no watermark, so the verifier usually surrenders a document to be told there was nothing to…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3164&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #number-theory #combinatorics&lt;/p&gt;</summary>
+    <title>Quorus 2.0: Practical and Scalable Threshold Signature Scheme for NIST-Standardized ML-DSA</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-13-37-quorus-2-0-practical-and"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/3044"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-13-37-quorus-2-0-practical-and</id>
+    <updated>2026-11-25T11:02:41+00:00</updated>
+    <summary type="html">&lt;p&gt;ML-DSA is a widely adopted post-quantum signature algorithm, standardized by NIST as FIPS 204. A threshold signature scheme for ML-DSA lets a group of signers, none of whom holds the key, produce signatures that verify under the unmodified, standardized verification.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3044&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #post-quantum #combinatorics&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>TEEBleed: Trust-Boundary Vulnerabilities in TEE-Protected DNN Frameworks</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-57-teebleed-trust-boundary-vulnerabilities-in"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/3245"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-57-teebleed-trust-boundary-vulnerabilities-in</id>
-    <updated>2026-12-07T09:19:18+00:00</updated>
-    <summary type="html">&lt;p&gt;On-device deep neural network (DNN) inference can use a Trusted Execution Environment (TEE) to protect model state from a compromised Rich Execution Environment (REE). Running an entire model in the resource-constrained TEE incurs performance and memory overhead; TEE-shielded DNN partitioning (TSDP) frameworks therefore partition computation between the REE and TEE.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3245&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #rust #infosec&lt;/p&gt;</summary>
+    <title>Enhanced Scalable, Generalizable, and Transferrable Cross-Domain Invariant Network Analysis and Intrusion Detection System Using Deep Learning</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-13-47-enhanced-scalable-generalizable-and-transferrable"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.17175"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-13-47-enhanced-scalable-generalizable-and-transferrable</id>
+    <updated>2026-12-10T17:40:03+00:00</updated>
+    <summary type="html">&lt;p&gt;Network domain specific Intrusion Detection Systems(IDS) have diversified to target specific domains or specific attacks per domain, creating a large number of them. Different features, protocols and data scales are the major contributing factors towards this direction.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17175&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #ml-theory #neuroscience&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Limits of Pseudorandom Codes under Adaptive Corruption</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-67-limits-of-pseudorandom-codes-under"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/2882"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-67-limits-of-pseudorandom-codes-under</id>
-    <updated>2026-11-12T17:09:24+00:00</updated>
-    <summary type="html">&lt;p&gt;Pseudorandom codes (PRCs) hide messages in strings that look uniformly random to anyone without the decoder key. If the key may be stolen after some codewords have been sent, security requires that these codewords and the stolen key be indistinguishable from uniform strings, chosen independently of the messages, together with a key that decodes each of them to its…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/2882&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp&lt;/p&gt;</summary>
+    <title>Generalizing Across Networks: Evaluating Model Transferability for Intrusion Detection</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-13-57-generalizing-across-networks-evaluating-model"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.17143"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-13-57-generalizing-across-networks-evaluating-model</id>
+    <updated>2026-12-10T17:18:53+00:00</updated>
+    <summary type="html">&lt;p&gt;As cyber threats continue to evolve, attackers improve their techniques to optimize the effectiveness of their malicious activities. In response, there has been a significant increase in the implementation of Machine Learning (ML) and Deep Learning (DL) in Network Intrusion Detection Systems (NIDS).&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17143&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #ml-theory&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>What AI math is like: a look into the sub-n-log-n multiplication algorithm</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-87-what-ai-math-is-like"/>
-    <link rel="related" href="https://vitalik.ca/general/2026/12/07/what_ai_math_is_like_a_look_into_the_sub-n-log-n_multiplication_algorithm.html"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-87-what-ai-math-is-like</id>
-    <updated>2026-12-07T00:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;What AI math is like: a look into the sub-n-log-n multiplication algorithm&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://vitalik.ca/general/2026/12/07/what_ai_math_is_like_a_look_into_the_sub-n-log-n_multiplication_algorithm.html&quot;&gt;Vitalik Buterin&amp;apos;s Blog&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #zkp #consensus&lt;/p&gt;</summary>
+    <title>An Autonomous AI Agent for Validating External Attack-Surface Exploitability</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-13-67-an-autonomous-ai-agent-for"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.17044"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-13-67-an-autonomous-ai-agent-for</id>
+    <updated>2026-12-10T16:26:05+00:00</updated>
+    <summary type="html">&lt;p&gt;Knowing which of an organisations exposed services an unauthenticated attacker could actually turn into a foothold is a defensive question that vulnerability scanners answer poorly: a version within a CVEs range is often not exploitable on the build in front… We present an autonomous, retrieval-grounded service that validates external exploitability directly.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17044&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #ml-theory #infosec&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Burn-on-use payments and a verifiable AI judge for rewarding contributions</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-13-77-burn-on-use-payments-and"/>
+    <link rel="related" href="https://ethresear.ch/t/burn-on-use-payments-and-a-verifiable-ai-judge-for-rewarding-contributions/26412"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-13-77-burn-on-use-payments-and</id>
+    <updated>2026-12-12T18:23:06+00:00</updated>
+    <summary type="html">&lt;p&gt;Public goods are underfunded because nobody can charge for them, and every seller has an incentive to push, lock in and build things to break. I’ve been working on a design that attacks both.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/burn-on-use-payments-and-a-verifiable-ai-judge-for-rewarding-contributions/26412&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #zkp #consensus #combinatorics&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>E-SHRINCS: Ephemeral-Key Post-Quantum Accounts for Ethereum</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-13-87-e-shrincs-ephemeral-key-post"/>
+    <link rel="related" href="https://ethresear.ch/t/e-shrincs-ephemeral-key-post-quantum-accounts-for-ethereum/26409"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-13-87-e-shrincs-ephemeral-key-post</id>
+    <updated>2026-12-12T12:43:21+00:00</updated>
+    <summary type="html">&lt;p&gt;(topic deleted by author) 1 post - 1 participant Read full topic&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/e-shrincs-ephemeral-key-post-quantum-accounts-for-ethereum/26409&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #zkp #consensus #post-quantum&lt;/p&gt;</summary>
   </entry>
 </feed>

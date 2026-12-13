@@ -5,61 +5,109 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-ml-theory.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-ml-theory.xml</id>
-  <updated>2026-12-12T02:21:20.150448112+00:00</updated>
+  <updated>2026-12-13T08:01:44.681588292+00:00</updated>
   <entry>
-    <title>OpenAI Releases Flagship Model GPT-6.3 Astra for Complex Workloads</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-01-gpt-6-3-astra"/>
-    <link rel="related" href="https://openai.com/index/introducing-gpt-6-3-astra/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-01-gpt-6-3-astra</id>
-    <updated>2026-12-11T18:57:48Z</updated>
-    <summary type="html">&lt;p&gt;OpenAI has announced GPT-6.3 Astra, a flagship large language model engineered for high-complexity reasoning and demanding professional workflows. The model incorporates advanced architecture optimizations designed to enhance multi-step logical deduction, long-context retrieval fidelity, and task-oriented execution. Preliminary evaluations indicate substantial performance improvements across complex coding, mathematical reasoning, and multi-domain analysis benchmarks relative to prior iterations.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://openai.com/index/introducing-gpt-6-3-astra/&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #software-architecture #open-source #llm #ml-theory&lt;/p&gt;</summary>
+    <title>Would Firms Adopt LLM Pricing Agents? Algorithm-Choice Equilibria, Punishment Tests and Finite-Horizon Play</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-13-28-would-firms-adopt-llm-pricing"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.15329"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-13-28-would-firms-adopt-llm-pricing</id>
+    <updated>2026-12-09T17:17:39+00:00</updated>
+    <summary type="html">&lt;p&gt;Large language model (LLM) agents are entering algorithmic pricing. We study specific LLM deployments, each defined by a model, an objective prompt and a market-history format, in repeated Bertrand duopolies with homogeneous goods, and ask three game-theoretic questions.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.15329&quot;&gt;arXiv Economics (econ.EM, econ.GN, econ.TH)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #econometrics #macroeconomics #decision-theory #ml-theory&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>VIGIL: Variance-Informed Latent Guidance for Private Time Series Generation</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-71-vigil-variance-informed-latent-guidance"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.16803"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-71-vigil-variance-informed-latent-guidance</id>
-    <updated>2026-12-10T14:04:06+00:00</updated>
-    <summary type="html">&lt;p&gt;Hosting time series diffusion models on third-party servers offers ubiquitous client access. But sharing raw time series with servers raises privacy concerns.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.16803&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #ml-theory #cryptography&lt;/p&gt;</summary>
+    <title>Researchers solve hyperbolic discounting growth models using deep learning best-response gradients</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-13-08-don-t-differentiate-your-future"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.15847"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-13-08-don-t-differentiate-your-future</id>
+    <updated>2026-12-09T22:17:37+00:00</updated>
+    <summary type="html">&lt;p&gt;Dynamic games with quasi-geometric discounting contain intra-personal conflicts where the equilibrium generalized Euler equation depends on the future self&amp;apos;s marginal propensity to invest $\frac{\partial C_{t+1}}{\partial k_{t+1}}$. Traditional polynomial approximations suffer from numerical oscillations when attempting to solve this Markov Perfect Equilibrium. The authors introduce a best-response gradient optimization strategy for neural networks that treats the future strategy term as fixed during gradient updates, mirroring the non-cooperative game assumption. Combined with the implicit spectral bias of neural networks, this method eliminates numerical oscillations and accurately recovers exact closed-form solutions in dynamic economic games.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.15847&quot;&gt;arXiv Economics (econ.EM, econ.GN, econ.TH)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #econometrics #macroeconomics #decision-theory #ml-theory&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>When can entmax be sampled by additive score noise?</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-52-when-can-entmax-be-sampled"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.17151"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-52-when-can-entmax-be-sampled</id>
-    <updated>2026-12-10T17:27:12+00:00</updated>
-    <summary type="html">&lt;p&gt;Softmax probabilities are the law of an argmax after independent Gumbel perturbations. We ask when sparse entmax probabilities can be sampled by an argmax using one score-independent joint noise law, allowing dependence and singularity.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17151&quot;&gt;arXiv Statistical Machine Learning (stat.ML)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #probability-stats #distributed-systems&lt;/p&gt;</summary>
+    <title>Learning Electron Densities for Quantum-Informed Modeling of Biological Systems</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-13-32-learning-electron-densities-for-quantum"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.17340"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-13-32-learning-electron-densities-for-quantum</id>
+    <updated>2026-12-10T18:59:51+00:00</updated>
+    <summary type="html">&lt;p&gt;All ground-state properties of a molecular system are encoded in its electron density. However, accurately predicting these properties requires computationally expensive ab initio methods to calculate the density, restricting simulations to small systems and short timescales.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17340&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #ml-theory #genomics-proteins #logic&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Cost-Aware Distributionally Robust Optimization</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-62-cost-aware-distributionally-robust-optimization"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.17093"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-62-cost-aware-distributionally-robust-optimization</id>
-    <updated>2026-12-10T16:57:37+00:00</updated>
-    <summary type="html">&lt;p&gt;Distributionally robust optimization is a powerful framework to provide out-of-sample guarantees for data-driven decision making. However, using traditional ambiguity sets, it is overly conservative in practice.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17093&quot;&gt;arXiv Statistical Machine Learning (stat.ML)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #probability-stats #optimization&lt;/p&gt;</summary>
+    <title>DexReach: GPU-Accelerated, Task-Driven Whole-Body Grasp and Contact-Aware Motion Generation with Online Safety Filtering</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-13-42-dexreach-gpu-accelerated-task-driven"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.17331"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-13-42-dexreach-gpu-accelerated-task-driven</id>
+    <updated>2026-12-10T18:59:12+00:00</updated>
+    <summary type="html">&lt;p&gt;Task-driven multifingered manipulation requires contacts sustaining prescribed task wrenches within friction cones and effort bounds at the reached posture, alongside collision-free acquisition, waypoint transport, receptacle placement, release, and… Because contact Jacobians and gravity torques vary across the chain, floating-hand load checks can fail after arm inverse kinematics (IK), leaving downstream…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17331&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #ml-theory #robotics #optimization&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Asymptotically optimal regret in stochastic bandits via log-optimal asymptotic e-values</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-72-asymptotically-optimal-regret-in-stochastic"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.15875"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-72-asymptotically-optimal-regret-in-stochastic</id>
-    <updated>2026-12-09T22:45:09+00:00</updated>
-    <summary type="html">&lt;p&gt;The Burnetas--Katehakis lower bound on expected regret in a stochastic bandit problem requires every consistent bandit policy to pull an inferior arm $i$ at least $(\log T)/I_i$ times to first order in expectation. Here $I_i$ is the infimum of the Kullback--Leibler divergence from the law of $i$ to a law that would make it strictly best (assumed nonzero).&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.15875&quot;&gt;arXiv Statistical Machine Learning (stat.ML)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #probability-stats #decision-theory&lt;/p&gt;</summary>
+    <title>A reliable AI-powered Kaplan-Meier estimator</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-13-52-a-reliable-ai-powered-kaplan"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.17321"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-13-52-a-reliable-ai-powered-kaplan</id>
+    <updated>2026-12-10T18:58:07+00:00</updated>
+    <summary type="html">&lt;p&gt;A major failure mode for clinical trials is enrolling too few patients to draw meaningful conclusions, particularly when the outcome of interest is an event time---the duration of time until some adverse event, such as a cardiac event or cancer… Suppose one also has access to the covariates of many more individuals from the same population, who are not in the trial and whose outcomes are unknown.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17321&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #ml-theory #combinatorics&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>CLASSIX: A High-Performance Library for Explainable~Clustering</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-82-classix-a-high-performance-library"/>
-    <link rel="related" href="http://jmlr.org/papers/v27/26-1057.html"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-82-classix-a-high-performance-library</id>
-    <updated>2026-12-12T02:21:20.484641492+00:00</updated>
-    <summary type="html">&lt;p&gt;We present CLASSIX, an open-source Python library for fast and explainable clustering. The library provides a unified interface to three metric-specific implementations, compiled acceleration with portable Python fallbacks, and extensive user and developer documentation.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;http://jmlr.org/papers/v27/26-1057.html&quot;&gt;Journal of Machine Learning Research (JMLR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #reinforcement-learning&lt;/p&gt;</summary>
+    <title>Researchers design PicoVMs for deterministic fast agent execution environments</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-13-05-picovms-agent-environments-as-deterministic"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.16603"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-13-05-picovms-agent-environments-as-deterministic</id>
+    <updated>2026-12-10T11:57:41+00:00</updated>
+    <summary type="html">&lt;p&gt;PicoVMs co-design the guest kernel and virtual machine monitor to execute untrusted Linux container environments as deterministic state machines. By replacing virtual hardware devices with a deviceless hypercall interface and keeping all state inside guest memory, the system eliminates serialization overhead and external non-determinism. A host-fork mechanism enables copy-on-write state branching, while a direct-access container filesystem serves files directly from memory. Implemented in the 8.5 kLoC Picobox system, the architecture cold-starts in $1.58\text{ ms}$, branches up to $314\times$ faster, and packs $178\times$ more idle environments than Kata Containers on Firecracker.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.16603&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #distributed-systems #ml-theory&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>From Vibe-Coding to Verified-Coding: A Case Study in Human-Architected, AI-Assisted, Human-Audited Verification of MoE-Inference Support in nano-vLLM</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-43-from-vibe-coding-to-verified"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.16993"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-43-from-vibe-coding-to-verified</id>
-    <updated>2026-12-10T16:03:00+00:00</updated>
-    <summary type="html">&lt;p&gt;AI4Code models have made &amp;quot;vibe-coding&amp;quot; routine, yet the correctness of AI-generated code still rests on testing, not verification. As agents grow able to draft proofs cheaply, a division of labor emerges: a domain expert architects the system and states each subcomponent&amp;apos;s properties, an AI agent drafts the proofs, a human expert audits them against a composition theorem, and an agent…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.16993&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #ml-theory #software-architecture&lt;/p&gt;</summary>
+    <title>Instance-Dependent Conformal Prediction with Temporal Adaptation for Time-Series Forecasting</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-13-62-instance-dependent-conformal-prediction-with"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.15806"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-13-62-instance-dependent-conformal-prediction-with</id>
+    <updated>2026-12-09T21:26:11+00:00</updated>
+    <summary type="html">&lt;p&gt;Time-series forecasting requires reliable uncertainty estimates for risk-aware decision making. Although conformal prediction provides model-agnostic prediction intervals with finite-sample, distribution-free coverage guarantees under exchangeability, applying it to time-series data is challenging because temporal dependence and nonstationarity…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.15806&quot;&gt;arXiv Statistical Machine Learning (stat.ML)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #probability-stats&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>A Detailed Survey of Machine Learning Interpretability through Feature Interactions and Additive Models</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-13-72-a-detailed-survey-of-machine"/>
+    <link rel="related" href="http://jmlr.org/papers/v27/26-1976.html"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-13-72-a-detailed-survey-of-machine</id>
+    <updated>2026-12-13T08:01:44.942983669+00:00</updated>
+    <summary type="html">&lt;p&gt;Interpretability has gained an immense amount of popularity over the past decade, mostly riding the wake of neural networks’ impact on the field of machine learning. The growth in success and application of neural networks, as well as other blackbox machine learning approaches, in everyday life has led to a revitalized interest in understanding the blackbox models making those decisions.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;http://jmlr.org/papers/v27/26-1976.html&quot;&gt;Journal of Machine Learning Research (JMLR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #reinforcement-learning #neuroscience&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>On the Identifiability of Regime-Switching Models with Multi-Lag Dependencies</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-13-82-on-the-identifiability-of-regime"/>
+    <link rel="related" href="http://jmlr.org/papers/v27/25-2778.html"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-13-82-on-the-identifiability-of-regime</id>
+    <updated>2026-12-13T08:01:44.942983669+00:00</updated>
+    <summary type="html">&lt;p&gt;Identifiability is central to the interpretability of deep latent variable models, ensuring parameterisations are uniquely determined by the data-generating distribution. However, it remains underexplored for deep regime-switching time series.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;http://jmlr.org/papers/v27/25-2778.html&quot;&gt;Journal of Machine Learning Research (JMLR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #reinforcement-learning #rust #combinatorics&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Enhanced Scalable, Generalizable, and Transferrable Cross-Domain Invariant Network Analysis and Intrusion Detection System Using Deep Learning</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-13-47-enhanced-scalable-generalizable-and-transferrable"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.17175"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-13-47-enhanced-scalable-generalizable-and-transferrable</id>
+    <updated>2026-12-10T17:40:03+00:00</updated>
+    <summary type="html">&lt;p&gt;Network domain specific Intrusion Detection Systems(IDS) have diversified to target specific domains or specific attacks per domain, creating a large number of them. Different features, protocols and data scales are the major contributing factors towards this direction.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17175&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #ml-theory #neuroscience&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Generalizing Across Networks: Evaluating Model Transferability for Intrusion Detection</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-13-57-generalizing-across-networks-evaluating-model"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.17143"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-13-57-generalizing-across-networks-evaluating-model</id>
+    <updated>2026-12-10T17:18:53+00:00</updated>
+    <summary type="html">&lt;p&gt;As cyber threats continue to evolve, attackers improve their techniques to optimize the effectiveness of their malicious activities. In response, there has been a significant increase in the implementation of Machine Learning (ML) and Deep Learning (DL) in Network Intrusion Detection Systems (NIDS).&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17143&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #ml-theory&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>An Autonomous AI Agent for Validating External Attack-Surface Exploitability</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-13-67-an-autonomous-ai-agent-for"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.17044"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-13-67-an-autonomous-ai-agent-for</id>
+    <updated>2026-12-10T16:26:05+00:00</updated>
+    <summary type="html">&lt;p&gt;Knowing which of an organisations exposed services an unauthenticated attacker could actually turn into a foothold is a defensive question that vulnerability scanners answer poorly: a version within a CVEs range is often not exploitable on the build in front… We present an autonomous, retrieval-grounded service that validates external exploitability directly.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17044&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #ml-theory #infosec&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>From Coverage to Checking: A Post-Training Recipe for SystemVerilog Testbench Stimulus and Checking</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-13-85-from-coverage-to-checking-a"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.17179"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-13-85-from-coverage-to-checking-a</id>
+    <updated>2026-12-10T17:41:48+00:00</updated>
+    <summary type="html">&lt;p&gt;Design verification is central to hardware development, where creating sufficient tests and closing design coverage remain key challenges. Existing post-training methods for LLM-based design verification pose testbench generation primarily as a stimulus-generation task optimizing for coverage, leaving functional checking largely unexplored.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17179&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #ml-theory #agents&lt;/p&gt;</summary>
   </entry>
 </feed>

@@ -5,29 +5,29 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-computer-architecture.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-computer-architecture.xml</id>
-  <updated>2026-12-12T02:21:20.150448112+00:00</updated>
+  <updated>2026-12-13T08:01:44.681588292+00:00</updated>
   <entry>
-    <title>Towards a Zero-Trust Communication Plane for Networked LLM Agent Systems</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-15-towards-a-zero-trust-communication"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.17184"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-15-towards-a-zero-trust-communication</id>
-    <updated>2026-12-10T17:44:19+00:00</updated>
-    <summary type="html">&lt;p&gt;Multi-agent large language model (LLM) systems now help operate networks, clouds, and edge platforms, yet the channel over which their agents, tools, and memories communicate carries no security semantics. A message records nothing about where its content came from, what actions it may trigger, or how to contain it once malicious.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17184&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #networking #cryptography&lt;/p&gt;</summary>
+    <title>Researchers design PicoVMs for deterministic fast agent execution environments</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-13-05-picovms-agent-environments-as-deterministic"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.16603"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-13-05-picovms-agent-environments-as-deterministic</id>
+    <updated>2026-12-10T11:57:41+00:00</updated>
+    <summary type="html">&lt;p&gt;PicoVMs co-design the guest kernel and virtual machine monitor to execute untrusted Linux container environments as deterministic state machines. By replacing virtual hardware devices with a deviceless hypercall interface and keeping all state inside guest memory, the system eliminates serialization overhead and external non-determinism. A host-fork mechanism enables copy-on-write state branching, while a direct-access container filesystem serves files directly from memory. Implemented in the 8.5 kLoC Picobox system, the architecture cold-starts in $1.58\text{ ms}$, branches up to $314\times$ faster, and packs $178\times$ more idle environments than Kata Containers on Firecracker.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.16603&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #distributed-systems #ml-theory&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Verifying Feedback Before Scheduling: Zero-Trust Link Adaptation under Adversarial CSI</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-25-verifying-feedback-before-scheduling-zero"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.17018"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-25-verifying-feedback-before-scheduling-zero</id>
-    <updated>2026-12-10T16:14:04+00:00</updated>
-    <summary type="html">&lt;p&gt;Modern cellular link adaptation uses channel state information (CSI) and retransmission feedback from user equipment to select transmission parameters. Falsified feedback can manipulate modulation, coding, spatial rank, precoding, and resource allocation without changing the channel, threatening reliability and latency.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17018&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #networking #cryptography&lt;/p&gt;</summary>
+    <title>OptiLean verifies LLM hardware designs using Lean formal proof gates</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-13-15-optilean-trusted-and-scalable-agentic"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.16515"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-13-15-optilean-trusted-and-scalable-agentic</id>
+    <updated>2026-12-10T10:39:09+00:00</updated>
+    <summary type="html">&lt;p&gt;OptiLean introduces an automated optimization loop that integrates a trusted Lean verification gate to prevent LLM agents from generating invalid hardware designs. The framework extends a Python-based Register-Transfer Level (RTL) domain-specific language with functional combinators and hierarchical contract composition to enable scalable interactive theorem proving. Proposed implementations are automatically translated to Lean, where their formal proofs are verified against strict functional and timing specifications prior to admission. In a compute-array benchmark, OptiLean improves hardware area and task completion time while formally verifying functionality and worst-case completion bounds.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.16515&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #rust #infosec&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>HESTIA: Storage-Centric Algorithm-Hardware Co-Design for Efficient Query Processing on Homomorphically Encrypted Databases</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-35-hestia-storage-centric-algorithm-hardware"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.16627"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-35-hestia-storage-centric-algorithm-hardware</id>
-    <updated>2026-12-10T12:12:41+00:00</updated>
-    <summary type="html">&lt;p&gt;Homomorphic encryption (HE) enables relational queries to run directly on an encrypted database without decryption, providing strong privacy for analytics over sensitive data. However, query processing on HE databases suffers from two key limitations.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.16627&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #cryptography #databases&lt;/p&gt;</summary>
+    <title>From Coverage to Checking: A Post-Training Recipe for SystemVerilog Testbench Stimulus and Checking</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-13-85-from-coverage-to-checking-a"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.17179"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-13-85-from-coverage-to-checking-a</id>
+    <updated>2026-12-10T17:41:48+00:00</updated>
+    <summary type="html">&lt;p&gt;Design verification is central to hardware development, where creating sufficient tests and closing design coverage remain key challenges. Existing post-training methods for LLM-based design verification pose testbench generation primarily as a stimulus-generation task optimizing for coverage, leaving functional checking largely unexplored.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17179&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #ml-theory #agents&lt;/p&gt;</summary>
   </entry>
 </feed>

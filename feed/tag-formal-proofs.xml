@@ -5,21 +5,29 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-formal-proofs.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-formal-proofs.xml</id>
-  <updated>2026-12-12T02:21:20.150448112+00:00</updated>
+  <updated>2026-12-13T08:01:44.681588292+00:00</updated>
   <entry>
-    <title>Two-Element Extension Dichotomy for Conway-Guy Tails and a Machine-Checked Classification for n = 11</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-53-two-element-extension-dichotomy-for"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.17291"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-53-two-element-extension-dichotomy-for</id>
-    <updated>2026-12-10T18:49:39+00:00</updated>
-    <summary type="html">&lt;p&gt;A finite set of positive integers is sum-distinct if all of its subset sums are pairwise distinct. For the Conway-Guy sequence $u_0 = 0$, $u_1 = 1$, $u_n = 2u_{n-1} - u_{p(n)}$ with $p(n) = n - 1 - \operatorname{round}(\sqrt{2(n-1)})$ ($n \ge 2$), let $S_n = \{a_0(n) &amp;lt; \dots &amp;lt; a_{n-1}(n) = u_n\}$ ($a_i(n) = u_n - u_{n-1-i}$) and $C_{n-2} = S_n \setminus…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17291&quot;&gt;arXiv CS (Formal Languages, Logic &amp;amp; Verification)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #formal-proofs #compilers #logic #combinatorics&lt;/p&gt;</summary>
+    <title>OpenAI Publishes Research Analyzing the ABC Conjecture</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-13-03-the-abc-conjecture-pdf"/>
+    <link rel="related" href="https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-13-03-the-abc-conjecture-pdf</id>
+    <updated>2026-12-12T18:11:14Z</updated>
+    <summary type="html">&lt;p&gt;OpenAI&amp;apos;s math research team explores modern mathematical approaches to the ABC conjecture, which connects coprime integers $a + b = c$ with their radical $\text{rad}(abc)$. The study leverages automated reasoning tools and deep learning models to check step-by-step logical consistency and evaluate past claimed proofs, such as Shinichi Mochizuki&amp;apos;s Inter-universal Teichmüller theory. By combining interactive theorem provers with neural language models, the framework isolates foundational axioms and identifies unverified gaps in proposed proofs. Consequently, the work provides a structured, machine-verifiable roadmap for addressing major unresolved problems in number theory.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #software-architecture #open-source #number-theory #formal-proofs&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Machine-Checked Proof Companions for a Quant Library: What Derived Limits Disclose, and What They Cost</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-63-machine-checked-proof-companions-for"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.16166"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-63-machine-checked-proof-companions-for</id>
-    <updated>2026-12-10T05:51:20+00:00</updated>
-    <summary type="html">&lt;p&gt;When a quantitative-finance library changes a pricing engine, what guarantees the change meets its claimed value? We report on a practice in which an engine change ships with a proof companion: a machine-checked Lean theorem that states, under named hypotheses, the value, limit or bound the change claims to meet, kept separate from the code.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.16166&quot;&gt;arXiv CS (Formal Languages, Logic &amp;amp; Verification)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #formal-proofs #compilers #quant-finance #logic&lt;/p&gt;</summary>
+    <title>Where the Cycles Go: SLH-DSA Verification on the ESP32-C3 and the Cost of the Hash Driver</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-13-27-where-the-cycles-go-slh"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/3265"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-13-27-where-the-cycles-go-slh</id>
+    <updated>2026-12-08T22:44:29+00:00</updated>
+    <summary type="html">&lt;p&gt;Hardware SHA-256 engines are common on microcontrollers, and the SHA2 instantiation of SLH-DSA (FIPS 205) is built from SHA-256, so one would expect them to make signature verification fast. A recent study on the ESP32-C6 found a speed-up of only 1.16x for SLH-DSA-SHA2-128s.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3265&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #formal-proofs&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Modernizing the mathlib cache infrastructure (we need your help!)</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-13-53-modernizing-the-mathlib-cache-infrastructure"/>
+    <link rel="related" href="https://leanprover-community.github.io/blog/posts/modernizing-the-mathlib-cache-infrastructure/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-13-53-modernizing-the-mathlib-cache-infrastructure</id>
+    <updated>2026-12-09T12:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;TL;DR. To reduce pressure on the mathlib caching infrastructure and avoid disruptions as we work on deprecating cache endpoints used by older mathlib versions, we ask that projects depending on mathlib follow these instructions: Starting a new formalization… Use the most recent Lean and mathlib versions you can!&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://leanprover-community.github.io/blog/posts/modernizing-the-mathlib-cache-infrastructure/&quot;&gt;Lean Prover Community &amp;amp; Mathlib Blog&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #formal-proofs #algebra-geometry #combinatorics&lt;/p&gt;</summary>
   </entry>
 </feed>

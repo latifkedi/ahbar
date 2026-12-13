@@ -5,37 +5,45 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-infosec.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-infosec.xml</id>
-  <updated>2026-12-12T02:21:20.150448112+00:00</updated>
+  <updated>2026-12-13T08:01:44.681588292+00:00</updated>
   <entry>
-    <title>Unpatched critical vulnerabilities in orjson</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-61-unpatched-critical-vulnerabilities-in-orjson"/>
-    <link rel="related" href="https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-61-unpatched-critical-vulnerabilities-in-orjson</id>
-    <updated>2026-12-10T15:16:49+00:00</updated>
-    <summary type="html">&lt;p&gt;Unpatched vulnerabilities in orjson , a Python library for working with JSON, can allow arbitrary code execution when serializing untrusted data and allow attackers to alter what an application reads when parsing untrusted JSON. Trail of Bits and OpenAI independently found vulnerabilities in the library, and both teams demonstrated code execution in their tests.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #rust #compilers #python #infosec&lt;/p&gt;</summary>
+    <title>Researchers identify critical authentication bypass flaws in MediaTek Wi-Fi drivers</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-13-01-mediatek-ap-driver-wpa2-wpa3"/>
+    <link rel="related" href="https://www.openwall.com/lists/oss-security/2026/12/12/5"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-13-01-mediatek-ap-driver-wpa2-wpa3</id>
+    <updated>2026-12-12T17:42:47Z</updated>
+    <summary type="html">&lt;p&gt;Multiple security flaws were discovered in MediaTek Access Point (AP) drivers, enabling unauthorized attackers to bypass WPA2/WPA3 authentication mechanisms. The vulnerabilities stem from improper state machine handling during the Simultaneous Authentication of Equals (SAE) handshake, enabling pre-authentication Denial of Service (DoS) attacks and cryptographic key recovery. Exploitation allows an unauthenticated adversary within Wi-Fi range to execute arbitrary code or gain unauthorized network access without valid credentials.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.openwall.com/lists/oss-security/2026/12/12/5&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #software-architecture #open-source #infosec&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>TEEBleed: Trust-Boundary Vulnerabilities in TEE-Protected DNN Frameworks</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-57-teebleed-trust-boundary-vulnerabilities-in"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/3245"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-57-teebleed-trust-boundary-vulnerabilities-in</id>
-    <updated>2026-12-07T09:19:18+00:00</updated>
-    <summary type="html">&lt;p&gt;On-device deep neural network (DNN) inference can use a Trusted Execution Environment (TEE) to protect model state from a compromised Rich Execution Environment (REE). Running an entire model in the resource-constrained TEE incurs performance and memory overhead; TEE-shielded DNN partitioning (TSDP) frameworks therefore partition computation between the REE and TEE.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3245&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #rust #infosec&lt;/p&gt;</summary>
+    <title>OptiLean verifies LLM hardware designs using Lean formal proof gates</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-13-15-optilean-trusted-and-scalable-agentic"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.16515"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-13-15-optilean-trusted-and-scalable-agentic</id>
+    <updated>2026-12-10T10:39:09+00:00</updated>
+    <summary type="html">&lt;p&gt;OptiLean introduces an automated optimization loop that integrates a trusted Lean verification gate to prevent LLM agents from generating invalid hardware designs. The framework extends a Python-based Register-Transfer Level (RTL) domain-specific language with functional combinators and hierarchical contract composition to enable scalable interactive theorem proving. Proposed implementations are automatically translated to Lean, where their formal proofs are verified against strict functional and timing specifications prior to admission. In a compute-array benchmark, OptiLean improves hardware area and task completion time while formally verifying functionality and worst-case completion bounds.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.16515&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #rust #infosec&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Stop the STOP CSAM Act</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-77-stop-the-stop-csam-act"/>
-    <link rel="related" href="https://blog.cryptographyengineering.com/2026/12/11/stop-the-stop-csam-act/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-77-stop-the-stop-csam-act</id>
-    <updated>2026-12-11T15:48:04+00:00</updated>
-    <summary type="html">&lt;p&gt;This is a slightly expanded version of a Twitter/Bluesky thread, and reads like one. I wanted to put it somewhere more permanent.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://blog.cryptographyengineering.com/2026/12/11/stop-the-stop-csam-act/&quot;&gt;Cryptography Engineering (Matthew Green)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #post-quantum #infosec&lt;/p&gt;</summary>
+    <title>Gaussian Fluctuations of Measurable Observables of Stochastic Partial Differential Equations</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-13-63-gaussian-fluctuations-of-measurable-observables"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.17288"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-13-63-gaussian-fluctuations-of-measurable-observables</id>
+    <updated>2026-12-10T18:47:58+00:00</updated>
+    <summary type="html">&lt;p&gt;We develop a localization approach to quantitative central limit theorems for spatial averages of measurable observables of solutions to stochastic partial differential equations. We combine spatial localization with Stein&amp;apos;s method and impose no regularity assumptions on the observables.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17288&quot;&gt;arXiv Analysis, PDEs &amp;amp; Probability (AP, PR, NA, OC)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #analysis-pde #probability-stats #logic #infosec&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>A patching playbook built from 500+ merged fixes</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-75-a-patching-playbook-built-from"/>
-    <link rel="related" href="https://blog.trailofbits.com/2026/12/08/a-patching-playbook-built-from-500-merged-fixes/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-75-a-patching-playbook-built-from</id>
-    <updated>2026-12-08T12:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;Agents can rapidly exploit unpatched vulnerabilities to compromise the systems you depend on. Today we’re sharing a patching playbook that helps you build, test, and review fixes more quickly, leading to faster merges that narrow the window for exploitation.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://blog.trailofbits.com/2026/12/08/a-patching-playbook-built-from-500-merged-fixes/&quot;&gt;Trail of Bits Security Research&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #cryptography #rust #databases&lt;/p&gt;</summary>
+    <title>An Autonomous AI Agent for Validating External Attack-Surface Exploitability</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-13-67-an-autonomous-ai-agent-for"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.17044"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-13-67-an-autonomous-ai-agent-for</id>
+    <updated>2026-12-10T16:26:05+00:00</updated>
+    <summary type="html">&lt;p&gt;Knowing which of an organisations exposed services an unauthenticated attacker could actually turn into a foothold is a defensive question that vulnerability scanners answer poorly: a version within a CVEs range is often not exploitable on the build in front… We present an autonomous, retrieval-grounded service that validates external exploitability directly.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17044&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #ml-theory #infosec&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Into the Brain We Go</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-13-46-into-the-brain-we-go"/>
+    <link rel="related" href="https://www.science.org/content/blog-post/brain-we-go"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-13-46-into-the-brain-we-go</id>
+    <updated>2026-12-13T08:01:50.556672963+00:00</updated>
+    <summary type="html">&lt;p&gt;Getting therapeutics across the blood-brain barrier is a long, long-standing problem in drug discovery. As those in the field appreciate, the blood vessels in the brain (and boy, are there a lot of them) have particularly tight cellular membrane junctions in their endothelial layers, and this region of the bloodstream is notably resistant to letting foreign…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.science.org/content/blog-post/brain-we-go&quot;&gt;In the Pipeline (Derek Lowe — Drug Discovery &amp;amp; Chemistry)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #genomics-proteins #materials-science #infosec&lt;/p&gt;</summary>
   </entry>
 </feed>

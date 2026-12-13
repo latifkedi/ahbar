@@ -5,29 +5,29 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-performance.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-performance.xml</id>
-  <updated>2026-12-12T02:21:20.150448112+00:00</updated>
+  <updated>2026-12-13T08:01:44.681588292+00:00</updated>
   <entry>
-    <title>Fedora Elections open until January 7</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-45-fedora-elections-open-until-january"/>
-    <link rel="related" href="https://lwn.net/Articles/1113190/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-45-fedora-elections-open-until-january</id>
-    <updated>2026-12-11T17:21:45+00:00</updated>
-    <summary type="html">&lt;p&gt;The Fedora engineering steering committee (FESCo) elections for Fedora 45 are officially open . That announcement links to interviews with all nine candidates; they are competing for four open seats.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1113190/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance&lt;/p&gt;</summary>
+    <title>OpenWrt changes its security policy</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-13-25-openwrt-changes-its-security-policy"/>
+    <link rel="related" href="https://lwn.net/Articles/1112900/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-13-25-openwrt-changes-its-security-policy</id>
+    <updated>2026-12-11T14:06:23+00:00</updated>
+    <summary type="html">&lt;p&gt;The OpenWrt project has announced that it will no longer provide support for previous major releases; each release will only be supported until the next major release is made. The announcement suggests that if any companies are depending on support for older versions of OpenWrt, they may wish to set up something like Debian&amp;apos;s long-term support service with actual funding.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1112900/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>[$] Better response time on heterogeneous systems</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-55-better-response-time-on-heterogeneous"/>
-    <link rel="related" href="https://lwn.net/Articles/1112689/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-55-better-response-time-on-heterogeneous</id>
-    <updated>2026-12-11T15:04:35+00:00</updated>
-    <summary type="html">&lt;p&gt;The Linux CPU scheduler is the result of the work of developers over decades, always trying to ensure that the right processes receive the CPU time they need without delay. The rotating staircase deadline scheduler attempt by Con Kolivas, the completely fair scheduler , the EEVDF scheduler , and the extensible scheduler class all have focus on picking the correct task to run.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1112689/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance&lt;/p&gt;</summary>
+    <title>Security updates for Friday</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-13-35-security-updates-for-friday"/>
+    <link rel="related" href="https://lwn.net/Articles/1113163/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-13-35-security-updates-for-friday</id>
+    <updated>2026-12-11T14:06:15+00:00</updated>
+    <summary type="html">&lt;p&gt;Security updates have been issued by AlmaLinux (.NET 11.0, cups, glibc, httpd and mod_http2, openssl, and redis), Debian (chromium, emacs, exim4, nsd, opensaml, samba, and tryton-server), Fedora (ansible, ansible-core, copyparty, curl, ffmpeg, gdm, golang,…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1113163/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance #rust #databases&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>A critical Home Assistant bug</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-12-65-a-critical-home-assistant-bug"/>
-    <link rel="related" href="https://lwn.net/Articles/1113166/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-12-65-a-critical-home-assistant-bug</id>
-    <updated>2026-12-11T14:45:49+00:00</updated>
-    <summary type="html">&lt;p&gt;Home Assistant 2026.12.2 has been released with a fix for a bug in the orjson module that could allow a remote attacker to bypass authentication and access a system. Remote access through Nabu Casa has been disabled for all unpatched systems, but can be re-enabled temporarily if needed.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1113166/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance&lt;/p&gt;</summary>
+    <title>[$] Progress in the slow removal of high memory</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-13-45-progress-in-the-slow-removal"/>
+    <link rel="related" href="https://lwn.net/Articles/1111617/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-13-45-progress-in-the-slow-removal</id>
+    <updated>2026-12-10T15:17:05+00:00</updated>
+    <summary type="html">&lt;p&gt;The Linux kernel has evolved considerably over the years, a process that often requires moving beyond core architectural decisions that no longer make sense. Doing so can take a long time; the removal of the big kernel lock required a focused effort over many years.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1111617/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance&lt;/p&gt;</summary>
   </entry>
 </feed>
