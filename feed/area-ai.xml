@@ -5,77 +5,77 @@
   <link href="https://latifkedi.github.io/ahbar/feed/area-ai.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/area-ai.xml</id>
-  <updated>2026-12-13T08:01:44.681588292+00:00</updated>
+  <updated>2026-12-14T14:22:51.433144981+00:00</updated>
   <entry>
-    <title>Planopolis: From a Single Layout to a Realistic 3D Urban World</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-13-22-planopolis-from-a-single-layout"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.16851"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-13-22-planopolis-from-a-single-layout</id>
+    <title>Benchmarking and Improving Robot Policies under Timing Shifts of Uncontrolled Partners</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-14-02-benchmarking-and-improving-robot-policies"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.17541"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-14-02-benchmarking-and-improving-robot-policies</id>
     <updated>2026-12-09T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Generating realistic 3D urban scenes from top-down layouts remains challenging, as existing approaches struggle to produce detailed geometry while faithfully preserving the input layout. Moreover, realistic appearance generation benefits from semantic guidance that is not readily available for newly generated geometry.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.16851&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #clean-tech #computer-vision&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;A robot arm that works with an uncontrolled partner, such as another robot or a person, must keep pace with that partner. We ask whether a policy learned from demonstrations can keep pace with a partner whose timing differs from that of its demonstrations.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17541&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #robotics&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Video models rely on compression artifacts to predict the arrow of time</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-13-12-video-and-world-models-should"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.17284"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-13-12-video-and-world-models-should</id>
+    <title>LingSante-3.1-flash: Pushing the Frontier of Medical Intelligence</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-14-12-lingsante-3-1-flash-pushing"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.16318"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-14-12-lingsante-3-1-flash-pushing</id>
     <updated>2026-12-09T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Evaluating whether a video plays forward or backward, known as the Arrow of Time (AoT), serves as a core benchmark for temporal understanding in video and world models. This paper demonstrates that asymmetric video compression codec artifacts persist across video frames and embeddings, offering models spurious shortcuts to solve AoT tasks. To isolate true semantic temporal reasoning from compression artifacts, the authors introduce COCOCHAOS to quantify model sensitivity to codec signatures, along with the AoT Codec-Free evaluation framework. Experiments across probing and violation of expectation paradigms reveal that previously reported AoT capabilities stem largely from codec exploitation rather than physical or causal understanding.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17284&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #computer-vision&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;We introduce LingSante-3.1-flash, an open-weight mixture-of-experts model with 560B total parameters and 25B activated parameters per token, designed to strengthen medical reasoning and professional judgment while retaining general capabilities. We target healthcare workflows in which models must interpret evolving evidence, decide what to query, and act in the environment to deliver results.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.16318&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #agents #reinforcement-learning&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>MiDiVLA Pretrains Robotic Vision-Language-Action Models Using Decoupled Video Latent Actions</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-13-02-midivla-pretraining-vision-language-action"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.16918"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-13-02-midivla-pretraining-vision-language-action</id>
-    <updated>2026-12-09T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Vision-Language-Action (VLA) models traditionally rely on expensive, teleoperated trajectory data for training. MiDiVLA mitigates this bottleneck by extracting pseudo-action labels from unlabeled web videos using multi-scale decoupled dynamics modeling. By enforcing a degeneration constraint at the coarsest quantization scale, the framework isolates action-relevant temporal transitions while suppressing static appearance information. Pretraining VLAs on these learned latent actions, followed by fine-tuning on limited physical robot demonstrations, improves performance on manipulation benchmarks like SimplerEnv and real-world Franka hardware.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.16918&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #distributed-systems #inference&lt;/p&gt;</summary>
+    <title>CoWISE: Jointly Training LLM Agents and World Models to Express and Use World Information</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-14-22-cowise-jointly-training-llm-agents"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.18226"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-14-22-cowise-jointly-training-llm-agents</id>
+    <updated>2026-12-10T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;World models help large language model agents anticipate action outcomes, but are mostly trained to reproduce the real next observation. When guiding agent decisions, however, such exact predictions waste world-model capacity on irrelevant details that can also bury what the agent needs.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.18226&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #agents&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Learning Electron Densities for Quantum-Informed Modeling of Biological Systems</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-13-32-learning-electron-densities-for-quantum"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.17340"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-13-32-learning-electron-densities-for-quantum</id>
-    <updated>2026-12-10T18:59:51+00:00</updated>
-    <summary type="html">&lt;p&gt;All ground-state properties of a molecular system are encoded in its electron density. However, accurately predicting these properties requires computationally expensive ab initio methods to calculate the density, restricting simulations to small systems and short timescales.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17340&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #ml-theory #genomics-proteins #logic&lt;/p&gt;</summary>
+    <title>Extensions of Robbins-Siegmund Theorem with Applications in Reinforcement Learning</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-14-32-extensions-of-robbins-siegmund-theorem"/>
+    <link rel="related" href="http://jmlr.org/papers/v27/25-2392.html"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-14-32-extensions-of-robbins-siegmund-theorem</id>
+    <updated>2026-12-14T14:22:51.778343908+00:00</updated>
+    <summary type="html">&lt;p&gt;The Robbins-Siegmund theorem establishes the convergence of stochastic processes that are almost supermartingales and is one of the most commonly used approaches for analyzing stochastic iterative algorithms in stochastic approximation and reinforcement… However, its original form has a significant limitation as it requires the zero-order term to be summable.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;http://jmlr.org/papers/v27/25-2392.html&quot;&gt;Journal of Machine Learning Research (JMLR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #reinforcement-learning #logic&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>DexReach: GPU-Accelerated, Task-Driven Whole-Body Grasp and Contact-Aware Motion Generation with Online Safety Filtering</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-13-42-dexreach-gpu-accelerated-task-driven"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.17331"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-13-42-dexreach-gpu-accelerated-task-driven</id>
-    <updated>2026-12-10T18:59:12+00:00</updated>
-    <summary type="html">&lt;p&gt;Task-driven multifingered manipulation requires contacts sustaining prescribed task wrenches within friction cones and effort bounds at the reached posture, alongside collision-free acquisition, waypoint transport, receptacle placement, release, and… Because contact Jacobians and gravity torques vary across the chain, floating-hand load checks can fail after arm inverse kinematics (IK), leaving downstream…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17331&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #ml-theory #robotics #optimization&lt;/p&gt;</summary>
+    <title>Decision-Dependent Stochastic Optimization: The Role of Distribution Dynamics</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-14-42-decision-dependent-stochastic-optimization-the"/>
+    <link rel="related" href="http://jmlr.org/papers/v27/25-0514.html"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-14-42-decision-dependent-stochastic-optimization-the</id>
+    <updated>2026-12-14T14:22:51.778343908+00:00</updated>
+    <summary type="html">&lt;p&gt;Distribution shifts have long been regarded as troublesome external forces that a decision-maker should either counteract or conform to. An intriguing feedback phenomenon termed decision dependence arises when the deployed decision affects the environment and alters the data-generating distribution.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;http://jmlr.org/papers/v27/25-0514.html&quot;&gt;Journal of Machine Learning Research (JMLR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #reinforcement-learning&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>A reliable AI-powered Kaplan-Meier estimator</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-13-52-a-reliable-ai-powered-kaplan"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.17321"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-13-52-a-reliable-ai-powered-kaplan</id>
-    <updated>2026-12-10T18:58:07+00:00</updated>
-    <summary type="html">&lt;p&gt;A major failure mode for clinical trials is enrolling too few patients to draw meaningful conclusions, particularly when the outcome of interest is an event time---the duration of time until some adverse event, such as a cardiac event or cancer… Suppose one also has access to the covariates of many more individuals from the same population, who are not in the trial and whose outcomes are unknown.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17321&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #ml-theory #combinatorics&lt;/p&gt;</summary>
+    <title>Reward Compatibility: A Framework for Inverse RL</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-14-52-reward-compatibility-a-framework-for"/>
+    <link rel="related" href="http://jmlr.org/papers/v27/25-0105.html"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-14-52-reward-compatibility-a-framework-for</id>
+    <updated>2026-12-14T14:22:51.778343908+00:00</updated>
+    <summary type="html">&lt;p&gt;We provide an original theoretical study of Inverse Reinforcement Learning (IRL) through the lens of reward compatibility, a novel framework to quantify the compatibility of a reward with the given expert’s demonstrations. Intuitively, a reward is more compatible with the demonstrations the closer the performance of the expert’s policy computed with that reward is to the optimal performance for that reward.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;http://jmlr.org/papers/v27/25-0105.html&quot;&gt;Journal of Machine Learning Research (JMLR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #reinforcement-learning&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Instance-Dependent Conformal Prediction with Temporal Adaptation for Time-Series Forecasting</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-13-62-instance-dependent-conformal-prediction-with"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.15806"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-13-62-instance-dependent-conformal-prediction-with</id>
-    <updated>2026-12-09T21:26:11+00:00</updated>
-    <summary type="html">&lt;p&gt;Time-series forecasting requires reliable uncertainty estimates for risk-aware decision making. Although conformal prediction provides model-agnostic prediction intervals with finite-sample, distribution-free coverage guarantees under exchangeability, applying it to time-series data is challenging because temporal dependence and nonstationarity…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.15806&quot;&gt;arXiv Statistical Machine Learning (stat.ML)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #probability-stats&lt;/p&gt;</summary>
+    <title>User-aligned optimization of a compact particle accelerator</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-14-62-user-aligned-optimization-of-a"/>
+    <link rel="related" href="https://www.nature.com/articles/s42256-026-01341-6"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-14-62-user-aligned-optimization-of-a</id>
+    <updated>2026-12-14T00:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;Nature Machine Intelligence, Published online: 14 December 2026; doi:10.1038/s42256-026-01341-6 Eberle et al. introduce a Bayesian method that optimizes a particle accelerator by learning a user’s goals directly from feedback, outperforming hand-crafted… The uncertainty-aware policy reduces reward hacking and enables safer, user-aligned automation.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.nature.com/articles/s42256-026-01341-6&quot;&gt;Nature Machine Intelligence&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #computer-vision&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>A Detailed Survey of Machine Learning Interpretability through Feature Interactions and Additive Models</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-13-72-a-detailed-survey-of-machine"/>
-    <link rel="related" href="http://jmlr.org/papers/v27/26-1976.html"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-13-72-a-detailed-survey-of-machine</id>
-    <updated>2026-12-13T08:01:44.942983669+00:00</updated>
-    <summary type="html">&lt;p&gt;Interpretability has gained an immense amount of popularity over the past decade, mostly riding the wake of neural networks’ impact on the field of machine learning. The growth in success and application of neural networks, as well as other blackbox machine learning approaches, in everyday life has led to a revitalized interest in understanding the blackbox models making those decisions.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;http://jmlr.org/papers/v27/26-1976.html&quot;&gt;Journal of Machine Learning Research (JMLR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #reinforcement-learning #neuroscience&lt;/p&gt;</summary>
+    <title>Efficient task generalization and human-like face perception in models that learn to discriminate face geometry</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-14-72-efficient-task-generalization-and-human"/>
+    <link rel="related" href="https://www.nature.com/articles/s42256-026-01363-0"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-14-72-efficient-task-generalization-and-human</id>
+    <updated>2026-12-14T00:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;Nature Machine Intelligence, Published online: 14 December 2026; doi:10.1038/s42256-026-01363-0 Lee et al. find that networks trained on millions of face photographs fail to recognize faces from 3D shape alone but can learn face geometry from the emotions of…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.nature.com/articles/s42256-026-01363-0&quot;&gt;Nature Machine Intelligence&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #computer-vision #combinatorics&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>On the Identifiability of Regime-Switching Models with Multi-Lag Dependencies</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-13-82-on-the-identifiability-of-regime"/>
-    <link rel="related" href="http://jmlr.org/papers/v27/25-2778.html"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-13-82-on-the-identifiability-of-regime</id>
-    <updated>2026-12-13T08:01:44.942983669+00:00</updated>
-    <summary type="html">&lt;p&gt;Identifiability is central to the interpretability of deep latent variable models, ensuring parameterisations are uniquely determined by the data-generating distribution. However, it remains underexplored for deep regime-switching time series.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;http://jmlr.org/papers/v27/25-2778.html&quot;&gt;Journal of Machine Learning Research (JMLR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #reinforcement-learning #rust #combinatorics&lt;/p&gt;</summary>
+    <title>Lessons in foundation models</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-14-81-lessons-in-foundation-models"/>
+    <link rel="related" href="https://www.nature.com/articles/s42256-026-01358-x"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-14-81-lessons-in-foundation-models</id>
+    <updated>2026-12-09T00:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;Nature Machine Intelligence, Published online: 09 December 2026; doi:10.1038/s42256-026-01358-x From atomistic modelling to omics and other data-rich sciences, foundation models are redefining what can be learned from scientific data. Authors of two recent articles examine what the approach could mean for their respective fields, materials science and ecology.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.nature.com/articles/s42256-026-01358-x&quot;&gt;Nature Machine Intelligence&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #computer-vision&lt;/p&gt;</summary>
   </entry>
 </feed>

@@ -5,29 +5,29 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-consensus.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-consensus.xml</id>
-  <updated>2026-12-13T08:01:44.681588292+00:00</updated>
+  <updated>2026-12-14T14:22:51.433144981+00:00</updated>
   <entry>
-    <title>Developers Prioritize Post-Quantum Signatures and STARK UTXO Proofs for Bitcoin</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-13-07-bitcoin-optech-newsletter-434-recap"/>
-    <link rel="related" href="https://bitcoinops.org/en/podcast/2026/12/08/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-13-07-bitcoin-optech-newsletter-434-recap</id>
-    <updated>2026-12-08T00:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;Bitcoin developers issued a joint statement prioritizing post-quantum signature schemes to mitigate future quantum threat vectors. Concurrently, researchers demonstrated a STARK proof of the UTXO set to enable succinct state validation, alongside an analysis of exposed onchain public keys. Additionally, an attack vector was identified where standard wallet rebroadcasting behavior allows adversaries to deanonymize users by linking transaction outputs directly to IP nodes.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://bitcoinops.org/en/podcast/2026/12/08/&quot;&gt;Bitcoin Optech&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #cryptography&lt;/p&gt;</summary>
+    <title>SLH-DSA-SHA2-128s on EVM: Conformance Negative Vectors and a Reproducible Differential Benchmark (Pure Solidity, Circle Arc, and Draft EIP-8538</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-14-17-slh-dsa-sha2-128s-on"/>
+    <link rel="related" href="https://ethresear.ch/t/slh-dsa-sha2-128s-on-evm-conformance-negative-vectors-and-a-reproducible-differential-benchmark-pure-solidity-circle-arc-and-draft-eip-8538/26423"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-14-17-slh-dsa-sha2-128s-on</id>
+    <updated>2026-12-13T16:19:20+00:00</updated>
+    <summary type="html">&lt;p&gt;Status &amp;amp; Disclosure: glaux-eth/slh-dsa-verifier ( v0.1.0 ) and glaux-eth/fips205-evm-bench are unaudited, open-source reference implementations. Testnet deployments are for benchmarking and verification only and must not secure real funds prior to an independent cryptographic audit.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/slh-dsa-sha2-128s-on-evm-conformance-negative-vectors-and-a-reproducible-differential-benchmark-pure-solidity-circle-arc-and-draft-eip-8538/26423&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #zkp #consensus #cryptography #post-quantum&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Burn-on-use payments and a verifiable AI judge for rewarding contributions</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-13-77-burn-on-use-payments-and"/>
-    <link rel="related" href="https://ethresear.ch/t/burn-on-use-payments-and-a-verifiable-ai-judge-for-rewarding-contributions/26412"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-13-77-burn-on-use-payments-and</id>
-    <updated>2026-12-12T18:23:06+00:00</updated>
-    <summary type="html">&lt;p&gt;Public goods are underfunded because nobody can charge for them, and every seller has an incentive to push, lock in and build things to break. I’ve been working on a design that attacks both.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/burn-on-use-payments-and-a-verifiable-ai-judge-for-rewarding-contributions/26412&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #zkp #consensus #combinatorics&lt;/p&gt;</summary>
+    <title>Hotwire: Linking zkVM Tables without Fingerprints</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-14-27-hotwire-linking-zkvm-tables-without"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/3226"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-14-27-hotwire-linking-zkvm-tables-without</id>
+    <updated>2026-12-06T02:00:16+00:00</updated>
+    <summary type="html">&lt;p&gt;Many zero-knowledge virtual machines (zkVMs) split execution into one unordered table per instruction type and link those tables with a bus: a fingerprint argument proving that all tables send and receive the same multiset of tuples. Because a bus&amp;apos;s soundness error grows linearly with the number of tuples, reaching 128-bit security over a 128-bit field requires proof of work of roughly one hash per tuple, already…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3226&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #post-quantum #consensus&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>E-SHRINCS: Ephemeral-Key Post-Quantum Accounts for Ethereum</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-13-87-e-shrincs-ephemeral-key-post"/>
-    <link rel="related" href="https://ethresear.ch/t/e-shrincs-ephemeral-key-post-quantum-accounts-for-ethereum/26409"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-13-87-e-shrincs-ephemeral-key-post</id>
-    <updated>2026-12-12T12:43:21+00:00</updated>
-    <summary type="html">&lt;p&gt;(topic deleted by author) 1 post - 1 participant Read full topic&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/e-shrincs-ephemeral-key-post-quantum-accounts-for-ethereum/26409&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #zkp #consensus #post-quantum&lt;/p&gt;</summary>
+    <title>Proof of Personhood by Synchronization - scalable, decentralized, simple</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-14-85-proof-of-personhood-by-synchronization"/>
+    <link rel="related" href="https://ethresear.ch/t/proof-of-personhood-by-synchronization-scalable-decentralized-simple/26420"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-14-85-proof-of-personhood-by-synchronization</id>
+    <updated>2026-12-13T15:06:03+00:00</updated>
+    <summary type="html">&lt;p&gt;I’ve been thinking about the whole Proof of Personhood thing. The more powerful AI gets, the more we’ll need some sort of infrastructure for proving that we’re humans, whether for online interactions, UBI or what have you.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/proof-of-personhood-by-synchronization-scalable-decentralized-simple/26420&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #zkp #consensus #rust #smart-contracts&lt;/p&gt;</summary>
   </entry>
 </feed>

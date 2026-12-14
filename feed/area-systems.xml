@@ -5,77 +5,77 @@
   <link href="https://latifkedi.github.io/ahbar/feed/area-systems.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/area-systems.xml</id>
-  <updated>2026-12-13T08:01:44.681588292+00:00</updated>
+  <updated>2026-12-14T14:22:51.433144981+00:00</updated>
   <entry>
-    <title>Researchers design PicoVMs for deterministic fast agent execution environments</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-13-05-picovms-agent-environments-as-deterministic"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.16603"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-13-05-picovms-agent-environments-as-deterministic</id>
-    <updated>2026-12-10T11:57:41+00:00</updated>
-    <summary type="html">&lt;p&gt;PicoVMs co-design the guest kernel and virtual machine monitor to execute untrusted Linux container environments as deterministic state machines. By replacing virtual hardware devices with a deviceless hypercall interface and keeping all state inside guest memory, the system eliminates serialization overhead and external non-determinism. A host-fork mechanism enables copy-on-write state branching, while a direct-access container filesystem serves files directly from memory. Implemented in the 8.5 kLoC Picobox system, the architecture cold-starts in $1.58\text{ ms}$, branches up to $314\times$ faster, and packs $178\times$ more idle environments than Kata Containers on Firecracker.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.16603&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #distributed-systems #ml-theory&lt;/p&gt;</summary>
+    <title>Security updates for Monday</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-14-05-security-updates-for-monday"/>
+    <link rel="related" href="https://lwn.net/Articles/1113836/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-14-05-security-updates-for-monday</id>
+    <updated>2026-12-14T14:07:36+00:00</updated>
+    <summary type="html">&lt;p&gt;Security updates have been issued by AlmaLinux (.NET 10.0, .NET 11.0, bluez, cups, dbus, flatpak, gdm, glibc, gstreamer1-plugins-bad-free, gstreamer1-plugins-good, httpd and mod_http2, httpd:2.4, kernel, kernel-rt, libreswan, luksmeta, osbuild-composer,…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1113836/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance #rust #databases&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>OptiLean verifies LLM hardware designs using Lean formal proof gates</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-13-15-optilean-trusted-and-scalable-agentic"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.16515"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-13-15-optilean-trusted-and-scalable-agentic</id>
-    <updated>2026-12-10T10:39:09+00:00</updated>
-    <summary type="html">&lt;p&gt;OptiLean introduces an automated optimization loop that integrates a trusted Lean verification gate to prevent LLM agents from generating invalid hardware designs. The framework extends a Python-based Register-Transfer Level (RTL) domain-specific language with functional combinators and hierarchical contract composition to enable scalable interactive theorem proving. Proposed implementations are automatically translated to Lean, where their formal proofs are verified against strict functional and timing specifications prior to admission. In a compute-array benchmark, OptiLean improves hardware area and task completion time while formally verifying functionality and worst-case completion bounds.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.16515&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #rust #infosec&lt;/p&gt;</summary>
+    <title>Kernel prepatch 7.4-rc7</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-14-15-kernel-prepatch-7-4-rc7"/>
+    <link rel="related" href="https://lwn.net/Articles/1113256/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-14-15-kernel-prepatch-7-4-rc7</id>
+    <updated>2026-12-13T23:42:38+00:00</updated>
+    <summary type="html">&lt;p&gt;The 7.4-rc7 kernel prepatch has been released for testing. Linus Torvalds is once again encouraging maintainers to get their pull requests together before the holidays.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1113256/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>OpenWrt changes its security policy</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-13-25-openwrt-changes-its-security-policy"/>
-    <link rel="related" href="https://lwn.net/Articles/1112900/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-13-25-openwrt-changes-its-security-policy</id>
-    <updated>2026-12-11T14:06:23+00:00</updated>
-    <summary type="html">&lt;p&gt;The OpenWrt project has announced that it will no longer provide support for previous major releases; each release will only be supported until the next major release is made. The announcement suggests that if any companies are depending on support for older versions of OpenWrt, they may wish to set up something like Debian&amp;apos;s long-term support service with actual funding.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1112900/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance&lt;/p&gt;</summary>
+    <title>Security updates for Thursday</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-14-25-security-updates-for-thursday"/>
+    <link rel="related" href="https://lwn.net/Articles/1112853/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-14-25-security-updates-for-thursday</id>
+    <updated>2026-12-10T14:17:13+00:00</updated>
+    <summary type="html">&lt;p&gt;Security updates have been issued by AlmaLinux (flatpak, gcc-toolset-16-gcc, glib2, iscsi-initiator-utils, kernel, luksmeta, maven:3.8, netpbm, osbuild-composer, python-zstandard, python3.9, qt5-qtbase, resource-agents, rpm, valkey, wpa_supplicant, and zstd),…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1112853/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance #rust #databases&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Security updates for Friday</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-13-35-security-updates-for-friday"/>
-    <link rel="related" href="https://lwn.net/Articles/1113163/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-13-35-security-updates-for-friday</id>
-    <updated>2026-12-11T14:06:15+00:00</updated>
-    <summary type="html">&lt;p&gt;Security updates have been issued by AlmaLinux (.NET 11.0, cups, glibc, httpd and mod_http2, openssl, and redis), Debian (chromium, emacs, exim4, nsd, opensaml, samba, and tryton-server), Fedora (ansible, ansible-core, copyparty, curl, ffmpeg, gdm, golang,…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1113163/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance #rust #databases&lt;/p&gt;</summary>
+    <title>The Download: AI clones of doctors and not-quite-breakthroughs</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-14-35-the-download-ai-clones-of"/>
+    <link rel="related" href="https://www.technologyreview.com/2026/12/14/1152778/the-download-the-download-ai-doctor-clones-not-quite-breakthroughs/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-14-35-the-download-ai-clones-of</id>
+    <updated>2026-12-14T13:10:00+00:00</updated>
+    <summary type="html">&lt;p&gt;This is today’s edition of The Download, our weekday newsletter that provides a daily dose of what’s going on in the world of technology. Doctors are getting paid $500 an hour to create AI clones of themselves Drug companies pay doctors billions of dollars each year for market research. But a wave of startups is…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.technologyreview.com/2026/12/14/1152778/the-download-the-download-ai-doctor-clones-not-quite-breakthroughs/&quot;&gt;MIT Technology Review&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consumer-tech #hardware&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>[$] Progress in the slow removal of high memory</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-13-45-progress-in-the-slow-removal"/>
-    <link rel="related" href="https://lwn.net/Articles/1111617/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-13-45-progress-in-the-slow-removal</id>
-    <updated>2026-12-10T15:17:05+00:00</updated>
-    <summary type="html">&lt;p&gt;The Linux kernel has evolved considerably over the years, a process that often requires moving beyond core architectural decisions that no longer make sense. Doing so can take a long time; the removal of the big kernel lock required a focused effort over many years.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1111617/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance&lt;/p&gt;</summary>
+    <title>Doctors are getting paid $500 an hour to create AI clones of themselves</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-14-45-doctors-are-getting-paid-500"/>
+    <link rel="related" href="https://www.technologyreview.com/2026/12/14/1152751/doctors-are-getting-paid-500-an-hour-to-create-ai-clones-of-themselves/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-14-45-doctors-are-getting-paid-500</id>
+    <updated>2026-12-14T10:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;Drug companies pay billions of dollars to doctors each year for market research, trying to understand why they prescribe the way they do, but a wave of startups is betting that they’ll try a cheaper and faster approach: paying to interview AI clones of… The startups interview doctors…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.technologyreview.com/2026/12/14/1152751/doctors-are-getting-paid-500-an-hour-to-create-ai-clones-of-themselves/&quot;&gt;MIT Technology Review&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consumer-tech #hardware&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>From Coverage to Checking: A Post-Training Recipe for SystemVerilog Testbench Stimulus and Checking</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-13-85-from-coverage-to-checking-a"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.17179"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-13-85-from-coverage-to-checking-a</id>
-    <updated>2026-12-10T17:41:48+00:00</updated>
-    <summary type="html">&lt;p&gt;Design verification is central to hardware development, where creating sufficient tests and closing design coverage remain key challenges. Existing post-training methods for LLM-based design verification pose testbench generation primarily as a stimulus-generation task optimizing for coverage, leaving functional checking largely unexplored.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17179&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #ml-theory #agents&lt;/p&gt;</summary>
+    <title>The Download: An AI doomsday forecast and the end of gas stations</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-14-55-the-download-an-ai-doomsday"/>
+    <link rel="related" href="https://www.technologyreview.com/2026/12/10/1152196/the-download-ai-2027-doomsday-forecast-gas-stations-evs/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-14-55-the-download-an-ai-doomsday</id>
+    <updated>2026-12-10T13:10:00+00:00</updated>
+    <summary type="html">&lt;p&gt;This is today’s edition of The Download, our weekday newsletter that provides a daily dose of what’s going on in the world of technology. A landmark report forecast AI doom by 2030.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.technologyreview.com/2026/12/10/1152196/the-download-ai-2027-doomsday-forecast-gas-stations-evs/&quot;&gt;MIT Technology Review&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consumer-tech #hardware&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>The Download: AI’s IVF gamble and Nvidia’s anti-smuggling plan</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-13-55-the-download-ai-s-ivf"/>
-    <link rel="related" href="https://www.technologyreview.com/2026/12/11/1152456/the-download-ai-ivf-biocreep-nvidia-chip-smuggling/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-13-55-the-download-ai-s-ivf</id>
-    <updated>2026-12-11T13:10:00+00:00</updated>
-    <summary type="html">&lt;p&gt;This is today’s edition of The Download, our weekday newsletter that provides a daily dose of what’s going on in the world of technology. AI is infiltrating IVF.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.technologyreview.com/2026/12/11/1152456/the-download-ai-ivf-biocreep-nvidia-chip-smuggling/&quot;&gt;MIT Technology Review&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consumer-tech #hardware&lt;/p&gt;</summary>
+    <title>A One-Page Concept Plan Sketched Out Nigeria’s Minigrid Boom</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-14-65-a-one-page-concept-plan"/>
+    <link rel="related" href="https://spectrum.ieee.org/ieee-smart-village-minigrid-nigeria"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-14-65-a-one-page-concept-plan</id>
+    <updated>2026-12-11T19:00:01+00:00</updated>
+    <summary type="html">&lt;p&gt;Since its launch in 2009, IEEE Smart Village (ISV) has supported more than 190 projects that deliver reliable electricity and foster entrepreneurship worldwide. The program is supported by multiple IEEE societies and the IEEE Foundation .&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://spectrum.ieee.org/ieee-smart-village-minigrid-nigeria&quot;&gt;IEEE Spectrum (Semiconductors &amp;amp; Hardware)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #semiconductors #computer-architecture #clean-tech #distributed-systems&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Four not-quite-breakthroughs that will shape 2027</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-13-65-four-not-quite-breakthroughs-that"/>
-    <link rel="related" href="https://www.technologyreview.com/2026/12/11/1152143/2027-breakthroughs-organ-preservation-tech/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-13-65-four-not-quite-breakthroughs-that</id>
-    <updated>2026-12-11T10:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;Every year, our newsroom produces a list of 10 Breakthrough Technologies. It’s one of our favorite projects, and one we put a lot of thought into.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.technologyreview.com/2026/12/11/1152143/2027-breakthroughs-organ-preservation-tech/&quot;&gt;MIT Technology Review&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consumer-tech #hardware&lt;/p&gt;</summary>
+    <title>Humans Have Rights. Machines Do Not</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-14-74-humans-have-rights-machines-do"/>
+    <link rel="related" href="https://spectrum.ieee.org/human-vs-machine-rights"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-14-74-humans-have-rights-machines-do</id>
+    <updated>2026-12-11T13:06:01+00:00</updated>
+    <summary type="html">&lt;p&gt;This story was originally published by Tech Policy Press . Last year, Character.AI asked a federal court in Florida to dismiss a wrongful-death suit, brought by the mother of a fourteen-year-old boy who had killed himself after months of conversation with its chatbot.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://spectrum.ieee.org/human-vs-machine-rights&quot;&gt;IEEE Spectrum (Semiconductors &amp;amp; Hardware)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #semiconductors #computer-architecture #agents&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>AI is infiltrating IVF. We don’t know if it’s actually helping</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-13-75-ai-is-infiltrating-ivf-we"/>
-    <link rel="related" href="https://www.technologyreview.com/2026/12/11/1152260/ai-is-infiltrating-ivf-we-dont-know-if-its-actually-helping/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-13-75-ai-is-infiltrating-ivf-we</id>
-    <updated>2026-12-11T10:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;Artificial intelligence is rapidly infiltrating medicine. AI tools are being used to transcribe doctor appointments, triage patients, and analyze scans.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.technologyreview.com/2026/12/11/1152260/ai-is-infiltrating-ivf-we-dont-know-if-its-actually-helping/&quot;&gt;MIT Technology Review&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consumer-tech #hardware&lt;/p&gt;</summary>
+    <title>How to Future-Proof Careers in the Age of AI</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-14-83-how-to-future-proof-careers"/>
+    <link rel="related" href="https://spectrum.ieee.org/future-proof-careers-ai"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-14-83-how-to-future-proof-careers</id>
+    <updated>2026-12-09T19:00:02+00:00</updated>
+    <summary type="html">&lt;p&gt;Preuniversity students are watching the rise of artificial intelligence and are wondering: What can I study in college that is future-proof? The premise that AI will substantially reconfigure labor markets is well established.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://spectrum.ieee.org/future-proof-careers-ai&quot;&gt;IEEE Spectrum (Semiconductors &amp;amp; Hardware)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #semiconductors #computer-architecture #agents&lt;/p&gt;</summary>
   </entry>
 </feed>

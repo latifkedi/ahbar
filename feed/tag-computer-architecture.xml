@@ -5,29 +5,29 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-computer-architecture.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-computer-architecture.xml</id>
-  <updated>2026-12-13T08:01:44.681588292+00:00</updated>
+  <updated>2026-12-14T14:22:51.433144981+00:00</updated>
   <entry>
-    <title>Researchers design PicoVMs for deterministic fast agent execution environments</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-13-05-picovms-agent-environments-as-deterministic"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.16603"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-13-05-picovms-agent-environments-as-deterministic</id>
-    <updated>2026-12-10T11:57:41+00:00</updated>
-    <summary type="html">&lt;p&gt;PicoVMs co-design the guest kernel and virtual machine monitor to execute untrusted Linux container environments as deterministic state machines. By replacing virtual hardware devices with a deviceless hypercall interface and keeping all state inside guest memory, the system eliminates serialization overhead and external non-determinism. A host-fork mechanism enables copy-on-write state branching, while a direct-access container filesystem serves files directly from memory. Implemented in the 8.5 kLoC Picobox system, the architecture cold-starts in $1.58\text{ ms}$, branches up to $314\times$ faster, and packs $178\times$ more idle environments than Kata Containers on Firecracker.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.16603&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #distributed-systems #ml-theory&lt;/p&gt;</summary>
+    <title>A One-Page Concept Plan Sketched Out Nigeria’s Minigrid Boom</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-14-65-a-one-page-concept-plan"/>
+    <link rel="related" href="https://spectrum.ieee.org/ieee-smart-village-minigrid-nigeria"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-14-65-a-one-page-concept-plan</id>
+    <updated>2026-12-11T19:00:01+00:00</updated>
+    <summary type="html">&lt;p&gt;Since its launch in 2009, IEEE Smart Village (ISV) has supported more than 190 projects that deliver reliable electricity and foster entrepreneurship worldwide. The program is supported by multiple IEEE societies and the IEEE Foundation .&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://spectrum.ieee.org/ieee-smart-village-minigrid-nigeria&quot;&gt;IEEE Spectrum (Semiconductors &amp;amp; Hardware)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #semiconductors #computer-architecture #clean-tech #distributed-systems&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>OptiLean verifies LLM hardware designs using Lean formal proof gates</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-13-15-optilean-trusted-and-scalable-agentic"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.16515"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-13-15-optilean-trusted-and-scalable-agentic</id>
-    <updated>2026-12-10T10:39:09+00:00</updated>
-    <summary type="html">&lt;p&gt;OptiLean introduces an automated optimization loop that integrates a trusted Lean verification gate to prevent LLM agents from generating invalid hardware designs. The framework extends a Python-based Register-Transfer Level (RTL) domain-specific language with functional combinators and hierarchical contract composition to enable scalable interactive theorem proving. Proposed implementations are automatically translated to Lean, where their formal proofs are verified against strict functional and timing specifications prior to admission. In a compute-array benchmark, OptiLean improves hardware area and task completion time while formally verifying functionality and worst-case completion bounds.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.16515&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #rust #infosec&lt;/p&gt;</summary>
+    <title>Humans Have Rights. Machines Do Not</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-14-74-humans-have-rights-machines-do"/>
+    <link rel="related" href="https://spectrum.ieee.org/human-vs-machine-rights"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-14-74-humans-have-rights-machines-do</id>
+    <updated>2026-12-11T13:06:01+00:00</updated>
+    <summary type="html">&lt;p&gt;This story was originally published by Tech Policy Press . Last year, Character.AI asked a federal court in Florida to dismiss a wrongful-death suit, brought by the mother of a fourteen-year-old boy who had killed himself after months of conversation with its chatbot.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://spectrum.ieee.org/human-vs-machine-rights&quot;&gt;IEEE Spectrum (Semiconductors &amp;amp; Hardware)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #semiconductors #computer-architecture #agents&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>From Coverage to Checking: A Post-Training Recipe for SystemVerilog Testbench Stimulus and Checking</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-13-85-from-coverage-to-checking-a"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.17179"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-13-85-from-coverage-to-checking-a</id>
-    <updated>2026-12-10T17:41:48+00:00</updated>
-    <summary type="html">&lt;p&gt;Design verification is central to hardware development, where creating sufficient tests and closing design coverage remain key challenges. Existing post-training methods for LLM-based design verification pose testbench generation primarily as a stimulus-generation task optimizing for coverage, leaving functional checking largely unexplored.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17179&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #ml-theory #agents&lt;/p&gt;</summary>
+    <title>How to Future-Proof Careers in the Age of AI</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-14-83-how-to-future-proof-careers"/>
+    <link rel="related" href="https://spectrum.ieee.org/future-proof-careers-ai"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-14-83-how-to-future-proof-careers</id>
+    <updated>2026-12-09T19:00:02+00:00</updated>
+    <summary type="html">&lt;p&gt;Preuniversity students are watching the rise of artificial intelligence and are wondering: What can I study in college that is future-proof? The premise that AI will substantially reconfigure labor markets is well established.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://spectrum.ieee.org/future-proof-careers-ai&quot;&gt;IEEE Spectrum (Semiconductors &amp;amp; Hardware)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #semiconductors #computer-architecture #agents&lt;/p&gt;</summary>
   </entry>
 </feed>
