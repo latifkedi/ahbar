@@ -10,7 +10,16 @@ on:
     #   - the first run from 05:00 TSİ builds today's issue;
     #   - later runs until 12:00 TSİ only resume e-mail delivery (the engine is idempotent);
     #   - after 12:00 TSİ, with today's issue published, a run exits at once.
+    # Even hourly runs get skipped or delayed for hours, so the morning window (02:00-08:59 UTC =
+    # 05:00-11:59 TSİ) has two extra triggers at other off-peak minutes (:41 and :53), i.e. three
+    # chances per hour there. Extra runs are safe: runs queue under the concurrency group below
+    # (a running job is never cancelled; at most one waiting run is replaced by a newer one), a
+    # published day is never rebuilt, and e-mail goes out once per subscriber (dispatch ledger,
+    # saved after every send). Note: before 12:00 TSİ a run on a published day still does the full
+    # build/test/send pass (~10 min); the repo is public, so Actions minutes are free.
     - cron: "17 * * * *"
+    - cron: "41 2-8 * * *"
+    - cron: "53 2-8 * * *"
   workflow_dispatch:
     inputs:
       send_emails:
