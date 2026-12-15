@@ -5,29 +5,37 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-llm.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-llm.xml</id>
-  <updated>2026-12-14T14:22:51.433144981+00:00</updated>
+  <updated>2026-12-15T04:03:25.138526238+00:00</updated>
   <entry>
-    <title>Benchmarking and Improving Robot Policies under Timing Shifts of Uncontrolled Partners</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-14-02-benchmarking-and-improving-robot-policies"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.17541"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-14-02-benchmarking-and-improving-robot-policies</id>
-    <updated>2026-12-09T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;A robot arm that works with an uncontrolled partner, such as another robot or a person, must keep pace with that partner. We ask whether a policy learned from demonstrations can keep pace with a partner whose timing differs from that of its demonstrations.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17541&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #robotics&lt;/p&gt;</summary>
+    <title>Grad Framework Simplifies Open-Source LLM Post-Training Workflows</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-15-01-show-hn-grad-open-source"/>
+    <link rel="related" href="https://github.com/gradiated/grad"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-15-01-show-hn-grad-open-source</id>
+    <updated>2026-12-14T17:25:06Z</updated>
+    <summary type="html">&lt;p&gt;The Grad project provides an open-source post-training software stack engineered to streamline model alignment and optimization pipelines for Large Language Models (LLMs). By modularizing Supervised Fine-Tuning (SFT), Direct Preference Optimization (DPO), and Reinforcement Learning from Human Feedback (RLHF), the framework abstracts low-level distributed infrastructure while maintaining execution efficiency. The platform implements optimized memory management and hardware utilization routines to compute preference loss calculations such as $L_{\text{DPO}}$. Consequently, developers can rapidly iterate on custom reward models and alignment recipes without managing fragmented training scripts.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://github.com/gradiated/grad&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #software-architecture #open-source #llm #reinforcement-learning&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>LingSante-3.1-flash: Pushing the Frontier of Medical Intelligence</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-14-12-lingsante-3-1-flash-pushing"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.16318"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-14-12-lingsante-3-1-flash-pushing</id>
-    <updated>2026-12-09T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;We introduce LingSante-3.1-flash, an open-weight mixture-of-experts model with 560B total parameters and 25B activated parameters per token, designed to strengthen medical reasoning and professional judgment while retaining general capabilities. We target healthcare workflows in which models must interpret evolving evidence, decide what to query, and act in the environment to deliver results.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.16318&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #agents #reinforcement-learning&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>CoWISE: Jointly Training LLM Agents and World Models to Express and Use World Information</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-14-22-cowise-jointly-training-llm-agents"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.18226"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-14-22-cowise-jointly-training-llm-agents</id>
+    <title>OpenPhysics-Bench evaluates autonomous AI progress across 41 open physics tasks</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-15-02-openphysics-bench-measuring-autonomous-ai"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.18501"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-15-02-openphysics-bench-measuring-autonomous-ai</id>
     <updated>2026-12-10T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;World models help large language model agents anticipate action outcomes, but are mostly trained to reproduce the real next observation. When guiding agent decisions, however, such exact predictions waste world-model capacity on irrelevant details that can also bury what the agent needs.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.18226&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #agents&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;Researchers introduced OpenPhysics-Bench, a novel benchmark consisting of 50 research tasks (including 41 open problems) across seven subdomains of physics, using programmatic verifiers to measure agent progress. Evaluating 20 model-harness configurations over 1,200 autonomous research runs with a 6-hour budget per task, AI agents surpassed established literature references on 30 of the 41 open problems. The evaluation yielded 35 verified scientific contributions, revealing that autonomous models excel at advancing existing results through formal proofs and certified computations rather than initiating novel structural constructions.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.18501&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #quantum-computing #agents&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>ArcheOne-3D: Grounding Any 3D Object in the Wild</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-15-12-archeone-3d-grounding-any-3d"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.19038"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-15-12-archeone-3d-grounding-any-3d</id>
+    <updated>2026-12-10T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;Multimodal large language models (MLLMs) have established a general-purpose interface for visual-language understanding, enabling strong performance across various vision tasks. However, most existing MLLMs remain fundamentally 2D-centric.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.19038&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #robotics&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>PhysHow: Grounding Procedural Knowledge into Physical Experience</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-15-22-physhow-grounding-procedural-knowledge-into"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.17324"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-15-22-physhow-grounding-procedural-knowledge-into</id>
+    <updated>2026-12-09T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;Coding agents improve quickly because every software task can be checked by running its tests. Physical procedures, however, have no such check.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17324&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #agents #robotics&lt;/p&gt;</summary>
   </entry>
 </feed>

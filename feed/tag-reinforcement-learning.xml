@@ -5,37 +5,37 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-reinforcement-learning.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-reinforcement-learning.xml</id>
-  <updated>2026-12-14T14:22:51.433144981+00:00</updated>
+  <updated>2026-12-15T04:03:25.138526238+00:00</updated>
   <entry>
-    <title>LingSante-3.1-flash: Pushing the Frontier of Medical Intelligence</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-14-12-lingsante-3-1-flash-pushing"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.16318"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-14-12-lingsante-3-1-flash-pushing</id>
-    <updated>2026-12-09T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;We introduce LingSante-3.1-flash, an open-weight mixture-of-experts model with 560B total parameters and 25B activated parameters per token, designed to strengthen medical reasoning and professional judgment while retaining general capabilities. We target healthcare workflows in which models must interpret evolving evidence, decide what to query, and act in the environment to deliver results.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.16318&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #agents #reinforcement-learning&lt;/p&gt;</summary>
+    <title>Grad Framework Simplifies Open-Source LLM Post-Training Workflows</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-15-01-show-hn-grad-open-source"/>
+    <link rel="related" href="https://github.com/gradiated/grad"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-15-01-show-hn-grad-open-source</id>
+    <updated>2026-12-14T17:25:06Z</updated>
+    <summary type="html">&lt;p&gt;The Grad project provides an open-source post-training software stack engineered to streamline model alignment and optimization pipelines for Large Language Models (LLMs). By modularizing Supervised Fine-Tuning (SFT), Direct Preference Optimization (DPO), and Reinforcement Learning from Human Feedback (RLHF), the framework abstracts low-level distributed infrastructure while maintaining execution efficiency. The platform implements optimized memory management and hardware utilization routines to compute preference loss calculations such as $L_{\text{DPO}}$. Consequently, developers can rapidly iterate on custom reward models and alignment recipes without managing fragmented training scripts.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://github.com/gradiated/grad&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #software-architecture #open-source #llm #reinforcement-learning&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Extensions of Robbins-Siegmund Theorem with Applications in Reinforcement Learning</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-14-32-extensions-of-robbins-siegmund-theorem"/>
-    <link rel="related" href="http://jmlr.org/papers/v27/25-2392.html"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-14-32-extensions-of-robbins-siegmund-theorem</id>
-    <updated>2026-12-14T14:22:51.778343908+00:00</updated>
-    <summary type="html">&lt;p&gt;The Robbins-Siegmund theorem establishes the convergence of stochastic processes that are almost supermartingales and is one of the most commonly used approaches for analyzing stochastic iterative algorithms in stochastic approximation and reinforcement… However, its original form has a significant limitation as it requires the zero-order term to be summable.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;http://jmlr.org/papers/v27/25-2392.html&quot;&gt;Journal of Machine Learning Research (JMLR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #reinforcement-learning #logic&lt;/p&gt;</summary>
+    <title>Semidefinite programming relaxations and debiasing for MAXCUT-based clustering</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-15-59-semidefinite-programming-relaxations-and-debiasing"/>
+    <link rel="related" href="http://jmlr.org/papers/v27/25-1670.html"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-15-59-semidefinite-programming-relaxations-and-debiasing</id>
+    <updated>2026-12-15T04:03:25.296608984+00:00</updated>
+    <summary type="html">&lt;p&gt;In this paper, we consider the problem of partitioning a small data sample of size $n$ drawn from a mixture of $2$ subgaussian distributions in $\mathbb{R}^p$. We consider semidefinite programming relaxations of an integer quadratic program that is formulated essentially as finding the maximum cut on a graph, where edge weights in the cut represent dissimilarity scores between two nodes based on their $p$ features.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;http://jmlr.org/papers/v27/25-1670.html&quot;&gt;Journal of Machine Learning Research (JMLR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #reinforcement-learning #combinatorics&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Decision-Dependent Stochastic Optimization: The Role of Distribution Dynamics</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-14-42-decision-dependent-stochastic-optimization-the"/>
-    <link rel="related" href="http://jmlr.org/papers/v27/25-0514.html"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-14-42-decision-dependent-stochastic-optimization-the</id>
-    <updated>2026-12-14T14:22:51.778343908+00:00</updated>
-    <summary type="html">&lt;p&gt;Distribution shifts have long been regarded as troublesome external forces that a decision-maker should either counteract or conform to. An intriguing feedback phenomenon termed decision dependence arises when the deployed decision affects the environment and alters the data-generating distribution.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;http://jmlr.org/papers/v27/25-0514.html&quot;&gt;Journal of Machine Learning Research (JMLR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #reinforcement-learning&lt;/p&gt;</summary>
+    <title>Sample-Efficient Regret-Minimizing Double Oracle in Two-Player Zero-Sum Extensive-Form Games</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-15-68-sample-efficient-regret-minimizing-double"/>
+    <link rel="related" href="http://jmlr.org/papers/v27/24-0652.html"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-15-68-sample-efficient-regret-minimizing-double</id>
+    <updated>2026-12-15T04:03:25.296608984+00:00</updated>
+    <summary type="html">&lt;p&gt;Extensive-Form Game (EFG) represents a fundamental model for analyzing sequential interactions among multiple agents and the primary challenge to solve it lies in mitigating sample complexity. Existing research indicates that Double Oracle (DO) can reduce the sample complexity dependence on the information set number $|\mathcal{S}|$ to a restricted game size $X$ in solving two-player zero-sum EFGs.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;http://jmlr.org/papers/v27/24-0652.html&quot;&gt;Journal of Machine Learning Research (JMLR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #reinforcement-learning #agents&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Reward Compatibility: A Framework for Inverse RL</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-14-52-reward-compatibility-a-framework-for"/>
-    <link rel="related" href="http://jmlr.org/papers/v27/25-0105.html"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-14-52-reward-compatibility-a-framework-for</id>
-    <updated>2026-12-14T14:22:51.778343908+00:00</updated>
-    <summary type="html">&lt;p&gt;We provide an original theoretical study of Inverse Reinforcement Learning (IRL) through the lens of reward compatibility, a novel framework to quantify the compatibility of a reward with the given expert’s demonstrations. Intuitively, a reward is more compatible with the demonstrations the closer the performance of the expert’s policy computed with that reward is to the optimal performance for that reward.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;http://jmlr.org/papers/v27/25-0105.html&quot;&gt;Journal of Machine Learning Research (JMLR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #reinforcement-learning&lt;/p&gt;</summary>
+    <title>Bayesian Predictive Inference Beyond Martingales</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-15-77-bayesian-predictive-inference-beyond-martingales"/>
+    <link rel="related" href="http://jmlr.org/papers/v27/26-0847.html"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-15-77-bayesian-predictive-inference-beyond-martingales</id>
+    <updated>2026-12-15T04:03:25.296608984+00:00</updated>
+    <summary type="html">&lt;p&gt;There is growing interest in the so-called Bayesian Predictive Inference approach, which enables Bayesian inference without specifying a likelihood function or prior distribution and without resorting to MCMC methods. Instead, only a sequence of predictive distributions for the observations is required, and inference on the unknown estimand can be performed, cheaply in parallel, using bootstrap-type schemes.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;http://jmlr.org/papers/v27/26-0847.html&quot;&gt;Journal of Machine Learning Research (JMLR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #reinforcement-learning #distributed-systems&lt;/p&gt;</summary>
   </entry>
 </feed>
