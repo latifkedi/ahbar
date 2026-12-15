@@ -738,16 +738,8 @@ pub const SOURCES: &[SourceDescriptor] = &[
         is_academic_paper: true,
         default_tags: &["quant-finance", "market-design"],
     },
-    SourceDescriptor {
-        id: "nber-working-papers",
-        name: "NBER Working Papers (National Bureau of Economic Research)",
-        area: Area::Econ,
-        kind: SourceKind::RssAtom,
-        url: "https://back.nber.org/rss/new.xml",
-        authority_weight: 9.6,
-        is_academic_paper: true,
-        default_tags: &["macroeconomics", "econometrics"],
-    },
+    // 15.12.2026: NBER's `www.nber.org/rss/new.xml` only redirects to the now-dead
+    // `back.nber.org` host (connection failure). Removed until a working feed exists.
     SourceDescriptor {
         id: "voxeu-cepr",
         name: "VoxEU / CEPR Economic Policy Research",
@@ -956,16 +948,8 @@ pub const SOURCES: &[SourceDescriptor] = &[
         is_academic_paper: false,
         default_tags: &["complex-systems", "decision-theory"],
     },
-    SourceDescriptor {
-        id: "sarkac-bilim",
-        name: "Bilim Akademisi — Sarkaç",
-        area: Area::Philosophy,
-        kind: SourceKind::RssAtom,
-        url: "https://sarkac.org/feed/",
-        authority_weight: 9.1,
-        is_academic_paper: false,
-        default_tags: &["philosophy-of-science", "cognitive-science"],
-    },    // 12.12.2026: diversification — one more voice per field so no single feed dominates.
+    // 15.12.2026: Sarkaç feed is consistently HTTP 403 for the CI fetcher — removed.
+    // 12.12.2026: diversification — one more voice per field so no single feed dominates.
     SourceDescriptor {
         id: "jvns-blog",
         name: "Julia Evans (jvns.ca)",
@@ -996,16 +980,8 @@ pub const SOURCES: &[SourceDescriptor] = &[
         is_academic_paper: false,
         default_tags: &["ml-theory", "llm"],
     },
-    SourceDescriptor {
-        id: "import-ai",
-        name: "Import AI (Jack Clark)",
-        area: Area::Ai,
-        kind: SourceKind::RssAtom,
-        url: "https://importai.substack.com/feed",
-        authority_weight: 8.2,
-        is_academic_paper: false,
-        default_tags: &["llm", "agents"],
-    },
+    // 15.12.2026: Substack `importai.substack.com/feed` is consistently HTTP 403
+    // for the CI fetcher — removed.
     SourceDescriptor {
         id: "physics-world",
         name: "Physics World (IOP)",
@@ -1031,7 +1007,10 @@ pub const SOURCES: &[SourceDescriptor] = &[
         name: "The Register",
         area: Area::Systems,
         kind: SourceKind::RssAtom,
-        url: "https://www.theregister.com/headlines.atom",
+        // 15.12.2026: the old /headlines.atom endpoint now 302s through an HTML
+        // interstitial that feed-rs reports as "no root element". Point at the
+        // canonical API RSS response directly (verified 200, application/xml).
+        url: "https://api.theregister.com/api/v1/article?orderBy=published&site_id=2&remapper=rss&content=node",
         authority_weight: 7.6,
         is_academic_paper: false,
         default_tags: &["infosec", "hardware"],
@@ -1096,16 +1075,8 @@ pub const SOURCES: &[SourceDescriptor] = &[
         is_academic_paper: false,
         default_tags: &["geopolitics", "defense-strategy"],
     },
-    SourceDescriptor {
-        id: "brookings",
-        name: "Brookings Institution",
-        area: Area::Geopolitics,
-        kind: SourceKind::RssAtom,
-        url: "https://www.brookings.edu/feed/",
-        authority_weight: 8.5,
-        is_academic_paper: false,
-        default_tags: &["geopolitics", "tech-policy"],
-    },
+    // 15.12.2026: `www.brookings.edu/feed/` redirects to the HTML homepage
+    // ("no root element") — removed until a real feed endpoint is restored.
     SourceDescriptor {
         id: "nautilus",
         name: "Nautilus",
@@ -1337,7 +1308,7 @@ mod tests {
             total += c;
         }
         assert_eq!(total, SOURCES.len());
-        assert_eq!(SOURCES.len(), 106);
+        assert_eq!(SOURCES.len(), 102);
     }
 
     #[test]
@@ -1387,7 +1358,7 @@ mod tests {
         assert!(source_by_id("").is_none());
 
         let geo: Vec<_> = sources_by_area(Area::Geopolitics).collect();
-        assert_eq!(geo.len(), 10);
+        assert_eq!(geo.len(), 9);
         assert!(geo.iter().any(|s| s.id == "meduza-en"));
         assert!(geo.iter().any(|s| s.id == "uik-panorama"));
     }

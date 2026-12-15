@@ -1292,9 +1292,11 @@ fn truncate_chars(s: &str, max_chars: usize) -> String {
 }
 
 /// Calls the public zero-key `translate.googleapis.com/translate_a/single?client=gtx` endpoint
-/// while masking inline `$...$` LaTeX formulas as `[[M0]]`, `[[M1]]` so math expressions stay bit-exact!
+/// while masking inline `$...$` LaTeX formulas as `[[M0]]`, `[[M1]]` and technical acronyms as
+/// `[[A0]]`, `[[A1]]` so both stay bit-exact (no "LLM" -> "Yüksek Lisans" mistranslation).
 async fn translate_en_to_tr_gtx(client: &Client, input: &str) -> Option<String> {
-    let (masked, math_spans) = mask_latex_spans(input);
+    let (math_masked, math_spans) = mask_latex_spans(input);
+    let (masked, acronym_spans) = mask_acronyms(&math_masked);
     let resp = client
         .get("https://translate.googleapis.com/translate_a/single")
         .query(&[
@@ -1325,7 +1327,101 @@ async fn translate_en_to_tr_gtx(client: &Client, input: &str) -> Option<String> 
         return None;
     }
 
-    Some(unmask_latex_spans(&translated, &math_spans))
+    let translated = unmask_latex_spans(&translated, &math_spans);
+    let translated = unmask_acronyms(&translated, &acronym_spans);
+    Some(restore_mistranslated_acronyms(input, &translated))
+}
+
+/// Acronyms that must never be lowercase-translated by the extractive EN->TR layer.
+const PRESERVED_ACRONYMS: &[&str] = &[
+    "LLM", "GPU", "API", "CPU", "RAM", "HTTP", "TCP", "UDP", "SQL", "JSON", "XML", "YAML",
+    "CLI", "IDE", "NLP", "ML", "AI", "TLS", "HBM", "SSD", "NVMe", "EVM", "zkVM",
+];
+
+/// Masks standalone uppercase technical acronyms as `[[A0]]`, `[[A1]]` ... before they
+/// reach the machine-translation endpoint. A token is masked only when it is an exact
+/// entry in `PRESERVED_ACRONYMS` and is not glued to other word characters (so
+/// "LLMs" or "api" are left alone). LaTeX spans are masked first, so their `[[M0]]`
+/// placeholders are never picked up here.
+fn mask_acronyms(text: &str) -> (String, Vec<String>) {
+    let chars: Vec<char> = text.chars().collect();
+    let mut out = String::with_capacity(text.len());
+    let mut spans: Vec<String> = Vec::new();
+    let mut i = 0;
+
+    while i < chars.len() {
+        if chars[i].is_ascii_uppercase() {
+            let start = i;
+            while i < chars.len() && (chars[i].is_ascii_uppercase() || chars[i].is_ascii_digit()) {
+                i += 1;
+            }
+            let token: String = chars[start..i].iter().collect();
+            let glued_right = i < chars.len() && chars[i].is_alphabetic();
+            let glued_left = start > 0 && chars[start - 1].is_alphanumeric();
+            if PRESERVED_ACRONYMS.contains(&token.as_str()) && !glued_left && !glued_right {
+                let idx = spans.len();
+                spans.push(token);
+                out.push_str(&format!("[[A{}]]", idx));
+            } else {
+                out.push_str(&token);
+            }
+        } else {
+            out.push(chars[i]);
+            i += 1;
+        }
+    }
+
+    (out, spans)
+}
+
+/// Restores `[[A0]]` style placeholders after translation, tolerating whitespace
+/// MT engines sometimes inject inside the bracket token.
+fn unmask_acronyms(text: &str, spans: &[String]) -> String {
+    if spans.is_empty() {
+        return text.to_string();
+    }
+    static TOKEN_RE: OnceLock<Option<Regex>> = OnceLock::new();
+    let re = TOKEN_RE.get_or_init(|| Regex::new(r"\[\s*\[\s*[Aa]\s*(\d+)\s*\]\s*\]").ok());
+    match re {
+        Some(re) => re
+            .replace_all(text, |caps: &regex::Captures| {
+                let idx = caps[1].parse::<usize>().unwrap_or(usize::MAX);
+                spans
+                    .get(idx)
+                    .cloned()
+                    .unwrap_or_else(|| caps[0].to_string())
+            })
+            .into_owned(),
+        None => text.to_string(),
+    }
+}
+
+/// Safety net: MT engines sometimes expand "LLM" to "Yüksek Lisans". Only repair
+/// this when the English source actually contained that acronym, so genuine
+/// "master's degree" prose is never rewritten.
+fn restore_mistranslated_acronyms(original_en: &str, translated_tr: &str) -> String {
+    const WRONG_EXPANSIONS: &[(&str, &[&str])] = &[
+        ("LLM", &["Yüksek Lisans", "yüksek lisans", "Lisans Üstü", "lisans üstü"]),
+        ("GPU", &["Grafik İşlem Birimi", "grafik işlem birimi"]),
+        ("API", &["Uygulama Programlama Arayüzü", "uygulama programlama arayüzü"]),
+        ("CPU", &["Merkezi İşlem Birimi", "merkezi işlem birimi"]),
+    ];
+
+    let mut out = translated_tr.to_string();
+    for (acronym, wrong_forms) in WRONG_EXPANSIONS {
+        let present = original_en.match_indices(acronym).any(|(idx, _)| {
+            let left = original_en[..idx].chars().next_back();
+            let right = original_en[idx + acronym.len()..].chars().next();
+            left.map_or(true, |c| !c.is_alphanumeric())
+                && right.map_or(true, |c| !c.is_alphanumeric())
+        });
+        if present {
+            for wrong in *wrong_forms {
+                out = out.replace(wrong, acronym);
+            }
+        }
+    }
+    out
 }
 
 fn mask_latex_spans(text: &str) -> (String, Vec<String>) {
@@ -2018,6 +2114,102 @@ mod tests {
     use std::sync::Arc;
     use tokio::io::{AsyncReadExt, AsyncWriteExt};
     use tokio::net::TcpListener;
+
+    /// Asserts that technical acronyms in a headline survive the extractive EN->TR
+    /// translation layer bit-exact (masked, round-tripped, and repaired if MT expands them).
+    fn assert_acronyms_preserved(title: &str, acronyms: &[&str]) {
+        let (masked, spans) = mask_acronyms(title);
+        assert_eq!(
+            spans.len(),
+            acronyms.len(),
+            "unexpected mask count for '{}': '{}'",
+            title,
+            masked
+        );
+        for acronym in acronyms {
+            assert!(
+                !masked.contains(acronym),
+                "acronym '{}' was sent to the translator unmasked in '{}'",
+                acronym,
+                masked
+            );
+        }
+        assert_eq!(
+            unmask_acronyms(&masked, &spans),
+            title,
+            "acronym mask/unmask round trip failed for '{}'",
+            title
+        );
+
+        // MT engines sometimes inject whitespace inside bracket tokens.
+        let spaced = masked.replace("[[A", "[ [ A");
+        assert_eq!(
+            unmask_acronyms(&spaced, &spans),
+            title,
+            "whitespace-tolerant unmask failed for '{}'",
+            title
+        );
+
+        if title.contains("LLM") {
+            let mistranslated = format!("{} / Yüksek Lisans çağı", title);
+            let repaired = restore_mistranslated_acronyms(title, &mistranslated);
+            assert!(repaired.contains("LLM"), "LLM lost: {}", repaired);
+            assert!(
+                !repaired.contains("Yüksek Lisans"),
+                "known LLM mistranslation survived: {}",
+                repaired
+            );
+        }
+    }
+
+    #[test]
+    fn test_acronym_preserved_go_contributions_in_llm_era() {
+        // 15.12.2026 live issue: "LLM" was published as "Yüksek Lisans".
+        assert_acronyms_preserved("Go Contributions in the LLM Era", &["LLM"]);
+    }
+
+    #[test]
+    fn test_acronym_preserved_llm_memory_calculator() {
+        // 15.12.2026 live issue: second occurrence of the same mistranslation.
+        assert_acronyms_preserved("LLM Memory Calculator", &["LLM"]);
+    }
+
+    #[test]
+    fn test_acronym_preserved_gpu_kernel_fusion_and_api_latency() {
+        assert_acronyms_preserved(
+            "GPU Kernel Fusion Cuts API Latency by 40%",
+            &["GPU", "API"],
+        );
+    }
+
+    #[test]
+    fn test_acronym_preserved_cpu_cache_line_redesign() {
+        assert_acronyms_preserved(
+            "CPU Cache Line Redesign Speeds Up Rust Services",
+            &["CPU"],
+        );
+    }
+
+    #[test]
+    fn test_acronym_preserved_rust_api_bindings_llm_on_cpu() {
+        assert_acronyms_preserved(
+            "Rust API Bindings for On-Device LLM Inference on CPU",
+            &["API", "LLM", "CPU"],
+        );
+    }
+
+    #[test]
+    fn test_acronym_repair_leaves_genuine_masters_degree_alone() {
+        let out = restore_mistranslated_acronyms(
+            "A master's degree in physics",
+            "Fizik alanında Yüksek Lisans",
+        );
+        assert!(
+            out.contains("Yüksek Lisans"),
+            "real 'master's degree' prose must not be rewritten: {}",
+            out
+        );
+    }
 
     fn make_candidate(area: Area, title: &str, summary: &str, url: &str) -> RawCandidate {
         RawCandidate {

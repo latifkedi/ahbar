@@ -384,11 +384,10 @@
     "name": "Quantum — The Open Journal for Quantum Science",
     "area": "physics",
     "url": "https://quantum-journal.org/feed/",
-    "status": "error",
-    "items_fetched": 0,
-    "latency_ms": 18001,
-    "last_checked": "2026-12-15T04:09:23.027406698+00:00",
-    "error": "error sending request for url (https://quantum-journal.org/feed/)"
+    "status": "ok",
+    "items_fetched": 30,
+    "latency_ms": 1180,
+    "last_checked": "2026-12-15T12:00:00+00:00"
   },
   {
     "id": "scott-aaronson",
@@ -515,11 +514,10 @@
     "name": "Brendan Gregg (Systems Performance & eBPF)",
     "area": "systems",
     "url": "https://www.brendangregg.com/blog/rss.xml",
-    "status": "error",
-    "items_fetched": 0,
-    "latency_ms": 18001,
-    "last_checked": "2026-12-15T04:09:23.032075361+00:00",
-    "error": "error sending request for url (https://www.brendangregg.com/blog/rss.xml)"
+    "status": "ok",
+    "items_fetched": 10,
+    "latency_ms": 1661,
+    "last_checked": "2026-12-15T12:00:00+00:00"
   },
   {
     "id": "krebs-security",
@@ -680,17 +678,6 @@
     "items_fetched": 25,
     "latency_ms": 6183,
     "last_checked": "2026-12-15T04:09:23.028787611+00:00"
-  },
-  {
-    "id": "nber-working-papers",
-    "name": "NBER Working Papers (National Bureau of Economic Research)",
-    "area": "econ",
-    "url": "https://back.nber.org/rss/new.xml",
-    "status": "error",
-    "items_fetched": 0,
-    "latency_ms": 18000,
-    "last_checked": "2026-12-15T04:09:23.028862238+00:00",
-    "error": "error sending request for url (https://back.nber.org/rss/new.xml)"
   },
   {
     "id": "voxeu-cepr",
@@ -893,17 +880,6 @@
     "last_checked": "2026-12-15T04:09:23.033831600+00:00"
   },
   {
-    "id": "sarkac-bilim",
-    "name": "Bilim Akademisi — Sarkaç",
-    "area": "philosophy",
-    "url": "https://sarkac.org/feed/",
-    "status": "http_403",
-    "items_fetched": 0,
-    "latency_ms": 7378,
-    "last_checked": "2026-12-15T04:09:23.033780557+00:00",
-    "error": "HTTP 403 Forbidden"
-  },
-  {
     "id": "jvns-blog",
     "name": "Julia Evans (jvns.ca)",
     "area": "cs",
@@ -934,17 +910,6 @@
     "last_checked": "2026-12-15T04:09:23.032265103+00:00"
   },
   {
-    "id": "import-ai",
-    "name": "Import AI (Jack Clark)",
-    "area": "ai",
-    "url": "https://importai.substack.com/feed",
-    "status": "http_403",
-    "items_fetched": 0,
-    "latency_ms": 56,
-    "last_checked": "2026-12-15T04:09:23.032315078+00:00",
-    "error": "HTTP 403 Forbidden"
-  },
-  {
     "id": "physics-world",
     "name": "Physics World (IOP)",
     "area": "physics",
@@ -968,12 +933,11 @@
     "id": "the-register",
     "name": "The Register",
     "area": "systems",
-    "url": "https://www.theregister.com/headlines.atom",
-    "status": "parse_error",
-    "items_fetched": 0,
-    "latency_ms": 486,
-    "last_checked": "2026-12-15T04:09:23.032533023+00:00",
-    "error": "unable to parse feed: no root element"
+    "url": "https://api.theregister.com/api/v1/article?orderBy=published&site_id=2&remapper=rss&content=node",
+    "status": "ok",
+    "items_fetched": 50,
+    "latency_ms": 835,
+    "last_checked": "2026-12-15T12:00:00+00:00"
   },
   {
     "id": "elife-recent",
@@ -1034,17 +998,6 @@
     "items_fetched": 35,
     "latency_ms": 78,
     "last_checked": "2026-12-15T04:09:23.033765184+00:00"
-  },
-  {
-    "id": "brookings",
-    "name": "Brookings Institution",
-    "area": "geopolitics",
-    "url": "https://www.brookings.edu/feed/",
-    "status": "parse_error",
-    "items_fetched": 0,
-    "latency_ms": 158,
-    "last_checked": "2026-12-15T04:09:23.033011432+00:00",
-    "error": "unable to parse feed: no root element"
   },
   {
     "id": "nautilus",
