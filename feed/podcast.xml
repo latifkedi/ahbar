@@ -14,23 +14,23 @@
       <title>Ahbar Günlük Bülten — Sayı #57 (2026-12-15)</title>
       <link>https://latifkedi.github.io/ahbar/?date=2026-12-15</link>
       <guid isPermaLink="false">ahbar:podcast:2026-12-15:issue:57</guid>
-      <pubDate>2026-12-15T04:03:25.138526238+00:00</pubDate>
+      <pubDate>2026-12-15T04:09:23.026168825+00:00</pubDate>
       <description>Ahbar Sayı #57 (2026-12-15):
 
-1. [Bilgisayar Bilimi &amp; Yazılım] Grad Geliştiriciler İçin Açık Kaynaklı Model Sonrası Eğitim Çatısı Sunuyor
-Grad projesi, Büyük Dil Modellerinin (LLM) hizalama ve optimizasyon süreçlerini basitleştirmek için tasarlanmış açık kaynaklı bir model sonrası eğitim yazılım altyapısı sunmaktadır. Denetimli İnce Ayar (SFT), Doğrudan Tercih Optimizasyonu (DPO) ve İnsan Geri Bildirimiyle Takviyeli Öğrenmeyi (RLHF) modüler hale getiren çatı, alt seviye dağıtık altyapıyı soyutlarken yürütme verimliliğini korur. Platform, $L_{\text{DPO}}$ gibi tercih kayıp hesaplamalarını yönetmek için optimize edilmiş bellek yönetimi ve donanım kullanım rutinlerini uygular. Sonuç olarak geliştiriciler, parçalanmış eğitim betikleriyle uğraşmadan özel ödül modelleri ve hizalama tarifleri üzerinde hızla yineleme yapabilirler.
+1. [Bilgisayar Bilimi &amp; Yazılım] Show HN: Grad – geliştiriciler için açık kaynak eğitim sonrası yığını
+Show HN: Grad – geliştiriciler için açık kaynak eğitim sonrası yığını
 
-2. [Yapay Zekâ &amp; Makine Öğrenmesi] OpenPhysics-Bench otonom yapay zekanın açık fizik problemlerindeki başarısını ölçüyor
-Araştırmacılar, yedi farklı fizik alt alanındaki 41&apos;i açık problem olan 50 araştırma görevini ve otomatik doğrulayıcıları içeren OpenPhysics-Bench adlı değerlendirme ölçeğini tanıttı. Görev başına 6 saatlik bir bütçeyle 1.200 otonom araştırma çalıştırması boyunca 20 model mimarisi yapılandırmasını değerlendiren yapay zeka ajanları, 41 açık problemin 30&apos;unda mevcut literatür referanslarını geride bıraktı. Çalışma, ajanların yeni fiziksel yapılandırmalar yerine sertifikalı hesaplamalarda ve formal ispatlarda daha başarılı olduğunu göstererek 35 yeni bilimsel katkı üretti.
+2. [Yapay Zekâ &amp; Makine Öğrenmesi] OpenPhysics-Bench: Fiziğin Sınırında Otonom Yapay Zeka Araştırmasını Ölçmek
+Otonom yapay zeka ajanları fizikteki açık problemler üzerinde doğrulanabilir ilerlemeler kaydedebilir mi? Bu soruyu yanıtlamak, optimal çözüm bilinmediğinde bilimsel ilerlemenin ölçülmesini gerektirir.
 
-3. [Matematik &amp; Biçimsel Bilimler] Slice-rank polinomlarıyla aritmetik dizisiz kümelere daha sıkı üst sınır kanıtlandı
-Bu çalışmada, $\mathbb{F}_p^n$ üzerinde üç terimli aritmetik dizi içermeyen alt kümelerin maksimum boyutuna ilişkin üst sınır iyileştirilmiştir. Dilim-rütbe (slice-rank) polinom spektral kararlılık tekniklerini kullanan yazarlar, düşük karakteristikte Ellenberg-Gijswijt sınırını geliştirerek $c &lt; 0,841$ olmak üzere $(c p)^n$ şeklinde daha sıkı bir üst sınır elde etmişlerdir. Ayrıca, temel kombinatorik indirgemeler ve spektral lemmalar Lean 4 etkileşimli teorem kanıtlayıcısı ve Mathlib kullanılarak tamamen bilgisayar ortamında doğrulanmıştır.
+3. [Matematik &amp; Biçimsel Bilimler] İkili Algılayıcının Düzenli Algoritmik Kapasitesi
+Sıfır marjlı Gauss ikili algılayıcısının tam düzenli algoritmik kapasitesini $α_{\mathrm{reg}}$ belirleyen varyasyonel bir formül türetiyoruz. Düzenlilik, her sabit doğrulukta çıktının boyuttan bağımsız Lipschitz yaklaşımını gerektirir.
 
-4. [Fizik, Kuantum &amp; Uzay] Seyrek bağlantıya sahip bir kafes üzerinde dinamik kuantum kodları ve mantık kapıları
-İlk olarak Floquet kodlarının örneklerini ve bunların en yakın komşu geçitleri ve yardımcı kübitlerle uygulanmasını inceliyoruz. Daha sonra, her ölçüm döngüsünde tüm kübitleri sıfırlamak için yardımcı kübitleri kullanan bu Floquet kodlarının uygulamalarını açıklayacağız.
+4. [Fizik, Kuantum &amp; Uzay] Entegre edilebilir modeller, 2 boyutlu CFT&apos;ler ve tersinir olmayan simetriler hakkındaki son gelişmeler
+İki boyutta etkileşimli, önemsiz olmayan fiziksel olayları tanımlayan ve yine de çözülebilen kuantum modelleri oluşturmak mümkündür. Bu modellerden bazıları bir kafes üzerinde tanımlanırken diğerleri klasik alan teorisinin kuantizasyonundan kaynaklanır; Her iki durumda da, çözülebilirliklerinin temel nedeni simetrilerin varlığıdır -- aynı zamanda ben de denir...
 
-5. [Sistem, Donanım &amp; Tüketici Teknolojisi] Pazartesi için beş kararlı çekirdek
-Greg Kroah-Hartman, 7.3.9, 6.18.68, 6.12.122, 6.6.165 ve 6.1.195 kararlı çekirdeklerinin yayınlandığını duyurdu. Her biri çok sayıda önemli düzeltme içerir; kullanıcıların yükseltme yapması teşvik edilir.
+5. [Sistem, Donanım &amp; Tüketici Teknolojisi] Bir Kopyaya Karar Verin, Adına Harekete Geçin: Korumalı Alan, Kendi Kendini Geliştiren Aracılar İçin Neleri Garanti Edebilir ve Sağlayamaz?
+Bir aracı, özel veriler üzerinde kod yazıp çalıştırabilir, başarılı komut dosyalarını beceriler olarak kaydedebilir ve gizli bir anahtar kullanarak barındırılan hizmetleri arayabilir. Tek bir zehirli girdi, bu iş akışını sahibinin aleyhine çevirebilir: Oluşturulan kod, bir saldırganın anahtarı altındaki özel verileri yükleyebilir, kötü niyetli bir beceriyi sürdürebilir veya onu içermekle görevlendirilen sanal alanla yarışabilir.
 
 6. [Biyoteknoloji, Tıp &amp; Malzeme Bilimi] LRTox: Yorumlanabilir Çok Etiketli Protein Toksisitesi Tahmini için Etiket İlişkisine Duyarlı Bir Transformatör
 Motivasyon: Doğru protein toksisitesi tahmini, biyogüvenlik değerlendirmesini ve biyoaktif molekül taramasını destekler. Bununla birlikte, mevcut öngörücülerin çoğu, uzun kuyruklu etiket dağılımları ve etiketler arası bağımlılıklar altında çok işlevli toksinleri karakterize etmekte başarısız olarak, görevi ikili veya birbirini dışlayan tek etiketli sınıflandırma olarak formüle etmektedir.
@@ -38,8 +38,8 @@ Motivasyon: Doğru protein toksisitesi tahmini, biyogüvenlik değerlendirmesini
 7. [Kriptografi, Web3 &amp; Dağıtık Protokoller] Bükülmüş Polinomlar Aracılığıyla Rastgele AKS-Sınıfı Asallık Kanıtlama Algoritmasının Genelleştirilmesi
 Kummer tipi bir bölüm halkasında doğrusal faktörler ve katsayı derecesinin değiştirilmesiyle elde edilen Bernstein&apos;ın kombinatoryal asallık sertifikalarının uzantılarını inceliyoruz. Daha sonra katsayı periyodunu genişleme derecesinden ayırıyoruz ve yardımcı faktörü doğrudan periyot testleri ile değiştiriyoruz.
 
-8. [Ekonomi, Finans &amp; Makro Analiz] Hisse senedi-tahvil kovaryansı bulmacasının çözülmesi
-2000&apos;li yılların başından COVID-19 salgınına kadar ABD devlet tahvilleri borsadaki kayıplara karşı güvenilir bir koruma sağladı. Pandemiden bu yana hisse senetleri ve tahviller giderek aynı yönde hareket etti.
+8. [Ekonomi, Finans &amp; Makro Analiz] İlişkili Piyangolar Yoluyla Rastgele Seri Diktatörlüğün Geliştirilmesi
+Rastgele seri diktatörlük (RSD) sonradan verimlidir, stratejiye dayanıklıdır ve eşitlere eşit davranır. Bir mekanizma bu özellikleri koruyabilir ve her temsilciye, her tercih profilinde stokastik baskınlık anlamında en azından RSD&apos;deki kadar iyi bir piyango verebilir ve bir yerde katı bir iyileşme sağlayabilir mi?
 
 9. [Uluslararası İlişkiler, Jeopolitik &amp; Strateji] SIPRI nükleer caydırıcılık çalıştayına ev sahipliği yaptı
 22-23 Ekim 2026 tarihlerinde SIPRI, &apos;Nükleer caydırıcılığın ötesinde: Nükleer silaha sahip olmayan devletlerde güvenlik tartışmaları&apos; başlıklı bir çalıştaya ev sahipliği yaptı.

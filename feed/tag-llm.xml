@@ -5,37 +5,45 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-llm.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-llm.xml</id>
-  <updated>2026-12-15T04:03:25.138526238+00:00</updated>
+  <updated>2026-12-15T04:09:23.026168825+00:00</updated>
   <entry>
-    <title>Grad Framework Simplifies Open-Source LLM Post-Training Workflows</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-15-01-show-hn-grad-open-source"/>
-    <link rel="related" href="https://github.com/gradiated/grad"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-15-01-show-hn-grad-open-source</id>
-    <updated>2026-12-14T17:25:06Z</updated>
-    <summary type="html">&lt;p&gt;The Grad project provides an open-source post-training software stack engineered to streamline model alignment and optimization pipelines for Large Language Models (LLMs). By modularizing Supervised Fine-Tuning (SFT), Direct Preference Optimization (DPO), and Reinforcement Learning from Human Feedback (RLHF), the framework abstracts low-level distributed infrastructure while maintaining execution efficiency. The platform implements optimized memory management and hardware utilization routines to compute preference loss calculations such as $L_{\text{DPO}}$. Consequently, developers can rapidly iterate on custom reward models and alignment recipes without managing fragmented training scripts.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://github.com/gradiated/grad&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #software-architecture #open-source #llm #reinforcement-learning&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>OpenPhysics-Bench evaluates autonomous AI progress across 41 open physics tasks</title>
+    <title>OpenPhysics-Bench: Measuring Autonomous AI Research at the Frontier of Physics</title>
     <link href="https://latifkedi.github.io/ahbar/?item=2026-12-15-02-openphysics-bench-measuring-autonomous-ai"/>
     <link rel="related" href="https://arxiv.org/abs/2612.18501"/>
     <id>https://latifkedi.github.io/ahbar/item/2026-12-15-02-openphysics-bench-measuring-autonomous-ai</id>
     <updated>2026-12-10T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Researchers introduced OpenPhysics-Bench, a novel benchmark consisting of 50 research tasks (including 41 open problems) across seven subdomains of physics, using programmatic verifiers to measure agent progress. Evaluating 20 model-harness configurations over 1,200 autonomous research runs with a 6-hour budget per task, AI agents surpassed established literature references on 30 of the 41 open problems. The evaluation yielded 35 verified scientific contributions, revealing that autonomous models excel at advancing existing results through formal proofs and certified computations rather than initiating novel structural constructions.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.18501&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #quantum-computing #agents&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;Can autonomous AI agents make verifiable advances on open problems in physics? Answering this question requires measuring scientific progress when the optimal solution is unknown.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.18501&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #quantum-computing #agents&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>NexTron: Next-Generation Training Engine for Frontier Models</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-15-12-nextron-next-generation-training-engine"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.20313"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-15-12-nextron-next-generation-training-engine</id>
+    <updated>2026-12-12T23:48:12+00:00</updated>
+    <summary type="html">&lt;p&gt;The cost of advancing frontier intelligence depends as much on software as on hardware. We present NexTron, Physion Labs&amp;apos; GPU-agnostic training engine, which introduces a new paradigm for model training by breaking the traditional dependence of model scale and training efficiency on GPU memory capacity through a RAM-centric architecture:…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.20313&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #llm #inference&lt;/p&gt;</summary>
   </entry>
   <entry>
     <title>ArcheOne-3D: Grounding Any 3D Object in the Wild</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-15-12-archeone-3d-grounding-any-3d"/>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-15-22-archeone-3d-grounding-any-3d"/>
     <link rel="related" href="https://arxiv.org/abs/2612.19038"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-15-12-archeone-3d-grounding-any-3d</id>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-15-22-archeone-3d-grounding-any-3d</id>
     <updated>2026-12-10T19:00:00.000Z</updated>
     <summary type="html">&lt;p&gt;Multimodal large language models (MLLMs) have established a general-purpose interface for visual-language understanding, enabling strong performance across various vision tasks. However, most existing MLLMs remain fundamentally 2D-centric.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.19038&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #robotics&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>PhysHow: Grounding Procedural Knowledge into Physical Experience</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-15-22-physhow-grounding-procedural-knowledge-into"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.17324"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-15-22-physhow-grounding-procedural-knowledge-into</id>
-    <updated>2026-12-09T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Coding agents improve quickly because every software task can be checked by running its tests. Physical procedures, however, have no such check.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.17324&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #agents #robotics&lt;/p&gt;</summary>
+    <title>OpenOCRv2 Technical Report: Towards the 2.0 Era of Open-Source General OCR Systems</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-15-32-openocrv2-technical-report-towards-the"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.19433"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-15-32-openocrv2-technical-report-towards-the</id>
+    <updated>2026-12-10T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;Practical optical character recognition (OCR) should return both the text in an image and its location accurately and efficiently across scenes, documents, and languages. General vision-language models (VLMs) can hallucinate text, struggle with text localization, and are difficult to deploy on edge devices.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.19433&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #consensus&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Simulating Long Timescale Processes with a Force-Free Integrator</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-15-82-simulating-long-timescale-processes-with"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.20905"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-15-82-simulating-long-timescale-processes-with</id>
+    <updated>2026-12-13T15:55:08+00:00</updated>
+    <summary type="html">&lt;p&gt;Interatomic potentials based on machine-learning (ML) techniques have greatly extended the size and time scales accessible to molecular-dynamics simulations. A complementary approach to accelerate simulations uses an ML model to predict the evolution of an atomic-scale system with much longer strides than permissible with conventional trajectory methods.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.20905&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #ml-theory #materials-science&lt;/p&gt;</summary>
   </entry>
 </feed>
