@@ -5,37 +5,37 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-computer-architecture.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-computer-architecture.xml</id>
-  <updated>2026-12-16T05:59:29.343758551+00:00</updated>
+  <updated>2026-12-17T06:05:41.376492355+00:00</updated>
   <entry>
-    <title>From Natural-Language Questions to Auditable Packet Evidence with an Agentic LLM</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-16-15-from-natural-language-questions-to"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.24427"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-16-15-from-natural-language-questions-to</id>
-    <updated>2026-12-15T13:03:38+00:00</updated>
-    <summary type="html">&lt;p&gt;Interpreting packet captures involves manually selecting protocol views, inspecting fields, and correlating packets, a process that becomes increasingly impractical as alert volumes grow. We present an on-premises agentic pipeline that translates natural-language analysis intents into actionable insights, grounded in auditable packet-level evidence.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.24427&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #networking #ml-theory&lt;/p&gt;</summary>
+    <title>Triptych: Benchmarking LLM Agents on RTL Bugs with Linked Root Causes, Assertions, and Stimuli</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-32-triptych-benchmarking-llm-agents-on"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.26821"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-32-triptych-benchmarking-llm-agents-on</id>
+    <updated>2026-12-16T15:41:45+00:00</updated>
+    <summary type="html">&lt;p&gt;Deploying LLM agents for RTL debugging and verification requires diagnosing which reasoning steps succeed and which fail. However, existing benchmarks typically evaluate a single end-to-end outcome per bug, such as patch pass rate, obscuring whether failures stem from fault localization, invariant specification, or test generation.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.26821&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #computer-architecture #cryptography&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Creators, Turtles and Puppeteers: Three Axes of Runtime Reflection for Simpler, Safer Computing</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-16-25-creators-turtles-and-puppeteers-three"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.24412"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-16-25-creators-turtles-and-puppeteers-three</id>
-    <updated>2026-12-15T12:54:00+00:00</updated>
-    <summary type="html">&lt;p&gt;Orthogonal persistence, migration of running processes across machines and processor architectures, live reoptimization, dynamic software upgrades and security based on fine-grained capabilities---these features have each been separately achieved before… I argue that a reflective architecture can automatically provide all these features together to every program, thereby significantly simplifying software…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.24412&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #compilers #cryptography&lt;/p&gt;</summary>
+    <title>Unit Tests for Circuit Boards: Closing the Feedback Loop for AI Hardware Design</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-71-unit-tests-for-circuit-boards"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.27211"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-71-unit-tests-for-circuit-boards</id>
+    <updated>2026-12-16T18:56:23+00:00</updated>
+    <summary type="html">&lt;p&gt;AI agents can design circuit boards, but they have no unit tests to check their own edits. Design-rule checks cover only the fabricator&amp;apos;s geometry rules, not the limits in each part&amp;apos;s datasheet, so violations of those limits surface weeks later on a built board.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.27211&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #ml-theory #computer-architecture&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Asymmetric Optical Broadcast Memory: Slow Fiber for Fast Prefill</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-16-72-asymmetric-optical-broadcast-memory-slow"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.24686"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-16-72-asymmetric-optical-broadcast-memory-slow</id>
-    <updated>2026-12-15T15:34:29+00:00</updated>
-    <summary type="html">&lt;p&gt;An Optical Broadcast Memory (OBM) removes model weights from accelerator HBM by broadcasting them over fiber to activation-stationary accelerators, and it serves LLM decode at the throughput of an HBM baseline or better. Prefill is the harder half.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.24686&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #computer-architecture&lt;/p&gt;</summary>
+    <title>Equilibrium-Aware Orchestration of Shared XR State over Programmable In-Network and Edge Computing</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-15-equilibrium-aware-orchestration-of-shared"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.26067"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-15-equilibrium-aware-orchestration-of-shared</id>
+    <updated>2026-12-16T07:42:45+00:00</updated>
+    <summary type="html">&lt;p&gt;Multi-user extended reality (XR) generates partially redundant shared-state updates that can be aggregated through programmable in-network computing (INC). The benefit of aggregation depends on where updates converge, the processing overhead, and the availability of programmable resources.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.26067&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #networking #distributed-systems&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Purification-Aware Entanglement Distribution in Multi-Connected Wireless Quantum Networks</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-16-85-purification-aware-entanglement-distribution-in"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.25149"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-16-85-purification-aware-entanglement-distribution-in</id>
-    <updated>2026-12-15T18:59:54+00:00</updated>
-    <summary type="html">&lt;p&gt;Entanglement distribution over wireless free-space optical (FSO) links is limited by photon-delivery losses, finite entanglement-generation and quantum-memory resources, and stringent fidelity requirements. Multi-connectivity can increase the delivered entanglement rate by allowing a quantum user (QU) to receive entanglement from multiple quantum base stations (QBSs), while purification can make otherwise unusable…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.25149&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #networking #quantum-computing&lt;/p&gt;</summary>
+    <title>Not All Dot Products Are Equal: The Hidden MMA Arithmetic Design Space Drives Cross-Architecture LLM Inference Gaps</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-25-not-all-dot-products-are"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.26952"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-25-not-all-dot-products-are</id>
+    <updated>2026-12-16T16:54:08+00:00</updated>
+    <summary type="html">&lt;p&gt;The same large language model (LLM), quantized to the same Microscaling (MX) floating-point format, produces different inference results on NVIDIA Hopper and Blackwell GPUs. Using cross-architecture emulation, we demonstrate that the matrix multiply-accumulate (MMA) accumulation microarchitecture alone (all left as implementation-defined in the Open Compute Project (OCP) MX specification) is the sole source of these…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.26952&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #ml-theory #inference&lt;/p&gt;</summary>
   </entry>
 </feed>

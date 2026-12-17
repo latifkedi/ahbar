@@ -5,29 +5,29 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-performance.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-performance.xml</id>
-  <updated>2026-12-16T05:59:29.343758551+00:00</updated>
+  <updated>2026-12-17T06:05:41.376492355+00:00</updated>
   <entry>
-    <title>Kdenlive 26.12 released</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-16-35-kdenlive-26-12-released"/>
-    <link rel="related" href="https://lwn.net/Articles/1114207/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-16-35-kdenlive-26-12-released</id>
-    <updated>2026-12-15T19:11:27+00:00</updated>
-    <summary type="html">&lt;p&gt;Version 26.12 of the Kdenlive video editor has been released. Continuing the focus on stability, which has become a tradition in 2026, the team fixed 32 crashes and many bugs.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1114207/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance&lt;/p&gt;</summary>
+    <title>[$] LWN.net Weekly Edition for December 17, 2026</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-35-lwn-net-weekly-edition-for"/>
+    <link rel="related" href="https://lwn.net/Articles/1112856/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-35-lwn-net-weekly-edition-for</id>
+    <updated>2026-12-17T00:15:32+00:00</updated>
+    <summary type="html">&lt;p&gt;Inside this week&amp;apos;s LWN.net Weekly Edition: Front : openSUSE governance; Removing high memory; Python late-bound arguments; BPF cancellation; Correct scheduling for heterogenous systems. Briefs : shadow-utils security; Home Assistant security; OpenWrt security policy; Xenomai explanation; Fedora elections; Kdenlive 26.12; Quote; ...&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1112856/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Local privilege escalation via AccountsService and shadow-utils</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-16-45-local-privilege-escalation-via-accountsservice"/>
-    <link rel="related" href="https://lwn.net/Articles/1114185/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-16-45-local-privilege-escalation-via-accountsservice</id>
-    <updated>2026-12-15T14:56:23+00:00</updated>
-    <summary type="html">&lt;p&gt;Alejandro Colomar has announced a local-privilege escalation (LPE) vulnerability in shadow-utils when used with the AccountsService D-Bus service. I&amp;apos;ve released publicly shadow-utils versions: 4.20.5, 4.19.5, 4.18.1, 4.17.5, 4.16.1, 4.15.4, 4.14.9, and 4.13.1.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1114185/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance #infosec&lt;/p&gt;</summary>
+    <title>[$] Late-bound argument defaults for Python</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-45-late-bound-argument-defaults-for"/>
+    <link rel="related" href="https://lwn.net/Articles/1112333/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-45-late-bound-argument-defaults-for</id>
+    <updated>2026-12-16T15:53:02+00:00</updated>
+    <summary type="html">&lt;p&gt;Argument defaults for Python functions are calculated when the function is defined, which can lead to some unexpected behavior at times. Five years ago, Chris Angelico proposed a way to generate those default values at run time, when the function is called, in PEP 671 (&amp;quot;Syntax for late-bound function argument defaults&amp;quot;).&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1112333/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>[$] Cancellation support in BPF</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-16-55-cancellation-support-in-bpf"/>
-    <link rel="related" href="https://lwn.net/Articles/1112695/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-16-55-cancellation-support-in-bpf</id>
-    <updated>2026-12-15T14:50:44+00:00</updated>
-    <summary type="html">&lt;p&gt;BPF programs can exit abnormally for many reasons: a loop that runs too long, a recursive function that uses too much stack, or an explicit call to bpf_throw() . Until now, those eventualities have all been implemented in different ways.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1112695/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance&lt;/p&gt;</summary>
+    <title>A Gentle Introduction to Xenomai (Sigma Star)</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-55-a-gentle-introduction-to-xenomai"/>
+    <link rel="related" href="https://lwn.net/Articles/1114418/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-55-a-gentle-introduction-to-xenomai</id>
+    <updated>2026-12-16T15:07:32+00:00</updated>
+    <summary type="html">&lt;p&gt;The Sigma Star blog is carrying an article by Richard Weinberger about the Xenomai realtime system. Xenomai doesn&amp;apos;t try to make Linux a realtime kernel.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1114418/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance&lt;/p&gt;</summary>
   </entry>
 </feed>

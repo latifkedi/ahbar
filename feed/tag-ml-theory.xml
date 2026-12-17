@@ -5,69 +5,93 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-ml-theory.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-ml-theory.xml</id>
-  <updated>2026-12-16T05:59:29.343758551+00:00</updated>
+  <updated>2026-12-17T06:05:41.376492355+00:00</updated>
   <entry>
-    <title>Multi-Agent Zero Trust Framework for Cyber Attacks Detection and Mitigation</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-16-42-multi-agent-zero-trust-framework"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.25038"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-16-42-multi-agent-zero-trust-framework</id>
-    <updated>2026-12-15T18:20:46+00:00</updated>
-    <summary type="html">&lt;p&gt;Zero Trust Architecture (ZTA) requires continuous verification of users, devices, and active sessions to enforce least-privilege access. However, most existing access control approaches evaluate trust only at initial authorization, leaving active sessions vulnerable to post-authentication cyber attacks such as device posture drift, credential cloning, insider command injection, and sensor…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.25038&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #ml-theory #cryptography #agents&lt;/p&gt;</summary>
+    <title>Unit Tests for Circuit Boards: Closing the Feedback Loop for AI Hardware Design</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-71-unit-tests-for-circuit-boards"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.27211"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-71-unit-tests-for-circuit-boards</id>
+    <updated>2026-12-16T18:56:23+00:00</updated>
+    <summary type="html">&lt;p&gt;AI agents can design circuit boards, but they have no unit tests to check their own edits. Design-rule checks cover only the fabricator&amp;apos;s geometry rules, not the limits in each part&amp;apos;s datasheet, so violations of those limits surface weeks later on a built board.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.27211&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #ml-theory #computer-architecture&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Estimating LLM Serving Latency Near and Beyond the Training Data</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-16-52-estimating-llm-serving-latency-near"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.25078"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-16-52-estimating-llm-serving-latency-near</id>
-    <updated>2026-12-15T18:38:29+00:00</updated>
-    <summary type="html">&lt;p&gt;Choosing hardware for serving a large language model (LLM) requires latency estimates for GPUs and models that have not been measured. In this work, we investigate how the error of such estimates changes when the GPU, the model, or the deployment&amp;apos;s configuration differs from the training data, and how much one measured run on the target GPU improves them.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.25078&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #ml-theory&lt;/p&gt;</summary>
+    <title>Feature Selection for Trajectory Inference</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-42-feature-selection-for-trajectory-inference"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.27113"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-42-feature-selection-for-trajectory-inference</id>
+    <updated>2026-12-16T18:19:47+00:00</updated>
+    <summary type="html">&lt;p&gt;Many high-stakes prediction problems produce an output that is not a single number but a trajectory, such as the recovery curve of a patient, the movement of the stock market, or the progression of the solar cycle. The measured features arrive in groups, are noisy, and contain only a few signals that actually drive the trajectory.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.27113&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #ml-theory&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Multiscale Scientific Machine Learning Needs Scale-Resolved Evaluation and Design</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-16-62-multiscale-scientific-machine-learning-needs"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.25079"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-16-62-multiscale-scientific-machine-learning-needs</id>
-    <updated>2026-12-15T18:39:21+00:00</updated>
-    <summary type="html">&lt;p&gt;Scientific machine learning often models multiscale systems, whose variability spans many interacting time scales. Machine-learning models of such systems are nevertheless compared with aggregate scores, chiefly the root-mean-square error (RMSE) and the Structural Similarity Index Measure (SSIM).&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.25079&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #ml-theory #analysis-pde&lt;/p&gt;</summary>
+    <title>Sequential Admission and Predictive Participation of Symbolic Rules in Self-Evolving Agents under Delayed Feedback</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-52-sequential-admission-and-predictive-participation"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.26143"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-52-sequential-admission-and-predictive-participation</id>
+    <updated>2026-12-16T08:38:49+00:00</updated>
+    <summary type="html">&lt;p&gt;When a self-evolving forecasting agent proposes a new symbolic rule, the holding-period return labels required to validate it have not yet settled. When should the rule be formally admitted, and how much may it participate during probation?&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.26143&quot;&gt;arXiv Statistical Machine Learning (stat.ML)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #probability-stats #quant-finance #agents&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>From Natural-Language Questions to Auditable Packet Evidence with an Agentic LLM</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-16-15-from-natural-language-questions-to"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.24427"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-16-15-from-natural-language-questions-to</id>
-    <updated>2026-12-15T13:03:38+00:00</updated>
-    <summary type="html">&lt;p&gt;Interpreting packet captures involves manually selecting protocol views, inspecting fields, and correlating packets, a process that becomes increasingly impractical as alert volumes grow. We present an on-premises agentic pipeline that translates natural-language analysis intents into actionable insights, grounded in auditable packet-level evidence.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.24427&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #networking #ml-theory&lt;/p&gt;</summary>
+    <title>Prediction-Powered Corpus Mining: Coverage-Valid Statistics from Scarce Labels</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-62-prediction-powered-corpus-mining-coverage"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.27149"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-62-prediction-powered-corpus-mining-coverage</id>
+    <updated>2026-12-16T18:34:52+00:00</updated>
+    <summary type="html">&lt;p&gt;Medical researchers rely heavily on case reports for tracking rare diseases. These documents are the richest resources for applications such as finding early drug side effects, yet manual annotation of free-text reports is too expensive for large-scale statistical analysis.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.27149&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #ml-theory&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>When Theory of Mind Becomes Bargaining Power: Behavioral Profiles of LLM Negotiators</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-16-10-when-theory-of-mind-becomes"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.24649"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-16-10-when-theory-of-mind-becomes</id>
-    <updated>2026-12-15T15:17:55+00:00</updated>
-    <summary type="html">&lt;p&gt;As LLMs become negotiation agents, model choice can shape who gains and who concedes. We ask whether these bargaining asymmetries are predicted by functional Theory-of-Mind-like behavior: not whether a model can describe beliefs, but whether its actions align with recursive opponent modeling over hidden goals and likely responses.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.24649&quot;&gt;arXiv Game Theory, Complex Systems &amp;amp; Soc-Phys (cs.GT, nlin.AO, physics.soc-ph)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #decision-theory #complex-systems #llm #ml-theory&lt;/p&gt;</summary>
+    <title>Prior Beliefs about Causal Structure: On the Consequences of Assuming Exchangeability</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-72-prior-beliefs-about-causal-structure"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.27143"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-72-prior-beliefs-about-causal-structure</id>
+    <updated>2026-12-16T18:31:25+00:00</updated>
+    <summary type="html">&lt;p&gt;In Bayesian nonparametric inference, an agent may choose a prior over causal graphs on the grounds of symmetry and full support without having considered what probabilities she wishes to assign to particular causal claims. To what extent are these probabilities already determined by such requirements?&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.27143&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #ml-theory #probability-stats #combinatorics&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Hearing Notes, Missing Melodies: Why Frontier Audio Models Need Relational Pitch Geometry</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-16-82-hearing-notes-missing-melodies-why"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.25128"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-16-82-hearing-notes-missing-melodies-why</id>
-    <updated>2026-12-15T18:56:04+00:00</updated>
-    <summary type="html">&lt;p&gt;Audio language models can now name single musical notes and tell which of two notes is higher. Yet their relative pitch, the intervals and chords that make up melody and harmony, lags far behind.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.25128&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #ml-theory #multimodal&lt;/p&gt;</summary>
+    <title>Remask to Repair: Efficient Test-Gated Edit-First Code Repair for Diffusion and Autoregressive Models</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-82-remask-to-repair-efficient-test"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.26721"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-82-remask-to-repair-efficient-test</id>
+    <updated>2026-12-16T14:59:20+00:00</updated>
+    <summary type="html">&lt;p&gt;Code repair can edit suspicious lines or rewrite the whole function. We introduce Remask to Repair (RtR), a test-gated cascade over repair operators: it edits the most suspicious lines first and rewrites only when no edit passes the visible tests.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.26721&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #llm #ml-theory&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>LEXICON: Making Factors Talk with Language-Grounded Anchors in Stock Return Prediction</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-16-88-lexicon-making-factors-talk-with"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.23417"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-16-88-lexicon-making-factors-talk-with</id>
-    <updated>2026-12-14T22:54:28+00:00</updated>
-    <summary type="html">&lt;p&gt;Modern neural architectures improve cross-sectional stock-return prediction, but their latent representations lack stable financial identities across stocks and dates. We propose LEXICON, an interpretable factor model in which prediction and explanation share one computation path.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.23417&quot;&gt;arXiv Quantitative Finance (q-fin.ST, q-fin.MF, q-fin.TR, q-fin.EC)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #quant-finance #market-design #ml-theory #neuroscience&lt;/p&gt;</summary>
+    <title>Not All Dot Products Are Equal: The Hidden MMA Arithmetic Design Space Drives Cross-Architecture LLM Inference Gaps</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-25-not-all-dot-products-are"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.26952"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-25-not-all-dot-products-are</id>
+    <updated>2026-12-16T16:54:08+00:00</updated>
+    <summary type="html">&lt;p&gt;The same large language model (LLM), quantized to the same Microscaling (MX) floating-point format, produces different inference results on NVIDIA Hopper and Blackwell GPUs. Using cross-architecture emulation, we demonstrate that the matrix multiply-accumulate (MMA) accumulation microarchitecture alone (all left as implementation-defined in the Open Compute Project (OCP) MX specification) is the sole source of these…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.26952&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #ml-theory #inference&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Confidence-Routed Cascades From Encoders to Large Language Models for Fast Detection of Unsafe and Jailbreak Prompts</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-16-67-confidence-routed-cascades-from-encoders"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.24715"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-16-67-confidence-routed-cascades-from-encoders</id>
-    <updated>2026-12-15T15:45:20+00:00</updated>
-    <summary type="html">&lt;p&gt;Guardrails for large language model (LLM) chatbots must catch harmful requests and jailbreaks, avoid refusing safe prompts, and add little latency to every request. Lightweight classifiers are fast but brittle under distribution shift, while LLM-based guards are more robust but slow and billed per call.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.24715&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #ml-theory #llm&lt;/p&gt;</summary>
+    <title>The Exponent of Sequential Calibration Against Adaptive and Oblivious Adversaries</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-53-the-exponent-of-sequential-calibration"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.26869"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-53-the-exponent-of-sequential-calibration</id>
+    <updated>2026-12-16T16:11:28+00:00</updated>
+    <summary type="html">&lt;p&gt;Adaptive and oblivious adversaries give the same minimax exponent for exact binary calibration. It is $E = \max_{a \ge 0} (1 + b(a)) / (2 + a)$, where $b(a)$ is the growth exponent of sign preservation with reuse on $n$ cells with $\lfloor n^a \rfloor$ requests.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.26869&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #ml-theory #algorithms&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>From Actions to Agents: Constructing canonical percept-action loops from causal models</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-30-from-actions-to-agents-constructing"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.27078"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-30-from-actions-to-agents-constructing</id>
+    <updated>2026-12-16T18:00:57+00:00</updated>
+    <summary type="html">&lt;p&gt;Characterizing natural and artificial systems in terms of their agential properties is an interdisciplinary challenge. Part of the difficulty is that, even for the same observable process, what we regard as the agent can depend on the scale of organization we consider and on where we draw the boundary between agent and environment.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.27078&quot;&gt;arXiv Game Theory, Complex Systems &amp;amp; Soc-Phys (cs.GT, nlin.AO, physics.soc-ph)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #decision-theory #complex-systems #ml-theory #agents&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Weight-Space Response Oracles: Generalizing Program Equilibrium from Code to Neural Weights</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-40-weight-space-response-oracles-generalizing"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.26840"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-40-weight-space-response-oracles-generalizing</id>
+    <updated>2026-12-16T15:50:49+00:00</updated>
+    <summary type="html">&lt;p&gt;Action-level equilibria often trap self-interested agents in inefficient outcomes, and querying a large language model (LLM) at every step inherits these incentives at repeated inference cost. Committing to inspectable programs, as in Code as Policy and program equilibrium, sustains cooperation via pre-play inspection without per-step model calls, yet symbolic code grows unwieldy, generalizes poorly to unseen…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.26840&quot;&gt;arXiv Game Theory, Complex Systems &amp;amp; Soc-Phys (cs.GT, nlin.AO, physics.soc-ph)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #decision-theory #complex-systems #ml-theory #agents&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Are we aligned yet?</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-86-are-we-aligned-yet"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.27075"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-86-are-we-aligned-yet</id>
+    <updated>2026-12-16T18:00:29+00:00</updated>
+    <summary type="html">&lt;p&gt;Large language models (LLMs) are the first artifacts capable of producing open-ended, human-like language. A growing body of research suggests that their activation patterns can predict human neural responses.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.27075&quot;&gt;arXiv Quantitative Biology &amp;amp; Materials (q-bio, mtrl-sci)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #bioinformatics #genomics-proteins #ml-theory #llm&lt;/p&gt;</summary>
   </entry>
 </feed>

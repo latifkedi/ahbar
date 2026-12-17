@@ -5,61 +5,61 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-distributed-systems.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-distributed-systems.xml</id>
-  <updated>2026-12-16T05:59:29.343758551+00:00</updated>
+  <updated>2026-12-17T06:05:41.376492355+00:00</updated>
   <entry>
-    <title>Estimating LLM Serving Latency Near and Beyond the Training Data</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-16-52-estimating-llm-serving-latency-near"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.25078"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-16-52-estimating-llm-serving-latency-near</id>
-    <updated>2026-12-15T18:38:29+00:00</updated>
-    <summary type="html">&lt;p&gt;Choosing hardware for serving a large language model (LLM) requires latency estimates for GPUs and models that have not been measured. In this work, we investigate how the error of such estimates changes when the GPU, the model, or the deployment&amp;apos;s configuration differs from the training data, and how much one measured run on the target GPU improves them.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.25078&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #ml-theory&lt;/p&gt;</summary>
+    <title>Triptych: Benchmarking LLM Agents on RTL Bugs with Linked Root Causes, Assertions, and Stimuli</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-32-triptych-benchmarking-llm-agents-on"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.26821"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-32-triptych-benchmarking-llm-agents-on</id>
+    <updated>2026-12-16T15:41:45+00:00</updated>
+    <summary type="html">&lt;p&gt;Deploying LLM agents for RTL debugging and verification requires diagnosing which reasoning steps succeed and which fail. However, existing benchmarks typically evaluate a single end-to-end outcome per bug, such as patch pass rate, obscuring whether failures stem from fault localization, invariant specification, or test generation.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.26821&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #computer-architecture #cryptography&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Sampling independent sets on random regular graphs throughout non-reconstruction</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-16-13-sampling-independent-sets-on-random"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.25081"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-16-13-sampling-independent-sets-on-random</id>
-    <updated>2026-12-15T18:40:52+00:00</updated>
-    <summary type="html">&lt;p&gt;We develop a sampling algorithm for independent sets on random regular graphs that reaches the density attained by the best known search algorithms. Our starting point is our recent sampling algorithm for colourings, which builds the graph one edge at a time and updates the configuration locally.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.25081&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #algorithms #probability-stats&lt;/p&gt;</summary>
+    <title>Unit Tests for Circuit Boards: Closing the Feedback Loop for AI Hardware Design</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-71-unit-tests-for-circuit-boards"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.27211"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-71-unit-tests-for-circuit-boards</id>
+    <updated>2026-12-16T18:56:23+00:00</updated>
+    <summary type="html">&lt;p&gt;AI agents can design circuit boards, but they have no unit tests to check their own edits. Design-rule checks cover only the fabricator&amp;apos;s geometry rules, not the limits in each part&amp;apos;s datasheet, so violations of those limits surface weeks later on a built board.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.27211&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #ml-theory #computer-architecture&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>A Blockchain-Based Confidentiality-Preserving Electronic Voting System, with Negligible-Knowledge Verification</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-16-17-a-blockchain-based-confidentiality-preserving"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.24681"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-16-17-a-blockchain-based-confidentiality-preserving</id>
-    <updated>2026-12-15T15:32:46+00:00</updated>
-    <summary type="html">&lt;p&gt;Electronic voting systems face critical security challenges, including ballot privacy, coercion resistance, and trust centralisation. Existing blockchain-based voting approaches typically sacrifice privacy for transparency or suffer from scalability limitations that prevent practical deployment.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.24681&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #cryptography #rust&lt;/p&gt;</summary>
+    <title>Equilibrium-Aware Orchestration of Shared XR State over Programmable In-Network and Edge Computing</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-15-equilibrium-aware-orchestration-of-shared"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.26067"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-15-equilibrium-aware-orchestration-of-shared</id>
+    <updated>2026-12-16T07:42:45+00:00</updated>
+    <summary type="html">&lt;p&gt;Multi-user extended reality (XR) generates partially redundant shared-state updates that can be aggregated through programmable in-network computing (INC). The benefit of aggregation depends on where updates converge, the processing overhead, and the availability of programmable resources.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.26067&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #networking #distributed-systems&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Undecidability of bag query containment and unconditional linear information inequalities</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-16-23-undecidability-of-bag-query-containment"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.24918"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-16-23-undecidability-of-bag-query-containment</id>
-    <updated>2026-12-15T17:20:29+00:00</updated>
-    <summary type="html">&lt;p&gt;We prove that containment of Boolean conjunctive queries is co-r.e.-complete under both bag and bag-set semantics, answering a question of Chaudhuri and Vardi from 1993. The same reduction works for connected, $α$-acyclic queries over a fixed finite schema.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.24918&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #databases #logic&lt;/p&gt;</summary>
+    <title>Clique Aggregation in Hereditary Graph Classes</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-43-clique-aggregation-in-hereditary-graph"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.27179"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-43-clique-aggregation-in-hereditary-graph</id>
+    <updated>2026-12-16T18:48:19+00:00</updated>
+    <summary type="html">&lt;p&gt;The enumeration of all maximal cliques in a graph is a classic and well-studied algorithmic primitive, but any approach is inherently limited by the existence of graphs for which the number of maximal cliques is exponential. Recently, Alon et al. [VLDB 2026] proposed a relaxation called clique aggregation.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.27179&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #combinatorics #algorithms&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Probing the Symmetries of Strongly Regular Graphs and a Resolution of Two Conjectures of Babai</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-16-33-probing-the-symmetries-of-strongly"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.24914"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-16-33-probing-the-symmetries-of-strongly</id>
-    <updated>2026-12-15T17:18:29+00:00</updated>
-    <summary type="html">&lt;p&gt;We give a proof of two longstanding conjectures of Babai concerning the automorphism groups of strongly regular graphs. We prove that the automorphism group of every nontrivial, nongraphic strongly regular graph on $n$ vertices admits a base of size $O(\log n)$ and hence has order at most $2^{O((\log n)^2)}$.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.24914&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #algorithms #combinatorics&lt;/p&gt;</summary>
+    <title>Remask to Repair: Efficient Test-Gated Edit-First Code Repair for Diffusion and Autoregressive Models</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-82-remask-to-repair-efficient-test"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.26721"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-82-remask-to-repair-efficient-test</id>
+    <updated>2026-12-16T14:59:20+00:00</updated>
+    <summary type="html">&lt;p&gt;Code repair can edit suspicious lines or rewrite the whole function. We introduce Remask to Repair (RtR), a test-gated cascade over repair operators: it edits the most suspicious lines first and rewrites only when no edit passes the visible tests.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.26721&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #llm #ml-theory&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>QNDB: A Prototype Open-Source Quantum-Native Database Engine for Fault-Tolerant Data Management and Grover-Accelerated Query Processing</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-16-34-qndb-a-prototype-open-source"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.25012"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-16-34-qndb-a-prototype-open-source</id>
-    <updated>2026-12-15T18:09:06+00:00</updated>
-    <summary type="html">&lt;p&gt;Quantum algorithms such as Grover search and HHL offer provable asymptotic speedups over classical counterparts, yet few systems attempt to integrate these algorithms with data encoding, fault-tolerant storage, and distributed consensus into a unified… We explore this design space with QNDB, a proof-of-concept quantum-native database engine built on Google Cirq.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.25012&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #databases #quantum-computing&lt;/p&gt;</summary>
+    <title>The Exponent of Sequential Calibration Against Adaptive and Oblivious Adversaries</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-53-the-exponent-of-sequential-calibration"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.26869"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-53-the-exponent-of-sequential-calibration</id>
+    <updated>2026-12-16T16:11:28+00:00</updated>
+    <summary type="html">&lt;p&gt;Adaptive and oblivious adversaries give the same minimax exponent for exact binary calibration. It is $E = \max_{a \ge 0} (1 + b(a)) / (2 + a)$, where $b(a)$ is the growth exponent of sign preservation with reuse on $n$ cells with $\lfloor n^a \rfloor$ requests.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.26869&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #ml-theory #algorithms&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Asymmetric Optical Broadcast Memory: Slow Fiber for Fast Prefill</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-16-72-asymmetric-optical-broadcast-memory-slow"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.24686"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-16-72-asymmetric-optical-broadcast-memory-slow</id>
-    <updated>2026-12-15T15:34:29+00:00</updated>
-    <summary type="html">&lt;p&gt;An Optical Broadcast Memory (OBM) removes model weights from accelerator HBM by broadcasting them over fiber to activation-stationary accelerators, and it serves LLM decode at the throughput of an HBM baseline or better. Prefill is the harder half.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.24686&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #computer-architecture&lt;/p&gt;</summary>
+    <title>DNA Damage and Lifespan</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-76-dna-damage-and-lifespan"/>
+    <link rel="related" href="https://www.science.org/content/blog-post/dna-damage-and-lifespan"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-76-dna-damage-and-lifespan</id>
+    <updated>2026-12-17T06:05:46.489795479+00:00</updated>
+    <summary type="html">&lt;p&gt;One of the indisputable results in aging research is that caloric restriction (CR) increases lifespan. This was discovered in mice back in the 1930s, and in the decades since this result has been repeated many times and extended to a whole list of other species, and by that I mean from yeast all the way to primates.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.science.org/content/blog-post/dna-damage-and-lifespan&quot;&gt;In the Pipeline (Derek Lowe — Drug Discovery &amp;amp; Chemistry)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #genomics-proteins #materials-science #distributed-systems&lt;/p&gt;</summary>
   </entry>
 </feed>
