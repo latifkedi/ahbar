@@ -5,77 +5,101 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-compilers.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-compilers.xml</id>
-  <updated>2026-12-17T06:05:41.376492355+00:00</updated>
+  <updated>2026-12-18T02:27:23.176127957+00:00</updated>
   <entry>
-    <title>X.Org Server 26.1 Released (First Major In Five Years)</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-31-x-org-server-26-1"/>
-    <link rel="related" href="https://www.phoronix.com/news/X.Org-Server-26.1"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-31-x-org-server-26-1</id>
-    <updated>2026-12-16T21:47:54+00:00</updated>
-    <summary type="html">&lt;p&gt;For devoted X11 fans, following today&amp;apos;s XWayland 26.1 release, there is now X.Org Server 26.1 as the first major release of the xorg-server in five years...&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.phoronix.com/news/X.Org-Server-26.1&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #rust #compilers #kernel-os&lt;/p&gt;</summary>
+    <title>Go, 256-bit ECC, and Post-Quantum Cryptography</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-07-go-256-bit-ecc-and"/>
+    <link rel="related" href="https://go.dev/blog/go-256ecc-pqc"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-07-go-256-bit-ecc-and</id>
+    <updated>2026-12-17T22:39:30+00:00</updated>
+    <summary type="html">&lt;p&gt;How the latest Go release incorporates the NSA’s guidance towards post-quantum cryptography.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://go.dev/blog/go-256ecc-pqc&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #rust #compilers #go #cryptography&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Triptych: Benchmarking LLM Agents on RTL Bugs with Linked Root Causes, Assertions, and Stimuli</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-32-triptych-benchmarking-llm-agents-on"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.26821"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-32-triptych-benchmarking-llm-agents-on</id>
-    <updated>2026-12-16T15:41:45+00:00</updated>
-    <summary type="html">&lt;p&gt;Deploying LLM agents for RTL debugging and verification requires diagnosing which reasoning steps succeed and which fail. However, existing benchmarks typically evaluate a single end-to-end outcome per bug, such as patch pass rate, obscuring whether failures stem from fault localization, invariant specification, or test generation.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.26821&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #computer-architecture #cryptography&lt;/p&gt;</summary>
+    <title>Former VirtualBox Developers Looking At Creating A Fork</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-31-former-virtualbox-developers-looking-at"/>
+    <link rel="related" href="https://www.phoronix.com/news/VirtualBox-Fork-Likely"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-31-former-virtualbox-developers-looking-at</id>
+    <updated>2026-12-17T17:19:20+00:00</updated>
+    <summary type="html">&lt;p&gt;As a follow-up to the Phoronix article a few days ago of The Apparent End Of The Road For Oracle VirtualBox... At least some of the former VirtualBox developers are looking at creating a new fork of the VirtualBox software so it can be maintained moving forward.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.phoronix.com/news/VirtualBox-Fork-Likely&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #rust #compilers #kernel-os&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Unit Tests for Circuit Boards: Closing the Feedback Loop for AI Hardware Design</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-71-unit-tests-for-circuit-boards"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.27211"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-71-unit-tests-for-circuit-boards</id>
-    <updated>2026-12-16T18:56:23+00:00</updated>
-    <summary type="html">&lt;p&gt;AI agents can design circuit boards, but they have no unit tests to check their own edits. Design-rule checks cover only the fabricator&amp;apos;s geometry rules, not the limits in each part&amp;apos;s datasheet, so violations of those limits surface weeks later on a built board.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.27211&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #ml-theory #computer-architecture&lt;/p&gt;</summary>
+    <title>SysWeaver: Mining User-space Utilities for Kernel Fuzzing</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-42-sysweaver-mining-user-space-utilities"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.27584"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-42-sysweaver-mining-user-space-utilities</id>
+    <updated>2026-12-16T22:00:58+00:00</updated>
+    <summary type="html">&lt;p&gt;Kernel subsystems are inherently stateful, and traversing their state machines often requires well-formed syscall sequences that satisfy complex temporal and relational constraints. Although a domain-specific language (DSL) such as Syzlang can comprehensively describe individual syscalls, it is limited in expressing meaningful syscall sequences.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.27584&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #cryptography #kernel-os&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Post-quantum JWT and HTTP headers</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-04-post-quantum-jwt-and-http"/>
-    <link rel="related" href="https://00f.net/2026/12/09/post-quantum-jwt/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-04-post-quantum-jwt-and-http</id>
-    <updated>2026-12-16T15:54:06+00:00</updated>
-    <summary type="html">&lt;p&gt;Post-quantum JWT and HTTP headers&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://00f.net/2026/12/09/post-quantum-jwt/&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #rust #compilers #cryptography #post-quantum&lt;/p&gt;</summary>
+    <title>Loghub-3.0: A Large-Scale SWE-Aligned Observability Benchmark for Agentic Cloud Systems</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-71-loghub-3-0-a-large"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.27806"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-71-loghub-3-0-a-large</id>
+    <updated>2026-12-17T03:07:24+00:00</updated>
+    <summary type="html">&lt;p&gt;Cloud observability and AIOps pipelines are often evaluated on loud faults such as crashes, resource spikes, and packet drops. In agentic cloud systems, services can accept well-formed but unauthorized requests while containers stay healthy and resource usage remains flat.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.27806&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #cryptography #ml-theory&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Even old CPUs are fast. Stop assuming cryptography is expensive</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-07-even-old-cpus-are-fast"/>
-    <link rel="related" href="https://xpil.eu/even-old-cpus-are-fast-stop-assuming-cryptography-is-expensive/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-07-even-old-cpus-are-fast</id>
-    <updated>2026-12-16T09:04:45+00:00</updated>
-    <summary type="html">&lt;p&gt;Even old CPUs are fast. Stop assuming cryptography is expensive&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://xpil.eu/even-old-cpus-are-fast-stop-assuming-cryptography-is-expensive/&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #rust #compilers #cryptography #combinatorics&lt;/p&gt;</summary>
+    <title>Arma: a high-performance BFT ordering service for Chaguar</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-81-arma-a-high-performance-bft"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.27544"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-81-arma-a-high-performance-bft</id>
+    <updated>2026-12-16T21:18:56+00:00</updated>
+    <summary type="html">&lt;p&gt;Chaguar (formerly Fabric-X) is a fundamental re-architecture of Hyperledger Fabric, which is geared towards high-performance, high-volume financial systems for digital asset trading. Chaguar introduces a new ordering service based on Arma, a scalable high-performance Byzantine Fault Tolerant ordering protocol.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.27544&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #cryptography #rust&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Internet Friends</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-81-internet-friends"/>
-    <link rel="related" href="https://xkcd.com/3338/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-81-internet-friends</id>
-    <updated>2026-12-16T19:57:12+00:00</updated>
-    <summary type="html">&lt;p&gt;Internet Friends&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://xkcd.com/3338/&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #rust #compilers&lt;/p&gt;</summary>
+    <title>CVE-2026-145930 &quot;Dirty Wrap&quot;: Linux privilege escalation on every kernel from v4.20 (2018) to v7.4-rc6</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-25-cve-2026-145930-dirty-wrap"/>
+    <link rel="related" href="https://seclists.org/oss-sec/2026/q4/1214"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-25-cve-2026-145930-dirty-wrap</id>
+    <updated>2026-12-16T22:54:22+00:00</updated>
+    <summary type="html">&lt;p&gt;CVE-2026-145930 &amp;quot;Dirty Wrap&amp;quot;: Linux privilege escalation on every kernel from v4.20 (2018) to v7.4-rc6&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://seclists.org/oss-sec/2026/q4/1214&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #rust #compilers #infosec #kernel-os&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Clique Aggregation in Hereditary Graph Classes</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-43-clique-aggregation-in-hereditary-graph"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.27179"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-43-clique-aggregation-in-hereditary-graph</id>
-    <updated>2026-12-16T18:48:19+00:00</updated>
-    <summary type="html">&lt;p&gt;The enumeration of all maximal cliques in a graph is a classic and well-studied algorithmic primitive, but any approach is inherently limited by the existence of graphs for which the number of maximal cliques is exponential. Recently, Alon et al. [VLDB 2026] proposed a relaxation called clique aggregation.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.27179&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #combinatorics #algorithms&lt;/p&gt;</summary>
+    <title>BevoDB: Subsecond Private Information Retrieval on Multi-Terabyte Databases Without GPUs or Client Hints</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-17-bevodb-subsecond-private-information-retrieval"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.27817"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-17-bevodb-subsecond-private-information-retrieval</id>
+    <updated>2026-12-17T03:15:20+00:00</updated>
+    <summary type="html">&lt;p&gt;Private information retrieval (PIR) allows clients to retrieve records without revealing which records they access. However, achieving both low latency and communication at multi-terabyte scale remains challenging.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.27817&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #cryptography #databases&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Remask to Repair: Efficient Test-Gated Edit-First Code Repair for Diffusion and Autoregressive Models</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-82-remask-to-repair-efficient-test"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.26721"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-82-remask-to-repair-efficient-test</id>
-    <updated>2026-12-16T14:59:20+00:00</updated>
-    <summary type="html">&lt;p&gt;Code repair can edit suspicious lines or rewrite the whole function. We introduce Remask to Repair (RtR), a test-gated cascade over repair operators: it edits the most suspicious lines first and rewrites only when no edit passes the visible tests.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.26721&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #llm #ml-theory&lt;/p&gt;</summary>
+    <title>On t-stable matchings for roommates. Part I: Existence and algorithmic complexity</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-53-on-t-stable-matchings-for"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.27472"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-53-on-t-stable-matchings-for</id>
+    <updated>2026-12-16T19:55:36+00:00</updated>
+    <summary type="html">&lt;p&gt;We define and explore the notion of t-stability for the roommates problem. A matching is called t-stable if no unmatched pair would each gain at least t by switching from their partners.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.27472&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #combinatorics #algorithms&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>The Exponent of Sequential Calibration Against Adaptive and Oblivious Adversaries</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-53-the-exponent-of-sequential-calibration"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.26869"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-53-the-exponent-of-sequential-calibration</id>
-    <updated>2026-12-16T16:11:28+00:00</updated>
-    <summary type="html">&lt;p&gt;Adaptive and oblivious adversaries give the same minimax exponent for exact binary calibration. It is $E = \max_{a \ge 0} (1 + b(a)) / (2 + a)$, where $b(a)$ is the growth exponent of sign preservation with reuse on $n$ cells with $\lfloor n^a \rfloor$ requests.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.26869&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #ml-theory #algorithms&lt;/p&gt;</summary>
+    <title>A Multi-GPU Study of 2D Operator Dynamics: Timing, Autocorrelation, and Pauli Weight</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-54-a-multi-gpu-study-of"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.27778"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-54-a-multi-gpu-study-of</id>
+    <updated>2026-12-17T02:30:20+00:00</updated>
+    <summary type="html">&lt;p&gt;Simulating the dynamics of an operator on a two-dimensional lattice is a compromise among memory, speed, and the accuracy of the observables we want to compute and, eventually, measure in practice. We use tensor networks and our own GPU-native implementation to investigate three things: the performance available from the several GPUs of a single node, the role of the precision of the linear-algebra routines, and the…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.27778&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #quantum-computing #post-quantum&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Beyond Static Fidelity: Append-Observational Distortion for KV Cache Compression</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-72-beyond-static-fidelity-append-observational"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.27765"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-72-beyond-static-fidelity-append-observational</id>
+    <updated>2026-12-17T02:17:16+00:00</updated>
+    <summary type="html">&lt;p&gt;Key-value (KV) cache compression is essential for long-context language model inference, yet preserving current attention outputs does not necessarily preserve future attention behavior. In softmax attention, discrepancies in historical partition mass can remain invisible to static compression objectives and become consequential when new tokens are appended.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.27765&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #ml-theory #llm&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Leveraging Collective Communication to Relieve Straggler Situation in Hybrid Parallel LLM Training</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-82-leveraging-collective-communication-to-relieve"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.27662"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-82-leveraging-collective-communication-to-relieve</id>
+    <updated>2026-12-16T23:52:45+00:00</updated>
+    <summary type="html">&lt;p&gt;Graphics Processing Units (GPUs) are the most popular hardware accelerators for artificial intelligence (AI) training today. As AI models and their training datasets have grown significantly in size and are no longer suitable for training on a single GPU, distributed training has become the standard.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.27662&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #computer-architecture #combinatorics&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Announcing rustup 1.29.4</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-67-announcing-rustup-1-29-4"/>
+    <link rel="related" href="https://blog.rust-lang.org/2026/12/17/Rustup-1.29.4/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-67-announcing-rustup-1-29-4</id>
+    <updated>2026-12-17T00:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;The rustup team has published a new point release of rustup, 1.29.4. Rustup is the recommended tool to install Rust , a programming language that empowers everyone to build reliable and efficient software.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://blog.rust-lang.org/2026/12/17/Rustup-1.29.4/&quot;&gt;Rust Programming Language Blog&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #rust #compilers #post-quantum #combinatorics&lt;/p&gt;</summary>
   </entry>
 </feed>

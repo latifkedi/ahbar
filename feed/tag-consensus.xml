@@ -5,29 +5,13 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-consensus.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-consensus.xml</id>
-  <updated>2026-12-17T06:05:41.376492355+00:00</updated>
+  <updated>2026-12-18T02:27:23.176127957+00:00</updated>
   <entry>
-    <title>160-Bit leanSPHINCS Parameter Cliffs: 17 vs. 18 FORS Trees, 16+6+6 Hypertrees, and the 5x Calldata-Floor Overhang</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-47-160-bit-leansphincs-parameter-cliffs"/>
-    <link rel="related" href="https://ethresear.ch/t/160-bit-leansphincs-parameter-cliffs-17-vs-18-fors-trees-16-6-6-hypertrees-and-the-5x-calldata-floor-overhang/26451"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-47-160-bit-leansphincs-parameter-cliffs</id>
-    <updated>2026-12-16T15:27:54+00:00</updated>
-    <summary type="html">&lt;p&gt;TL;DR Following the leanSPHINCS vs. Bonsai vs. SHRINCS discussion on Ethereum Magicians ( t/30776 ) and the question of whether moving ethereum/lean-sphincs from 17 to 18 FORS trees ( -75% keygen/RAM for +2.7% signature size) is a clear win, I formalized the… At the exact same 6,952 B ( +2.66% ) signature size and 929 verify permutations as 18x10, 18+5+5 , a balanced 18x10, 16+6+6 hypertree cuts unpruned keygen…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/160-bit-leansphincs-parameter-cliffs-17-vs-18-fors-trees-16-6-6-hypertrees-and-the-5x-calldata-floor-overhang/26451&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #zkp #consensus #cryptography #rust&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Migrating Ethereum&apos;s state live, in an afternoon, on half the recommended hardware</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-57-migrating-ethereum-s-state-live"/>
-    <link rel="related" href="https://ethresear.ch/t/migrating-ethereums-state-live-in-an-afternoon-on-half-the-recommended-hardware/26447"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-57-migrating-ethereum-s-state-live</id>
-    <updated>2026-12-16T10:53:34+00:00</updated>
-    <summary type="html">&lt;p&gt;Co-authored with @CPerezz Work is underway to replace Ethereum’s Merkle-Patricia trie (MPT) with the Partitioned Binary Tree (PBT). The new structure described in EIP-8297 aims to reduce state proof sizes and make future upgrades easier.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/migrating-ethereums-state-live-in-an-afternoon-on-half-the-recommended-hardware/26447&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #zkp #consensus&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Nova : A Proof of Human Work Protocol</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-67-nova-a-proof-of-human"/>
-    <link rel="related" href="https://ethresear.ch/t/nova-a-proof-of-human-work-protocol/26440"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-67-nova-a-proof-of-human</id>
-    <updated>2026-12-15T17:23:16+00:00</updated>
-    <summary type="html">&lt;p&gt;A Layer 1 protocol that uses human work in a similar way that compute is used in PoW: nova-protocol.org . The key unresolved issue is whether we can have white box verifiers that can impose on generators the cost higher than human work.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/nova-a-proof-of-human-work-protocol/26440&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #zkp #consensus&lt;/p&gt;</summary>
+    <title>Zero-DKG Hash-Only Post-Quantum Threshold Quorums on Today&apos;s EVM (4.69M gas, t*=5 break-even)</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-27-zero-dkg-hash-only-post"/>
+    <link rel="related" href="https://ethresear.ch/t/zero-dkg-hash-only-post-quantum-threshold-quorums-on-todays-evm-4-69m-gas-t-5-break-even/26464"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-27-zero-dkg-hash-only-post</id>
+    <updated>2026-12-17T19:33:01+00:00</updated>
+    <summary type="html">&lt;p&gt;Can an Ethereum smart contract accept an action approved by a threshold of independent stateless hash-based signing keys in a single transaction, without distributed key generation (DKG), pairings, or an EVM hard fork? I implemented and measured a transparent recursive STARK quorum verifier ( glaux-eth/pq-stark-prover/quorum ) over Pure FIPS 205 SLH-DSA-SHA2-128s signatures.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/zero-dkg-hash-only-post-quantum-threshold-quorums-on-todays-evm-4-69m-gas-t-5-break-even/26464&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #zkp #consensus #cryptography #rust&lt;/p&gt;</summary>
   </entry>
 </feed>

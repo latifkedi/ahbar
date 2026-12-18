@@ -5,13 +5,37 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-infosec.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-infosec.xml</id>
-  <updated>2026-12-17T06:05:41.376492355+00:00</updated>
+  <updated>2026-12-18T02:27:23.176127957+00:00</updated>
   <entry>
-    <title>Hacking the Law</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-77-hacking-the-law"/>
-    <link rel="related" href="https://www.schneier.com/blog/archives/2026/12/hacking-the-law.html"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-77-hacking-the-law</id>
-    <updated>2026-12-16T12:02:57+00:00</updated>
-    <summary type="html">&lt;p&gt;In 2021 I first wrote about AIs finding loopholes—vulnerabilities and exploits—in the tax code, and in law in general. Someone just compiled a LEAN proof to find loopholes in the US tax code, and then in the tax law of 202 countries.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.schneier.com/blog/archives/2026/12/hacking-the-law.html&quot;&gt;Schneier on Security&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #post-quantum #llm #infosec&lt;/p&gt;</summary>
+    <title>Keycloak authentication bypass/account takeover vulnerability</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-15-keycloak-authentication-bypass-account-takeover"/>
+    <link rel="related" href="https://nvd.nist.gov/vuln/detail/cve-2026-127227"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-15-keycloak-authentication-bypass-account-takeover</id>
+    <updated>2026-12-17T20:44:55Z</updated>
+    <summary type="html">&lt;p&gt;Keycloak authentication bypass/account takeover vulnerability&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://nvd.nist.gov/vuln/detail/cve-2026-127227&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #software-architecture #open-source #infosec&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>CVE-2026-145930 &quot;Dirty Wrap&quot;: Linux privilege escalation on every kernel from v4.20 (2018) to v7.4-rc6</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-25-cve-2026-145930-dirty-wrap"/>
+    <link rel="related" href="https://seclists.org/oss-sec/2026/q4/1214"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-25-cve-2026-145930-dirty-wrap</id>
+    <updated>2026-12-16T22:54:22+00:00</updated>
+    <summary type="html">&lt;p&gt;CVE-2026-145930 &amp;quot;Dirty Wrap&amp;quot;: Linux privilege escalation on every kernel from v4.20 (2018) to v7.4-rc6&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://seclists.org/oss-sec/2026/q4/1214&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #rust #compilers #infosec #kernel-os&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Your Cache Leaves a Trail: Prompt Leakage through CPU-GPU KV-Cache Management</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-87-your-cache-leaves-a-trail"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.27785"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-87-your-cache-leaves-a-trail</id>
+    <updated>2026-12-17T02:38:27+00:00</updated>
+    <summary type="html">&lt;p&gt;KV-cache offloading enables memory-efficient long-context large language model (LLM) inference by extending limited GPU memory with CPU memory. To reduce CPU-GPU transfer overhead, query-driven KV selection accesses only cached states relevant to each computation.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.27785&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #infosec&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>[$] The trouble with FUSE mounts in user namespaces</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-45-the-trouble-with-fuse-mounts"/>
+    <link rel="related" href="https://lwn.net/Articles/1112005/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-45-the-trouble-with-fuse-mounts</id>
+    <updated>2026-12-17T15:27:30+00:00</updated>
+    <summary type="html">&lt;p&gt;Many security vulnerabilities are the result of race conditions, usually stemming from incompletely controlled concurrent access to resources. Exploiting race conditions can be difficult, requiring the creation of multiple events, in the correct order, within a tight time window.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1112005/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance #infosec&lt;/p&gt;</summary>
   </entry>
 </feed>

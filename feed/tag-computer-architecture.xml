@@ -5,37 +5,13 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-computer-architecture.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-computer-architecture.xml</id>
-  <updated>2026-12-17T06:05:41.376492355+00:00</updated>
+  <updated>2026-12-18T02:27:23.176127957+00:00</updated>
   <entry>
-    <title>Triptych: Benchmarking LLM Agents on RTL Bugs with Linked Root Causes, Assertions, and Stimuli</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-32-triptych-benchmarking-llm-agents-on"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.26821"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-32-triptych-benchmarking-llm-agents-on</id>
-    <updated>2026-12-16T15:41:45+00:00</updated>
-    <summary type="html">&lt;p&gt;Deploying LLM agents for RTL debugging and verification requires diagnosing which reasoning steps succeed and which fail. However, existing benchmarks typically evaluate a single end-to-end outcome per bug, such as patch pass rate, obscuring whether failures stem from fault localization, invariant specification, or test generation.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.26821&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #computer-architecture #cryptography&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Unit Tests for Circuit Boards: Closing the Feedback Loop for AI Hardware Design</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-71-unit-tests-for-circuit-boards"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.27211"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-71-unit-tests-for-circuit-boards</id>
-    <updated>2026-12-16T18:56:23+00:00</updated>
-    <summary type="html">&lt;p&gt;AI agents can design circuit boards, but they have no unit tests to check their own edits. Design-rule checks cover only the fabricator&amp;apos;s geometry rules, not the limits in each part&amp;apos;s datasheet, so violations of those limits surface weeks later on a built board.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.27211&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #ml-theory #computer-architecture&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Equilibrium-Aware Orchestration of Shared XR State over Programmable In-Network and Edge Computing</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-15-equilibrium-aware-orchestration-of-shared"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.26067"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-15-equilibrium-aware-orchestration-of-shared</id>
-    <updated>2026-12-16T07:42:45+00:00</updated>
-    <summary type="html">&lt;p&gt;Multi-user extended reality (XR) generates partially redundant shared-state updates that can be aggregated through programmable in-network computing (INC). The benefit of aggregation depends on where updates converge, the processing overhead, and the availability of programmable resources.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.26067&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #networking #distributed-systems&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Not All Dot Products Are Equal: The Hidden MMA Arithmetic Design Space Drives Cross-Architecture LLM Inference Gaps</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-25-not-all-dot-products-are"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.26952"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-25-not-all-dot-products-are</id>
-    <updated>2026-12-16T16:54:08+00:00</updated>
-    <summary type="html">&lt;p&gt;The same large language model (LLM), quantized to the same Microscaling (MX) floating-point format, produces different inference results on NVIDIA Hopper and Blackwell GPUs. Using cross-architecture emulation, we demonstrate that the matrix multiply-accumulate (MMA) accumulation microarchitecture alone (all left as implementation-defined in the Open Compute Project (OCP) MX specification) is the sole source of these…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.26952&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #ml-theory #inference&lt;/p&gt;</summary>
+    <title>Leveraging Collective Communication to Relieve Straggler Situation in Hybrid Parallel LLM Training</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-82-leveraging-collective-communication-to-relieve"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.27662"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-82-leveraging-collective-communication-to-relieve</id>
+    <updated>2026-12-16T23:52:45+00:00</updated>
+    <summary type="html">&lt;p&gt;Graphics Processing Units (GPUs) are the most popular hardware accelerators for artificial intelligence (AI) training today. As AI models and their training datasets have grown significantly in size and are no longer suitable for training on a single GPU, distributed training has become the standard.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.27662&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #computer-architecture #combinatorics&lt;/p&gt;</summary>
   </entry>
 </feed>

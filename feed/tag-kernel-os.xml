@@ -5,53 +5,61 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-kernel-os.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-kernel-os.xml</id>
-  <updated>2026-12-17T06:05:41.376492355+00:00</updated>
+  <updated>2026-12-18T02:27:23.176127957+00:00</updated>
   <entry>
-    <title>X.Org Server 26.1 Released (First Major In Five Years)</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-31-x-org-server-26-1"/>
-    <link rel="related" href="https://www.phoronix.com/news/X.Org-Server-26.1"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-31-x-org-server-26-1</id>
-    <updated>2026-12-16T21:47:54+00:00</updated>
-    <summary type="html">&lt;p&gt;For devoted X11 fans, following today&amp;apos;s XWayland 26.1 release, there is now X.Org Server 26.1 as the first major release of the xorg-server in five years...&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.phoronix.com/news/X.Org-Server-26.1&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #rust #compilers #kernel-os&lt;/p&gt;</summary>
+    <title>Former VirtualBox Developers Looking At Creating A Fork</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-31-former-virtualbox-developers-looking-at"/>
+    <link rel="related" href="https://www.phoronix.com/news/VirtualBox-Fork-Likely"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-31-former-virtualbox-developers-looking-at</id>
+    <updated>2026-12-17T17:19:20+00:00</updated>
+    <summary type="html">&lt;p&gt;As a follow-up to the Phoronix article a few days ago of The Apparent End Of The Road For Oracle VirtualBox... At least some of the former VirtualBox developers are looking at creating a new fork of the VirtualBox software so it can be maintained moving forward.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.phoronix.com/news/VirtualBox-Fork-Likely&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #rust #compilers #kernel-os&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Equilibrium-Aware Orchestration of Shared XR State over Programmable In-Network and Edge Computing</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-15-equilibrium-aware-orchestration-of-shared"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.26067"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-15-equilibrium-aware-orchestration-of-shared</id>
-    <updated>2026-12-16T07:42:45+00:00</updated>
-    <summary type="html">&lt;p&gt;Multi-user extended reality (XR) generates partially redundant shared-state updates that can be aggregated through programmable in-network computing (INC). The benefit of aggregation depends on where updates converge, the processing overhead, and the availability of programmable resources.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.26067&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #networking #distributed-systems&lt;/p&gt;</summary>
+    <title>SysWeaver: Mining User-space Utilities for Kernel Fuzzing</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-42-sysweaver-mining-user-space-utilities"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.27584"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-42-sysweaver-mining-user-space-utilities</id>
+    <updated>2026-12-16T22:00:58+00:00</updated>
+    <summary type="html">&lt;p&gt;Kernel subsystems are inherently stateful, and traversing their state machines often requires well-formed syscall sequences that satisfy complex temporal and relational constraints. Although a domain-specific language (DSL) such as Syzlang can comprehensively describe individual syscalls, it is limited in expressing meaningful syscall sequences.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.27584&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #cryptography #kernel-os&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Not All Dot Products Are Equal: The Hidden MMA Arithmetic Design Space Drives Cross-Architecture LLM Inference Gaps</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-25-not-all-dot-products-are"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.26952"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-25-not-all-dot-products-are</id>
-    <updated>2026-12-16T16:54:08+00:00</updated>
-    <summary type="html">&lt;p&gt;The same large language model (LLM), quantized to the same Microscaling (MX) floating-point format, produces different inference results on NVIDIA Hopper and Blackwell GPUs. Using cross-architecture emulation, we demonstrate that the matrix multiply-accumulate (MMA) accumulation microarchitecture alone (all left as implementation-defined in the Open Compute Project (OCP) MX specification) is the sole source of these…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.26952&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #ml-theory #inference&lt;/p&gt;</summary>
+    <title>CVE-2026-145930 &quot;Dirty Wrap&quot;: Linux privilege escalation on every kernel from v4.20 (2018) to v7.4-rc6</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-25-cve-2026-145930-dirty-wrap"/>
+    <link rel="related" href="https://seclists.org/oss-sec/2026/q4/1214"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-25-cve-2026-145930-dirty-wrap</id>
+    <updated>2026-12-16T22:54:22+00:00</updated>
+    <summary type="html">&lt;p&gt;CVE-2026-145930 &amp;quot;Dirty Wrap&amp;quot;: Linux privilege escalation on every kernel from v4.20 (2018) to v7.4-rc6&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://seclists.org/oss-sec/2026/q4/1214&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #rust #compilers #infosec #kernel-os&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>[$] LWN.net Weekly Edition for December 17, 2026</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-35-lwn-net-weekly-edition-for"/>
-    <link rel="related" href="https://lwn.net/Articles/1112856/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-35-lwn-net-weekly-edition-for</id>
-    <updated>2026-12-17T00:15:32+00:00</updated>
-    <summary type="html">&lt;p&gt;Inside this week&amp;apos;s LWN.net Weekly Edition: Front : openSUSE governance; Removing high memory; Python late-bound arguments; BPF cancellation; Correct scheduling for heterogenous systems. Briefs : shadow-utils security; Home Assistant security; OpenWrt security policy; Xenomai explanation; Fedora elections; Kdenlive 26.12; Quote; ...&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1112856/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance&lt;/p&gt;</summary>
+    <title>Chigusa: Efficient Multiprogramming for Local Generative AI Applications with Cooperative Runtimes</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-62-chigusa-efficient-multiprogramming-for-local"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.27712"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-62-chigusa-efficient-multiprogramming-for-local</id>
+    <updated>2026-12-17T01:08:08+00:00</updated>
+    <summary type="html">&lt;p&gt;Users increasingly run generative AI (GenAI) inference on personal devices for cost, latency, and privacy reasons. As with traditional multiprogramming, they also want to run multiple GenAI applications concurrently.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.27712&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #ml-theory #kernel-os&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>[$] Late-bound argument defaults for Python</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-45-late-bound-argument-defaults-for"/>
-    <link rel="related" href="https://lwn.net/Articles/1112333/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-45-late-bound-argument-defaults-for</id>
-    <updated>2026-12-16T15:53:02+00:00</updated>
-    <summary type="html">&lt;p&gt;Argument defaults for Python functions are calculated when the function is defined, which can lead to some unexpected behavior at times. Five years ago, Chris Angelico proposed a way to generate those default values at run time, when the function is called, in PEP 671 (&amp;quot;Syntax for late-bound function argument defaults&amp;quot;).&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1112333/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance&lt;/p&gt;</summary>
+    <title>Systemd v263 released</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-35-systemd-v263-released"/>
+    <link rel="related" href="https://lwn.net/Articles/1114741/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-35-systemd-v263-released</id>
+    <updated>2026-12-17T15:53:34+00:00</updated>
+    <summary type="html">&lt;p&gt;Systemd v263 has been released. Noteworthy new features include the addition of a pseudo-TTY broker, ability to restrict display of boot menu items using UKI profiles with systemd-boot , new metrics providers for systemd-report , and much more.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1114741/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>A Gentle Introduction to Xenomai (Sigma Star)</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-55-a-gentle-introduction-to-xenomai"/>
-    <link rel="related" href="https://lwn.net/Articles/1114418/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-55-a-gentle-introduction-to-xenomai</id>
-    <updated>2026-12-16T15:07:32+00:00</updated>
-    <summary type="html">&lt;p&gt;The Sigma Star blog is carrying an article by Richard Weinberger about the Xenomai realtime system. Xenomai doesn&amp;apos;t try to make Linux a realtime kernel.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1114418/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance&lt;/p&gt;</summary>
+    <title>[$] The trouble with FUSE mounts in user namespaces</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-45-the-trouble-with-fuse-mounts"/>
+    <link rel="related" href="https://lwn.net/Articles/1112005/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-45-the-trouble-with-fuse-mounts</id>
+    <updated>2026-12-17T15:27:30+00:00</updated>
+    <summary type="html">&lt;p&gt;Many security vulnerabilities are the result of race conditions, usually stemming from incompletely controlled concurrent access to resources. Exploiting race conditions can be difficult, requiring the creation of multiple events, in the correct order, within a tight time window.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1112005/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance #infosec&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>X.Org Xservers 26.1.0 released</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-55-x-org-xservers-26-1"/>
+    <link rel="related" href="https://lwn.net/Articles/1114733/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-55-x-org-xservers-26-1</id>
+    <updated>2026-12-17T14:57:55+00:00</updated>
+    <summary type="html">&lt;p&gt;Version 26.1.0 of Xwayland, as well as version 26.1.0 of all of the non-Xwayland servers (Xorg, Xephyr, Xnest, Xvfb, Xwin, and Xquartz) have been released. Some of the major features in the Xorg release—mentioned in the first release candidate announcement in August—include addition of the DRM platform for BSD, multiple CRTC support, and many bug fixes.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1114733/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance&lt;/p&gt;</summary>
   </entry>
 </feed>

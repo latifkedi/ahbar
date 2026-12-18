@@ -5,77 +5,77 @@
   <link href="https://latifkedi.github.io/ahbar/feed/area-systems.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/area-systems.xml</id>
-  <updated>2026-12-17T06:05:41.376492355+00:00</updated>
+  <updated>2026-12-18T02:27:23.176127957+00:00</updated>
   <entry>
-    <title>Tapping Don&apos;t Allow did not stop an app from accessing camera in iOS</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-05-tapping-don-t-allow-did"/>
-    <link rel="related" href="https://dbg.re/posts/cve-2026-86990-cmcapture-camera-permission-bypass/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-05-tapping-don-t-allow-did</id>
-    <updated>2026-12-16T19:19:40Z</updated>
-    <summary type="html">&lt;p&gt;Tapping Don&amp;apos;t Allow did not stop an app from accessing camera in iOS&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://dbg.re/posts/cve-2026-86990-cmcapture-camera-permission-bypass/&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #software-architecture #open-source&lt;/p&gt;</summary>
+    <title>CVE-2026-128988: PHP shell escaping bypass legacy charsets – command injection</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-05-cve-2026-128988-php-shell"/>
+    <link rel="related" href="https://github.com/php/php-src/security/advisories/GHSA-8w5p-3fr7-83xp"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-05-cve-2026-128988-php-shell</id>
+    <updated>2026-12-17T14:22:02Z</updated>
+    <summary type="html">&lt;p&gt;CVE-2026-128988: PHP shell escaping bypass legacy charsets – command injection&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://github.com/php/php-src/security/advisories/GHSA-8w5p-3fr7-83xp&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #software-architecture #open-source&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Equilibrium-Aware Orchestration of Shared XR State over Programmable In-Network and Edge Computing</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-15-equilibrium-aware-orchestration-of-shared"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.26067"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-15-equilibrium-aware-orchestration-of-shared</id>
-    <updated>2026-12-16T07:42:45+00:00</updated>
-    <summary type="html">&lt;p&gt;Multi-user extended reality (XR) generates partially redundant shared-state updates that can be aggregated through programmable in-network computing (INC). The benefit of aggregation depends on where updates converge, the processing overhead, and the availability of programmable resources.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.26067&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #networking #distributed-systems&lt;/p&gt;</summary>
+    <title>Keycloak authentication bypass/account takeover vulnerability</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-15-keycloak-authentication-bypass-account-takeover"/>
+    <link rel="related" href="https://nvd.nist.gov/vuln/detail/cve-2026-127227"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-15-keycloak-authentication-bypass-account-takeover</id>
+    <updated>2026-12-17T20:44:55Z</updated>
+    <summary type="html">&lt;p&gt;Keycloak authentication bypass/account takeover vulnerability&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://nvd.nist.gov/vuln/detail/cve-2026-127227&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #software-architecture #open-source #infosec&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Not All Dot Products Are Equal: The Hidden MMA Arithmetic Design Space Drives Cross-Architecture LLM Inference Gaps</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-25-not-all-dot-products-are"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.26952"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-25-not-all-dot-products-are</id>
-    <updated>2026-12-16T16:54:08+00:00</updated>
-    <summary type="html">&lt;p&gt;The same large language model (LLM), quantized to the same Microscaling (MX) floating-point format, produces different inference results on NVIDIA Hopper and Blackwell GPUs. Using cross-architecture emulation, we demonstrate that the matrix multiply-accumulate (MMA) accumulation microarchitecture alone (all left as implementation-defined in the Open Compute Project (OCP) MX specification) is the sole source of these…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.26952&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #ml-theory #inference&lt;/p&gt;</summary>
+    <title>CVE-2026-145930 &quot;Dirty Wrap&quot;: Linux privilege escalation on every kernel from v4.20 (2018) to v7.4-rc6</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-25-cve-2026-145930-dirty-wrap"/>
+    <link rel="related" href="https://seclists.org/oss-sec/2026/q4/1214"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-25-cve-2026-145930-dirty-wrap</id>
+    <updated>2026-12-16T22:54:22+00:00</updated>
+    <summary type="html">&lt;p&gt;CVE-2026-145930 &amp;quot;Dirty Wrap&amp;quot;: Linux privilege escalation on every kernel from v4.20 (2018) to v7.4-rc6&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://seclists.org/oss-sec/2026/q4/1214&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #rust #compilers #infosec #kernel-os&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>[$] LWN.net Weekly Edition for December 17, 2026</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-35-lwn-net-weekly-edition-for"/>
-    <link rel="related" href="https://lwn.net/Articles/1112856/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-35-lwn-net-weekly-edition-for</id>
-    <updated>2026-12-17T00:15:32+00:00</updated>
-    <summary type="html">&lt;p&gt;Inside this week&amp;apos;s LWN.net Weekly Edition: Front : openSUSE governance; Removing high memory; Python late-bound arguments; BPF cancellation; Correct scheduling for heterogenous systems. Briefs : shadow-utils security; Home Assistant security; OpenWrt security policy; Xenomai explanation; Fedora elections; Kdenlive 26.12; Quote; ...&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1112856/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance&lt;/p&gt;</summary>
+    <title>Systemd v263 released</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-35-systemd-v263-released"/>
+    <link rel="related" href="https://lwn.net/Articles/1114741/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-35-systemd-v263-released</id>
+    <updated>2026-12-17T15:53:34+00:00</updated>
+    <summary type="html">&lt;p&gt;Systemd v263 has been released. Noteworthy new features include the addition of a pseudo-TTY broker, ability to restrict display of boot menu items using UKI profiles with systemd-boot , new metrics providers for systemd-report , and much more.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1114741/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>[$] Late-bound argument defaults for Python</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-45-late-bound-argument-defaults-for"/>
-    <link rel="related" href="https://lwn.net/Articles/1112333/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-45-late-bound-argument-defaults-for</id>
-    <updated>2026-12-16T15:53:02+00:00</updated>
-    <summary type="html">&lt;p&gt;Argument defaults for Python functions are calculated when the function is defined, which can lead to some unexpected behavior at times. Five years ago, Chris Angelico proposed a way to generate those default values at run time, when the function is called, in PEP 671 (&amp;quot;Syntax for late-bound function argument defaults&amp;quot;).&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1112333/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance&lt;/p&gt;</summary>
+    <title>[$] The trouble with FUSE mounts in user namespaces</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-45-the-trouble-with-fuse-mounts"/>
+    <link rel="related" href="https://lwn.net/Articles/1112005/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-45-the-trouble-with-fuse-mounts</id>
+    <updated>2026-12-17T15:27:30+00:00</updated>
+    <summary type="html">&lt;p&gt;Many security vulnerabilities are the result of race conditions, usually stemming from incompletely controlled concurrent access to resources. Exploiting race conditions can be difficult, requiring the creation of multiple events, in the correct order, within a tight time window.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1112005/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance #infosec&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>A Gentle Introduction to Xenomai (Sigma Star)</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-55-a-gentle-introduction-to-xenomai"/>
-    <link rel="related" href="https://lwn.net/Articles/1114418/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-55-a-gentle-introduction-to-xenomai</id>
-    <updated>2026-12-16T15:07:32+00:00</updated>
-    <summary type="html">&lt;p&gt;The Sigma Star blog is carrying an article by Richard Weinberger about the Xenomai realtime system. Xenomai doesn&amp;apos;t try to make Linux a realtime kernel.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1114418/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance&lt;/p&gt;</summary>
+    <title>X.Org Xservers 26.1.0 released</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-55-x-org-xservers-26-1"/>
+    <link rel="related" href="https://lwn.net/Articles/1114733/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-55-x-org-xservers-26-1</id>
+    <updated>2026-12-17T14:57:55+00:00</updated>
+    <summary type="html">&lt;p&gt;Version 26.1.0 of Xwayland, as well as version 26.1.0 of all of the non-Xwayland servers (Xorg, Xephyr, Xnest, Xvfb, Xwin, and Xquartz) have been released. Some of the major features in the Xorg release—mentioned in the first release candidate announcement in August—include addition of the DRM platform for BSD, multiple CRTC support, and many bug fixes.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1114733/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>The Download: The internet’s bot takeover and introducing AI @ Work</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-65-the-download-the-internet-s"/>
-    <link rel="related" href="https://www.technologyreview.com/2026/12/16/1148243/the-download-internet-bot-takeover-ai-at-work/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-65-the-download-the-internet-s</id>
-    <updated>2026-12-16T14:10:00+00:00</updated>
-    <summary type="html">&lt;p&gt;This is today’s edition of The Download, our weekday newsletter that provides a daily dose of what’s going on in the world of technology. Bots have taken over the internet.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.technologyreview.com/2026/12/16/1148243/the-download-internet-bot-takeover-ai-at-work/&quot;&gt;MIT Technology Review&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consumer-tech #hardware&lt;/p&gt;</summary>
+    <title>Longevity seekers are usually the bad guys. One couple wants to flip the script</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-65-longevity-seekers-are-usually-the"/>
+    <link rel="related" href="https://www.technologyreview.com/2026/12/17/1153912/longevity-seekers-bad-guys-flip-the-script/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-65-longevity-seekers-are-usually-the</id>
+    <updated>2026-12-17T18:30:17+00:00</updated>
+    <summary type="html">&lt;p&gt;Poor Demi Moore. Or, rather, her middle-aged character in The Substance, who went to desperate, gruesome lengths to recapture the beauty and vitality of her youth. The lead characters of Death Becomes Her met an equally awful fate.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.technologyreview.com/2026/12/17/1153912/longevity-seekers-bad-guys-flip-the-script/&quot;&gt;MIT Technology Review&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consumer-tech #hardware&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Bots have taken over the internet. The data confirms it</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-75-bots-have-taken-over-the"/>
-    <link rel="related" href="https://www.technologyreview.com/2026/12/16/1153039/bots-have-taken-over-the-internet-the-data-confirms-it/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-75-bots-have-taken-over-the</id>
-    <updated>2026-12-16T14:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;The internet has never been busier, but at the same time it feels awfully lonely out there. That might be because bots now outnumber humans for the first time.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.technologyreview.com/2026/12/16/1153039/bots-have-taken-over-the-internet-the-data-confirms-it/&quot;&gt;MIT Technology Review&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consumer-tech #hardware&lt;/p&gt;</summary>
+    <title>The Download: AI’s year in 10 charts and China’s grip on rare earths</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-75-the-download-ai-s-year"/>
+    <link rel="related" href="https://www.technologyreview.com/2026/12/17/1153824/the-download-ai-2026-charts-china-rare-earths/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-75-the-download-ai-s-year</id>
+    <updated>2026-12-17T13:10:00+00:00</updated>
+    <summary type="html">&lt;p&gt;This is today’s edition of The Download, our weekday newsletter that provides a daily dose of what’s going on in the world of technology. These 10 charts show what changed in AI in 2026 It’s been a crazy year for AI.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.technologyreview.com/2026/12/17/1153824/the-download-ai-2026-charts-china-rare-earths/&quot;&gt;MIT Technology Review&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consumer-tech #hardware&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Modernizing enterprise infrastructure for AI</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-85-modernizing-enterprise-infrastructure-for-ai"/>
-    <link rel="related" href="https://www.technologyreview.com/2026/12/16/1148691/modernizing-enterprise-infrastructure-for-ai/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-85-modernizing-enterprise-infrastructure-for-ai</id>
-    <updated>2026-12-16T13:30:00+00:00</updated>
-    <summary type="html">&lt;p&gt;For 15 years, cloud-first was the prevailing approach for enterprise IT. The presumption was that new workloads belonged in the cloud, unless there was a compelling exception.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.technologyreview.com/2026/12/16/1148691/modernizing-enterprise-infrastructure-for-ai/&quot;&gt;MIT Technology Review&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consumer-tech #hardware&lt;/p&gt;</summary>
+    <title>Why is the world so worried about China’s control of rare earths?</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-85-why-is-the-world-so"/>
+    <link rel="related" href="https://www.technologyreview.com/2026/12/17/1153529/rare-earth-metals-china/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-85-why-is-the-world-so</id>
+    <updated>2026-12-17T11:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;Leaders from the world’s largest economies met this week at the G20 summit, where they discussed huge topics like the war in Ukraine and how to govern artificial intelligence. Also on the agenda? Dysprosium.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.technologyreview.com/2026/12/17/1153529/rare-earth-metals-china/&quot;&gt;MIT Technology Review&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consumer-tech #hardware&lt;/p&gt;</summary>
   </entry>
 </feed>

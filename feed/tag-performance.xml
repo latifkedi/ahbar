@@ -5,29 +5,29 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-performance.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-performance.xml</id>
-  <updated>2026-12-17T06:05:41.376492355+00:00</updated>
+  <updated>2026-12-18T02:27:23.176127957+00:00</updated>
   <entry>
-    <title>[$] LWN.net Weekly Edition for December 17, 2026</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-35-lwn-net-weekly-edition-for"/>
-    <link rel="related" href="https://lwn.net/Articles/1112856/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-35-lwn-net-weekly-edition-for</id>
-    <updated>2026-12-17T00:15:32+00:00</updated>
-    <summary type="html">&lt;p&gt;Inside this week&amp;apos;s LWN.net Weekly Edition: Front : openSUSE governance; Removing high memory; Python late-bound arguments; BPF cancellation; Correct scheduling for heterogenous systems. Briefs : shadow-utils security; Home Assistant security; OpenWrt security policy; Xenomai explanation; Fedora elections; Kdenlive 26.12; Quote; ...&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1112856/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance&lt;/p&gt;</summary>
+    <title>Systemd v263 released</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-35-systemd-v263-released"/>
+    <link rel="related" href="https://lwn.net/Articles/1114741/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-35-systemd-v263-released</id>
+    <updated>2026-12-17T15:53:34+00:00</updated>
+    <summary type="html">&lt;p&gt;Systemd v263 has been released. Noteworthy new features include the addition of a pseudo-TTY broker, ability to restrict display of boot menu items using UKI profiles with systemd-boot , new metrics providers for systemd-report , and much more.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1114741/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>[$] Late-bound argument defaults for Python</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-45-late-bound-argument-defaults-for"/>
-    <link rel="related" href="https://lwn.net/Articles/1112333/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-45-late-bound-argument-defaults-for</id>
-    <updated>2026-12-16T15:53:02+00:00</updated>
-    <summary type="html">&lt;p&gt;Argument defaults for Python functions are calculated when the function is defined, which can lead to some unexpected behavior at times. Five years ago, Chris Angelico proposed a way to generate those default values at run time, when the function is called, in PEP 671 (&amp;quot;Syntax for late-bound function argument defaults&amp;quot;).&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1112333/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance&lt;/p&gt;</summary>
+    <title>[$] The trouble with FUSE mounts in user namespaces</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-45-the-trouble-with-fuse-mounts"/>
+    <link rel="related" href="https://lwn.net/Articles/1112005/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-45-the-trouble-with-fuse-mounts</id>
+    <updated>2026-12-17T15:27:30+00:00</updated>
+    <summary type="html">&lt;p&gt;Many security vulnerabilities are the result of race conditions, usually stemming from incompletely controlled concurrent access to resources. Exploiting race conditions can be difficult, requiring the creation of multiple events, in the correct order, within a tight time window.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1112005/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance #infosec&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>A Gentle Introduction to Xenomai (Sigma Star)</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-55-a-gentle-introduction-to-xenomai"/>
-    <link rel="related" href="https://lwn.net/Articles/1114418/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-55-a-gentle-introduction-to-xenomai</id>
-    <updated>2026-12-16T15:07:32+00:00</updated>
-    <summary type="html">&lt;p&gt;The Sigma Star blog is carrying an article by Richard Weinberger about the Xenomai realtime system. Xenomai doesn&amp;apos;t try to make Linux a realtime kernel.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1114418/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance&lt;/p&gt;</summary>
+    <title>X.Org Xservers 26.1.0 released</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-55-x-org-xservers-26-1"/>
+    <link rel="related" href="https://lwn.net/Articles/1114733/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-55-x-org-xservers-26-1</id>
+    <updated>2026-12-17T14:57:55+00:00</updated>
+    <summary type="html">&lt;p&gt;Version 26.1.0 of Xwayland, as well as version 26.1.0 of all of the non-Xwayland servers (Xorg, Xephyr, Xnest, Xvfb, Xwin, and Xquartz) have been released. Some of the major features in the Xorg release—mentioned in the first release candidate announcement in August—include addition of the DRM platform for BSD, multiple CRTC support, and many bug fixes.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1114733/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance&lt;/p&gt;</summary>
   </entry>
 </feed>

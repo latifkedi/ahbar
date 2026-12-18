@@ -5,93 +5,53 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-llm.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-llm.xml</id>
-  <updated>2026-12-17T06:05:41.376492355+00:00</updated>
+  <updated>2026-12-18T02:27:23.176127957+00:00</updated>
   <entry>
-    <title>What Matters Right Now? Unpacking Attention Misalignment in Multi-Turn Human-AI Interaction</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-02-what-matters-right-now-unpacking"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.11568"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-02-what-matters-right-now-unpacking</id>
-    <updated>2026-12-06T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;AI assistants often produce on-topic responses packed with content outside a user&amp;apos;s immediate attention, forcing users to sift for what matters. This attention misalignment creates substantial communication friction and collaborative cost.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.11568&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #agents&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Causal Parallel Decoding Distillation for Few-Step Autoregressive Video Generation</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-12-causal-parallel-decoding-distillation-for"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.27215"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-12-causal-parallel-decoding-distillation-for</id>
+    <title>Beyond Trial and Error: A Paradigm Shift toward Reliable Omni-Modal Video Generation</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-02-beyond-trial-and-error-a"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.25958"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-02-beyond-trial-and-error-a</id>
     <updated>2026-12-15T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Autoregressive, few-step video diffusion models enable low-latency streaming by generating frames chunk by chunk, conditioned on a key-value (KV) cache of previous frames. Such causal generation, however, can suffer from visual drift and large context requirements over long time horizons.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.27215&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #clean-tech #computer-vision&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;We introduce PixVerse-Omni, to the best of our knowledge, the world&amp;apos;s first video model to natively generate 90-second videos at 2K resolution. A single backbone supports generation and editing from text, images, and multimodal references without task- or modality-based routing to separate specialist models.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.25958&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>VideoFoundry: A Self-Evolving Agentic Data Engine for Scalable Video Collection and Annotation</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-22-videofoundry-a-self-evolving-agentic"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.26190"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-22-videofoundry-a-self-evolving-agentic</id>
+    <title>DeFormer: Latent-Based Music Source Separation Beyond Four Stems</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-12-deformer-latent-based-music-source"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.27220"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-12-deformer-latent-based-music-source</id>
     <updated>2026-12-15T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Adapting Video Large Language Models (VideoLLMs) to new domains and tasks requires large-scale training data comprising relevant videos and reliable annotations, yet manually constructing such data is labor-intensive and prohibitively expensive. Recent agentic pipelines automate video annotation using LLM-based agents, but typically rely on pre-collected video pools and fixed annotation policies for quality control…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.26190&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #agents #robotics&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;In music source separation, we aim to decompose a stereo music recording into a set of individual audio tracks, each isolating a specific instrument or group of instruments. Currently, most systems separate a given mixture considering a four-stem convention: drums, bass, vocals and a residual other that absorbs every other instrument.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.27220&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Feature Selection for Trajectory Inference</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-42-feature-selection-for-trajectory-inference"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.27113"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-42-feature-selection-for-trajectory-inference</id>
-    <updated>2026-12-16T18:19:47+00:00</updated>
-    <summary type="html">&lt;p&gt;Many high-stakes prediction problems produce an output that is not a single number but a trajectory, such as the recovery curve of a patient, the movement of the stock market, or the progression of the solar cycle. The measured features arrive in groups, are noisy, and contain only a few signals that actually drive the trajectory.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.27113&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #ml-theory&lt;/p&gt;</summary>
+    <title>Lorikeet: A Unified Multimodal Model for Panoramic Photography, Perception, and Editing</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-22-lorikeet-a-unified-multimodal-model"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.26249"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-22-lorikeet-a-unified-multimodal-model</id>
+    <updated>2026-12-15T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;Consumer dual-fisheye panoramic cameras have made panoramic capture widely accessible, yet existing pipelines typically require stitching images before passing them to separate downstream models, each of which must independently handle the inherent panoramic… Although some panoramic models support multiple tasks, they rely on stitched equirectangular projection (ERP) inputs, leaving dual-fisheye stitching as a…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.26249&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-weights #combinatorics&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Prediction-Powered Corpus Mining: Coverage-Valid Statistics from Scarce Labels</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-62-prediction-powered-corpus-mining-coverage"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.27149"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-62-prediction-powered-corpus-mining-coverage</id>
-    <updated>2026-12-16T18:34:52+00:00</updated>
-    <summary type="html">&lt;p&gt;Medical researchers rely heavily on case reports for tracking rare diseases. These documents are the richest resources for applications such as finding early drug side effects, yet manual annotation of free-text reports is too expensive for large-scale statistical analysis.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.27149&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #ml-theory&lt;/p&gt;</summary>
+    <title>Availability Is Not Authorization: Unauthorized Entitlement Consumption in Agentic Commerce</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-52-availability-is-not-authorization-unauthorized"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.27733"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-52-availability-is-not-authorization-unauthorized</id>
+    <updated>2026-12-17T01:28:29+00:00</updated>
+    <summary type="html">&lt;p&gt;Shopping agents pay with cash and non-cash entitlements (points, miles, store credit, certificates, coupons). Cash budgets bound the first; reviewed evaluations do not.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.27733&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #ml-theory #cryptography #agents&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Prior Beliefs about Causal Structure: On the Consequences of Assuming Exchangeability</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-72-prior-beliefs-about-causal-structure"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.27143"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-72-prior-beliefs-about-causal-structure</id>
-    <updated>2026-12-16T18:31:25+00:00</updated>
-    <summary type="html">&lt;p&gt;In Bayesian nonparametric inference, an agent may choose a prior over causal graphs on the grounds of symmetry and full support without having considered what probabilities she wishes to assign to particular causal claims. To what extent are these probabilities already determined by such requirements?&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.27143&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #ml-theory #probability-stats #combinatorics&lt;/p&gt;</summary>
+    <title>Chigusa: Efficient Multiprogramming for Local Generative AI Applications with Cooperative Runtimes</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-62-chigusa-efficient-multiprogramming-for-local"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.27712"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-62-chigusa-efficient-multiprogramming-for-local</id>
+    <updated>2026-12-17T01:08:08+00:00</updated>
+    <summary type="html">&lt;p&gt;Users increasingly run generative AI (GenAI) inference on personal devices for cost, latency, and privacy reasons. As with traditional multiprogramming, they also want to run multiple GenAI applications concurrently.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.27712&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #ml-theory #kernel-os&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Remask to Repair: Efficient Test-Gated Edit-First Code Repair for Diffusion and Autoregressive Models</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-82-remask-to-repair-efficient-test"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.26721"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-82-remask-to-repair-efficient-test</id>
-    <updated>2026-12-16T14:59:20+00:00</updated>
-    <summary type="html">&lt;p&gt;Code repair can edit suspicious lines or rewrite the whole function. We introduce Remask to Repair (RtR), a test-gated cascade over repair operators: it edits the most suspicious lines first and rewrites only when no edit passes the visible tests.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.26721&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #llm #ml-theory&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>SCAMBRIDGE: Bridging Language Models and Humans in Scam Detection through Psychological Techniques</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-17-scambridge-bridging-language-models-and"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.26774"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-17-scambridge-bridging-language-models-and</id>
-    <updated>2026-12-16T15:22:24+00:00</updated>
-    <summary type="html">&lt;p&gt;Seventy-three percent of U.S. adults report experiencing an online scam or attack. Yet automated detectors and human-facing interventions are typically developed separately, leaving unclear whether the same representation can support both cross-domain detection and users&amp;apos; scam recognition under deployment constraints.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.26774&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #llm&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Are we aligned yet?</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-86-are-we-aligned-yet"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.27075"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-86-are-we-aligned-yet</id>
-    <updated>2026-12-16T18:00:29+00:00</updated>
-    <summary type="html">&lt;p&gt;Large language models (LLMs) are the first artifacts capable of producing open-ended, human-like language. A growing body of research suggests that their activation patterns can predict human neural responses.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.27075&quot;&gt;arXiv Quantitative Biology &amp;amp; Materials (q-bio, mtrl-sci)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #bioinformatics #genomics-proteins #ml-theory #llm&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Hacking the Law</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-77-hacking-the-law"/>
-    <link rel="related" href="https://www.schneier.com/blog/archives/2026/12/hacking-the-law.html"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-77-hacking-the-law</id>
-    <updated>2026-12-16T12:02:57+00:00</updated>
-    <summary type="html">&lt;p&gt;In 2021 I first wrote about AIs finding loopholes—vulnerabilities and exploits—in the tax code, and in law in general. Someone just compiled a LEAN proof to find loopholes in the US tax code, and then in the tax law of 202 countries.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.schneier.com/blog/archives/2026/12/hacking-the-law.html&quot;&gt;Schneier on Security&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #post-quantum #llm #infosec&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>AI Recovers Typing from Audio</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-17-87-ai-recovers-typing-from-audio"/>
-    <link rel="related" href="https://www.schneier.com/blog/archives/2026/12/ai-recovers-typing-from-audio.html"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-17-87-ai-recovers-typing-from-audio</id>
-    <updated>2026-12-15T12:03:49+00:00</updated>
-    <summary type="html">&lt;p&gt;Here’s someone who asked GPT Astra 6.3 to recover typing from a video. This isn’t new—we already know this is possible—but now it is easy and available to everyone.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.schneier.com/blog/archives/2026/12/ai-recovers-typing-from-audio.html&quot;&gt;Schneier on Security&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #post-quantum #llm&lt;/p&gt;</summary>
+    <title>Beyond Static Fidelity: Append-Observational Distortion for KV Cache Compression</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-72-beyond-static-fidelity-append-observational"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.27765"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-72-beyond-static-fidelity-append-observational</id>
+    <updated>2026-12-17T02:17:16+00:00</updated>
+    <summary type="html">&lt;p&gt;Key-value (KV) cache compression is essential for long-context language model inference, yet preserving current attention outputs does not necessarily preserve future attention behavior. In softmax attention, discrepancies in historical partition mass can remain invisible to static compression objectives and become consequential when new tokens are appended.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.27765&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #ml-theory #llm&lt;/p&gt;</summary>
   </entry>
 </feed>
