@@ -5,61 +5,53 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-kernel-os.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-kernel-os.xml</id>
-  <updated>2026-12-18T02:27:23.176127957+00:00</updated>
+  <updated>2026-12-19T06:23:14.779835355+00:00</updated>
   <entry>
-    <title>Former VirtualBox Developers Looking At Creating A Fork</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-31-former-virtualbox-developers-looking-at"/>
-    <link rel="related" href="https://www.phoronix.com/news/VirtualBox-Fork-Likely"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-31-former-virtualbox-developers-looking-at</id>
-    <updated>2026-12-17T17:19:20+00:00</updated>
-    <summary type="html">&lt;p&gt;As a follow-up to the Phoronix article a few days ago of The Apparent End Of The Road For Oracle VirtualBox... At least some of the former VirtualBox developers are looking at creating a new fork of the VirtualBox software so it can be maintained moving forward.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.phoronix.com/news/VirtualBox-Fork-Likely&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #rust #compilers #kernel-os&lt;/p&gt;</summary>
+    <title>Concurrency in the Linux IP stack using RSS and IP fragmentation</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-19-05-concurrency-in-the-linux-ip"/>
+    <link rel="related" href="https://projectzero.google/2026/12/linux-ip-concurrency.html"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-19-05-concurrency-in-the-linux-ip</id>
+    <updated>2026-12-18T08:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;The recent Linux kernel TCP race condition CVE-2026-98432 can be triggered through concurrent processing of incoming packets associated with a single TCP connection. The main publicly-discussed approach to trigger such concurrent processing is Multipath TCP.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://projectzero.google/2026/12/linux-ip-concurrency.html&quot;&gt;Google Project Zero&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #kernel-os&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>SysWeaver: Mining User-space Utilities for Kernel Fuzzing</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-42-sysweaver-mining-user-space-utilities"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.27584"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-42-sysweaver-mining-user-space-utilities</id>
-    <updated>2026-12-16T22:00:58+00:00</updated>
-    <summary type="html">&lt;p&gt;Kernel subsystems are inherently stateful, and traversing their state machines often requires well-formed syscall sequences that satisfy complex temporal and relational constraints. Although a domain-specific language (DSL) such as Syzlang can comprehensively describe individual syscalls, it is limited in expressing meaningful syscall sequences.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.27584&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #cryptography #kernel-os&lt;/p&gt;</summary>
+    <title>Testing ubiquitous binary formats, Part 1: zlib(s)</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-19-15-testing-ubiquitous-binary-formats-part"/>
+    <link rel="related" href="https://projectzero.google/2026/12/ubiquitous-binary-zlib.html"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-19-15-testing-ubiquitous-binary-formats-part</id>
+    <updated>2026-12-10T08:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;Some of the most ubiquitous attack surfaces are in complex low-level binary parsers - like compression libraries and media decoders - that are tedious to manually audit and test. Over the past few years, I have spent a lot of time manually auditing and using LLMs to audit these codebases.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://projectzero.google/2026/12/ubiquitous-binary-zlib.html&quot;&gt;Google Project Zero&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #kernel-os #agents&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>CVE-2026-145930 &quot;Dirty Wrap&quot;: Linux privilege escalation on every kernel from v4.20 (2018) to v7.4-rc6</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-25-cve-2026-145930-dirty-wrap"/>
-    <link rel="related" href="https://seclists.org/oss-sec/2026/q4/1214"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-25-cve-2026-145930-dirty-wrap</id>
-    <updated>2026-12-16T22:54:22+00:00</updated>
-    <summary type="html">&lt;p&gt;CVE-2026-145930 &amp;quot;Dirty Wrap&amp;quot;: Linux privilege escalation on every kernel from v4.20 (2018) to v7.4-rc6&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://seclists.org/oss-sec/2026/q4/1214&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #rust #compilers #infosec #kernel-os&lt;/p&gt;</summary>
+    <title>Nocera: BlueZ news 2026</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-19-25-nocera-bluez-news-2026"/>
+    <link rel="related" href="https://lwn.net/Articles/1115151/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-19-25-nocera-bluez-news-2026</id>
+    <updated>2026-12-18T19:36:24+00:00</updated>
+    <summary type="html">&lt;p&gt;Bastien Nocera has written a blog post about some of the things he&amp;apos;s been working on for the BlueZ Linux Bluetooth stack, as well as what&amp;apos;s next. He notes the trouble the project has had with the old .org domain for the BlueZ project, working to move to the Meson build system , documentation improvements, and looking to integrate Rust code.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1115151/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance #rust&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Chigusa: Efficient Multiprogramming for Local Generative AI Applications with Cooperative Runtimes</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-62-chigusa-efficient-multiprogramming-for-local"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.27712"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-62-chigusa-efficient-multiprogramming-for-local</id>
-    <updated>2026-12-17T01:08:08+00:00</updated>
-    <summary type="html">&lt;p&gt;Users increasingly run generative AI (GenAI) inference on personal devices for cost, latency, and privacy reasons. As with traditional multiprogramming, they also want to run multiple GenAI applications concurrently.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.27712&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #ml-theory #kernel-os&lt;/p&gt;</summary>
+    <title>[$] Git prepares for its 3.0 release</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-19-35-git-prepares-for-its-3"/>
+    <link rel="related" href="https://lwn.net/Articles/1113183/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-19-35-git-prepares-for-its-3</id>
+    <updated>2026-12-18T14:53:37+00:00</updated>
+    <summary type="html">&lt;p&gt;Junio C. Hamano announced the second release candidate for Git v2.98.0 on December 15. The new version adds a number of new features, and includes a good amount of preparatory work for version 3.0 , which has been planned for some time.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1113183/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Systemd v263 released</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-35-systemd-v263-released"/>
-    <link rel="related" href="https://lwn.net/Articles/1114741/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-35-systemd-v263-released</id>
-    <updated>2026-12-17T15:53:34+00:00</updated>
-    <summary type="html">&lt;p&gt;Systemd v263 has been released. Noteworthy new features include the addition of a pseudo-TTY broker, ability to restrict display of boot menu items using UKI profiles with systemd-boot , new metrics providers for systemd-report , and much more.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1114741/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance&lt;/p&gt;</summary>
+    <title>Linux Mint 27 released</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-19-45-linux-mint-27-released"/>
+    <link rel="related" href="https://lwn.net/Articles/1115134/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-19-45-linux-mint-27-released</id>
+    <updated>2026-12-18T14:35:11+00:00</updated>
+    <summary type="html">&lt;p&gt;Linux Mint 27 (&amp;quot;Adrien&amp;quot;) has been released. This is a long-term-support release that will be updated through 2031.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1115134/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>[$] The trouble with FUSE mounts in user namespaces</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-45-the-trouble-with-fuse-mounts"/>
-    <link rel="related" href="https://lwn.net/Articles/1112005/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-45-the-trouble-with-fuse-mounts</id>
-    <updated>2026-12-17T15:27:30+00:00</updated>
-    <summary type="html">&lt;p&gt;Many security vulnerabilities are the result of race conditions, usually stemming from incompletely controlled concurrent access to resources. Exploiting race conditions can be difficult, requiring the creation of multiple events, in the correct order, within a tight time window.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1112005/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance #infosec&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>X.Org Xservers 26.1.0 released</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-55-x-org-xservers-26-1"/>
-    <link rel="related" href="https://lwn.net/Articles/1114733/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-55-x-org-xservers-26-1</id>
-    <updated>2026-12-17T14:57:55+00:00</updated>
-    <summary type="html">&lt;p&gt;Version 26.1.0 of Xwayland, as well as version 26.1.0 of all of the non-Xwayland servers (Xorg, Xephyr, Xnest, Xvfb, Xwin, and Xquartz) have been released. Some of the major features in the Xorg release—mentioned in the first release candidate announcement in August—include addition of the DRM platform for BSD, multiple CRTC support, and many bug fixes.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1114733/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance&lt;/p&gt;</summary>
+    <title>Minimizing Thermal Variation Across System Components</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-19-85-minimizing-thermal-variation-across-system"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.29235"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-19-85-minimizing-thermal-variation-across-system</id>
+    <updated>2026-12-17T17:42:17+00:00</updated>
+    <summary type="html">&lt;p&gt;Thermal overheating is a serious concern in modern supercomputing systems. Elevated temperature levels reduce the reliability and the lifetime of the underlying hardware and increase their power consumption.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.29235&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os&lt;/p&gt;</summary>
   </entry>
 </feed>

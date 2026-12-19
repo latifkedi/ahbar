@@ -5,29 +5,37 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-performance.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-performance.xml</id>
-  <updated>2026-12-18T02:27:23.176127957+00:00</updated>
+  <updated>2026-12-19T06:23:14.779835355+00:00</updated>
   <entry>
-    <title>Systemd v263 released</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-35-systemd-v263-released"/>
-    <link rel="related" href="https://lwn.net/Articles/1114741/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-35-systemd-v263-released</id>
-    <updated>2026-12-17T15:53:34+00:00</updated>
-    <summary type="html">&lt;p&gt;Systemd v263 has been released. Noteworthy new features include the addition of a pseudo-TTY broker, ability to restrict display of boot menu items using UKI profiles with systemd-boot , new metrics providers for systemd-report , and much more.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1114741/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance&lt;/p&gt;</summary>
+    <title>Shed the Load: How Discord Sheds the Right Traffic When Things Go Wrong</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-19-31-shed-the-load-how-discord"/>
+    <link rel="related" href="https://discord.com/blog/how-discord-sheds-the-right-traffic-when-things-go-wrong"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-19-31-shed-the-load-how-discord</id>
+    <updated>2026-12-18T13:07:48+00:00</updated>
+    <summary type="html">&lt;p&gt;Not all traffic is equal. Here&amp;apos;s how Discord tags every request with a tier and uses tier-aware circuit breakers to shed typing events before chat ever feels it.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://discord.com/blog/how-discord-sheds-the-right-traffic-when-things-go-wrong&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #rust #compilers #distributed-systems #performance&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>[$] The trouble with FUSE mounts in user namespaces</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-45-the-trouble-with-fuse-mounts"/>
-    <link rel="related" href="https://lwn.net/Articles/1112005/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-45-the-trouble-with-fuse-mounts</id>
-    <updated>2026-12-17T15:27:30+00:00</updated>
-    <summary type="html">&lt;p&gt;Many security vulnerabilities are the result of race conditions, usually stemming from incompletely controlled concurrent access to resources. Exploiting race conditions can be difficult, requiring the creation of multiple events, in the correct order, within a tight time window.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1112005/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance #infosec&lt;/p&gt;</summary>
+    <title>Nocera: BlueZ news 2026</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-19-25-nocera-bluez-news-2026"/>
+    <link rel="related" href="https://lwn.net/Articles/1115151/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-19-25-nocera-bluez-news-2026</id>
+    <updated>2026-12-18T19:36:24+00:00</updated>
+    <summary type="html">&lt;p&gt;Bastien Nocera has written a blog post about some of the things he&amp;apos;s been working on for the BlueZ Linux Bluetooth stack, as well as what&amp;apos;s next. He notes the trouble the project has had with the old .org domain for the BlueZ project, working to move to the Meson build system , documentation improvements, and looking to integrate Rust code.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1115151/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance #rust&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>X.Org Xservers 26.1.0 released</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-55-x-org-xservers-26-1"/>
-    <link rel="related" href="https://lwn.net/Articles/1114733/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-55-x-org-xservers-26-1</id>
-    <updated>2026-12-17T14:57:55+00:00</updated>
-    <summary type="html">&lt;p&gt;Version 26.1.0 of Xwayland, as well as version 26.1.0 of all of the non-Xwayland servers (Xorg, Xephyr, Xnest, Xvfb, Xwin, and Xquartz) have been released. Some of the major features in the Xorg release—mentioned in the first release candidate announcement in August—include addition of the DRM platform for BSD, multiple CRTC support, and many bug fixes.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1114733/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance&lt;/p&gt;</summary>
+    <title>[$] Git prepares for its 3.0 release</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-19-35-git-prepares-for-its-3"/>
+    <link rel="related" href="https://lwn.net/Articles/1113183/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-19-35-git-prepares-for-its-3</id>
+    <updated>2026-12-18T14:53:37+00:00</updated>
+    <summary type="html">&lt;p&gt;Junio C. Hamano announced the second release candidate for Git v2.98.0 on December 15. The new version adds a number of new features, and includes a good amount of preparatory work for version 3.0 , which has been planned for some time.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1113183/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Linux Mint 27 released</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-19-45-linux-mint-27-released"/>
+    <link rel="related" href="https://lwn.net/Articles/1115134/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-19-45-linux-mint-27-released</id>
+    <updated>2026-12-18T14:35:11+00:00</updated>
+    <summary type="html">&lt;p&gt;Linux Mint 27 (&amp;quot;Adrien&amp;quot;) has been released. This is a long-term-support release that will be updated through 2031.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1115134/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance&lt;/p&gt;</summary>
   </entry>
 </feed>

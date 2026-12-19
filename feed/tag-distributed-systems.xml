@@ -5,69 +5,53 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-distributed-systems.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-distributed-systems.xml</id>
-  <updated>2026-12-18T02:27:23.176127957+00:00</updated>
+  <updated>2026-12-19T06:23:14.779835355+00:00</updated>
   <entry>
-    <title>SysWeaver: Mining User-space Utilities for Kernel Fuzzing</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-42-sysweaver-mining-user-space-utilities"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.27584"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-42-sysweaver-mining-user-space-utilities</id>
-    <updated>2026-12-16T22:00:58+00:00</updated>
-    <summary type="html">&lt;p&gt;Kernel subsystems are inherently stateful, and traversing their state machines often requires well-formed syscall sequences that satisfy complex temporal and relational constraints. Although a domain-specific language (DSL) such as Syzlang can comprehensively describe individual syscalls, it is limited in expressing meaningful syscall sequences.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.27584&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #cryptography #kernel-os&lt;/p&gt;</summary>
+    <title>Shed the Load: How Discord Sheds the Right Traffic When Things Go Wrong</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-19-31-shed-the-load-how-discord"/>
+    <link rel="related" href="https://discord.com/blog/how-discord-sheds-the-right-traffic-when-things-go-wrong"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-19-31-shed-the-load-how-discord</id>
+    <updated>2026-12-18T13:07:48+00:00</updated>
+    <summary type="html">&lt;p&gt;Not all traffic is equal. Here&amp;apos;s how Discord tags every request with a tier and uses tier-aware circuit breakers to shed typing events before chat ever feels it.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://discord.com/blog/how-discord-sheds-the-right-traffic-when-things-go-wrong&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #rust #compilers #distributed-systems #performance&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Loghub-3.0: A Large-Scale SWE-Aligned Observability Benchmark for Agentic Cloud Systems</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-71-loghub-3-0-a-large"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.27806"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-71-loghub-3-0-a-large</id>
-    <updated>2026-12-17T03:07:24+00:00</updated>
-    <summary type="html">&lt;p&gt;Cloud observability and AIOps pipelines are often evaluated on loud faults such as crashes, resource spikes, and packet drops. In agentic cloud systems, services can accept well-formed but unauthorized requests while containers stay healthy and resource usage remains flat.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.27806&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #cryptography #ml-theory&lt;/p&gt;</summary>
+    <title>Prefix-Cache Thrashing: Stability Limits and Admission Control in LLM Agent Serving</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-19-32-prefix-cache-thrashing-stability-limits"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.29390"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-19-32-prefix-cache-thrashing-stability-limits</id>
+    <updated>2026-12-17T18:50:32+00:00</updated>
+    <summary type="html">&lt;p&gt;Multi-turn LLM agents resend growing contexts each turn, relying on GPU prefix caches to bypass redundant prefill. Above an engine&amp;apos;s cache-disabled (all-miss) throughput, steady-state service requires high KV-cache hit rates.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.29390&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #ml-theory #inference&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Arma: a high-performance BFT ordering service for Chaguar</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-81-arma-a-high-performance-bft"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.27544"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-81-arma-a-high-performance-bft</id>
-    <updated>2026-12-16T21:18:56+00:00</updated>
-    <summary type="html">&lt;p&gt;Chaguar (formerly Fabric-X) is a fundamental re-architecture of Hyperledger Fabric, which is geared towards high-performance, high-volume financial systems for digital asset trading. Chaguar introduces a new ordering service based on Arma, a scalable high-performance Byzantine Fault Tolerant ordering protocol.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.27544&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #cryptography #rust&lt;/p&gt;</summary>
+    <title>Minimal Front-Door Adjustment Sets: Fast Algorithms for a Generalized Complete Criterion</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-19-71-minimal-front-door-adjustment-sets"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.29405"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-19-71-minimal-front-door-adjustment-sets</id>
+    <updated>2026-12-17T18:54:10+00:00</updated>
+    <summary type="html">&lt;p&gt;Front-door adjustment identifies causal effects from observational data even when the treatment and the outcome share unobserved confounders. Pearl&amp;apos;s front-door criterion gives sufficient, but not necessary, graphical conditions for the validity of the front-door formula.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.29405&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #ml-theory #algorithms&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>BevoDB: Subsecond Private Information Retrieval on Multi-Terabyte Databases Without GPUs or Client Hints</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-17-bevodb-subsecond-private-information-retrieval"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.27817"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-17-bevodb-subsecond-private-information-retrieval</id>
-    <updated>2026-12-17T03:15:20+00:00</updated>
-    <summary type="html">&lt;p&gt;Private information retrieval (PIR) allows clients to retrieve records without revealing which records they access. However, achieving both low latency and communication at multi-terabyte scale remains challenging.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.27817&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #cryptography #databases&lt;/p&gt;</summary>
+    <title>The Weisfeiler--Leman dimension of strongly regular graphs</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-19-43-the-weisfeiler-leman-dimension-of"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.29404"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-19-43-the-weisfeiler-leman-dimension-of</id>
+    <updated>2026-12-17T18:54:04+00:00</updated>
+    <summary type="html">&lt;p&gt;We show that the Weisfeiler--Leman dimension of strongly regular graphs of order $n$ is $Θ(\log n)$. Every strongly regular graph of order $n$ is identified by the $O(\log n)$-dimensional Weisfeiler--Leman algorithm, and for infinitely many $n$ there are non-isomorphic strongly regular graphs of order $n$ that the $k$-dimensional algorithm cannot distinguish…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.29404&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #combinatorics #algorithms&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>On t-stable matchings for roommates. Part I: Existence and algorithmic complexity</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-53-on-t-stable-matchings-for"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.27472"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-53-on-t-stable-matchings-for</id>
-    <updated>2026-12-16T19:55:36+00:00</updated>
-    <summary type="html">&lt;p&gt;We define and explore the notion of t-stability for the roommates problem. A matching is called t-stable if no unmatched pair would each gain at least t by switching from their partners.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.27472&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #combinatorics #algorithms&lt;/p&gt;</summary>
+    <title>Self-Induced Livelock in LLM Agent Harnesses</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-19-82-self-induced-livelock-in-llm"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.29384"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-19-82-self-induced-livelock-in-llm</id>
+    <updated>2026-12-17T18:49:50+00:00</updated>
+    <summary type="html">&lt;p&gt;A coding agent can read the right files yet never see them together. Its harness calls the language model and runs its tools.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.29384&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #software-architecture #ml-theory&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>A Multi-GPU Study of 2D Operator Dynamics: Timing, Autocorrelation, and Pauli Weight</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-54-a-multi-gpu-study-of"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.27778"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-54-a-multi-gpu-study-of</id>
-    <updated>2026-12-17T02:30:20+00:00</updated>
-    <summary type="html">&lt;p&gt;Simulating the dynamics of an operator on a two-dimensional lattice is a compromise among memory, speed, and the accuracy of the observables we want to compute and, eventually, measure in practice. We use tensor networks and our own GPU-native implementation to investigate three things: the performance available from the several GPUs of a single node, the role of the precision of the linear-algebra routines, and the…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.27778&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #quantum-computing #post-quantum&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Beyond Static Fidelity: Append-Observational Distortion for KV Cache Compression</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-72-beyond-static-fidelity-append-observational"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.27765"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-72-beyond-static-fidelity-append-observational</id>
-    <updated>2026-12-17T02:17:16+00:00</updated>
-    <summary type="html">&lt;p&gt;Key-value (KV) cache compression is essential for long-context language model inference, yet preserving current attention outputs does not necessarily preserve future attention behavior. In softmax attention, discrepancies in historical partition mass can remain invisible to static compression objectives and become consequential when new tokens are appended.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.27765&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #ml-theory #llm&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Leveraging Collective Communication to Relieve Straggler Situation in Hybrid Parallel LLM Training</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-82-leveraging-collective-communication-to-relieve"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.27662"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-82-leveraging-collective-communication-to-relieve</id>
-    <updated>2026-12-16T23:52:45+00:00</updated>
-    <summary type="html">&lt;p&gt;Graphics Processing Units (GPUs) are the most popular hardware accelerators for artificial intelligence (AI) training today. As AI models and their training datasets have grown significantly in size and are no longer suitable for training on a single GPU, distributed training has become the standard.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.27662&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #computer-architecture #combinatorics&lt;/p&gt;</summary>
+    <title>Executable contracts and version selection govern capability retention in artificial intelligence agents</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-19-87-executable-contracts-and-version-selection"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.29296"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-19-87-executable-contracts-and-version-selection</id>
+    <updated>2026-12-17T18:11:38+00:00</updated>
+    <summary type="html">&lt;p&gt;Artificial intelligence agents handing over scientific control software across isolated sessions can archive every revision yet still lose verified physical capability. Built atop OmniForge, we formalize TENET, an executable-contract framework that binds each transferable program to a typed six-tuple record, decouples computational identity from qualification authority via orthogonal cryptographic hashes, and…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.29296&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #ml-theory #robotics&lt;/p&gt;</summary>
   </entry>
 </feed>

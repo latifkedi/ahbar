@@ -5,53 +5,85 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-ml-theory.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-ml-theory.xml</id>
-  <updated>2026-12-18T02:27:23.176127957+00:00</updated>
+  <updated>2026-12-19T06:23:14.779835355+00:00</updated>
   <entry>
-    <title>Loghub-3.0: A Large-Scale SWE-Aligned Observability Benchmark for Agentic Cloud Systems</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-71-loghub-3-0-a-large"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.27806"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-71-loghub-3-0-a-large</id>
-    <updated>2026-12-17T03:07:24+00:00</updated>
-    <summary type="html">&lt;p&gt;Cloud observability and AIOps pipelines are often evaluated on loud faults such as crashes, resource spikes, and packet drops. In agentic cloud systems, services can accept well-formed but unauthorized requests while containers stay healthy and resource usage remains flat.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.27806&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #cryptography #ml-theory&lt;/p&gt;</summary>
+    <title>Prefix-Cache Thrashing: Stability Limits and Admission Control in LLM Agent Serving</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-19-32-prefix-cache-thrashing-stability-limits"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.29390"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-19-32-prefix-cache-thrashing-stability-limits</id>
+    <updated>2026-12-17T18:50:32+00:00</updated>
+    <summary type="html">&lt;p&gt;Multi-turn LLM agents resend growing contexts each turn, relying on GPU prefix caches to bypass redundant prefill. Above an engine&amp;apos;s cache-disabled (all-miss) throughput, steady-state service requires high KV-cache hit rates.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.29390&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #ml-theory #inference&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Availability Is Not Authorization: Unauthorized Entitlement Consumption in Agentic Commerce</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-52-availability-is-not-authorization-unauthorized"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.27733"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-52-availability-is-not-authorization-unauthorized</id>
-    <updated>2026-12-17T01:28:29+00:00</updated>
-    <summary type="html">&lt;p&gt;Shopping agents pay with cash and non-cash entitlements (points, miles, store credit, certificates, coupons). Cash budgets bound the first; reviewed evaluations do not.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.27733&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #ml-theory #cryptography #agents&lt;/p&gt;</summary>
+    <title>Minimal Front-Door Adjustment Sets: Fast Algorithms for a Generalized Complete Criterion</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-19-71-minimal-front-door-adjustment-sets"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.29405"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-19-71-minimal-front-door-adjustment-sets</id>
+    <updated>2026-12-17T18:54:10+00:00</updated>
+    <summary type="html">&lt;p&gt;Front-door adjustment identifies causal effects from observational data even when the treatment and the outcome share unobserved confounders. Pearl&amp;apos;s front-door criterion gives sufficient, but not necessary, graphical conditions for the validity of the front-door formula.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.29405&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #ml-theory #algorithms&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Chigusa: Efficient Multiprogramming for Local Generative AI Applications with Cooperative Runtimes</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-62-chigusa-efficient-multiprogramming-for-local"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.27712"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-62-chigusa-efficient-multiprogramming-for-local</id>
-    <updated>2026-12-17T01:08:08+00:00</updated>
-    <summary type="html">&lt;p&gt;Users increasingly run generative AI (GenAI) inference on personal devices for cost, latency, and privacy reasons. As with traditional multiprogramming, they also want to run multiple GenAI applications concurrently.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.27712&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #ml-theory #kernel-os&lt;/p&gt;</summary>
+    <title>The Discrete-Continuous Choice Neural Network (DCC-NN): A Neural Network-Assisted Kuhn-Tucker Demand Model</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-19-52-the-discrete-continuous-choice-neural"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.29377"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-19-52-the-discrete-continuous-choice-neural</id>
+    <updated>2026-12-17T18:48:02+00:00</updated>
+    <summary type="html">&lt;p&gt;Kuhn-Tucker demand models, such as the multiple discrete-continuous extreme value (MDCEV) model, require the analyst to fix the baseline utility a priori, and a misspecification carries over to predicted demand, corners, elasticities and welfare. This paper proposes the discrete-continuous choice neural network (DCC-NN), which adds a neural network shared across goods to the baseline utility of the MDCEV and keeps…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.29377&quot;&gt;arXiv Statistical Machine Learning (stat.ML)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #probability-stats #econometrics #neuroscience&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Beyond Static Fidelity: Append-Observational Distortion for KV Cache Compression</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-72-beyond-static-fidelity-append-observational"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.27765"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-72-beyond-static-fidelity-append-observational</id>
-    <updated>2026-12-17T02:17:16+00:00</updated>
-    <summary type="html">&lt;p&gt;Key-value (KV) cache compression is essential for long-context language model inference, yet preserving current attention outputs does not necessarily preserve future attention behavior. In softmax attention, discrepancies in historical partition mass can remain invisible to static compression objectives and become consequential when new tokens are appended.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.27765&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #ml-theory #llm&lt;/p&gt;</summary>
+    <title>Training Thermodynamic Language Models for Code by Semantic Mutational Learning</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-19-72-training-thermodynamic-language-models-for"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.29391"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-19-72-training-thermodynamic-language-models-for</id>
+    <updated>2026-12-17T18:50:48+00:00</updated>
+    <summary type="html">&lt;p&gt;Code large language models (LLMs) learn single-sequence (one-body) distributions of syntactic plausibility, yet token likelihood cannot separate specification-satisfying programs from fluent hallucinations, just as protein language models score foldability… Softmax attention has the form of the Boltzmann distribution and sequence negative log-probability has the form of a free energy: a convergence defining…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.29391&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #ml-theory #genomics-proteins&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Diagnosing Included Variable Bias from Mismeasured Confounders</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-28-diagnosing-included-variable-bias-from"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.27788"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-28-diagnosing-included-variable-bias-from</id>
-    <updated>2026-12-17T02:45:30+00:00</updated>
-    <summary type="html">&lt;p&gt;We study regressions with a binary confounder proxied by a binary classifier prediction. Omitting the proxy leaves omitted variable bias; including it can introduce included variable bias.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.27788&quot;&gt;arXiv Economics (econ.EM, econ.GN, econ.TH)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #econometrics #macroeconomics #ml-theory&lt;/p&gt;</summary>
+    <title>cyclinbayes: Bayesian Causal Discovery with Linear Non-Gaussian Directed Acyclic and Cyclic Graphical Models</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-19-62-cyclinbayes-bayesian-causal-discovery-with"/>
+    <link rel="related" href="http://jmlr.org/papers/v27/26-0709.html"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-19-62-cyclinbayes-bayesian-causal-discovery-with</id>
+    <updated>2026-12-19T06:23:14.968420974+00:00</updated>
+    <summary type="html">&lt;p&gt;We introduce cyclinbayes, an open-source R package for discovering linear causal relationships with both acyclic and cyclic structures. The package employs scalable Bayesian approaches with spike-and-slab priors to learn directed acyclic graphs (DAGs) and directed cyclic graphs (DCGs) under non-Gaussian noise.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;http://jmlr.org/papers/v27/26-0709.html&quot;&gt;Journal of Machine Learning Research (JMLR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #reinforcement-learning #combinatorics&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>A Generative Computational Calculus of Physical Complexity</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-10-a-generative-computational-calculus-of"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.27622"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-10-a-generative-computational-calculus-of</id>
-    <updated>2026-12-16T22:54:14+00:00</updated>
-    <summary type="html">&lt;p&gt;Quantifying the complexity of empirical data remains fragmented across incompatible measures, while the deepest theoretical constructs---Kolmogorov complexity, logical depth, and effective complexity---are formally uncomputable. Here we invert the classical measurement program through non-equilibrium statistical mechanics: rather than applying a static estimator \emph{to} data, we ask how much dynamical work is…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.27622&quot;&gt;arXiv Game Theory, Complex Systems &amp;amp; Soc-Phys (cs.GT, nlin.AO, physics.soc-ph)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #decision-theory #complex-systems #ml-theory #topology&lt;/p&gt;</summary>
+    <title>Self-Induced Livelock in LLM Agent Harnesses</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-19-82-self-induced-livelock-in-llm"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.29384"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-19-82-self-induced-livelock-in-llm</id>
+    <updated>2026-12-17T18:49:50+00:00</updated>
+    <summary type="html">&lt;p&gt;A coding agent can read the right files yet never see them together. Its harness calls the language model and runs its tools.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.29384&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #software-architecture #ml-theory&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Entropy-Weighted Window Coverage for Auditing Language Model Watermarks</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-19-57-entropy-weighted-window-coverage-for"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.29372"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-19-57-entropy-weighted-window-coverage-for</id>
+    <updated>2026-12-17T18:47:03+00:00</updated>
+    <summary type="html">&lt;p&gt;A sliding-window watermark hashes a secret key with the preceding $L$ tokens to score candidate next tokens: the generator favors high scores, and the detector flags passages whose score alignment yields a $p$-value below $α$. Entropy-calibrated schemes such as OpenAI&amp;apos;s textGrain scale their watermark target with next-token uncertainty (entropy) while preserving the key-averaged distribution.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.29372&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #llm #ml-theory&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Negotiation-Based Attacks on Language Model Agents</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-19-67-negotiation-based-attacks-on-language"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.29325"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-19-67-negotiation-based-attacks-on-language</id>
+    <updated>2026-12-17T18:25:04+00:00</updated>
+    <summary type="html">&lt;p&gt;LLM agents increasingly act on users&amp;apos; behalf, and as services deploy agents of their own, these agents interact with each other over multi-turn conversations. Whether sharing a piece of user information is appropriate depends on the task, so a user agent cannot simply refuse sensitive requests: it must decide during the conversation what the task actually needs.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.29325&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #ml-theory #llm&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Suppressed, Not Removed: Clean Mentions of a Trigger Raise the Poisoning Threshold but Leave the Backdoor Hidden</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-19-77-suppressed-not-removed-clean-mentions"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.29300"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-19-77-suppressed-not-removed-clean-mentions</id>
+    <updated>2026-12-17T18:13:16+00:00</updated>
+    <summary type="html">&lt;p&gt;About 250 poisoned documents backdoor language models regardless of corpus size, but in that finding the trigger never occurs in clean text. We vary counter-evidence: clean documents in which the trigger is followed by ordinary text.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.29300&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #ml-theory&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Executable contracts and version selection govern capability retention in artificial intelligence agents</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-19-87-executable-contracts-and-version-selection"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.29296"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-19-87-executable-contracts-and-version-selection</id>
+    <updated>2026-12-17T18:11:38+00:00</updated>
+    <summary type="html">&lt;p&gt;Artificial intelligence agents handing over scientific control software across isolated sessions can archive every revision yet still lose verified physical capability. Built atop OmniForge, we formalize TENET, an executable-contract framework that binds each transferable program to a typed six-tuple record, decouples computational identity from qualification authority via orthogonal cryptographic hashes, and…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.29296&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #ml-theory #robotics&lt;/p&gt;</summary>
   </entry>
 </feed>

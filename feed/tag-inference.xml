@@ -5,5 +5,13 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-inference.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-inference.xml</id>
-  <updated>2026-12-18T02:27:23.176127957+00:00</updated>
+  <updated>2026-12-19T06:23:14.779835355+00:00</updated>
+  <entry>
+    <title>Prefix-Cache Thrashing: Stability Limits and Admission Control in LLM Agent Serving</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-19-32-prefix-cache-thrashing-stability-limits"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.29390"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-19-32-prefix-cache-thrashing-stability-limits</id>
+    <updated>2026-12-17T18:50:32+00:00</updated>
+    <summary type="html">&lt;p&gt;Multi-turn LLM agents resend growing contexts each turn, relying on GPU prefix caches to bypass redundant prefill. Above an engine&amp;apos;s cache-disabled (all-miss) throughput, steady-state service requires high KV-cache hit rates.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.29390&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #ml-theory #inference&lt;/p&gt;</summary>
+  </entry>
 </feed>

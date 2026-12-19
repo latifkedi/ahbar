@@ -5,77 +5,77 @@
   <link href="https://latifkedi.github.io/ahbar/feed/area-crypto.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/area-crypto.xml</id>
-  <updated>2026-12-18T02:27:23.176127957+00:00</updated>
+  <updated>2026-12-19T06:23:14.779835355+00:00</updated>
   <entry>
-    <title>Go, 256-bit ECC, and Post-Quantum Cryptography</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-07-go-256-bit-ecc-and"/>
-    <link rel="related" href="https://go.dev/blog/go-256ecc-pqc"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-07-go-256-bit-ecc-and</id>
-    <updated>2026-12-17T22:39:30+00:00</updated>
-    <summary type="html">&lt;p&gt;How the latest Go release incorporates the NSA’s guidance towards post-quantum cryptography.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://go.dev/blog/go-256ecc-pqc&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #rust #compilers #go #cryptography&lt;/p&gt;</summary>
+    <title>ERC-8556: Post-Quantum Privacy Pool for Ethereum</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-19-07-erc-8556-post-quantum-privacy"/>
+    <link rel="related" href="https://ethresear.ch/t/erc-8556-post-quantum-privacy-pool-for-ethereum/26467"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-19-07-erc-8556-post-quantum-privacy</id>
+    <updated>2026-12-18T03:19:28+00:00</updated>
+    <summary type="html">&lt;p&gt;Author: PLabs ( @PLabs4 ), Cyimon ( @Cyimon ) · Status: Draft · Type: Standards Track · Category: Core · Created: 2026-12-09 · Requires: EIP-8288 Description: Post-quantum shielded pools via hash-based keys, STARK proofs, hash-based commitments, and… Related: EIP-8288 Magicians · EIP-8288 · Paper (informative metrics): Post-Quantum Privacy Protocols on Ethereum This draft specifies a post-quantum upgrade…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/erc-8556-post-quantum-privacy-pool-for-ethereum/26467&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #zkp #consensus #rust #post-quantum&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>BevoDB: Subsecond Private Information Retrieval on Multi-Terabyte Databases Without GPUs or Client Hints</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-17-bevodb-subsecond-private-information-retrieval"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.27817"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-17-bevodb-subsecond-private-information-retrieval</id>
-    <updated>2026-12-17T03:15:20+00:00</updated>
-    <summary type="html">&lt;p&gt;Private information retrieval (PIR) allows clients to retrieve records without revealing which records they access. However, achieving both low latency and communication at multi-terabyte scale remains challenging.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.27817&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #cryptography #databases&lt;/p&gt;</summary>
+    <title>Sequential Unwrapped Permutation Combiners vs. Salted XOR for Post-Quantum Hash Signatures: Lean 4 Proofs and ARMv8 Hardware Benchmarks</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-19-17-sequential-unwrapped-permutation-combiners-vs"/>
+    <link rel="related" href="https://ethresear.ch/t/sequential-unwrapped-permutation-combiners-vs-salted-xor-for-post-quantum-hash-signatures-lean-4-proofs-and-armv8-hardware-benchmarks/26389"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-19-17-sequential-unwrapped-permutation-combiners-vs</id>
+    <updated>2026-12-10T01:05:22+00:00</updated>
+    <summary type="html">&lt;p&gt;Motivation In a recent discussion on future-proofing post-quantum hash-based signatures (such as SLH-DSA, leanSPHINCS, and leanXMSS) against single-family cryptanalytic breaks or trapdoors, Arthur Breitman asked why not use a salted XOR combiner:… Vitalik Buterin suggested an alternative : unwrap the hashes to their underlying inner permutations, compose the permutations sequentially inside a single outer wrapper…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/sequential-unwrapped-permutation-combiners-vs-salted-xor-for-post-quantum-hash-signatures-lean-4-proofs-and-armv8-hardware-benchmarks/26389&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #zkp #consensus #cryptography #rust&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Zero-DKG Hash-Only Post-Quantum Threshold Quorums on Today&apos;s EVM (4.69M gas, t*=5 break-even)</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-27-zero-dkg-hash-only-post"/>
-    <link rel="related" href="https://ethresear.ch/t/zero-dkg-hash-only-post-quantum-threshold-quorums-on-todays-evm-4-69m-gas-t-5-break-even/26464"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-27-zero-dkg-hash-only-post</id>
-    <updated>2026-12-17T19:33:01+00:00</updated>
-    <summary type="html">&lt;p&gt;Can an Ethereum smart contract accept an action approved by a threshold of independent stateless hash-based signing keys in a single transaction, without distributed key generation (DKG), pairings, or an EVM hard fork? I implemented and measured a transparent recursive STARK quorum verifier ( glaux-eth/pq-stark-prover/quorum ) over Pure FIPS 205 SLH-DSA-SHA2-128s signatures.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/zero-dkg-hash-only-post-quantum-threshold-quorums-on-todays-evm-4-69m-gas-t-5-break-even/26464&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #zkp #consensus #cryptography #rust&lt;/p&gt;</summary>
+    <title>From Floating-Point to Full-Integer Signing in SOLMAE-512 and SOLMAE-1024</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-19-27-from-floating-point-to-full"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/3323"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-19-27-from-floating-point-to-full</id>
+    <updated>2026-12-12T00:35:18+00:00</updated>
+    <summary type="html">&lt;p&gt;We extend the Type-2 fixed-point implementation of SOLMAE-512 to SOLMAE-1024 and examine how arithmetic optimizations affect signing. The earlier degree-512 study reported a reduction in mean signing time from 424.47 to 326.75 ms over 1,000 trials.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3323&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>AuTHENA: Verifiable Identity, Delegation, and Mandates for Autonomous AI Agents</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-37-authena-verifiable-identity-delegation-and"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/3349"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-37-authena-verifiable-identity-delegation-and</id>
-    <updated>2026-12-13T13:43:42+00:00</updated>
-    <summary type="html">&lt;p&gt;AI agents increasingly act on users’ behalf. They access accounts, make purchases, and spawn sub agents.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3349&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #rust #combinatorics&lt;/p&gt;</summary>
+    <title>Bit-Exact Symmetric Cryptography on Commercial Edge AI Accelerators: Exactness, Wall-Plug Energy, and Five Silent Failures</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-19-37-bit-exact-symmetric-cryptography-on"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/3089"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-19-37-bit-exact-symmetric-cryptography-on</id>
+    <updated>2026-11-27T21:02:57+00:00</updated>
+    <summary type="html">&lt;p&gt;We compile seven standard symmetric primitives (the Keccak-f[1600] permutation of SHA-3, AES-128, SM4, ARIA-128, Camellia-128, ChaCha20 and Salsa20) into networks of binary threshold units with weights in {-1,0,+1}. We map them to the convolution engines of six commercial edge AI accelerator units from five vendors (a BrainChip AKD1500, two Hailo-8 cards, a MemryX MX3, the AMD XDNA 2 NPU and the VeriSilicon NPU of…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3089&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #compilers #combinatorics&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Unconditional Supersingular Endomorphism Search with Explicit Polylogarithmic Overhead</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-47-unconditional-supersingular-endomorphism-search-with"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/3298"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-47-unconditional-supersingular-endomorphism-search-with</id>
-    <updated>2026-12-10T13:44:48+00:00</updated>
-    <summary type="html">&lt;p&gt;Given a supersingular elliptic curve over $\mathbb{F}_{p^2}$, the problem OneEnd asks for one efficiently evaluable non-scalar endomorphism. We give an unconditional classical Las Vegas algorithm in the bit-cost random-access model.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3298&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #number-theory&lt;/p&gt;</summary>
+    <title>How many quadratic APN functions are there in dimension eight?</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-19-47-how-many-quadratic-apn-functions"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/3106"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-19-47-how-many-quadratic-apn-functions</id>
+    <updated>2026-11-28T20:51:32+00:00</updated>
+    <summary type="html">&lt;p&gt;Millions of extended-affine (EA) classes of quadratic almost perfect nonlinear (APN) functions on $\mathbb{F}_2^8$ are known, but not how many exist. The simplest estimates assume that a random search finds every class with about the same probability.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3106&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #databases #number-theory&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Ring-Bound Linkable Ring Signatures with Constant Online Cost</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-57-ring-bound-linkable-ring-signatures"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/3236"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-57-ring-bound-linkable-ring-signatures</id>
-    <updated>2026-12-07T01:15:47+00:00</updated>
-    <summary type="html">&lt;p&gt;In this work, we introduce RB-EQ-LRS, a linkable ring signature (LRS) scheme for static rings with $O(1)$ signature size, $O(1)$ signing time, and $O(1)$ online verification time. Recent works, such as DualDory and the Balla–Chaidos scheme, improve verification efficiency through preprocessing but produce large signatures.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3236&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp&lt;/p&gt;</summary>
+    <title>Entropy-Weighted Window Coverage for Auditing Language Model Watermarks</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-19-57-entropy-weighted-window-coverage-for"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.29372"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-19-57-entropy-weighted-window-coverage-for</id>
+    <updated>2026-12-17T18:47:03+00:00</updated>
+    <summary type="html">&lt;p&gt;A sliding-window watermark hashes a secret key with the preceding $L$ tokens to score candidate next tokens: the generator favors high scores, and the detector flags passages whose score alignment yields a $p$-value below $α$. Entropy-calibrated schemes such as OpenAI&amp;apos;s textGrain scale their watermark target with next-token uncertainty (entropy) while preserving the key-averaged distribution.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.29372&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #llm #ml-theory&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>FlexShark: Maliciously Secure Mixed-Bitwidth Transformer Inference with Efficient Modulus Conversion</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-77-flexshark-maliciously-secure-mixed-bitwidth"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.27818"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-77-flexshark-maliciously-secure-mixed-bitwidth</id>
-    <updated>2026-12-17T03:15:30+00:00</updated>
-    <summary type="html">&lt;p&gt;The widespread deployment of Transformer-based inference services has raised serious privacy concerns about proprietary models and user data. Secure two-party computation (2PC) offers a cryptographic solution by allowing two parties to collaboratively perform inference without revealing their inputs.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.27818&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #combinatorics #clean-tech&lt;/p&gt;</summary>
+    <title>Negotiation-Based Attacks on Language Model Agents</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-19-67-negotiation-based-attacks-on-language"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.29325"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-19-67-negotiation-based-attacks-on-language</id>
+    <updated>2026-12-17T18:25:04+00:00</updated>
+    <summary type="html">&lt;p&gt;LLM agents increasingly act on users&amp;apos; behalf, and as services deploy agents of their own, these agents interact with each other over multi-turn conversations. Whether sharing a piece of user information is appropriate depends on the task, so a user agent cannot simply refuse sensitive requests: it must decide during the conversation what the task actually needs.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.29325&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #ml-theory #llm&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Your Cache Leaves a Trail: Prompt Leakage through CPU-GPU KV-Cache Management</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-87-your-cache-leaves-a-trail"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.27785"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-87-your-cache-leaves-a-trail</id>
-    <updated>2026-12-17T02:38:27+00:00</updated>
-    <summary type="html">&lt;p&gt;KV-cache offloading enables memory-efficient long-context large language model (LLM) inference by extending limited GPU memory with CPU memory. To reduce CPU-GPU transfer overhead, query-driven KV selection accesses only cached states relevant to each computation.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.27785&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #infosec&lt;/p&gt;</summary>
+    <title>Suppressed, Not Removed: Clean Mentions of a Trigger Raise the Poisoning Threshold but Leave the Backdoor Hidden</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-19-77-suppressed-not-removed-clean-mentions"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.29300"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-19-77-suppressed-not-removed-clean-mentions</id>
+    <updated>2026-12-17T18:13:16+00:00</updated>
+    <summary type="html">&lt;p&gt;About 250 poisoned documents backdoor language models regardless of corpus size, but in that finding the trigger never occurs in clean text. We vary counter-evidence: clean documents in which the trigger is followed by ordinary text.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.29300&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #ml-theory&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Announcing rustup 1.29.4</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-18-67-announcing-rustup-1-29-4"/>
-    <link rel="related" href="https://blog.rust-lang.org/2026/12/17/Rustup-1.29.4/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-18-67-announcing-rustup-1-29-4</id>
-    <updated>2026-12-17T00:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;The rustup team has published a new point release of rustup, 1.29.4. Rustup is the recommended tool to install Rust , a programming language that empowers everyone to build reliable and efficient software.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://blog.rust-lang.org/2026/12/17/Rustup-1.29.4/&quot;&gt;Rust Programming Language Blog&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #rust #compilers #post-quantum #combinatorics&lt;/p&gt;</summary>
+    <title>Executable contracts and version selection govern capability retention in artificial intelligence agents</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-19-87-executable-contracts-and-version-selection"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.29296"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-19-87-executable-contracts-and-version-selection</id>
+    <updated>2026-12-17T18:11:38+00:00</updated>
+    <summary type="html">&lt;p&gt;Artificial intelligence agents handing over scientific control software across isolated sessions can archive every revision yet still lose verified physical capability. Built atop OmniForge, we formalize TENET, an executable-contract framework that binds each transferable program to a typed six-tuple record, decouples computational identity from qualification authority via orthogonal cryptographic hashes, and…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.29296&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #ml-theory #robotics&lt;/p&gt;</summary>
   </entry>
 </feed>
