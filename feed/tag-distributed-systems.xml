@@ -5,53 +5,21 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-distributed-systems.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-distributed-systems.xml</id>
-  <updated>2026-12-19T06:23:14.779835355+00:00</updated>
+  <updated>2026-12-20T06:30:31.976860523+00:00</updated>
   <entry>
-    <title>Shed the Load: How Discord Sheds the Right Traffic When Things Go Wrong</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-19-31-shed-the-load-how-discord"/>
-    <link rel="related" href="https://discord.com/blog/how-discord-sheds-the-right-traffic-when-things-go-wrong"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-19-31-shed-the-load-how-discord</id>
-    <updated>2026-12-18T13:07:48+00:00</updated>
-    <summary type="html">&lt;p&gt;Not all traffic is equal. Here&amp;apos;s how Discord tags every request with a tier and uses tier-aware circuit breakers to shed typing events before chat ever feels it.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://discord.com/blog/how-discord-sheds-the-right-traffic-when-things-go-wrong&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #rust #compilers #distributed-systems #performance&lt;/p&gt;</summary>
+    <title>SieveTok: Stateless, Exact GPU Tokenization for Batch and Online Workloads</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-20-42-sievetok-stateless-exact-gpu-tokenization"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.28884"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-20-42-sievetok-stateless-exact-gpu-tokenization</id>
+    <updated>2026-12-17T15:10:43+00:00</updated>
+    <summary type="html">&lt;p&gt;Tokenization maps UTF-8 text to the token IDs consumed by LLM systems, from corpus pipelines to prefix-aware routers, token-indexed KV caches, and long-context prefill. Because routers and KV caches hash these IDs, a tokenizer must be bit-for-bit exact, sustain corpus-scale throughput, and encode megabyte prompts quickly.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.28884&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #llm #ml-theory&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Prefix-Cache Thrashing: Stability Limits and Admission Control in LLM Agent Serving</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-19-32-prefix-cache-thrashing-stability-limits"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.29390"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-19-32-prefix-cache-thrashing-stability-limits</id>
-    <updated>2026-12-17T18:50:32+00:00</updated>
-    <summary type="html">&lt;p&gt;Multi-turn LLM agents resend growing contexts each turn, relying on GPU prefix caches to bypass redundant prefill. Above an engine&amp;apos;s cache-disabled (all-miss) throughput, steady-state service requires high KV-cache hit rates.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.29390&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #ml-theory #inference&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Minimal Front-Door Adjustment Sets: Fast Algorithms for a Generalized Complete Criterion</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-19-71-minimal-front-door-adjustment-sets"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.29405"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-19-71-minimal-front-door-adjustment-sets</id>
-    <updated>2026-12-17T18:54:10+00:00</updated>
-    <summary type="html">&lt;p&gt;Front-door adjustment identifies causal effects from observational data even when the treatment and the outcome share unobserved confounders. Pearl&amp;apos;s front-door criterion gives sufficient, but not necessary, graphical conditions for the validity of the front-door formula.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.29405&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #ml-theory #algorithms&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>The Weisfeiler--Leman dimension of strongly regular graphs</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-19-43-the-weisfeiler-leman-dimension-of"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.29404"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-19-43-the-weisfeiler-leman-dimension-of</id>
-    <updated>2026-12-17T18:54:04+00:00</updated>
-    <summary type="html">&lt;p&gt;We show that the Weisfeiler--Leman dimension of strongly regular graphs of order $n$ is $Θ(\log n)$. Every strongly regular graph of order $n$ is identified by the $O(\log n)$-dimensional Weisfeiler--Leman algorithm, and for infinitely many $n$ there are non-isomorphic strongly regular graphs of order $n$ that the $k$-dimensional algorithm cannot distinguish…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.29404&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #combinatorics #algorithms&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Self-Induced Livelock in LLM Agent Harnesses</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-19-82-self-induced-livelock-in-llm"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.29384"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-19-82-self-induced-livelock-in-llm</id>
-    <updated>2026-12-17T18:49:50+00:00</updated>
-    <summary type="html">&lt;p&gt;A coding agent can read the right files yet never see them together. Its harness calls the language model and runs its tools.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.29384&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #software-architecture #ml-theory&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Executable contracts and version selection govern capability retention in artificial intelligence agents</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-19-87-executable-contracts-and-version-selection"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.29296"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-19-87-executable-contracts-and-version-selection</id>
-    <updated>2026-12-17T18:11:38+00:00</updated>
-    <summary type="html">&lt;p&gt;Artificial intelligence agents handing over scientific control software across isolated sessions can archive every revision yet still lose verified physical capability. Built atop OmniForge, we formalize TENET, an executable-contract framework that binds each transferable program to a typed six-tuple record, decouples computational identity from qualification authority via orthogonal cryptographic hashes, and…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.29296&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #ml-theory #robotics&lt;/p&gt;</summary>
+    <title>Forecaster networks and the inflation expectations central banks read</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-20-78-forecaster-networks-and-the-inflation"/>
+    <link rel="related" href="https://cepr.org/voxeu/columns/forecaster-networks-and-inflation-expectations-central-banks-read"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-20-78-forecaster-networks-and-the-inflation</id>
+    <updated>2026-12-12T00:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;Conflicts move inflation expectations in countries far from the fighting. This column shows that how central banks read those expectations in their professional-forecaster consensus depends on who produces it.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://cepr.org/voxeu/columns/forecaster-networks-and-inflation-expectations-central-banks-read&quot;&gt;VoxEU / CEPR Economic Policy Research&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #macroeconomics #monetary-policy #distributed-systems #consensus&lt;/p&gt;</summary>
   </entry>
 </feed>

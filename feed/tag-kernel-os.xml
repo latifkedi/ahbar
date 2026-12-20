@@ -5,53 +5,61 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-kernel-os.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-kernel-os.xml</id>
-  <updated>2026-12-19T06:23:14.779835355+00:00</updated>
+  <updated>2026-12-20T06:30:31.976860523+00:00</updated>
   <entry>
-    <title>Concurrency in the Linux IP stack using RSS and IP fragmentation</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-19-05-concurrency-in-the-linux-ip"/>
-    <link rel="related" href="https://projectzero.google/2026/12/linux-ip-concurrency.html"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-19-05-concurrency-in-the-linux-ip</id>
-    <updated>2026-12-18T08:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;The recent Linux kernel TCP race condition CVE-2026-98432 can be triggered through concurrent processing of incoming packets associated with a single TCP connection. The main publicly-discussed approach to trigger such concurrent processing is Multipath TCP.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://projectzero.google/2026/12/linux-ip-concurrency.html&quot;&gt;Google Project Zero&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #kernel-os&lt;/p&gt;</summary>
+    <title>Now you can change GNOME default terminal</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-20-71-now-you-can-change-gnome"/>
+    <link rel="related" href="https://blogs.gnome.org/ignapk/2026/12/07/flatpak-stf-finalizing-terminal-intent/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-20-71-now-you-can-change-gnome</id>
+    <updated>2026-12-19T11:16:40+00:00</updated>
+    <summary type="html">&lt;p&gt;Now you can change GNOME default terminal&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://blogs.gnome.org/ignapk/2026/12/07/flatpak-stf-finalizing-terminal-intent/&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #rust #compilers #kernel-os&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Testing ubiquitous binary formats, Part 1: zlib(s)</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-19-15-testing-ubiquitous-binary-formats-part"/>
-    <link rel="related" href="https://projectzero.google/2026/12/ubiquitous-binary-zlib.html"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-19-15-testing-ubiquitous-binary-formats-part</id>
-    <updated>2026-12-10T08:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;Some of the most ubiquitous attack surfaces are in complex low-level binary parsers - like compression libraries and media decoders - that are tedious to manually audit and test. Over the past few years, I have spent a lot of time manually auditing and using LLMs to audit these codebases.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://projectzero.google/2026/12/ubiquitous-binary-zlib.html&quot;&gt;Google Project Zero&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #kernel-os #agents&lt;/p&gt;</summary>
+    <title>Stable kernels for Saturday</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-20-05-stable-kernels-for-saturday"/>
+    <link rel="related" href="https://lwn.net/Articles/1115166/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-20-05-stable-kernels-for-saturday</id>
+    <updated>2026-12-19T20:00:46+00:00</updated>
+    <summary type="html">&lt;p&gt;The 7.3.10 , 6.18.69 , 6.12.123 , 6.6.166 , and 6.1.196 stable kernel updates have been released; each contains another set of important fixes.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1115166/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Nocera: BlueZ news 2026</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-19-25-nocera-bluez-news-2026"/>
-    <link rel="related" href="https://lwn.net/Articles/1115151/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-19-25-nocera-bluez-news-2026</id>
-    <updated>2026-12-18T19:36:24+00:00</updated>
-    <summary type="html">&lt;p&gt;Bastien Nocera has written a blog post about some of the things he&amp;apos;s been working on for the BlueZ Linux Bluetooth stack, as well as what&amp;apos;s next. He notes the trouble the project has had with the old .org domain for the BlueZ project, working to move to the Meson build system , documentation improvements, and looking to integrate Rust code.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1115151/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance #rust&lt;/p&gt;</summary>
+    <title>Security updates for Friday</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-20-15-security-updates-for-friday"/>
+    <link rel="related" href="https://lwn.net/Articles/1115133/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-20-15-security-updates-for-friday</id>
+    <updated>2026-12-18T14:20:01+00:00</updated>
+    <summary type="html">&lt;p&gt;Security updates have been issued by AlmaLinux (cockpit-appstream, freerdp, grafana, kernel, mariadb-devel:10.3, nodejs22, nodejs24, nodejs:22, perl-libwww-perl:6.34, postgresql-odbc, redis:6, and redis:7), Debian (dropbear, libtomcrypt, php8.2, and php8.4),…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1115133/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance #rust #databases&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>[$] Git prepares for its 3.0 release</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-19-35-git-prepares-for-its-3"/>
-    <link rel="related" href="https://lwn.net/Articles/1113183/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-19-35-git-prepares-for-its-3</id>
-    <updated>2026-12-18T14:53:37+00:00</updated>
-    <summary type="html">&lt;p&gt;Junio C. Hamano announced the second release candidate for Git v2.98.0 on December 15. The new version adds a number of new features, and includes a good amount of preparatory work for version 3.0 , which has been planned for some time.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1113183/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance&lt;/p&gt;</summary>
+    <title>Security updates for Thursday</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-20-25-security-updates-for-thursday"/>
+    <link rel="related" href="https://lwn.net/Articles/1114731/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-20-25-security-updates-for-thursday</id>
+    <updated>2026-12-17T14:07:47+00:00</updated>
+    <summary type="html">&lt;p&gt;Security updates have been issued by AlmaLinux (389-ds-base, cifs-utils, dbus, evince, expat, fontforge, freerdp, gnupg2, grafana, gstreamer1-plugins-bad-free, gstreamer1-plugins-good, httpd:2.4, image-builder, iperf3, kernel, kernel-rt, libreswan, mod_md,…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1114731/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance #databases&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Linux Mint 27 released</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-19-45-linux-mint-27-released"/>
-    <link rel="related" href="https://lwn.net/Articles/1115134/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-19-45-linux-mint-27-released</id>
-    <updated>2026-12-18T14:35:11+00:00</updated>
-    <summary type="html">&lt;p&gt;Linux Mint 27 (&amp;quot;Adrien&amp;quot;) has been released. This is a long-term-support release that will be updated through 2031.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1115134/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #performance&lt;/p&gt;</summary>
+    <title>HyperBeam: Codebook-based beamforming for NextG networks</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-20-55-hyperbeam-codebook-based-beamforming-for"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.29033"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-20-55-hyperbeam-codebook-based-beamforming-for</id>
+    <updated>2026-12-17T16:08:43+00:00</updated>
+    <summary type="html">&lt;p&gt;Beamforming is a key control function in NextG terrestrial and non-terrestrial networks, but existing neural beam management methods can be costly for edge and on-board platforms due to their latency, memory traffic, and inference-energy demands. This paper presents HyperBeam, a Hyperdimensional Computing (HDC) framework for digital codebook-based beamforming.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.29033&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #ml-theory #combinatorics&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Minimizing Thermal Variation Across System Components</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-19-85-minimizing-thermal-variation-across-system"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.29235"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-19-85-minimizing-thermal-variation-across-system</id>
-    <updated>2026-12-17T17:42:17+00:00</updated>
-    <summary type="html">&lt;p&gt;Thermal overheating is a serious concern in modern supercomputing systems. Elevated temperature levels reduce the reliability and the lifetime of the underlying hardware and increase their power consumption.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.29235&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os&lt;/p&gt;</summary>
+    <title>Scan or Sort? Portable Run-Time Workspace Selection for Sparse Tensor Algebra</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-20-65-scan-or-sort-portable-run"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.28980"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-20-65-scan-or-sort-portable-run</id>
+    <updated>2026-12-17T15:51:42+00:00</updated>
+    <summary type="html">&lt;p&gt;Sparse linear algebra is critical to a wide range of fields, from machine learning to scientific simulations. Due to the compressed nature of sparse data formats, optimizing sparse kernels is inherently data-dependent.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.28980&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>autonuma_ext: Memory Protection Keys as an Immediate Signal for Extensible NUMA Balancing</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-20-75-autonuma-ext-memory-protection-keys"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.28865"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-20-75-autonuma-ext-memory-protection-keys</id>
+    <updated>2026-12-17T15:00:17+00:00</updated>
+    <summary type="html">&lt;p&gt;On NUMA machines, a thread runs faster when its memory is on its own node. The Linux NUMA balancer thus periodically searches for misplaced pages, by scanning the memory of each process.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.28865&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os&lt;/p&gt;</summary>
   </entry>
 </feed>
