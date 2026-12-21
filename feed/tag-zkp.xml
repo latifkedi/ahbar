@@ -5,61 +5,61 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-zkp.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-zkp.xml</id>
-  <updated>2026-12-20T06:30:31.976860523+00:00</updated>
+  <updated>2026-12-21T02:15:48.813907586+00:00</updated>
   <entry>
-    <title>Beyond Two Timestamps: A Source-Code Study of Compellable Metadata in Signal</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-20-17-beyond-two-timestamps-a-source"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/3262"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-20-17-beyond-two-timestamps-a-source</id>
-    <updated>2026-12-08T15:46:04+00:00</updated>
-    <summary type="html">&lt;p&gt;Asked on national television in December 2026 what user data Signal could hand over to the government, its president replied: &amp;quot;We cannot turn over data. We don&amp;apos;t have it.&amp;quot; Even Signal&amp;apos;s transparency archive leaves users believing it holds at most two dates per account: creation and last connection.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3262&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp&lt;/p&gt;</summary>
+    <title>QRMVL: Bounded-State Hash-Based Signatures for Bitcoin with a Stateless Fallback</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-21-27-qrmvl-bounded-state-hash-based"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/3380"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-21-27-qrmvl-bounded-state-hash-based</id>
+    <updated>2026-12-15T05:16:50+00:00</updated>
+    <summary type="html">&lt;p&gt;Hash-based signatures rest on fewer assumptions than any other post-quantum signature family, which makes them a natural replacement for Bitcoin&amp;apos;s Schnorr signatures, but the standardized stateless scheme SLH-DSA produces signatures of 7,856 bytes or more. Stateful LMS signatures with small trees are 3–10× smaller, at the price that a one-time key used twice is compromised.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3380&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #post-quantum&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Joint Guess-and-Determine Rebound Attack</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-20-27-joint-guess-and-determine-rebound"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/3332"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-20-27-joint-guess-and-determine-rebound</id>
-    <updated>2026-12-12T11:36:29+00:00</updated>
-    <summary type="html">&lt;p&gt;We present improved classical collision attacks on two representative Hirose double-block-length hash functions, HCF-AES-256 and Romulus-H, within a unified joint guess-and-determine and meet-in-the-middle rebound framework requiring only modest memory. For HCF-AES-256, prior classical attacks reached 9 rounds in the single-key setting without key differences; exploiting related-key joint differentials, we establish…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3332&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #infosec&lt;/p&gt;</summary>
+    <title>Helper-Assisted Bloom Filters for Secret-Shared Feature Extraction in Privacy-Preserving Text Classification</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-21-37-helper-assisted-bloom-filters-for"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/3252"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-21-37-helper-assisted-bloom-filters-for</id>
+    <updated>2026-12-08T02:03:45+00:00</updated>
+    <summary type="html">&lt;p&gt;Privacy-preserving text classification lets a model owner, Bob, classify a private message of a user, Alice, without either party learning the other&amp;apos;s input. In secret-sharing based solutions the dominant cost is \emph{feature extraction}: computing shares of the binary vector that indicates which of the $n$ words of Bob&amp;apos;s lexicon occur among the $m$ words of Alice&amp;apos;s message.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3252&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #rust&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Quasi-polynomial Quantum Attack on RLWE over Subfields of Smooth-Degree Cyclotomic Fields</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-20-37-quasi-polynomial-quantum-attack-on"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/3208"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-20-37-quasi-polynomial-quantum-attack-on</id>
-    <updated>2026-12-04T10:50:28+00:00</updated>
-    <summary type="html">&lt;p&gt;We extend Anthropic&amp;apos;s quasi-polynomial-time quantum algorithm for search Ring-LWE from power-of-two cyclotomic rings to the rings of integers of every subfield of $\mathbb{Q}(\zeta_M)$ when the degree $\varphi(M)$ is smooth. Here smooth means that every prime factor is bounded by a fixed power of $\log(2M)$.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3208&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #number-theory&lt;/p&gt;</summary>
+    <title>Communication is Bounded by $r^{o(1)}$</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-21-47-communication-is-bounded-by-r"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/3309"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-21-47-communication-is-bounded-by-r</id>
+    <updated>2026-12-11T08:51:57+00:00</updated>
+    <summary type="html">&lt;p&gt;In this paper, we prove that every finite total Boolean matrix of real rank $r \geq 1$ has deterministic communication complexity at most $ r^{o(1)}$. This improves on the previous upper bound of $O(r^{1/3}\log^{7}(2r))$ established by Song and Zhang [SZ26c].&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3309&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Zero-Budget Denoising for Optimizing Differentially Private Synthetic Data Generation</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-20-57-zero-budget-denoising-for-optimizing"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.29134"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-20-57-zero-budget-denoising-for-optimizing</id>
-    <updated>2026-12-17T16:58:49+00:00</updated>
-    <summary type="html">&lt;p&gt;Private Evolution (PE) is an API-only framework for differentially private (DP) synthetic text (Lin et al., 2024). Each PE iteration spends privacy budget on a noisy nearest-neighbor vote histogram used to select synthetic candidates.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.29134&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #combinatorics&lt;/p&gt;</summary>
+    <title>Privacy-Preserving Stream Joins</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-21-57-privacy-preserving-stream-joins"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.29270"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-21-57-privacy-preserving-stream-joins</id>
+    <updated>2026-12-17T17:58:13+00:00</updated>
+    <summary type="html">&lt;p&gt;A growing number of cloud applications process sensitive streaming data. Yet, the existing stream processing systems lack privacy-preserving operators, particularly joins.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.29270&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #databases #rust&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Playing with Fire: A Systematic Study of Infrastructure-as-Code Security and its Ecosystem</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-20-67-playing-with-fire-a-systematic"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.29095"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-20-67-playing-with-fire-a-systematic</id>
-    <updated>2026-12-17T16:39:28+00:00</updated>
-    <summary type="html">&lt;p&gt;Infrastructure as Code has become the standard for managing cloud infrastructure, yet its security implications have received limited systematic attention. We present the first systematic security analysis of the Terraform ecosystem, grounded in its architecture, execution lifecycle, and trust boundaries.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.29095&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #rust #infosec&lt;/p&gt;</summary>
+    <title>CryptoBench-SC: A Benchmark for Verifiable Evaluation of Agents in Symmetric Cryptanalysis</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-21-67-cryptobench-sc-a-benchmark-for"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.29063"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-21-67-cryptobench-sc-a-benchmark-for</id>
+    <updated>2026-12-17T16:22:08+00:00</updated>
+    <summary type="html">&lt;p&gt;Agents offer a new route to automating symmetric cryptanalysis, but evaluating their capabilities requires verifying final answers and checking whether analytical conclusions are supported by reliable evidence. Existing benchmarks lack systematic coverage of research-level tasks in symmetric cryptanalysis and struggle to verify whether modelling, solving and verification artifacts jointly support a conclusion.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.29063&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #ml-theory #agents&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Instruction Competition: Behavior-Guided Attention Signals for Hierarchy-Aware Prompt-Injection Detection</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-20-77-instruction-competition-behavior-guided-attention"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.29076"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-20-77-instruction-competition-behavior-guided-attention</id>
-    <updated>2026-12-17T16:27:36+00:00</updated>
-    <summary type="html">&lt;p&gt;Large language model assistants increasingly process system instructions alongside lower-trust requests and data. When instructions conflict, wording alone is unreliable: the same request can be authorized, quoted as data, or actively redirecting the task.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.29076&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #ml-theory #rust&lt;/p&gt;</summary>
+    <title>Bless Me, for I Have OSINT: A Multi-Source Data Set of Bilingual Cybersecurity News Articles with LLM-Extracted Named Entities</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-21-77-bless-me-for-i-have"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.28960"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-21-77-bless-me-for-i-have</id>
+    <updated>2026-12-17T15:44:08+00:00</updated>
+    <summary type="html">&lt;p&gt;Open-Source Intelligence (OSINT) provides valuable insights for cybersecurity analysis, but the growing volume of data, redundant information, and complex domain-specific content make manual processing time-consuming and error-prone. Recent advances in Natural Language Processing (NLP) offer promising approaches to address these challenges, in particular, through automated information extraction, grouping, and…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.28960&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #combinatorics #infosec&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Advice for a new Ethereum focused Wallet</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-20-87-advice-for-a-new-ethereum"/>
-    <link rel="related" href="https://ethresear.ch/t/advice-for-a-new-ethereum-focused-wallet/26477"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-20-87-advice-for-a-new-ethereum</id>
-    <updated>2026-12-18T22:51:27+00:00</updated>
-    <summary type="html">&lt;p&gt;I have a problem with wallets trying to support 40 chains, then end up providing substandard support for each chain. I am thinking of working on an Ethereum only focused wallet.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/advice-for-a-new-ethereum-focused-wallet/26477&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #zkp #consensus&lt;/p&gt;</summary>
+    <title>leanFAEST: FAEST Post-Quantum Signature in leanVM</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-21-87-leanfaest-faest-post-quantum-signature"/>
+    <link rel="related" href="https://ethresear.ch/t/leanfaest-faest-post-quantum-signature-in-leanvm/26475"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-21-87-leanfaest-faest-post-quantum-signature</id>
+    <updated>2026-12-18T19:54:27+00:00</updated>
+    <summary type="html">&lt;p&gt;Author: @adust09 from Nyx Foundation 1. TL;DR leanFAEST is a prototype that verifies FAEST signatures with leanVM .&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/leanfaest-faest-post-quantum-signature-in-leanvm/26475&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #zkp #consensus #cryptography #rust&lt;/p&gt;</summary>
   </entry>
 </feed>

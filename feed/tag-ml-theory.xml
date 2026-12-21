@@ -5,85 +5,69 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-ml-theory.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-ml-theory.xml</id>
-  <updated>2026-12-20T06:30:31.976860523+00:00</updated>
+  <updated>2026-12-21T02:15:48.813907586+00:00</updated>
   <entry>
-    <title>Enhancing Causal Effect Estimation with Diffusion-Generated Data</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-20-32-enhancing-causal-effect-estimation-with"/>
-    <link rel="related" href="http://jmlr.org/papers/v27/25-0717.html"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-20-32-enhancing-causal-effect-estimation-with</id>
-    <updated>2026-12-20T06:30:32.062485770+00:00</updated>
-    <summary type="html">&lt;p&gt;Estimating causal effects from observational data is challenging due to missing counterfactual outcomes and the potential presence of unmeasured confounding. We propose Augmented Causal Effect Estimation (ACEE), a proxy-assisted framework that leverages conditional diffusion models to generate synthetic counterfactual outcomes for causal effect estimation.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;http://jmlr.org/papers/v27/25-0717.html&quot;&gt;Journal of Machine Learning Research (JMLR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #reinforcement-learning #combinatorics #clean-tech&lt;/p&gt;</summary>
+    <title>Refuto: Testing Formalized Mathematics by Interpretation</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-21-13-refuto-testing-formalized-mathematics-by"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.29792"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-21-13-refuto-testing-formalized-mathematics-by</id>
+    <updated>2026-12-17T23:50:55+00:00</updated>
+    <summary type="html">&lt;p&gt;A mechanized proof can establish the wrong theorem: the kernel checks that a formal statement follows from its assumptions, not that it matches the public claim. We call that unchecked link the formalization&amp;apos;s reading.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.29792&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #ml-theory #logic&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>SieveTok: Stateless, Exact GPU Tokenization for Batch and Online Workloads</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-20-42-sievetok-stateless-exact-gpu-tokenization"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.28884"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-20-42-sievetok-stateless-exact-gpu-tokenization</id>
-    <updated>2026-12-17T15:10:43+00:00</updated>
-    <summary type="html">&lt;p&gt;Tokenization maps UTF-8 text to the token IDs consumed by LLM systems, from corpus pipelines to prefix-aware routers, token-indexed KV caches, and long-context prefill. Because routers and KV caches hash these IDs, a tokenizer must be bit-for-bit exact, sustain corpus-scale throughput, and encode megabyte prompts quickly.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.28884&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #llm #ml-theory&lt;/p&gt;</summary>
+    <title>Division-Free Resultants, All-Density Modular Subset-Sum, and Algebraic Syzygies on Elliptic Curves</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-21-17-division-free-resultants-all-density"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.29654"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-21-17-division-free-resultants-all-density</id>
+    <updated>2026-12-17T20:51:40+00:00</updated>
+    <summary type="html">&lt;p&gt;Using invariant-gated multi-model discovery paired with bare-kernel Lean 4.37.0 verification (11 standalone zero-import modules, 2,032 machine-checked theorems), we establish six results across symbolic computation, subset-sum algorithms, elliptic-curve… (2) A depth-3 eight-arm cyclic-arc Voronoi join solving modular subset-sum in certified time $&amp;lt; 2^{0.339998 n} &amp;lt; 2^{0.3400 n}$ and space $&amp;lt; 2^{0.2500 n}$ across…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.29654&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #ml-theory #algorithms&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Executable annotations of SAE features</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-20-52-executable-annotations-of-sae-features"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.29416"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-20-52-executable-annotations-of-sae-features</id>
-    <updated>2026-12-17T18:56:59+00:00</updated>
-    <summary type="html">&lt;p&gt;Sparse autoencoder (SAE) features are used in practice through their descriptions. While features fire at a prevalence of $10^{-4}$, LLM descriptions are evaluated on balanced accuracy.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.29416&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #ml-theory #genomics-proteins&lt;/p&gt;</summary>
+    <title>DuetHarness: Bidirectional Policy-Harness Co-Optimization for LLM Agents</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-21-62-duetharness-bidirectional-policy-harness-co"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.30014"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-21-62-duetharness-bidirectional-policy-harness-co</id>
+    <updated>2026-12-18T04:21:03+00:00</updated>
+    <summary type="html">&lt;p&gt;The capability of a large language model (LLM) agent depends jointly on its policy and its harness, the executable runtime that mediates interaction with the environment. Existing work either optimizes one side or updates both, but learning still remains essentially one-sided.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.30014&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #ml-theory #agents&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Spectral Representation-based Reinforcement Learning</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-20-62-spectral-representation-based-reinforcement-learning"/>
-    <link rel="related" href="http://jmlr.org/papers/v27/25-3174.html"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-20-62-spectral-representation-based-reinforcement-learning</id>
-    <updated>2026-12-20T06:30:32.062485770+00:00</updated>
-    <summary type="html">&lt;p&gt;In real-world applications with large state and action spaces, reinforcement learning (RL) typically employs function approximation to represent core components like the policies, value functions, and dynamics models. Although powerful approximations such as neural networks offer great expressiveness, they often present theoretical ambiguities, suffer from optimization instability and exploration difficulty, and…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;http://jmlr.org/papers/v27/25-3174.html&quot;&gt;Journal of Machine Learning Research (JMLR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #reinforcement-learning #neuroscience&lt;/p&gt;</summary>
+    <title>Flash4DGS: Fast and Compact 4D Gaussian Splatting for Dynamic Scene Rendering</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-21-72-flash4dgs-fast-and-compact-4d"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.30011"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-21-72-flash4dgs-fast-and-compact-4d</id>
+    <updated>2026-12-18T04:18:10+00:00</updated>
+    <summary type="html">&lt;p&gt;Capturing view- and time-dependent appearance with explicit Gaussian models can be costly when every primitive receives a full angular-temporal basis. Gaussians contribute unequally to rendered images, and their needs for directional and temporal variation differ.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.30011&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #ml-theory #computer-vision #neuroscience&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>PILA: Physics-Informed Low Rank Augmentation for Interpretable Earth Observation</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-20-72-pila-physics-informed-low-rank"/>
-    <link rel="related" href="http://jmlr.org/papers/v27/25-3154.html"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-20-72-pila-physics-informed-low-rank</id>
-    <updated>2026-12-20T06:30:32.062485770+00:00</updated>
-    <summary type="html">&lt;p&gt;Physically meaningful representations are essential for Earth Observation (EO), yet existing physical models are often simplified and incomplete, leading to discrepancies between simulation and observations that hinder reliable forward model inversion. Common approaches to EO inversion either ignored this incompleteness or relied on case-specific preprocessing.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;http://jmlr.org/papers/v27/25-3154.html&quot;&gt;Journal of Machine Learning Research (JMLR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #reinforcement-learning&lt;/p&gt;</summary>
+    <title>RipScape: A Multi-scene Rip Current Dataset with Diverse Environmental Conditions and Scene-invariant Detection</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-21-82-ripscape-a-multi-scene-rip"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.30010"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-21-82-ripscape-a-multi-scene-rip</id>
+    <updated>2026-12-18T04:15:30+00:00</updated>
+    <summary type="html">&lt;p&gt;Rip currents are strong and narrow offshore currents, characterized by darker water, fewer breaking waves and visually ambiguous boundaries, that pose significant hazards to swimmers, yet remain challenging to detect in real-world coastal environments. Existing deep learning approaches are limited by the lack of training data designed to capture real-world variability across both environmental conditions (e.g.,…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.30010&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #ml-theory #computer-vision&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>When Money Cannot Buy Compute: Model Design, Competition and Subsidies in the LLM Market</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-20-48-when-money-cannot-buy-compute"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.28958"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-20-48-when-money-cannot-buy-compute</id>
-    <updated>2026-12-17T15:43:42+00:00</updated>
-    <summary type="html">&lt;p&gt;Some governments restrict the computing power used to train large language models, and others subsidize it. When can a subsidy offset a restriction?&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.28958&quot;&gt;arXiv Economics (econ.EM, econ.GN, econ.TH)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #econometrics #macroeconomics #ml-theory&lt;/p&gt;</summary>
+    <title>Advancing Auto-bidding with Theory-Empowered LLMs</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-21-40-advancing-auto-bidding-with-theory"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.29837"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-21-40-advancing-auto-bidding-with-theory</id>
+    <updated>2026-12-18T00:58:10+00:00</updated>
+    <summary type="html">&lt;p&gt;We propose LLM4Bid, an auto-bidding heuristic that uses only a general-purpose LLM to interpret the bidding environment and directly make numerical decisions online. We provide the LLM with a decision context comprising three components: guidance derived from prior theoretical work on auto-bidding; recent bidding states, decisions, and outcomes; and empirical reference ranges for bidding decisions.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.29837&quot;&gt;arXiv Game Theory, Complex Systems &amp;amp; Soc-Phys (cs.GT, nlin.AO, physics.soc-ph)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #decision-theory #complex-systems #ml-theory&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>A thank you to our referees</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-20-82-a-thank-you-to-our"/>
-    <link rel="related" href="https://www.nature.com/articles/s42256-026-01371-0"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-20-82-a-thank-you-to-our</id>
-    <updated>2026-12-16T00:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;Nature Machine Intelligence, Published online: 16 December 2026; doi:10.1038/s42256-026-01371-0 AI tools are now used in most parts of the scientific process, including peer review. Here, we reflect on the enduring value of human judgement, expertise and community engagement in maintaining trust in science, and offer guidance for our referees.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.nature.com/articles/s42256-026-01371-0&quot;&gt;Nature Machine Intelligence&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #computer-vision #rust&lt;/p&gt;</summary>
+    <title>CryptoBench-SC: A Benchmark for Verifiable Evaluation of Agents in Symmetric Cryptanalysis</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-21-67-cryptobench-sc-a-benchmark-for"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.29063"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-21-67-cryptobench-sc-a-benchmark-for</id>
+    <updated>2026-12-17T16:22:08+00:00</updated>
+    <summary type="html">&lt;p&gt;Agents offer a new route to automating symmetric cryptanalysis, but evaluating their capabilities requires verifying final answers and checking whether analytical conclusions are supported by reliable evidence. Existing benchmarks lack systematic coverage of research-level tasks in symmetric cryptanalysis and struggle to verify whether modelling, solving and verification artifacts jointly support a conclusion.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.29063&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #ml-theory #agents&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>The Non-Player Character Bank</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-20-40-the-non-player-character-bank"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.28679"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-20-40-the-non-player-character-bank</id>
-    <updated>2026-12-17T13:37:32+00:00</updated>
-    <summary type="html">&lt;p&gt;A designed world, however beautiful, is still a script. Open-world games have mastered immersion through narrative, art, and music, yet their inhabitants remain bounded by authored conversations and relationship branches.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.28679&quot;&gt;arXiv Game Theory, Complex Systems &amp;amp; Soc-Phys (cs.GT, nlin.AO, physics.soc-ph)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #decision-theory #complex-systems #ml-theory #llm&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Instruction Competition: Behavior-Guided Attention Signals for Hierarchy-Aware Prompt-Injection Detection</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-20-77-instruction-competition-behavior-guided-attention"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.29076"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-20-77-instruction-competition-behavior-guided-attention</id>
-    <updated>2026-12-17T16:27:36+00:00</updated>
-    <summary type="html">&lt;p&gt;Large language model assistants increasingly process system instructions alongside lower-trust requests and data. When instructions conflict, wording alone is unreliable: the same request can be authorized, quoted as data, or actively redirecting the task.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.29076&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #ml-theory #rust&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>HyperBeam: Codebook-based beamforming for NextG networks</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-20-55-hyperbeam-codebook-based-beamforming-for"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.29033"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-20-55-hyperbeam-codebook-based-beamforming-for</id>
-    <updated>2026-12-17T16:08:43+00:00</updated>
-    <summary type="html">&lt;p&gt;Beamforming is a key control function in NextG terrestrial and non-terrestrial networks, but existing neural beam management methods can be costly for edge and on-board platforms due to their latency, memory traffic, and inference-energy demands. This paper presents HyperBeam, a Hyperdimensional Computing (HDC) framework for digital codebook-based beamforming.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.29033&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #ml-theory #combinatorics&lt;/p&gt;</summary>
+    <title>Runtime Performance Introspection for Specialized OS Policies</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-21-75-runtime-performance-introspection-for-specialized"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.29785"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-21-75-runtime-performance-introspection-for-specialized</id>
+    <updated>2026-12-17T23:40:24+00:00</updated>
+    <summary type="html">&lt;p&gt;Recent advances in automated code generation have enabled specialized OS policies that exploit workload- and platform-specific characteristics for substantial performance gains. However, such policies come with a fundamental tradeoff: policies optimized for particular conditions may incur significant performance regressions when deployed elsewhere.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.29785&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #ml-theory #infosec&lt;/p&gt;</summary>
   </entry>
 </feed>

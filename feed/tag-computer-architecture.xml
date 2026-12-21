@@ -5,37 +5,61 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-computer-architecture.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-computer-architecture.xml</id>
-  <updated>2026-12-20T06:30:31.976860523+00:00</updated>
+  <updated>2026-12-21T02:15:48.813907586+00:00</updated>
   <entry>
-    <title>HyperBeam: Codebook-based beamforming for NextG networks</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-20-55-hyperbeam-codebook-based-beamforming-for"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.29033"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-20-55-hyperbeam-codebook-based-beamforming-for</id>
-    <updated>2026-12-17T16:08:43+00:00</updated>
-    <summary type="html">&lt;p&gt;Beamforming is a key control function in NextG terrestrial and non-terrestrial networks, but existing neural beam management methods can be costly for edge and on-board platforms due to their latency, memory traffic, and inference-energy demands. This paper presents HyperBeam, a Hyperdimensional Computing (HDC) framework for digital codebook-based beamforming.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.29033&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #ml-theory #combinatorics&lt;/p&gt;</summary>
+    <title>AGEN-Compiler: An Agent-Assisted Meta-Compiler for Neural Network Accelerators</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-21-42-agen-compiler-an-agent-assisted"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.29913"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-21-42-agen-compiler-an-agent-assisted</id>
+    <updated>2026-12-18T02:36:17+00:00</updated>
+    <summary type="html">&lt;p&gt;Custom accelerators deliver the performance that neural network inference demands, but each needs a compiler that maps workloads onto it efficiently, and building one by hand takes substantial expert effort. LLM agents can write efficient kernels for accelerators, but they repeat their search and validation whenever the workload shape, quantization scheme, or hardware changes.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.29913&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #computer-architecture #neuroscience&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Scan or Sort? Portable Run-Time Workspace Selection for Sparse Tensor Algebra</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-20-65-scan-or-sort-portable-run"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.28980"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-20-65-scan-or-sort-portable-run</id>
-    <updated>2026-12-17T15:51:42+00:00</updated>
-    <summary type="html">&lt;p&gt;Sparse linear algebra is critical to a wide range of fields, from machine learning to scientific simulations. Due to the compressed nature of sparse data formats, optimizing sparse kernels is inherently data-dependent.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.28980&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os&lt;/p&gt;</summary>
+    <title>CVDP-Verified: Auditing Verifier Soundness, Automated Harness Repair, and Cross-Family Equivalence Gaps in Hardware LLM Benchmarks</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-21-52-cvdp-verified-auditing-verifier-soundness"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.29579"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-21-52-cvdp-verified-auditing-verifier-soundness</id>
+    <updated>2026-12-17T19:37:50+00:00</updated>
+    <summary type="html">&lt;p&gt;Hardware coding benchmarks now grade autonomous agents and supply reward signals for reinforcement learning. When a benchmark&amp;apos;s grading harness has bugs, broken hardware designs pass silently and corrupt both leaderboards and trained models.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.29579&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #software-architecture #computer-architecture&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>autonuma_ext: Memory Protection Keys as an Immediate Signal for Extensible NUMA Balancing</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-20-75-autonuma-ext-memory-protection-keys"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.28865"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-20-75-autonuma-ext-memory-protection-keys</id>
-    <updated>2026-12-17T15:00:17+00:00</updated>
-    <summary type="html">&lt;p&gt;On NUMA machines, a thread runs faster when its memory is on its own node. The Linux NUMA balancer thus periodically searches for misplaced pages, by scanning the memory of each process.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.28865&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os&lt;/p&gt;</summary>
+    <title>PIMeval-Area: Compositional Area Modeling for DRAM-Based Processing-in-Memory</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-21-55-pimeval-area-compositional-area-modeling"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.29893"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-21-55-pimeval-area-compositional-area-modeling</id>
+    <updated>2026-12-18T02:21:53+00:00</updated>
+    <summary type="html">&lt;p&gt;Published DRAM processing-in-memory (PIM) designs add different hardware, from modified sense amplifiers to bit-level logic and bit-parallel ALUs, and report its area under different DRAM setups, estimation methods, and assumptions, so their values cannot be… We present PIMeval-Area, a first-order cost-modeling framework that estimates the area of this hardware under consistent assumptions.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.29893&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>California Compels Big Tech to Label Media to Reveal Deepfakes</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-20-85-california-compels-big-tech-to"/>
-    <link rel="related" href="https://spectrum.ieee.org/california-deepfake-law"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-20-85-california-compels-big-tech-to</id>
-    <updated>2026-12-19T14:00:01+00:00</updated>
-    <summary type="html">&lt;p&gt;Generative AI has led to a global blight of deepfake media. In 2025, deepfake video impersonation scams on social media cost consumers and businesses an estimated US $1.73 billion , cybersecurity firm Surfshark says. The chairman of an Italian private bank mistakenly transferred € 95 million (US $107 million) in one…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://spectrum.ieee.org/california-deepfake-law&quot;&gt;IEEE Spectrum (Semiconductors &amp;amp; Hardware)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #semiconductors #computer-architecture #combinatorics&lt;/p&gt;</summary>
+    <title>Limits of Architecture-Level Metrics for Characterizing OS Behavior in SPEC CPU2026 and CPU2017</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-21-65-limits-of-architecture-level-metrics"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.29818"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-21-65-limits-of-architecture-level-metrics</id>
+    <updated>2026-12-18T00:29:09+00:00</updated>
+    <summary type="html">&lt;p&gt;SPEC CPU2026 replaces SPEC CPU2017 as the standard benchmark suite for processor and system evaluation, and the CPU2026 studies to date characterize it with architecture-level metrics such as cache and translation lookaside buffer (TLB) misses, branch… We characterize 52 CPU2026 and 43 CPU2017 benchmarks at both levels on the same runs, collecting 33 core, uncore, and OS events with Linux perf on Intel Skylake…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.29818&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Runtime Performance Introspection for Specialized OS Policies</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-21-75-runtime-performance-introspection-for-specialized"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.29785"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-21-75-runtime-performance-introspection-for-specialized</id>
+    <updated>2026-12-17T23:40:24+00:00</updated>
+    <summary type="html">&lt;p&gt;Recent advances in automated code generation have enabled specialized OS policies that exploit workload- and platform-specific characteristics for substantial performance gains. However, such policies come with a fundamental tradeoff: policies optimized for particular conditions may incur significant performance regressions when deployed elsewhere.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.29785&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #ml-theory #infosec&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>AMD’s Venice SoC: Navigating the Data Canals</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-21-35-amd-s-venice-soc-navigating"/>
+    <link rel="related" href="https://chipsandcheese.com/p/amds-venice-soc-navigating-the-data"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-21-35-amd-s-venice-soc-navigating</id>
+    <updated>2026-12-20T00:16:17+00:00</updated>
+    <summary type="html">&lt;p&gt;Hello you fine Internet folks,&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://chipsandcheese.com/p/amds-venice-soc-navigating-the-data&quot;&gt;Chips and Cheese (Microarchitecture Deep-Dives)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #semiconductors&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Powering Progress With Renewable Energy</title>
+    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-21-85-powering-progress-with-renewable-energy"/>
+    <link rel="related" href="https://spectrum.ieee.org/wei-jen-lee-renewable-energy"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-21-85-powering-progress-with-renewable-energy</id>
+    <updated>2026-12-18T19:00:01+00:00</updated>
+    <summary type="html">&lt;p&gt;We rely on electricity to power appliances, computers, heating and cooling systems, and just about everything else. Without electricity, people cannot live comfortably or work the way they do now.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://spectrum.ieee.org/wei-jen-lee-renewable-energy&quot;&gt;IEEE Spectrum (Semiconductors &amp;amp; Hardware)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #semiconductors #computer-architecture #neuroscience&lt;/p&gt;</summary>
   </entry>
 </feed>
