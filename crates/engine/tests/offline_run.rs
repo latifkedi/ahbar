@@ -1,0 +1,93 @@
+//! End-to-end run of the real binary with `--offline`: no network, no secrets, a throwaway root.
+
+use std::fs;
+use std::path::{Path, PathBuf};
+use std::process::{Command, Output};
+
+const DATE: &str = "2026-12-22";
+
+struct Root(PathBuf);
+
+impl Root {
+    fn new(tag: &str) -> Self {
+        let dir = std::env::temp_dir().join(format!("ahbar-e2e-{tag}-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&dir);
+        fs::create_dir_all(dir.join("data")).unwrap();
+        // The static shell the engine writes into, as it is in the repository.
+        let repo = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        for name in ["index.html", "sw.js", "app.js", "style.css", "boot.js", "manifest.webmanifest"] {
+            if repo.join(name).exists() {
+                fs::copy(repo.join(name), dir.join(name)).unwrap();
+            }
+        }
+        Root(dir)
+    }
+
+    fn run(&self, extra: &[&str], envs: &[(&str, &str)]) -> Output {
+        let mut cmd = Command::new(env!("CARGO_BIN_EXE_ahbar-engine"));
+        cmd.env_clear();
+        for keep in ["PATH", "SystemRoot", "TEMP", "TMP", "TMPDIR", "HOME"] {
+            if let Some(v) = std::env::var_os(keep) {
+                cmd.env(keep, v);
+            }
+        }
+        cmd.args(["--offline", "--date", DATE, "--root"])
+            .arg(&self.0)
+            .args(extra)
+            .envs(envs.iter().copied());
+        cmd.output().expect("run engine")
+    }
+
+    fn json(&self, rel: &str) -> serde_json::Value {
+        let text = fs::read_to_string(self.0.join(rel)).unwrap_or_else(|e| panic!("{rel}: {e}"));
+        serde_json::from_str(&text).unwrap_or_else(|e| panic!("{rel}: {e}"))
+    }
+}
+
+impl Drop for Root {
+    fn drop(&mut self) {
+        let _ = fs::remove_dir_all(&self.0);
+    }
+}
+
+fn stdout(out: &Output) -> String {
+    format!(
+        "{}{}",
+        String::from_utf8_lossy(&out.stdout),
+        String::from_utf8_lossy(&out.stderr)
+    )
+}
+
+#[test]
+fn offline_run_writes_a_complete_issue() {
+    let root = Root::new("full");
+    let out = root.run(&[], &[]);
+    assert!(out.status.success(), "{}", stdout(&out));
+
+    let issue = root.json(&format!("data/issues/{DATE}.json"));
+    assert_eq!(issue["items"].as_array().unwrap().len(), 30);
+    assert_eq!(root.json("data/latest.tr.json")["date"], DATE);
+    assert_eq!(root.json("data/latest.en.json")["date"], DATE);
+    assert_eq!(root.json("data/archive.json")[0]["date"], DATE);
+    assert!(fs::read_to_string(root.0.join("feed.xml")).unwrap().contains("<feed"));
+}
+
+/// Sample records are invented, so an offline run must not deliver them even when asked to.
+#[test]
+fn offline_run_never_delivers() {
+    let root = Root::new("nodeliver");
+    let out = root.run(
+        &["--send-emails", "--send-telegram"],
+        &[
+            ("AHBAR_TO_EMAIL", "reader@example.org"),
+            ("AHBAR_HMAC_SECRET", "test-secret"),
+            ("TELEGRAM_BOT_TOKEN", "1:test"),
+            ("TELEGRAM_CHAT_ID", "1"),
+        ],
+    );
+    let log = stdout(&out);
+    assert!(out.status.success(), "{log}");
+    assert!(log.contains("delivery are disabled"), "{log}");
+    assert!(!log.contains("Starting automated daily dispatch"), "{log}");
+    assert!(!root.0.join("data/dispatch-log.json").exists());
+}

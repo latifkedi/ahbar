@@ -128,18 +128,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             raw_candidates = kept;
         }
 
-        // Ensure every one of the 10 areas has at least 3 high-rigor dispatches
-        let baseline = seed::baseline_candidates(&now_iso);
-        let mut area_counts: HashMap<Area, usize> = HashMap::new();
-        for c in &raw_candidates {
-            *area_counts.entry(c.area).or_insert(0) += 1;
-        }
-        for base_cand in baseline {
-            if *area_counts.get(&base_cand.area).unwrap_or(&0) < 3 {
-                *area_counts.entry(base_cand.area).or_insert(0) += 1;
-                raw_candidates.push(base_cand);
-            }
-        }
+        let raw_candidates = issue_candidates(offline_mode, raw_candidates, &now_iso);
 
         let raw_items_scanned = fetched_count.max(raw_candidates.len());
         let clusters = triage::stage1_cluster_and_rank(raw_candidates);
@@ -147,7 +136,13 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
         let next_issue_number = compute_issue_number(&root_dir, &date_str);
         let items =
-            triage::stage2_evaluate_and_summarize(clusters, &date_str, next_issue_number).await;
+            triage::stage2_evaluate_and_summarize(clusters, &date_str, next_issue_number, offline_mode)
+                .await;
+        if items.is_empty() {
+            // An empty issue file would mark the day as published and block every later run.
+            println!("::error::Hiç kayıt toplanamadı; {} sayısı yayımlanmadı, sonraki koşu yeniden deneyecek.", date_str);
+            return Err("no items collected".into());
+        }
 
         if has_llm_key() && !offline_mode {
             let extractive = items
@@ -219,6 +214,12 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             (issue, Some(n))
         }
     };
+
+    if offline_mode {
+        // An offline issue is made of invented sample records: it is never delivered to anyone.
+        println!("[Ahbar Engine] Offline run: e-mail and Telegram delivery are disabled.");
+        return Ok(());
+    }
 
     let wants_send = args.iter().any(|a| a == "--send-emails");
     let skip_send = wants_send && should_skip_send(in_ci, secret_weak);
@@ -363,6 +364,37 @@ async fn finalize_run(
     Ok(())
 }
 
+
+/// The records an issue is built from: the invented samples offline, only collected ones live.
+/// A live area with little news is reported and stays short; it is never padded.
+fn issue_candidates(
+    offline: bool,
+    collected: Vec<ingest::RawCandidate>,
+    now_iso: &str,
+) -> Vec<ingest::RawCandidate> {
+    if offline {
+        return seed::baseline_candidates(now_iso);
+    }
+    for area in thin_areas(&collected) {
+        println!("::warning::{} alanında bugün taze kayıt az; bu alan eksik kayıtla çıkıyor.", area.slug());
+    }
+    collected
+}
+
+/// Fewest fresh records an area should have before its thinness is worth a warning.
+const MIN_FRESH_PER_AREA: usize = 3;
+
+/// Areas with fewer than `MIN_FRESH_PER_AREA` collected records, in page order.
+fn thin_areas(candidates: &[ingest::RawCandidate]) -> Vec<Area> {
+    let mut counts: HashMap<Area, usize> = HashMap::new();
+    for c in candidates {
+        *counts.entry(c.area).or_insert(0) += 1;
+    }
+    Area::ALL
+        .into_iter()
+        .filter(|a| counts.get(a).copied().unwrap_or(0) < MIN_FRESH_PER_AREA)
+        .collect()
+}
 
 #[inline]
 fn normalize_email(raw: &str) -> String {
@@ -765,6 +797,22 @@ mod tests {
     fn test_normalize_email_trims_and_lowercases() {
         assert_eq!(normalize_email("  User@Example.COM  "), "user@example.com");
         assert_eq!(normalize_email("test.email+tag@gmail.com"), "test.email+tag@gmail.com");
+    }
+
+    /// 19.10 and 20.10.2026: each live issue carried 26 invented sample papers as if they were real.
+    #[test]
+    fn live_issue_is_never_padded_with_sample_records() {
+        let now = "2026-12-22T05:00:00Z";
+        assert!(issue_candidates(false, Vec::new(), now).is_empty());
+
+        let mut real = seed::baseline_candidates(now).remove(0);
+        real.title = "A collected record".into();
+        let live = issue_candidates(false, vec![real], now);
+        assert_eq!(live.len(), 1, "one real record stays one record");
+        assert_eq!(live[0].title, "A collected record");
+        assert_eq!(thin_areas(&live), Area::ALL.to_vec());
+
+        assert_eq!(issue_candidates(true, Vec::new(), now).len(), 30);
     }
 
     fn tmp_dir(tag: &str) -> PathBuf {

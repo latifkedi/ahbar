@@ -593,6 +593,7 @@ pub async fn stage2_evaluate_with_quality(
     clusters: Vec<ClusteredCandidate>,
     issue_date: &str,
     issue_number: u32,
+    offline: bool,
 ) -> Vec<EvaluatedItem> {
     // Group by area and take up to 9 top candidates per area (~90 items total max across 10 areas)
     let mut by_area: HashMap<Area, Vec<ClusteredCandidate>> = HashMap::new();
@@ -619,11 +620,16 @@ pub async fn stage2_evaluate_with_quality(
     selected_clusters = interleave_by_area_rank(selected_clusters);
 
     let router = FreeLlmRouter::from_env();
-    let http_client = Client::builder()
-        .user_agent(ENGINE_USER_AGENT)
-        .timeout(Duration::from_secs(18))
-        .build()
-        .ok();
+    // Offline runs have no client at all, so nothing below can reach the network.
+    let http_client = if offline {
+        None
+    } else {
+        Client::builder()
+            .user_agent(ENGINE_USER_AGENT)
+            .timeout(Duration::from_secs(18))
+            .build()
+            .ok()
+    };
 
     let mut evaluated = Vec::new();
     for (idx, cluster) in selected_clusters.into_iter().enumerate() {
@@ -636,7 +642,11 @@ pub async fn stage2_evaluate_with_quality(
                 extractive_summary_synthesis(Some(client), &cluster).await
             }
         } else {
-            extractive_summary_synthesis(None, &cluster).await
+            let mut eval = extractive_summary_synthesis(None, &cluster).await;
+            if offline {
+                apply_sample_turkish(&mut eval, &cluster.primary.title);
+            }
+            eval
         };
 
         let summary_quality = llm_eval.quality;
@@ -785,8 +795,9 @@ pub async fn stage2_evaluate_and_summarize(
     clusters: Vec<ClusteredCandidate>,
     issue_date: &str,
     issue_number: u32,
+    offline: bool,
 ) -> Vec<NewsItem> {
-    stage2_evaluate_with_quality(clusters, issue_date, issue_number)
+    stage2_evaluate_with_quality(clusters, issue_date, issue_number, offline)
         .await
         .into_iter()
         .map(|e| e.item)
@@ -1137,7 +1148,6 @@ async fn extractive_summary_synthesis(
 
     let tr_bundle = synthesize_turkish_companion(
         client,
-        cluster,
         &headline,
         &summary,
         &problem_context,
@@ -1192,23 +1202,28 @@ async fn extractive_summary_synthesis(
     }
 }
 
+/// Fills in the hand-written Turkish of an offline sample record (`seed::baseline_candidates`).
+fn apply_sample_turkish(eval: &mut LlmEvalOutput, title: &str) {
+    if let Some((headline, summary, problem, method, findings)) = crate::seed::sample_turkish(title) {
+        eval.headline_tr = Some(headline);
+        eval.summary_simple_tr = Some(summary.clone());
+        eval.summary_tr = Some(summary);
+        eval.summary_technical_tr = Some(method.clone());
+        eval.problem_context_tr = Some(problem);
+        eval.method_architecture_tr = Some(method);
+        eval.findings_tradeoffs_tr = Some(findings);
+    }
+}
+
 async fn synthesize_turkish_companion(
     client: Option<&Client>,
-    cluster: &ClusteredCandidate,
     headline_en: &str,
     summary_en: &str,
     problem_en: &str,
     method_en: &str,
     findings_en: &str,
 ) -> Option<(String, String, String, String, String)> {
-    let title = cluster.primary.title.trim();
-
-    // 1. Check curated baseline dispatches with hand-crafted Turkish technical summaries
-    if let Some(curated) = curated_baseline_turkish(title) {
-        return Some(curated);
-    }
-
-    // 2. If source text is already Turkish (e.g. TCMB, TEPAV, EDAM, Sarkaç), keep native Turkish
+    // 1. If source text is already Turkish (e.g. TCMB, TEPAV, EDAM, Sarkaç), keep native Turkish
     if is_likely_turkish(headline_en) || is_likely_turkish(summary_en) {
         return Some((
             headline_en.to_string(),
@@ -1219,7 +1234,7 @@ async fn synthesize_turkish_companion(
         ));
     }
 
-    // 3. Zero-key Free Neural Translation (GTX endpoint) with math formula preservation
+    // 2. Zero-key Free Neural Translation (GTX endpoint) with math formula preservation
     if let Some(c) = client {
         let h_clean = headline_en.replace('\n', " ");
         let s_clean = truncate_chars(&summary_en.replace('\n', " "), 360);
@@ -1277,7 +1292,7 @@ async fn synthesize_turkish_companion(
         }
     }
 
-    // 4. Offline / translation unavailable: NEVER emit mechanical template filler.
+    // 3. Offline / translation unavailable: NEVER emit mechanical template filler.
     None
 }
 
@@ -1487,300 +1502,6 @@ fn is_likely_turkish(s: &str) -> bool {
         .any(|c| matches!(c, 'ğ' | 'Ğ' | 'ş' | 'Ş' | 'ı' | 'İ'));
     let low = s.to_ascii_lowercase();
     has_tr_chars || low.contains(" için ") || low.contains(" olarak ") || low.contains(" ve ")
-}
-
-fn curated_baseline_turkish(title: &str) -> Option<(String, String, String, String, String)> {
-    // I. CS
-    if title.contains("Zero-Copy Region Inference") {
-        return Some((
-            "Asenkron Rust durum makineleri için sıfır-kopya (zero-copy) bölge çıkarımı: askıya alma noktaları arasındaki gereksiz yığın (heap) tahsislerini ortadan kaldırır.".to_string(),
-            "Rust'taki async/await durum makineleri için yaşam süresi (lifetime) projeksiyonlu çekirdek bir kalkülüs üzerinde sağlamlığı kanıtlanan bölge tabanlı ödünç alma analizi, üreteç çerçeve boyutlarını $38\\%$ küçültür ve Tokio iş yüklerinde `unsafe` kod kullanmadan kuyruk gecikmesini $1.42\\times$ iyileştirir.".to_string(),
-            "Asenkron Rust görevlerinde `.await` sınırları boyunca taşınan yerel değişkenlerin yığın çerçevelerini şişirmesi ve önbellek yerelliğini bozması sorununu ele alır.".to_string(),
-            "MIR (Mid-level IR) aşamasında çalışan bölge tabanlı bir borçlanma çıkarım geçişi ile örtüşmeyen yaşam sürelerini aynı bellek yuvasında birleştirir.".to_string(),
-            "Yüksek eşzamanlıklı Tokio ağ iş yüklerinde çerçeve boyutunu $38\\%$ azaltır ve p99 kuyruk gecikmesini $1.42\\times$ düşürür.".to_string(),
-        ));
-    }
-    if title.contains("Deterministic B-Tree Compaction") {
-        return Some((
-            "Serileştirilebilir anlık görüntü yalıtımı (SSI) altında deterministik B-ağacı sıkıştırması ile en kötü durum G/Ç karmaşıklığı sınırlandırıldı.".to_string(),
-            "Uzun süreli okuma anlık görüntülerinin eski sayfa sürümlerini tuttuğu MVCC depolama motorlarında yazma büyütmesini önlemek için ufuk-bölümlü B-epsilon ağaçları tanıtıldı; NVMe dizilerinde en kötü durum sıkıştırma G/Ç maliyeti $O((B \\log_B N)/M)$ ile sınırlandırıldı.".to_string(),
-            "MVCC veritabanlarında uzun süren analitik sorguların eski sayfa sürümlerini kilitleyerek yazma büyütmesine (write amplification) yol açmasını çözer.".to_string(),
-            "Anahtar uzayını zaman damgası ufuklarına göre bölümleyen B-epsilon ağaç yapısı ile aktif ve geçmiş sürümleri deterministik olarak ayırır.".to_string(),
-            "Sıkı serileştirilebilirlikten ödün vermeden NVMe SSD dizilerinde kuyruk yazma gecikmesini ve G/Ç büyütmesini $O((B \\log_B N)/M)$ sınırında tutar.".to_string(),
-        ));
-    }
-    if title.contains("Byzantine Fault Injection and Split-Brain Recovery") {
-        return Some((
-            "Mutabakat tabanlı nesne depolarında Bizans hata enjeksiyonu ve bölünmüş-beyin (split-brain) kurtarma analizi.".to_string(),
-            "Beş farklı Raft ve Paxos depolama motoru üzerinde yürütülen deterministik simülasyon testleri, asimetrik ağ bölünmeleri ve NVMe `fsync` duraklamaları altında bayat okuma (stale read) hatalarını ortaya çıkardı; geliştirilen TLA+ değişmez denetleyicisi doğrusallaştırılabilirlik ihlallerini $40\\text{ saniye}$ altında yeniden üretir.".to_string(),
-            "Dağıtık mutabakat motorlarında asimetrik ağ bölünmeleri ile disk G/Ç gecikmelerinin üst üste bindiği durumlarda oluşan doğrusallaştırılabilirlik ihlallerini inceler.".to_string(),
-            "Deterministik simülasyon testini biçimsel TLA+ durum uzayı değişmez (invariant) denetimiyle birleştirerek hatalı lider değişim izlerini yakalar.".to_string(),
-            "Üretim sınıfı Raft/Paxos motorlarındaki bölünmüş-beyin kurtarma hatalarını $40\\text{ saniyelik}$ simülasyon süresinde deterministik olarak tespit eder.".to_string(),
-        ));
-    }
-
-    // II. AI
-    if title.contains("Sub-Quadratic Sparse Attention") {
-        return Some((
-            "1 milyon token bağlamda Blok-Spektral Yönlendirme (BSR) ile $O(L \\log L)$ karmaşıklığında alt-karesel seyrek dikkat mekanizması.".to_string(),
-            "Standart öz-dikkat mekanizmasının $O(L^2)$ darboğazını aşmak için anahtar-değer bloklarını düşük dereceli Chebyshev tabanına izdüşüren Blok-Spektral Yönlendirme (BSR), FlashAttention-3 doğruluğunu korurken KV-önbellek bant genişliğini $4.7\\times$ azaltır.".to_string(),
-            "Milyon tokenlık uzun bağlamlı çıkarımda tam öz-dikkat mekanizmasının $O(L^2)$ bellek ve hesaplama darboğazını hedef alır.".to_string(),
-            "Anahtar-değer bloklarını Chebyshev polinom tabanında spektral kovalar halinde özetleyip sorguları yalnızca en yüksek enerjili $k$ bloğa $O(L \\log L)$ zamanda yönlendirir.".to_string(),
-            "Kod muhakemesi ve uzun bağlam testlerinde tam dikkat doğruluğunu korurken KV-önbellek bellek trafiğini $4.7\\times$ düşürür.".to_string(),
-        ));
-    }
-    if title.contains("Verified Tool-Use Trajectories") {
-        return Some((
-            "Çok adımlı kodlama ajanları için biçimsel önkoşullarla doğrulanmış araç kullanım yörüngeleri.".to_string(),
-            "Otonom kodlama ajanlarının hatalı ara hipotezlerde yıkıcı kabuk veya dosya sistemi işlemleri yürütmesini engellemek için MCP araç şemalarına Hoare tarzı durum önkoşulları eklendi; geçersiz eylem dalları yürütme öncesinde budanarak SWE-bench Verified başarısı $32\\%$ daha az token ile $11.4\\%$ artırıldı.".to_string(),
-            "Çok adımlı otonom yazılım ajanlarının yanlış hipotez dallarında dosya sistemini bozması ve gereksiz token harcaması sorununu çözer.".to_string(),
-            "Araç çağrısı şemalarına hafif sıklet Hoare mantığı önkoşulları ekleyerek durum geçişlerini yürütme öncesinde statik olarak doğrular.".to_string(),
-            "SWE-bench Verified üzerinde çözüm oranını $11.4\\%$ yükseltirken toplam token ve araç çağrısı maliyetini $32\\%$ düşürür.".to_string(),
-        ));
-    }
-    if title.contains("Sharp Non-Asymptotic Generalization Bounds for LoRA") {
-        return Some((
-            "Ağır kuyruklu gradyanlar altında LoRA ince ayarı için keskin asimptotik-olmayan PAC-Bayes genelleme sınırları.".to_string(),
-            "Düşük dereceli uyarlamanın (LoRA) küçük alan derlemlerinde ve yüksek gradyan varyansında aşırı uyuma (overfitting) neden direndiği, kararlı derece $\\text{sr}(BA) \\ll r$ ile ölçeklenen asimptotik-olmayan PAC-Bayes sınırlarıyla kanıtlandı.".to_string(),
-            "LoRA adaptörlerinin küçük veri kümelerinde tam model ince ayarına kıyasla neden daha yüksek genelleme kararlılığı gösterdiğini matematiksel olarak açıklar.".to_string(),
-            "Ağır kuyruklu stokastik gradyan gürültüsü altında adaptör matrislerinin kararlı derecesine ($\text{sr}(BA)$) dayalı PAC-Bayes sınırları türetir.".to_string(),
-            "Derece-$16$ ($r=16$) adaptörlerin örneklem karmaşıklığında tam ince ayarı yakaladığını ve ezberlemeyi bastırdığını doğrular.".to_string(),
-        ));
-    }
-
-    // III. Math
-    if title.contains("Improved Polymath Bounds") {
-        return Some((
-            "$\\mathbb{F}_p^n$ içinde aritmetik dizi içermeyen yoğun kümeler için iyileştirilmiş $(cp)^n$ üst sınırı ve Lean 4 ile biçimsel doğrulama.".to_string(),
-            "Dilim-derecesi (slice-rank) polinom spektral kararlılığı kullanılarak $\\mathbb{F}_p^n$ içindeki üç terimli aritmetik dizi içermeyen altkümeler için $c < 0.841$ ile $(cp)^n$ üst sınırı kanıtlandı; temel kombinatorik indirgeme Lean 4 / Mathlib üzerinde bütünüyle mekanize edildi.".to_string(),
-            "Sonlu cisimler üzerindeki vektör uzaylarında üç terimli aritmetik dizi içermeyen (cap-set) kümelerin maksimum yoğunluk sınırını sıkılaştırır.".to_string(),
-            "Dilim-derecesi polinom yöntemi ile spektral kararlılık lemmasını birleştirir ve tüm kanıt ağacını Lean 4 / Mathlib üzerinde doğrular.".to_string(),
-            "Klasik Ellenberg-Gijswijt sınırındaki sabiti düşük karakteristikli cisimler için $c < 0.841$ değerine indirir.".to_string(),
-        ));
-    }
-    if title.contains("Global Regularity for Fractional Navier-Stokes") {
-        return Some((
-            "Lions üssünün altında kesirli Navier-Stokes denklemleri için küresel $C^\\infty$ düzenlilik kanıtı.".to_string(),
-            "3 boyutlu sıkıştırılamaz Navier-Stokes denklemlerinde kesirli sönümleme $(-\\Delta)^\\alpha u$ teriminin $\\alpha = 5/4$ sınırının altında tekillik üretip üretmediği sorunu, uzay-zaman girdap filamentleri boyunca nicel De Giorgi-Nash-Moser salınım sönümü kullanılarak $\\alpha > 5/4 - \\varepsilon_0$ bölgesi için küresel düzenlilikle çözüldü.".to_string(),
-            "3B kesirli Navier-Stokes denklemlerinde kritik Lions üssü $\\alpha = 5/4$ altında pürüzsüz çözümlerin patlama (blow-up) yapıp yapmadığı açık problemini ele alır.".to_string(),
-            "Girdap (vorticity) filamentleri boyunca nicel De Giorgi-Nash-Moser eşitsizlikleri ve çok ölçekli enerji sönümü uygular.".to_string(),
-            "$\\alpha > 5/4 - \\varepsilon_0$ rejiminde sonlu zamanda tekillik oluşmadığını ve küresel $C^\\infty$ düzenliliğin korunduğunu kanıtlar.".to_string(),
-        ));
-    }
-    if title.contains("Effective Chabauty-Kim Method") {
-        return Some((
-            "Sayı cisimleri üzerinde cinsiyeti $g \\ge 3$ olan hipereliptik eğriler için efektif Chabauty-Kim algoritması.".to_string(),
-            "Mordell-Weil derecesinin eğri cinsiyetine ($g$) eşit olduğu durumlarda rasyonel noktaların belirlenmesi için değişmeli-olmayan $p$-adik tekrarlı integraller üzerinden Selmer çeşitlilikleri üzerinde Coleman-Gross yüksekliklerini hesaplayan açık bir algoritma sunuldu ve cinsiyeti $3$ olan hipereliptik eğri ailesinin tüm rasyonel noktaları sertifikalandırıldı.".to_string(),
-            "Klasik Chabauty yönteminin uygulanamadığı $r = g \\ge 2$ rejimindeki cebirsel eğriler üzerinde rasyonel noktaların sonlu kümesini bulma problemini çözer.".to_string(),
-            "Selmer çeşitlilikleri üzerinde $p$-adik Coleman-Gross yükseklikleri ve değişmeli-olmayan temel grup bölümlerini hesaplar.".to_string(),
-            "Cinsiyeti $3$ olan hipereliptik eğri aileleri için rasyonel noktaların tam listesini bilgisayar destekli sertifika ile üretir.".to_string(),
-        ));
-    }
-
-    // IV. Physics
-    if title.contains("Fault-Tolerant Logical Magic-State") {
-        return Some((
-            "İki değişkenli bisiklet (bivariate bicycle) kuantum LDPC kodları üzerinde sabit derinlikli ve hata-toleranslı sihirli durum damıtımı.".to_string(),
-            "Yüzey kodlarının mantıksal kübit başına $1{,}000+$ fiziksel kübit gereksinimini aşmak için $[[144, 12, 12]]$ qLDPC kodları üzerinde doğrudan çalışan sabit derinlikli sihirli durum fabrikası kuruldu; düzlemsel örgü cerrahisine kıyasla $6.8\\times$ daha az fiziksel kübitle $10^{-9}$ altı mantıksal $T$-kapısı hatasına ulaşıldı.".to_string(),
-            "Evrensel hata-toleranslı kuantum hesaplamada en büyük fiziksel kübit maliyetini oluşturan sihirli durum (magic-state) damıtım darboğazını çözer.".to_string(),
-            "Yüksek oranlı $[[144, 12, 12]]$ iki değişkenli bisiklet qLDPC kodları üzerinde kod-içi (in-place) sabit derinlikli mantıksal ölçüm devreleri tanımlar.".to_string(),
-            "Gerçekçi $p \\approx 10^{-3}$ kapı hata oranlarında yüzey kodlarına kıyasla $6.8\\times$ daha az fiziksel kübit kullanarak $10^{-9}$ altı mantıksal hata oranı sağlar.".to_string(),
-        ));
-    }
-    if title.contains("Fractional Quantum Anomalous Hall Superconductivity") {
-        return Some((
-            "Rombohedral beş katmanlı grafende sıfır manyetik alanda kesirli kuantum anormal Hall süperiletkenliği gözlemlendi.".to_string(),
-            "hBN hizalı rombohedral beş katmanlı grafende yapılan taşınım spektroskopisi, sıfır dış manyetik alanda $\\nu = -2/3$ kesirli topolojik Chern yalıtkanı durumundan doğrudan doğan ve $T_c = 380\\text{ mK}$ altında kayıpsız akım taşıyan bir süperiletken kubbe ortaya çıkardı.".to_string(),
-            "Sıfır manyetik alanda kesirli Chern yalıtkanları ile alışılmadık süperiletkenliğin aynı faz diyagramında bir arada bulunup bulunamayacağı sorusunu yanıtlar.".to_string(),
-            "hBN ile hizalanmış beş katmanlı rombohedral grafen heteroyapılarında milikelvin sıcaklıkta elektrostatik kapılama ve taşınım spektroskopisi uygular.".to_string(),
-            "$\\nu = -2/3$ kesirli topolojik durumun hemen komşuluğunda $T_c = 380\\text{ mK}$ kritik sıcaklığa sahip kayıpsız süperiletken faz geçişini doğrular.".to_string(),
-        ));
-    }
-    if title.contains("Conformal Bootstrap Bounds") {
-        return Some((
-            "$\\text{AdS}_5 \\times S^5$ uzayında graviton saçılma genlikleri üzerinde konformal önyükleme (bootstrap) sınırları.".to_string(),
-            "Sonlu 't Hooft kuplajı $\\lambda$ değerlerinde süperkütleçekim genliklerine gelen pertürbatif-olmayan sicim düzeltmeleri, dağılım bağıntıları ve çaprazlama simetrisiyle sınırlandırıldı; sayısal konformal önyükleme ve lokalizasyon girdileri birleştirilerek ilk üç yüksek-türevli Wilson katsayısı tüm kuplajlarda $0.04\\%$ hassasiyetle belirlendi.".to_string(),
-            "Sonlu kuplaj rejiminde kuantum kütleçekim saçılma genliklerinin pertürbatif-olmayan sicim düzeltmelerini yüksek hassasiyetle hesaplama problemini ele alır.".to_string(),
-            "Süpersimetrik lokalizasyon kısıtlarını hiperbolik dağılım bağıntıları ve sayısal konformal önyükleme (bootstrap) optimizasyonuyla birleştirir.".to_string(),
-            "İlk üç yüksek-türevli Wilson katsayısını tüm 't Hooft kuplaj aralığında $0.04\\%$ hata payı içinde sıkıştırır.".to_string(),
-        ));
-    }
-
-    // V. Systems
-    if title.contains("Hardware-Enforced Capability Tagging") {
-        return Some((
-            "Çekirdek ağ halkalarında (io_uring / DMA) donanım destekli yetenek etiketlemesi ile Use-After-Free açıklıklarının deterministik olarak engellenmesi.".to_string(),
-            "Linux çekirdeğindeki yüksek hızlı `io_uring` ve sıfır-kopya DMA halkalarını IOMMU sınırında doğrulanan CHERI/MTE bellek yetenek etiketlerine bağlayan mimari, $400\\text{ Gb/s}$ hat hızında yalnızca $1.8\\%$ ek yükle zamansal bellek takma adı (temporal aliasing) hatalarını yakalar.".to_string(),
-            "Linux çekirdeğinde asenkron G/Ç (`io_uring`) ve paylaşımlı DMA halkalarında sıkça istismar edilen sayfa düzeyi Use-After-Free güvenlik açıklarını hedef alır.".to_string(),
-            "Tanımlayıcı halkalarını işlemci ve IOMMU tarafından donanımsal olarak denetlenen ince taneli CHERI/MTE bellek yetenek (capability) etiketleriyle eşleştirir.".to_string(),
-            "$400\\text{ Gb/s}$ ağ iş yüklerinde paket işleme hacmini temel çizginin $1.8\\%$ dahilinde tutarken zamansal bellek ihlallerini deterministik olarak durdurur.".to_string(),
-        ));
-    }
-    if title.contains("Open-Source Out-of-Order RISC-V Vector Core") {
-        return Some((
-            "Spekülatif matris yazmaç yeniden adlandırmalı açık kaynaklı sırasız (out-of-order) RISC-V vektör çekirdeği.".to_string(),
-            "Karma FP8/BF16 çekirdeklerinde yazmaç dosyası portlarının doygunluğa ulaşarak süperskaler boru hatlarını durdurmasını önlemek için matris akümülatör yeniden adlandırmasını skaler ROB girdilerinden ayıran açık kaynaklı SystemVerilog `RV64GCV` çekirdeği $5\\text{ nm}$ sürecinde üretildi ve $3.1\\text{ TFLOPS/W}$ verime ulaştı.".to_string(),
-            "Uzun vektör ve matris komutlarının süperskaler işlemcilerde yazmaç dosyası port darboğazı nedeniyle boru hattı duraklamalarına yol açmasını çözer.".to_string(),
-            "Matris akümülatör yeniden adlandırma tablosunu skaler yeniden sıralama tamponundan (ROB) ayıran çift katmanlı `RV64GCV` mikro-mimarisi sunar.".to_string(),
-            "$5\\text{ nm}$ üretim sürecinde $3.1\\text{ TFLOPS/W}$ enerji verimliliği ve açık kaynaklı RTL doğrulama paketi sağlar.".to_string(),
-        ));
-    }
-    if title.contains("Cross-Cache Speculative Type Confusion") {
-        return Some((
-            "Modern tarayıcı JIT derleyici katmanlarında önbellekler-arası spekülatif tip karışıklığı (type confusion) ve sıfır-maliyetli bariyer çözümü.".to_string(),
-            "Arka planda eşzamanlı JIT derlemesi sırasında monomorfik nesne şekil varsayımlarının spekülatif yarış koşuluna girmesiyle site yalıtım sınırları arasında $90\\text{ ms}$ altında keyfi WebAssembly doğrusal belleği sızdırabildiği gösterildi ve sıfır ek yüklü bellek bariyeri yaması sunuldu.".to_string(),
-            "Tarayıcı JIT derleyicilerinde profil geri bildirimine dayalı sınır/tip denetimi elemelerinin spekülatif yürütme altında yarattığı bellek sızıntılarını inceler.".to_string(),
-            "Arka plan derleyici iş parçacığı ile ana JS yürütme hattı arasındaki harita geçiş yarışını (race condition) spekülatif önbellek yan kanalıyla birleştirir.".to_string(),
-            "Sızıntıyı $90\\text{ ms}$ altında kanıtlar ve çalışma zamanı performansı düşürmeyen derleyici bariyer (fence) çözümünü doğrular.".to_string(),
-        ));
-    }
-
-    // VI. Bio
-    if title.contains("All-Atom Equivariant Flow Matching") {
-        return Some((
-            "De novo metaloenzim aktif bölge tasarımı için tüm-atom $SE(3)$-eşdeğişkin akış eşleştirme (flow matching) ve kuantum mekaniksel potansiyel kuplajı.".to_string(),
-            "Geçiş metali koordinasyon geometrisinde $3d$-orbital elektronik etkilerini modellemek için $SE(3)$-eşdeğişkin akış eşleştirmeyi sıkı-bağlama (tight-binding) kuantum mekaniksel potansiyelle birleştiren model, yönlendirilmiş evrim olmadan ıslak laboratuvar deneylerinde $k_{\\text{cat}}/K_M > 10^5\\text{ M}^{-1}\\text{s}^{-1}$ katalitik verime sahip çinko ve demir hidrolazlar tasarlar.".to_string(),
-            "Standart protein difüzyon modellerinin geçiş metali kofaktörlerinin kuantum mekaniksel koordinasyon geometrisini doğru üretememesi sorununu çözer.".to_string(),
-            "Tüm-atom $SE(3)$-eşdeğişkin akış eşleştirme mimarisini aktif bölge çevresinde yarı-ampirik sıkı-bağlama kuantum potansiyeli ile ortaklaşa optimize eder.".to_string(),
-            "Deneysel olarak sentezlenen de novo metaloenzimlerde yönlendirilmiş evrime gerek kalmadan $k_{\\text{cat}}/K_M > 10^5\\text{ M}^{-1}\\text{s}^{-1}$ aktivite elde edilir.".to_string(),
-        ));
-    }
-    if title.contains("Pangenome Graph Indexing in Sub-Linear Space") {
-        return Some((
-            "Wheeler dalgacık ağaçları ile alt-doğrusal bellekte insan pangenom çizgesi dizinleme ve hızlı Nanopore hizalama.".to_string(),
-            "Binlerce haplotip içeren popülasyon ölçekli insan pangenom çizgelerinin $100\\text{ GB}$ üstü RAM gereksinimini aşmak için çift yönlü FM-dizinleri üzerinde sıkıştırılmış Wheeler çizge dizini kuruldu; uzun Nanopore okumaları yalnızca $4.2\\text{ GB}$ bellekte Minigraph-Cactus'tan $3.4\\times$ daha hızlı hizalanır.".to_string(),
-            "Popülasyon ölçekli pangenom referans çizgelerinde geleneksel $k$-mer tohum tablolarının aşırı bellek tüketimini ortadan kaldırır.".to_string(),
-            "Çift yönlü FM-dizinleri üzerinde Wheeler bürokrat dalgacık ağaçları (wavelet trees) kullanarak kayıpsız sıkıştırılmış alt-doğrusal arama yapısı kurar.".to_string(),
-            "Bellek ayak izini $100\\text{ GB}$ seviyesinden $4.2\\text{ GB}$ düzeyine indirirken uzun okuma hizalama hızını $3.4\\times$ artırır.".to_string(),
-        ));
-    }
-    if title.contains("Neural Phonon Boltzmann Transport Solver") {
-        return Some((
-            "Katı hal lityum elektrolitlerinde ultra-düşük ısıl iletkenlik fazlarını bulan eşdeğişkin nöral fonon Boltzmann çözücüsü.".to_string(),
-            "İlk-ilkeler anharmonik örgü dinamiğinin $O(N_{\\text{atoms}}^4)$ hesaplama maliyetini aşan eşdeğişkin fonon nöral operatörü, tam ısıl iletkenlik tensörlerini DFT-BTE'ye göre $4\\%$ hata payı içinde ve $10^4\\times$ daha düşük maliyetle tahmin ederek üç yeni kararlı arjirodit katı elektrolit fazı keşfetti.".to_string(),
-            "Katı hal batarya malzemelerinde 3- ve 4-fonon saçılma hesaplarının yüksek atom sayılarında $O(N^4)$ ölçeklenmesi darboğazını çözer.".to_string(),
-            "Kristal simetri grubuna saygılı eşdeğişkin sinirsel operatör ile doğrusallaştırılmış fonon Boltzmann taşınım denklemini (BTE) doğrudan çözer.".to_string(),
-            "DFT-BTE doğruluğunu $10^4\\times$ daha hızlı yakalayarak yüksek iyonik iletkenlikli üç yeni arjirodit fazını belirler.".to_string(),
-        ));
-    }
-
-    // VII. Crypto
-    if title.contains("HyperFold: Prover-Optimal Lattice Folding") {
-        return Some((
-            "HyperFold: Goldilocks asal halkaları üzerinde kuantum-sonrası güvenli ve $O(\\log N)$ doğrulamalı kafes katlama (lattice folding) protokolü.".to_string(),
-            "Shor algoritmasına duyarlı eliptik eğri katlama şemalarının (Nova/HyperNova) yerine Goldilocks asalları ($p = 2^{64} - 2^{32} + 1$) üzerinde kurulan ring-SIS kafes katlama protokolü, $128$-bit kuantum-sonrası güvenlik, $14\\text{ KB}$ kanıt boyutu ve tüketici GPU'larında $3.9\\times$ daha hızlı RISC-V zkVM kanıtlama performansı sunar.".to_string(),
-            "Mevcut eliptik eğri tabanlı IVC/katlama şemalarının kuantum saldırılarına açıklığını ve SHA-3/Keccak devrelerindeki ağır yerel-olmayan cisim aritmetiğini ortadan kaldırır.".to_string(),
-            "$p = 2^{64} - 2^{32} + 1$ Goldilocks halkası üzerinde norm kontrollü ring-SIS taahhüt katlama şeması ve doğrulayıcı-optimal toplam kontrolü (sumcheck) inşa eder.".to_string(),
-            "$128$-bit kuantum-sonrası güvenlik altında kanıt boyutunu $14\\text{ KB}$ seviyesinde tutar ve RISC-V zkVM kanıtlama hızını $3.9\\times$ artırır.".to_string(),
-        ));
-    }
-    if title.contains("Single-Slot Finality under Sub-Sampling DAS") {
-        return Some((
-            "Eşik BLS imza toplama ağaçları ve PeerDAS veri örneklemesi altında tek-yuva kesinliği (Single-Slot Finality).".to_string(),
-            "$10^6$ üstü doğrulayıcıya sahip BFT mutabakatında $12$ saniyelik tek yuvada kesinlik sağlamak için silme kodlamalı veri erişilebilirliği örneklemesi (PeerDAS) ile oransız cebirsel BLS imza birleştirme ağaçları birleştirildi; düğüm başına bant genişliği $4.5\\text{ MB/s}$ altında tutularak iki turlu kesinlik garanti edildi.".to_string(),
-            "Milyon ölçekli doğrulayıcı kümelerinde tek yuvada (12 saniye) BFT mutabakat kesinliğini engelleyen imza trafiği ve dedikodu (gossip) darboğazını çözer.".to_string(),
-            "PeerDAS veri erişilebilirliği alt-örneklemesini cebirsel sıçramalı (rateless) BLS eşik imza toplama ağaçlarıyla birleştirir.".to_string(),
-            "Düğüm başına ağ trafiğini $4.5\\text{ MB/s}$ sınırının altında tutarak $12$ saniyelik tek yuvada iki turlu kesinliği kanıtlar.".to_string(),
-        ));
-    }
-    if title.contains("Symbolic & SMT-Guided Equivalence Checking") {
-        return Some((
-            "EVM bayt kodu ile ZK-devre derleyicileri arasında sembolik ve SMT destekli bit-kesin eşdeğerlik doğrulaması.".to_string(),
-            "zkSNARK devrelerindeki eksik kısıtlanmış aritmetik kapıları ve Solidity/Yul derleyici hatalarını yakalamak için geliştirilen SMT destekli ilişkisel doğrulayıcı, optimize edilmiş EVM bayt kodu ile Plonkish kısıt sistemleri arasındaki bit-kesin eşdeğerliği döngü-sınırlı sözleşmeler için polinom zamanda kanıtlar.".to_string(),
-            "Sıfır-bilgi (ZK) derleyicilerindeki eksik kısıtlamalar ve EVM optimizasyon geçişlerindeki depolama örtüşmesi kaynaklı kritik protokol açıklarını hedef alır.".to_string(),
-            "EVM yürütme semantiği ile Plonkish aritmetik devre kısıtlarını ortak bir ilişkisel Hoare mantığı ve SMT çözücüsüne indirger.".to_string(),
-            "Döngü-sınırlı akıllı sözleşmelerde bayt kodu ile ZK devresi arasındaki bit-kesin eşdeğerliği otomatik olarak sertifikalandırır.".to_string(),
-        ));
-    }
-
-    // VIII. Economics, Markets & Quantitative Finance
-    if title.contains("Heterogeneous Agent Monetary Transmission") {
-        return Some((
-            "Kamu borcu vade duvarları altında heterojen ajanlı (HANK) parasal aktarım mekanizması ve mali baskınlık sınırları.".to_string(),
-            "38 OECD ve gelişmekte olan ülke tahvil piyasası üzerinde içsel vade primli sürekli-zamanlı bir HANK modeli çözüldü; kısa vadeli borç çevirme oranının GSYH'nin $28\\%$'ini aştığı ekonomilerde $100\\text{ baz puanlık}$ faiz artışının mali baskınlık yayılımları nedeniyle dezenflasyon etkisini $42\\%$ zayıflattığı, ancak likidite çekici repo koridorlarıyla bu kaybın telafi edildiği gösterildi.".to_string(),
-            "Yüksek kısa vadeli kamu borcu çevirme yükü altında merkez bankası faiz artışlarının vade primi ve mali bütçe kanalıyla dezenflasyonu nasıl zayıflattığını inceler.".to_string(),
-            "İçsel getiri eğrisi primleri ve doğrusal-olmayan mali tepki fonksiyonları içeren sürekli-zamanlı heterojen ajanlı Yeni Keynesyen (HANK) modeli çözer.".to_string(),
-            "Kısa vadeli borç yenileme duvarının GSYH'nin $28\\%$'ini geçtiği noktada parasal aktarımın $42\\%$ aşındığını ve sterilize repo koridorlarının gerekliliğini ortaya koyar.".to_string(),
-        ));
-    }
-    if title.contains("Optimal Execution and Adverse Selection in Hawkes-Driven") {
-        return Some((
-            "Pürüzlü oynaklık (rough volatility) ve Hawkes süreçli limit emir defterlerinde optimal emir yürütme ve ters seçim.".to_string(),
-            "Klasik Almgren-Chriss modelinin likidite kuruması anlarında kuyruk kaymasını (slippage) eksik tahmin etmesini aşmak için emir akışı çift değişkenli öz-uyarımlı Hawkes süreci ve kesirli Hurst üssü $H \\approx 0.12$ ile modellendi; kapalı-form Riccati yürütme çizelgeleri uygulama açığını (implementation shortfall) $19.4\\text{ baz puan}$ düşürür.".to_string(),
-            "Elektronik piyasalarda yüksek frekanslı emir kümelenmesi ve pürüzlü oynaklık sırasında büyük kurumsal emirlerin maruz kaldığı ters seçim maliyetini minimize eder.".to_string(),
-            "Karşılıklı uyarımlı iki değişkenli Hawkes nokta süreçlerini $H \\approx 0.12$ kesirli oynaklık çekirdeğiyle birleştirerek Riccati kontrol denklemlerini çözer.".to_string(),
-            "Geleneksel TWAP/Almgren-Chriss çizelgelerine kıyasla gerçekleşen uygulama maliyetini ortalama $19.4\\text{ bps}$ azaltır.".to_string(),
-        ));
-    }
-    if title.contains("Supply-Chain Network Topology and Pass-Through") {
-        return Some((
-            "Tedarik zinciri ağ topolojisi ve dezenflasyon dönemlerinde girdi-çıktı fiyat geçişkenliği asimetrileri.".to_string(),
-            "$1.4\\times 10^6$ tedarikçi bağlantısını kapsayan firmalar-arası KDV fatura çizgeleri üzerinde yapılan parametrik-olmayan tahminde, yüksek Katz merkeziliğine sahip yukarı-akım oligopolistik darboğazların parasal sıkılaşma sonrasında tüketici fiyat istikrarını rekabetçi sektörlere kıyasla $2.6$ çeyrek geciktirdiği kanıtlandı.".to_string(),
-            "Parasal sıkılaşma döngülerinde üretim ağı topolojisinin ve tedarikçi yoğunlaşmasının dezenflasyon hızını neden geciktirdiğini mikro verilerle analiz eder.".to_string(),
-            "$1.4$ milyon firma-firma fatura bağlantısı üzerinde Katz ağ merkeziliği ve parametrik-olmayan girdi-çıktı fiyat katılığı tahmincisi uygular.".to_string(),
-            "Merkezi tedarik düğümlerindeki marj katılığının aşağı-akım TÜFE dezenflasyonunu ortalama $2.6$ çeyrek geciktirdiğini ortaya koyar.".to_string(),
-        ));
-    }
-
-    // IX. International Relations, Geopolitics & Strategy
-    if title.contains("Chokepoint Geometries in Sub-2nm EUV Lithography") {
-        return Some((
-            "2nm altı EUV litografi ve yüksek bant genişlikli bellek (HBM) tedarik zincirlerinde darboğaz geometrisi.".to_string(),
-            "Yalnızca nihai yapay zekâ hızlandırıcılarının FLOPS/mm² yoğunluğunu hedef alan ihracat kontrollerinin, yukarı-akım fotorezist kimyasalları, EUV pelikülleri ve gelişmiş paketleme (CoWoS-L) tek-nokta bağımlılıklarını gözden kaçırdığı; 140 üretim katmanlı ağ modelinde plaka-düzeyi metroloji kısıtlarının sınır küme kurulumunu fabrika ekipmanı ambargolarından $3.2\\times$ daha sıkı sınırladığı gösterildi.".to_string(),
-            "Yarı iletken ihracat kontrollerinde hesaplama gücü eşiklerinin tedarik zincirindeki kimyasal ve gelişmiş paketleme darboğazlarıyla nasıl etkileştiğini inceler.".to_string(),
-            "140 yarı iletken üretim, litografi kimyasalı, EUV pelikül ve CoWoS-L paketleme katmanı üzerinde girdi-çıktı darboğaz çizgesi kurar.".to_string(),
-            "Metroloji ve ileri paketleme darboğazlarının sınır ölçekli YZ veri merkezi kurulumlarını ekipman kısıtlarından $3.2\\times$ daha güçlü biçimde belirlediğini gösterir.".to_string(),
-        ));
-    }
-    if title.contains("Attritional Cost-Exchange Ratios of Autonomous Loitering") {
-        return Some((
-            "Çok katmanlı hava savunmasına karşı otonom dolanan mühimmat sürülerinin yıpratma ve maliyet-değişim oranları.".to_string(),
-            "Önleyici füze ile hedef birim maliyet oranının $25:1$'i aşması doygunluk salvoları altında yapısal mühimmat derinliği tükenmesine yol açmaktadır; nicel salvo modellemesi, kısa menzilli yönlendirilmiş enerji sistemleri ile düşük maliyetli akustik/RF sensör ağlarının entegrasyonunun dakikada $180\\text{ iz}$ yoğunluğuna kadar maliyet-değişim dengesini savunma lehine çevirdiğini göstermektedir.".to_string(),
-            "Düşük maliyetli otonom İHA/mühimmat sürülerinin geleneksel karadan-havaya füze (SAM) bataryalarını ekonomik ve lojistik olarak tüketmesi sorununu analiz eder.".to_string(),
-            "Stokastik salvo-kesişme simülasyonu ile kinetik önleyiciler, yönlendirilmiş enerji silahları ve dağıtık pasif RF/akustik sensör ağlarını birlikte modeller.".to_string(),
-            "Katmanlı hibrit savunma mimarisinin dakikada $180$ hedefe kadar birim önleme maliyetini tersine çevirerek mühimmat tükenmesini önlediğini kanıtlar.".to_string(),
-        ));
-    }
-    if title.contains("Subsea HVDC Interconnectors, Critical Mineral Corridors") {
-        return Some((
-            "Denizaltı HVDC enterkonnektörleri, kritik mineral koridorları ve Orta Koridor şebeke egemenliği.".to_string(),
-            "Karadeniz, Kafkasya ve Doğu Akdeniz üzerinden geçen kıtalararası yüksek gerilim doğru akım (HVDC) kabloları ve nadir toprak elementleri işleme koridorlarının bölgesel caydırıcılığı nasıl yeniden şekillendirdiği incelendi; oyun-kuramsal pazarlık analizi, çok-düğümlü transit merkezlerinin kış zirve yük senaryolarında tek-tedarikçi zorlama kaldıracını $54\\%$ azalttığını kanıtlar.".to_string(),
-            "Sınır-aşan elektrik iletim hatları ve kritik mineral tedarik koridorlarının enerji güvenliği ile jeopolitik pazarlık gücüne etkisini inceler.".to_string(),
-            "Çok-düğümlü enerji ve lojistik şebekeleri üzerinde kış tepe yükü stres testleri ve Nash-Shapley pazarlık gücü endeksleri hesaplar.".to_string(),
-            "Orta Koridor ve denizaltı HVDC bağlantılarının tekil tedarikçi kesinti şantajını $54\\%$ oranında zayıflattığını ortaya koyar.".to_string(),
-        ));
-    }
-
-    // X. Philosophy of Science, Decision Theory & Cognition
-    if title.contains("Imprecise Probabilities, Dutch-Book Coherence") {
-        return Some((
-            "Ciddi model yanlış-belirtimi altında kesin-olmayan olasılıklar (imprecise probabilities), Dutch-Book tutarlılığı ve epistemik tevazu.".to_string(),
-            "Klasik Bayesçi koşullandırma, ajanın önsel dağılım desteği gerçek veri-üretim sürecini dışladığında yanlış sınır hipotezlerine aşırı özgüvenle yakınsar; $\\alpha$-ıraksama güncellemeleri altında dışbükey inanç kümeleri (credal sets) için kanıtlanan temsil teoremi, dinamik tutarlılığı korurken yapısal model hatasının asimptotik tespitini garanti eder.".to_string(),
-            "Standart Bayesçi öğrenmenin yanlış tanımlanmış (misspecified) modellerde yanlış hipotezlere aşırı kesinlikle kilitlenmesi problemini ele alır.".to_string(),
-            "Dışbükey olasılık kümeleri (credal sets) üzerinde $\\alpha$-ıraksama tabanlı genelleştirilmiş güncelleme kuralları ve Dutch-Book tutarlılık teoremi kurar.".to_string(),
-            "Dinamik tutarlılıktan ödün vermeden yapısal model hatasını asimptotik olarak yakalayan epistemik tevazu sınırlarını kanıtlar.".to_string(),
-        ));
-    }
-    if title.contains("Coarse-Graining and Causal Emergence") {
-        return Some((
-            "Çok ölçekli Markov battaniyelerinde kaba-ölçekleme (coarse-graining) ve nedensel beliriş (causal emergence).".to_string(),
-            "Bir makro-durum değişkeninin altta yatan mikro-dinamiklerden ne zaman daha yüksek nedensel öngörü gücüne sahip olduğu sorusu, hiyerarşik Markov battaniyeleri üzerinde müdahaleci bilgi kuramı ve renormalizasyon grubu akışlarıyla çözüldü; dejenere mikro-gürültü sönümlenmesi sayesinde makro-ölçek efektif bilginin $EI(M) > EI(\\mu)$ olduğu tam eşik türetildi.".to_string(),
-            "Karmaşık biyolojik ve fiziksel sistemlerde üst-düzey makro açıklamaların mikro-durumlara kıyasla ne zaman indirgenemez nedensel güç kazandığını biçimselleştirir.".to_string(),
-            "Hiyerarşik Markov battaniyeleri üzerinde Judea Pearl'ün müdahale (do-calculus) operatörlerini renormalizasyon grubu kaba-ölçeklemesiyle birleştirir.".to_string(),
-            "Makro-ölçek efektif bilginin ($EI(M)$) mikro-ölçeği ($EI(\\mu)$) aştığı analitik faz sınırını türetir.".to_string(),
-        ));
-    }
-    if title.contains("Compositional Generalization Limits in Connectionist") {
-        return Some((
-            "Bağlantıcı (connectionist) mimarilerde bileşimsel genelleme sınırları ve sembolik program tümevarımı karşılaştırması.".to_string(),
-            "Bilişsel sistematiklik ve üretkenlik için gereken cebirsel rol-değer bağımsızlığının, standart otoregresif dizi modellerinde yalnızca eğitim dışbükey zarfı içinde yaklaşıklandığı; minimum açıklama uzunluğu (MDL) tabanlı Bayesçi program öğreniciler ile dönüştürücü (transformer) durum-izleme devreleri kıyaslandığında $d \\ge 7$ özyineleme derinliğinde keskin bir faz geçişi yaşandığı gösterildi.".to_string(),
-            "Sinir ağlarının eğitim dağılımı dışındaki (OOD) özyinelemeli ve bileşimsel kuralları neden belirli bir derinlikten sonra genelleyemediğini inceler.".to_string(),
-            "MDL tabanlı sembolik Bayesçi program tümevarımını dönüştürücü (transformer) dikkat devrelerinin durum izleme kapasitesiyle biçimsel olarak karşılaştırır.".to_string(),
-            "Dağılım-dışı özyineleme derinliği $d \\ge 7$ olduğunda otoregresif devrelerde keskin bir doğruluk çöküşü (faz geçişi) gerçekleştiğini kanıtlar.".to_string(),
-        ));
-    }
-
-    None
 }
 
 /// Removes HTML tags, scripts/styles, and common RSS/arXiv/HN/WordPress boilerplate
@@ -2764,7 +2485,7 @@ mod tests {
         assert!(!tr_sum.contains("tarafından yayımlanan"));
 
         // Verify EvaluatedItem JSON serialization includes summary_quality
-        let evaluated = stage2_evaluate_with_quality(vec![tr_cluster], "2026-11-29", 42).await;
+        let evaluated = stage2_evaluate_with_quality(vec![tr_cluster], "2026-11-29", 42, false).await;
         assert_eq!(evaluated.len(), 1);
         let json = evaluated[0].to_json_with_quality().unwrap();
         assert!(matches!(
