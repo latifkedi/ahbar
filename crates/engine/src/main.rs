@@ -948,6 +948,17 @@ mod tests {
         assert!(!ledger["2026-10-20"].iter().any(|e| e.contains('@')));
     }
 
+    /// Values computed with Python's hmac module. If a library upgrade ever changed them, nobody
+    /// would be found in the ledger any more and everybody would get the issue twice.
+    #[test]
+    fn ledger_digests_never_change() {
+        assert_eq!(
+            ledger_key("fixed-test-secret", " Reader@Example.org"),
+            "h1:03e15645411333e73e19a7377da849146e7196cc6048e9855ac6fdd18b923b63"
+        );
+        assert_eq!(ledger_fingerprint("fixed-test-secret"), "fp:a9869e2d");
+    }
+
     #[test]
     fn test_partial_ledger_only_unsent_remain() {
         let mut ledger = Ledger::new();
