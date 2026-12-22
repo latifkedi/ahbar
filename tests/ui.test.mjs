@@ -109,6 +109,10 @@ test("formulas put every character in a MathML token element", () => {
   assert.match(m("O(\\log n)"), /<mtext>log\u2009<\/mtext><mi>n<\/mi>/);
   assert.match(m("<img src=x>"), /^<mrow><mo>&lt;<\/mo>/);
   assert.doesNotMatch(m("\\text{<img src=x>}\\constructor"), /<img|function/);
+  assert.equal(m("\\text{\\constructor}"), "<mrow><mtext>constructor</mtext></mrow>");
+  // mfrac, msup and mover are only valid with all their children.
+  assert.equal(m("\\frac{a}\\left"), "<mrow><mfrac><mrow><mi>a</mi></mrow><mrow></mrow></mfrac></mrow>");
+  assert.equal(m("\\left^2"), "<mrow><msup><mrow></mrow><mrow><mn>2</mn></mrow></msup></mrow>");
 
   const dir = new URL("../data/issues/", import.meta.url);
   const files = fs.readdirSync(dir).filter((f) => f.endsWith(".en.json")).slice(-20);
@@ -128,7 +132,8 @@ test("formulas put every character in a MathML token element", () => {
 });
 
 test("malformed and deeply nested formulas do not throw", () => {
-  for (const s of ["", "{", "}", "^", "_", "x^", "\\frac", "\\", "\\frac{a", "a}}b", "{".repeat(150), "^".repeat(150), "\\sqrt".repeat(30)]) {
+  for (const s of ["", "{", "}", "^", "_", "x^", "\\frac", "\\", "\\frac{a", "a}}b", "{".repeat(150), "^".repeat(150), "\\sqrt".repeat(30),
+    "{".repeat(50000), "\\sqrt".repeat(50000), "^".repeat(50000), "\\frac{".repeat(50000), "\\hat".repeat(50000)]) {
     assert.equal(typeof ui.latexToMathml(s), "string");
   }
 });
@@ -136,7 +141,7 @@ test("malformed and deeply nested formulas do not throw", () => {
 test("formulas are found by all four delimiters; money and lone signs stay text", () => {
   const f = ui.formatMathHtml;
   for (const s of ["at $x$ b", "at \\(x\\) b", "at $$x$$ b", "at \\[x\\] b"]) assert.match(f(s), /^at <math .*<mi>x<\/mi><\/mrow><\/math> b$/, s);
-  for (const s of ["Costs $5 million this year.", "A $5-$10 fee, or $5M-$10M in total.", "A lone $ sign", "Torn $x_1 + …", "Open \\(x", "$$", "$$$$"]) {
+  for (const s of ["Costs $5 million this year.", "A $5-$10 fee, or $5M-$10M in total.", "A lone $ sign", "Torn $x_1 + …", "Open \\(x", "$$", "$$$$", "$$" + "{".repeat(5000) + "$$"]) {
     assert.equal(f(s), s);
   }
   assert.equal(f("\\$5 <b>"), "$5 &lt;b&gt;");

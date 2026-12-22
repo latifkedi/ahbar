@@ -595,6 +595,9 @@
     Sigma: "Σ", Phi: "Φ", Psi: "Ψ", Omega: "Ω", ell: "ℓ", hbar: "ℏ", Re: "ℜ", Im: "ℑ", aleph: "ℵ"
   };
   var MATH_ACCENT = { tilde: "~", widetilde: "~", bar: "¯", overline: "¯", hat: "^", widehat: "^", dot: "˙", ddot: "¨", vec: "→" };
+  // Limits as in math.rs: beyond them it is broken or hostile input, not a formula.
+  var MATH_MAX_DEPTH = 24;
+  var MATH_MAX_LEN = 1000;
   var MATH_DELIMITERS = [["\\(", "\\)", false], ["\\[", "\\]", true], ["$$", "$$", true], ["$", "$", false]];
   var MATH_BB = { C: "ℂ", H: "ℍ", N: "ℕ", P: "ℙ", Q: "ℚ", R: "ℝ", Z: "ℤ" };
   var MATH_CAL = { B: "ℬ", E: "ℰ", F: "ℱ", H: "ℋ", I: "ℐ", L: "ℒ", M: "ℳ", R: "ℛ" };
@@ -769,6 +772,7 @@
   }
 
   function latexToMathml(src) {
+    var depth = 0;
     var toks = String(src).match(/\\[a-zA-Z]+|\\[\s\S]|\d+(?:\.\d+)?|\s+|[\uD800-\uDBFF][\uDC00-\uDFFF]|[\s\S]/g) || [];
     var i = 0;
     var tag = function (name, body) { return "<" + name + ">" + body + "</" + name + ">"; };
@@ -784,7 +788,7 @@
         var k = toks[i++];
         if (k === "{") depth += 1;
         else if (k === "}" && --depth === 0) break;
-        else if (k !== "}") out += k.length > 1 && k.charAt(0) === "\\" ? MATH_SYM[k.slice(1)] || k.slice(1) : k;
+        else if (k !== "}") out += k.length > 1 && k.charAt(0) === "\\" ? (hasOwn(MATH_SYM, k.slice(1)) ? MATH_SYM[k.slice(1)] : k.slice(1)) : k;
       }
       return out;
     }
@@ -804,7 +808,7 @@
 
     function arg() {
       while (/^\s+$/.test(toks[i] || "")) i += 1;
-      return i < toks.length && toks[i] !== "}" ? atom() : "<mrow></mrow>";
+      return (i < toks.length && toks[i] !== "}" && atom()) || "<mrow></mrow>";
     }
 
     function scripted() {
@@ -815,6 +819,7 @@
         if (toks[i++] === "^") sup += arg();
         else sub += arg();
       }
+      if (sup || sub) base = base || "<mrow></mrow>"; // a script needs something to sit on
       if (sup && sub) return tag("msubsup", base + tag("mrow", sub) + tag("mrow", sup));
       if (sup) return tag("msup", base + tag("mrow", sup));
       if (sub) return tag("msub", base + tag("mrow", sub));
@@ -822,7 +827,15 @@
     }
 
     function atom() {
+      depth += 1;
+      var out = atomInner();
+      depth -= 1;
+      return out;
+    }
+
+    function atomInner() {
       var k = toks[i++];
+      if (depth > MATH_MAX_DEPTH && (k === "{" || k.charAt(0) === "\\")) return "";
       if (k === "{") return row(true);
       if (/^\s+$/.test(k)) return "";
       if (/^\d/.test(k)) return tag("mn", k);
@@ -885,7 +898,7 @@
         var after = end + d[1].length;
         // "$5M-$10M": the second sign starts another amount.
         var amount = /^[0-9]/.test(expr) && /^[0-9]/.test(s.slice(after, after + 1));
-        if (expr.trim() && (d[0] !== "$" || (isLikelyLatexMath(expr) && !amount))) {
+        if (expr.trim() && expr.length <= MATH_MAX_LEN && (d[0] !== "$" || (isLikelyLatexMath(expr) && !amount))) {
           out += renderMathExpr(expr, d[2]);
           i = after;
           continue;
@@ -1196,6 +1209,38 @@
            state.foreign[id] || state.savedMap[id];
   }
 
+  // Items of other issues (comparison, shelf, saved) come from lite files or the browser's storage.
+  // Loads the full issue of each one without Layer-2 detail, once, and draws again unless `quiet`.
+  // Returns what is still on its way.
+  var fullForeign = {};
+  function ensureForeignDetail(items, quiet) {
+    var lang = state.lang;
+    var pending = [];
+    items.forEach(function (item) {
+      var date = item.detail ? null : issueDateOfItem(item.id);
+      if (!date || date === state.issue.date || !state.archive.some(function (e) { return e.date === date; })) return;
+      var key = date + ":" + lang;
+      var load = fullForeign[key];
+      if (!load) {
+        load = fullForeign[key] = { done: false, draw: false };
+        load.promise = fetchIssueForLang(lang, date === latestDate() ? null : date, true)
+          .then(function (full) {
+            if (state.lang === lang) full.items.forEach(function (i) { state.foreign[i.id] = i; });
+          })
+          .catch(function () {})
+          .then(function () {
+            load.done = true;
+            if (load.draw && state.lang === lang) renderAll();
+          });
+      }
+      if (!load.done) {
+        load.draw = load.draw || !quiet;
+        pending.push(load.promise);
+      }
+    });
+    return pending;
+  }
+
   // A shared shelf (?s=) or comparison (?cmp=) can mix issues; fetch the ones its ids name.
   function loadForeignItems(iss) {
     var dates = {};
@@ -1304,6 +1349,7 @@
     var prev = state.lang;
     state.lang = nextLang;
     fetchIssueForLang(nextLang, date, false)
+      .then(loadForeignItems)
       .then(function (iss) {
         if (seq !== routeSeq) return;
         saveStr(STORAGE_KEYS.lang, nextLang);
@@ -1674,7 +1720,7 @@
       if (it) picks.push(it);
     });
     function rank(it) {
-      return (isWeakLead(it) ? 4 : 0) + (it.summary_quality === "extractive" ? 2 : 0) + (it.is_paper ? 0 : 1);
+      return (isWeakLead(it) ? 4 : 0) + (isExtractive(it) ? 2 : 0) + (it.is_paper ? 0 : 1);
     }
     return picks
       .map(function (it, idx) { return { it: it, idx: idx }; })
@@ -2095,6 +2141,7 @@
       return;
     }
     if (state.issue.__lite) ensureFull();
+    ensureForeignDetail(cmpItems);
 
     var headCols = cmpItems.map(function (item) {
       var host = extractHost(item.url);
@@ -2359,8 +2406,9 @@
     var aMeta = getArea(item.area);
     var links = item.links || {};
     var detail = item.detail || null;
-    var waiting = !detail && state.issue.__lite;
-    if (waiting) ensureFull();
+    var isForeign = issueDateOfItem(item.id) !== state.issue.date;
+    var waiting = !detail && (isForeign ? ensureForeignDetail([item]).length > 0 : state.issue.__lite);
+    if (waiting && !isForeign) ensureFull();
     detail = detail || {};
     var primaryUrl = safeUrl(item.url);
     var host = extractHost(primaryUrl);
@@ -3153,12 +3201,12 @@
 
   // Saved items may have been stored from a lite payload; upgrade to full where possible.
   function exportList(fallbackFilter) {
+    var ids = Object.keys(state.savedMap);
     return ensureFull(false).then(function () {
+      return Promise.all(ensureForeignDetail(ids.map(itemById).filter(Boolean), true));
+    }).then(function () {
       var items = (state.issue && state.issue.items) || [];
-      var ids = Object.keys(state.savedMap);
-      var list = ids.map(function (id) {
-        return items.find(function (i) { return i.id === id; }) || state.savedMap[id];
-      }).filter(Boolean);
+      var list = ids.map(itemById).filter(Boolean);
       if (!list.length) list = items.filter(fallbackFilter);
       return list;
     });
