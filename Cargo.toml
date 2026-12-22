@@ -25,5 +25,5 @@ thiserror = "2.0"
 tokio = { version = "1.40", features = ["full"] }
 reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "gzip"] }
 feed-rs = "2.1"
-scraper = "0.20"
+scraper = "0.29"
 regex = "1.11"
