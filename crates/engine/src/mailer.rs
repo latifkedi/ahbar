@@ -1,6 +1,6 @@
 use crate::emit::escape_xml;
 use ahbar_shared::{
-    env_nonempty, latex_to_email_unicode, sanitize_http_url, sign_subscriber_token, Area,
+    latex_to_email_unicode, sanitize_http_url, sign_subscriber_token, Area,
     ContentFilter, DailyIssue, DigestFrequency, DigestMode, EditionType, NewsItem,
     SubscriptionPreferences,
 };
@@ -1530,143 +1530,135 @@ where
         .unwrap_or_else(|| "Ahbar Digest <onboarding@resend.dev>".to_string())
 }
 
-/// Dispatches a `multipart/alternative` (plain text + HTML) email via SMTP, Brevo, or Resend.
-pub async fn dispatch_email_multipart(
-    client: &Client,
-    to_email: &str,
-    subject: &str,
-    text_body: &str,
-    html_body: &str,
-    unsubscribe: &Unsubscribe,
-) -> Result<String, String> {
-    let safe_to = validate_recipient_email(to_email)?;
-    let safe_subject = sanitize_header_value(subject);
+/// Reads a setting; the environment in production, a table in tests.
+pub type Lookup<'a> = &'a dyn Fn(&str) -> Option<String>;
 
-    let provider_pref = env_nonempty("EMAIL_PROVIDER")
-        .unwrap_or_default()
-        .to_lowercase();
-    let smtp_creds = env_nonempty("SMTP_USER").zip(env_nonempty("SMTP_PASS"));
-    let brevo_key = env_nonempty("BREVO_API_KEY");
-    let resend_key = env_nonempty("RESEND_API_KEY");
-    let has_smtp = smtp_creds.is_some();
-    let has_brevo = brevo_key.is_some();
-    let has_resend = resend_key.is_some();
+/// Base addresses of the delivery services; tests point them at a local server.
+pub struct Apis {
+    pub telegram: String,
+    pub resend: String,
+    pub brevo: String,
+}
 
-    // 1. Direct SMTP (Gmail SMTP with App Password, custom mailserver, or self-hosted)
-    if provider_pref == "smtp"
-        || provider_pref == "gmail"
-        || (has_smtp && provider_pref != "brevo" && provider_pref != "resend")
-    {
-        if let Some((smtp_user, smtp_pass)) = smtp_creds {
-            let smtp_host = resolve_smtp_host_with(&smtp_user, env_nonempty);
-            let smtp_port: u16 = env_nonempty("SMTP_PORT")
-                .and_then(|p| p.parse().ok())
-                .unwrap_or(587);
+impl Default for Apis {
+    fn default() -> Self {
+        Apis {
+            telegram: "https://api.telegram.org".into(),
+            resend: "https://api.resend.com".into(),
+            brevo: "https://api.brevo.com/v3".into(),
+        }
+    }
+}
 
-            let from_header = resolve_smtp_from_with(&smtp_user, env_nonempty);
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum MailProvider {
+    Smtp,
+    Brevo,
+    Resend,
+}
 
-            let email_msg = build_smtp_message(
-                &from_header,
-                &smtp_user,
-                &safe_to,
-                &safe_subject,
-                text_body,
-                html_body,
-                unsubscribe,
-            )?;
+/// The service mails go out through, `None` if none is set up. A service chosen with
+/// `EMAIL_PROVIDER` is never replaced by another one: its sender address may not be valid there.
+pub fn mail_provider(lookup: Lookup<'_>) -> Result<Option<MailProvider>, String> {
+    use MailProvider::{Brevo, Resend, Smtp};
+    let is_set_up = |p: &MailProvider| match p {
+        Smtp => lookup("SMTP_USER").is_some() && lookup("SMTP_PASS").is_some(),
+        Brevo => lookup("BREVO_API_KEY").is_some(),
+        Resend => lookup("RESEND_API_KEY").is_some(),
+    };
+    let chosen = match lookup("EMAIL_PROVIDER").map(|p| p.trim().to_lowercase()).as_deref() {
+        None | Some("") => return Ok([Smtp, Brevo, Resend].into_iter().find(is_set_up)),
+        Some("smtp" | "gmail") => Smtp,
+        Some("brevo") => Brevo,
+        Some("resend") => Resend,
+        Some(_) => return Err("EMAIL_PROVIDER tanınmıyor (smtp, gmail, brevo ya da resend olmalı)".into()),
+    };
+    if is_set_up(&chosen) {
+        Ok(Some(chosen))
+    } else {
+        Err(format!("EMAIL_PROVIDER {chosen:?} seçiyor ama onun anahtarı tanımlı değil"))
+    }
+}
 
-            let creds = Credentials::new(smtp_user.clone(), smtp_pass.replace(' ', ""));
-            let transport_res: Result<AsyncSmtpTransport<Tokio1Executor>, _> = if smtp_port == 465 {
-                AsyncSmtpTransport::<Tokio1Executor>::relay(&smtp_host)
-                    .map(|b| b.credentials(creds).port(smtp_port).build())
-            } else {
-                AsyncSmtpTransport::<Tokio1Executor>::starttls_relay(&smtp_host)
-                    .map(|b| b.credentials(creds).port(smtp_port).build())
-            };
+/// How to reach the mail service.
+pub struct MailRoute<'a> {
+    pub client: &'a Client,
+    pub apis: &'a Apis,
+    pub lookup: Lookup<'a>,
+    pub provider: MailProvider,
+}
 
-            let transport = match transport_res {
-                Ok(t) => t,
-                Err(e) => {
-                    return Err(format!(
-                        "Failed to configure SMTP transport for {}: {}",
-                        smtp_host, e
-                    ))
+impl MailRoute<'_> {
+    /// Sends one `multipart/alternative` mail. Resend sends a mail with a known `idempotency_key`
+    /// only once in 24 hours, which covers a run that ended between sending and noting it down.
+    pub async fn send(
+        &self,
+        to_email: &str,
+        subject: &str,
+        body: &RenderedEmail,
+        unsubscribe: &Unsubscribe,
+        idempotency_key: Option<&str>,
+    ) -> Result<(), String> {
+        let to = validate_recipient_email(to_email)?;
+        let subject = sanitize_header_value(subject);
+        let (text, html) = (body.text.as_str(), body.html.as_str());
+        let setting = |key: &str| (self.lookup)(key).ok_or_else(|| format!("{key} tanımlı değil"));
+
+        let request = match self.provider {
+            MailProvider::Smtp => {
+                let (user, pass) = (setting("SMTP_USER")?, setting("SMTP_PASS")?);
+                let from = resolve_smtp_from_with(&user, self.lookup);
+                let mail = build_smtp_message(&from, &user, &to, &subject, text, html, unsubscribe)?;
+                return self.send_smtp(&user, &pass, mail).await;
+            }
+            MailProvider::Brevo => {
+                let from = resolve_brevo_from_with(self.lookup);
+                let (name, address) = parse_sender_info(&from, "Ahbar Bülten");
+                self.client
+                    .post(format!("{}/smtp/email", self.apis.brevo))
+                    .header("api-key", setting("BREVO_API_KEY")?)
+                    .json(&build_brevo_payload(&name, &address, &to, &subject, text, html, unsubscribe))
+            }
+            MailProvider::Resend => {
+                let from = resolve_resend_from_with(self.lookup);
+                let request = self
+                    .client
+                    .post(format!("{}/emails", self.apis.resend))
+                    .bearer_auth(setting("RESEND_API_KEY")?)
+                    .json(&build_resend_payload(&from, &to, &subject, text, html, unsubscribe));
+                match idempotency_key {
+                    Some(key) => request.header("Idempotency-Key", key),
+                    None => request,
                 }
-            };
-
-            match transport.send(email_msg).await {
-                Ok(_) => return Ok("smtp".to_string()),
-                Err(e) => {
-                    return Err(format!("SMTP delivery error via {}: {}", smtp_host, e))
-                }
             }
+        };
+        let resp = request.send().await.map_err(|e| e.to_string())?;
+        if resp.status().is_success() {
+            return Ok(());
         }
+        let status = resp.status();
+        let err_text = resp.text().await.unwrap_or_default();
+        Err(format!("{:?} API error (HTTP {status}): {err_text}", self.provider))
     }
 
-    // 2. Brevo Free Tier API
-    if provider_pref == "brevo" || (has_brevo && provider_pref != "resend" && !has_smtp) {
-        if let Some(brevo_key) = brevo_key {
-            let raw_from = resolve_brevo_from_with(env_nonempty);
-            let (sender_name, sender_email) = parse_sender_info(&raw_from, "Ahbar Bülten");
-            let payload = build_brevo_payload(
-                &sender_name,
-                &sender_email,
-                &safe_to,
-                &safe_subject,
-                text_body,
-                html_body,
-                unsubscribe,
-            );
-            let resp = client
-                .post("https://api.brevo.com/v3/smtp/email")
-                .header("api-key", brevo_key)
-                .json(&payload)
-                .send()
-                .await
-                .map_err(|e| e.to_string())?;
-            if resp.status().is_success() {
-                return Ok("brevo".to_string());
-            } else {
-                let status = resp.status();
-                let err_text = resp.text().await.unwrap_or_default();
-                return Err(format!("Brevo API error (HTTP {}): {}", status, err_text));
-            }
-        }
+    /// Gmail with an app password, or any other mail server.
+    async fn send_smtp(&self, user: &str, pass: &str, mail: Message) -> Result<(), String> {
+        let host = resolve_smtp_host_with(user, self.lookup);
+        let port: u16 = (self.lookup)("SMTP_PORT").and_then(|p| p.parse().ok()).unwrap_or(587);
+        let builder = if port == 465 {
+            AsyncSmtpTransport::<Tokio1Executor>::relay(&host)
+        } else {
+            AsyncSmtpTransport::<Tokio1Executor>::starttls_relay(&host)
+        };
+        let creds = Credentials::new(user.to_string(), pass.replace(' ', ""));
+        let transport = builder
+            .map_err(|e| format!("Failed to configure SMTP transport for {host}: {e}"))?
+            .credentials(creds)
+            .port(port)
+            .build();
+        let sent = transport.send(mail).await;
+        sent.map(|_| ()).map_err(|e| format!("SMTP delivery error via {host}: {e}"))
     }
-
-    // 3. Resend Free Tier API
-    if has_resend && provider_pref != "brevo" && !has_smtp {
-        if let Some(resend_key) = resend_key {
-            let from_addr = resolve_resend_from_with(env_nonempty);
-            let payload = build_resend_payload(
-                &from_addr,
-                &safe_to,
-                &safe_subject,
-                text_body,
-                html_body,
-                unsubscribe,
-            );
-            let resp = client
-                .post("https://api.resend.com/emails")
-                .bearer_auth(resend_key)
-                .json(&payload)
-                .send()
-                .await
-                .map_err(|e| e.to_string())?;
-            if resp.status().is_success() {
-                return Ok("resend".to_string());
-            } else {
-                let status = resp.status();
-                let err_text = resp.text().await.unwrap_or_default();
-                return Err(format!("Resend API error (HTTP {}): {}", status, err_text));
-            }
-        }
-    }
-
-    Err(
-        "No email provider configured (set RESEND_API_KEY, BREVO_API_KEY, or SMTP_USER + SMTP_PASS)"
-            .to_string(),
-    )
 }
 
 fn urlencoding_simple(s: &str) -> String {
@@ -1751,8 +1743,6 @@ pub fn build_telegram_digest_text(issue: &DailyIssue, site_base_url: &str) -> St
 }
 
 /// Dispatches a high-priority summary of the daily issue to Telegram via Bot API.
-pub const TELEGRAM_API: &str = "https://api.telegram.org";
-
 pub async fn dispatch_telegram_digest(
     client: &Client,
     api: &str,
@@ -2537,5 +2527,29 @@ mod tests {
             resolve_smtp_from_with("sender@example.org", addr_only),
             "Ahbar <news@example.org>"
         );
+    }
+
+    /// With EMAIL_PROVIDER=brevo and no Brevo key mails went out through Resend; with
+    /// EMAIL_PROVIDER=resend and SMTP set up as well they did not go out at all.
+    #[test]
+    fn a_chosen_mail_provider_is_used_or_reported_but_never_replaced() {
+        use MailProvider::{Brevo, Resend, Smtp};
+        let provider = |vars: &[(&str, &str)]| {
+            mail_provider(&|k: &str| vars.iter().find(|(n, _)| *n == k).map(|(_, v)| v.to_string()))
+        };
+        let smtp = [("SMTP_USER", "u"), ("SMTP_PASS", "p")];
+        let all = [smtp[0], smtp[1], ("BREVO_API_KEY", "b"), ("RESEND_API_KEY", "r")];
+        assert_eq!(provider(&[]), Ok(None));
+        assert_eq!(provider(&[smtp[0]]), Ok(None), "half a login is none");
+        assert_eq!(provider(&all), Ok(Some(Smtp)));
+        assert_eq!(provider(&all[2..]), Ok(Some(Brevo)));
+        assert_eq!(provider(&all[3..]), Ok(Some(Resend)));
+        for (name, want) in [("smtp", Smtp), ("Gmail", Smtp), ("brevo", Brevo), (" resend ", Resend)] {
+            let mut vars = vec![("EMAIL_PROVIDER", name)];
+            vars.extend(all);
+            assert_eq!(provider(&vars), Ok(Some(want)), "{name}");
+        }
+        assert!(provider(&[("EMAIL_PROVIDER", "brevo"), ("RESEND_API_KEY", "r")]).is_err());
+        assert!(provider(&[("EMAIL_PROVIDER", "sendgrid"), ("RESEND_API_KEY", "r")]).is_err());
     }
 }

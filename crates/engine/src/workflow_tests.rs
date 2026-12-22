@@ -203,7 +203,13 @@ fn gate_keeps_working_until_the_issue_is_built_and_delivered() {
     assert!(!gate_skips(repo, "schedule", "11"), "until noon delivery is resumed");
     assert!(!gate_skips(repo, "schedule", "16"), "published but never delivered");
 
-    commit_file(repo, "data/dispatch-log.json", "{\"2026-12-22\":[\"run:done\"]}\n", "ledger");
+    let ledger = |repo: &Path, today: &str| {
+        let text = format!("{{\n  \"2026-12-21\": [\n    \"done:2026-12-21\"\n  ],\n  \"2026-12-22\": [\n    \"{today}\"\n  ]\n}}");
+        commit_file(repo, "data/dispatch-log.json", &text, "ledger");
+    };
+    ledger(repo, "try:1");
+    assert!(!gate_skips(repo, "schedule", "16"), "a delivery that is not complete is repeated");
+    ledger(repo, "done:2026-12-22");
     assert!(!gate_skips(repo, "schedule", "11"));
     assert!(gate_skips(repo, "schedule", "12"));
     assert!(!gate_skips(repo, "workflow_dispatch", "16"), "a manual run always works");

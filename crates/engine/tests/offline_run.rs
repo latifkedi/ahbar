@@ -121,13 +121,34 @@ fn delivery_run_builds_nothing_and_needs_a_readable_ledger() {
     let out = root.engine(&deliver, &[]);
     assert!(out.status.success(), "{}", stdout(&out));
     assert_eq!(fs::read_to_string(&issue_file).unwrap(), before);
-    assert_eq!(root.json("data/dispatch-log.json")[DATE][0], "run:done");
+    assert_eq!(root.json("data/dispatch-log.json")[DATE][0], format!("done:{DATE}"));
 
     fs::write(root.0.join("data/dispatch-log.json"), "{").unwrap();
     let out = root.engine(&deliver, &[]);
     assert!(!out.status.success());
     assert!(stdout(&out).contains("::error::Gönderim defteri bozuk"), "{}", stdout(&out));
     assert_eq!(fs::read_to_string(root.0.join("data/dispatch-log.json")).unwrap(), "{");
+}
+
+/// A run that could not mail at all used to end green, with the day marked as delivered.
+#[test]
+fn delivery_that_is_not_possible_fails_the_run_and_leaves_the_day_open() {
+    let root = Root::new("blocked");
+    assert!(root.run(&[], &[]).status.success());
+    let deliver = ["--deliver-only", "--send-emails", "--send-telegram"];
+    for (vars, why) in [
+        ([("CI", "true"), ("RESEND_API_KEY", "re_test")], "AHBAR_HMAC_SECRET tanımsız"),
+        ([("EMAIL_PROVIDER", "brevo"), ("RESEND_API_KEY", "re_test")], "EMAIL_PROVIDER Brevo seçiyor"),
+    ] {
+        let out = root.engine(&deliver, &vars);
+        assert!(!out.status.success(), "{}", stdout(&out));
+        assert!(stdout(&out).contains(&format!("::error::{why}")), "{}", stdout(&out));
+    }
+    assert_eq!(root.json("data/dispatch-log.json")[DATE], serde_json::json!(["try:2"]));
+
+    // A manual run without the mails says nothing about them.
+    assert!(root.engine(&["--deliver-only", "--send-telegram"], &[]).status.success());
+    assert_eq!(root.json("data/dispatch-log.json")[DATE], serde_json::json!(["try:2"]));
 }
 
 /// Sample records are invented, so an offline run must not deliver them even when asked to.

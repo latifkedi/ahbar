@@ -10,7 +10,7 @@ on:
     #   - the first run from 05:00 TSİ builds today's issue;
     #   - later runs until 12:00 TSİ only resume delivery (the engine is idempotent);
     #   - after 12:00 TSİ a run exits at once if today's issue is published and the dispatch ledger
-    #     shows that a delivery pass ran for it.
+    #     says that the day is delivered ("done:<date>"). Until then it tries again.
     # Even hourly runs get skipped or delayed for hours, so the morning window (02:00-08:59 UTC =
     # 05:00-11:59 TSİ) has two extra triggers at other off-peak minutes (:41 and :53), i.e. three
     # chances per hour there. Runs queue under the concurrency group below (a running job is never
@@ -88,7 +88,7 @@ jobs:
           if [ "$EVENT_NAME" = "schedule" ]; then
             HOUR=$(TZ=Europe/Istanbul date +%H)
             if [ -f "data/issues/${TODAY}.json" ]; then
-              if [ "$HOUR" -ge 12 ] && grep -qs "\"${TODAY}\"" data/dispatch-log.json; then
+              if [ "$HOUR" -ge 12 ] && grep -qs "\"done:${TODAY}\"" data/dispatch-log.json; then
                 SKIP=true
                 echo "Issue ${TODAY} is published and delivered and it is past 12:00 TSİ; nothing to do."
               fi

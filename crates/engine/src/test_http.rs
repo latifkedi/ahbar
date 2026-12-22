@@ -9,20 +9,21 @@ pub const HANG: &str = "HANG";
 
 pub struct MockServer {
     pub url: String,
-    bodies: Arc<Mutex<Vec<String>>>,
+    /// Head and body of each request.
+    requests: Arc<Mutex<Vec<(String, String)>>>,
 }
 
 impl MockServer {
     pub async fn start(responses: Vec<(&'static str, String)>) -> Self {
         let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
         let url = format!("http://127.0.0.1:{}", listener.local_addr().unwrap().port());
-        let bodies = Arc::new(Mutex::new(Vec::new()));
-        let seen = Arc::clone(&bodies);
+        let requests = Arc::new(Mutex::new(Vec::new()));
+        let seen = Arc::clone(&requests);
         tokio::spawn(async move {
             let mut hanging = Vec::new();
             for (status, body) in responses {
                 let Ok((mut stream, _)) = listener.accept().await else { return };
-                let request = read_request_body(&mut stream).await;
+                let request = read_request(&mut stream).await;
                 seen.lock().unwrap().push(request);
                 if status == HANG {
                     hanging.push(stream);
@@ -41,20 +42,25 @@ impl MockServer {
                 std::future::pending::<()>().await;
             }
         });
-        MockServer { url, bodies }
+        MockServer { url, requests }
     }
 
     /// Requests received so far.
     pub fn hits(&self) -> usize {
-        self.bodies.lock().unwrap().len()
+        self.requests.lock().unwrap().len()
     }
 
     pub fn request_body(&self, index: usize) -> String {
-        self.bodies.lock().unwrap()[index].clone()
+        self.requests.lock().unwrap()[index].1.clone()
+    }
+
+    /// Request line and headers.
+    pub fn request_head(&self, index: usize) -> String {
+        self.requests.lock().unwrap()[index].0.clone()
     }
 }
 
-async fn read_request_body(stream: &mut TcpStream) -> String {
+async fn read_request(stream: &mut TcpStream) -> (String, String) {
     let mut data = Vec::new();
     let mut buf = [0u8; 8192];
     loop {
@@ -67,10 +73,10 @@ async fn read_request_body(stream: &mut TcpStream) -> String {
                 .find_map(|l| l.to_ascii_lowercase().strip_prefix("content-length:")?.trim().parse().ok())
                 .unwrap_or(0usize);
             if body.len() >= expected || n == 0 {
-                return body.to_string();
+                return (head.to_string(), body.to_string());
             }
         } else if n == 0 {
-            return String::new();
+            return Default::default();
         }
     }
 }
