@@ -334,9 +334,14 @@ details.tech summary:hover{color:var(--ink)}
 .tb .feedl:hover{color:var(--seal);text-decoration:underline}
 .shelfx{margin:0 0 16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 
+.oldbar{margin:0 0 20px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:2px 12px;align-items:center;
+  background:var(--panel);border-left:3px solid var(--seal);font:400 14px/1.5 var(--sans);color:var(--ink2)}
+.oldbar a{display:inline-flex;align-items:center;min-height:24px;color:var(--ink);font-weight:600}
+.oldbar a:hover{color:var(--seal)}
+
 /* empty state */
 .none{margin:18px 0 0;padding:34px 30px;border:1px solid var(--rule);border-top:3px solid var(--rule-ink);background:var(--panel);max-width:760px}
-.none h2{margin:0 0 8px;font:600 26px/1.2 var(--serif);letter-spacing:-.015em}
+.none h1,.none h2{margin:0 0 8px;font:600 26px/1.2 var(--serif);letter-spacing:-.015em}
 .none p{margin:0 0 14px;color:var(--ink2);max-width:62ch}
 .none .q{color:var(--seal);font-weight:600}
 .none .acts2{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}

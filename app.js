@@ -109,6 +109,17 @@
 
   var T = {
     tr: {
+      notices: {
+        "issue-invalid": { title: "Bu sayı adresi geçersiz", text: function () { return "Adresteki tarih YYYY-AA-GG biçiminde gerçek bir gün olmalı. Bağlantı eksik kopyalanmış olabilir."; } },
+        "issue-missing": { title: "Bu tarihte sayı yok", text: function (day) { return day + " için yayımlanmış bir sayı bulunamadı."; } },
+        "issue-failed": { title: "Sayı yüklenemedi", text: function (day) { return (day ? day + " sayısı" : "Sayı") + " şu an alınamadı. Bağlantını kontrol edip yeniden dene."; } },
+        "item-missing": { title: "Bu kayıt sayıda yok", text: function (day) { return "Bağlantıdaki kayıt " + day + " sayısında bulunamadı; sayı sonradan yeniden derlenmiş olabilir."; } }
+      },
+      retry: "Yeniden dene",
+      goLatest: "Son sayıya geç",
+      noticeAll: function (day) { return day + " sayısının tüm kayıtları"; },
+      oldIssue: function (day) { return day + " tarihli eski bir sayıyı okuyorsun."; },
+      langFail: "Diğer dildeki baskı şu an yüklenemedi.",
       hero: function (n, issueNo) {
         return "Sayı " + issueNo + ": bugün <em>" + n + "</em> kayıt. Her biri neyin kanıtlandığını, inşa edildiğini ya da ölçüldüğünü söyler.";
       },
@@ -262,6 +273,17 @@
       colophon: "Ahbar · sıfır çerez · sıfır izleyici · sıfır harici kaynak · içerik yapay zekâ destekli otomatik seçki"
     },
     en: {
+      notices: {
+        "issue-invalid": { title: "This issue address is not valid", text: function () { return "The date in the address must be a real day written as YYYY-MM-DD. The link may have been cut off."; } },
+        "issue-missing": { title: "No issue on this date", text: function (day) { return "Nothing was published for " + day + "."; } },
+        "issue-failed": { title: "Issue could not be loaded", text: function (day) { return (day ? "The issue of " + day : "The issue") + " could not be fetched. Check your connection and try again."; } },
+        "item-missing": { title: "This dispatch is not in the issue", text: function (day) { return "The linked dispatch was not found in the issue of " + day + "; the issue may have been rebuilt since."; } }
+      },
+      retry: "Try again",
+      goLatest: "Go to the latest issue",
+      noticeAll: function (day) { return "All dispatches of " + day; },
+      oldIssue: function (day) { return "You are reading an older issue, from " + day + "."; },
+      langFail: "The other language edition could not be loaded.",
       hero: function (n, issueNo) {
         return "Issue " + issueNo + ": <em>" + n + "</em> dispatches today. Each one states what was proved, built or measured.";
       },
@@ -433,6 +455,52 @@
     }
   });
 
+  // --- Pure helpers -----------------------------------------------------------------
+  // Issue dates end up in a file path (data/issues/<date>…), so only a real calendar date in
+  // exact YYYY-MM-DD form is ever accepted; everything else is null.
+  function validIssueDate(raw) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(typeof raw === "string" ? raw : "");
+    if (!m) return null;
+    var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    return d.getUTCFullYear() === +m[1] && d.getUTCMonth() === +m[2] - 1 && d.getUTCDate() === +m[3] ? raw : null;
+  }
+
+  // Item ids start with the date of their issue: "2026-12-21-02-some-slug".
+  function issueDateOfItem(id) {
+    var s = String(id == null ? "" : id);
+    return s.charAt(10) === "-" ? validIssueDate(s.slice(0, 10)) : null;
+  }
+
+  // Which issue does this address ask for? An explicit ?issue= wins; old e-mail and feed links
+  // carry only ?item=, whose id names the issue. { date: null } means the latest one.
+  function requestedIssue(params) {
+    var raw = params.get("issue");
+    if (raw) {
+      var date = validIssueDate(raw);
+      return { date: date, invalid: !date };
+    }
+    return { date: issueDateOfItem(params.get("item")), invalid: false };
+  }
+
+  // Weak lead: changelog / release / security-update / version-number headlines and Show HN posts.
+  // Mirrored by `is_weak_lead` in crates/engine/src/emit.rs.
+  var WEAK_LEAD_RE = /(changelog|\breleases?\b|\breleased\b|release notes|security updates? for|^\s*show hn\b|\bv\d+(\.\d+)+\b|\b\d+\.\d+\.\d+\b)/i;
+  function isWeakLead(it) {
+    return WEAK_LEAD_RE.test(it.headline || "") || WEAK_LEAD_RE.test(it.original_title || "") ||
+           /^show hn/i.test(it.source_name || "");
+  }
+
+  // Node (tests/ui.test.mjs) loads this file for the helpers above and stops here.
+  if (typeof module === "object" && module.exports) {
+    module.exports = {
+      T: T,
+      validIssueDate: validIssueDate,
+      issueDateOfItem: issueDateOfItem,
+      requestedIssue: requestedIssue
+    };
+    return;
+  }
+
   // Runtime configuration from <script src="app.js" data-…> (no inline script under CSP).
   var CONFIG = (function (s) {
     function g(k) { return (s && s.getAttribute("data-" + k)) || ""; }
@@ -470,6 +538,8 @@
       discussed: false
     },
     activeItemId: null,
+    foreign: {}, // items of other issues, loaded for shared shelves and comparisons
+    notice: null, // { kind, date } when an address points at an issue or item we do not have
     kbIndex: -1,
     visibleItems: [],
     savedMap: loadJson(STORAGE_KEYS.saved, {}),
@@ -813,6 +883,7 @@
       pushUrl(true);
       setTimeout(openSubDialog, 120);
     }
+    var want = requestedIssue(p);
     if (p.get("unsub") === "1") {
       var uem = p.get("email") || state.subPrefs.email || "";
       pushUrl(true);
@@ -822,14 +893,17 @@
           : "One-click unsubscribe completed for " + uem + ".");
       }, 120);
     }
+    return want;
   }
+
+  var lastSearch = window.location.search;
 
   function pushUrl(replace) {
     var p = new URLSearchParams();
     if (state.lang === "en") p.set("lang", "en");
-    if (state.issue && state.archive.length > 0 && state.issue.date !== state.archive[0].date) {
-      p.set("issue", state.issue.date);
-    }
+    // A saved item can come from another issue than the one on screen; its id knows better.
+    var issueDate = (!state.comparing && issueDateOfItem(state.activeItemId)) || (state.issue && state.issue.date);
+    if (issueDate && latestDate() && issueDate !== latestDate()) p.set("issue", issueDate);
     if (state.comparing && state.cmpIds.length > 0) {
       p.set("cmp", state.cmpIds.join(","));
     } else if (state.activeItemId) {
@@ -847,6 +921,7 @@
     var url = qs ? "?" + qs : window.location.pathname;
     if (replace) window.history.replaceState(null, "", url);
     else window.history.pushState(null, "", url);
+    lastSearch = window.location.search;
   }
 
   function isAtHome() {
@@ -889,12 +964,15 @@
     return iss;
   }
 
+  // Issues before this date were published without the *.lite.json payloads.
+  var FIRST_LITE_ISSUE = "2026-11-29";
+
   function fetchIssueForLang(lang, issueDate, wantFull) {
     var key = (issueDate || "latest") + ":" + lang;
     var cached = state.issueCache[key];
     if (cached && (!wantFull || !cached.__lite)) return Promise.resolve(cached);
     var p = issuePaths(lang, issueDate);
-    var chain = wantFull
+    var chain = wantFull || (issueDate && issueDate < FIRST_LITE_ISSUE)
       ? fetchJson(p.full).then(function (j) { return markLite(j, false); })
       : fetchJson(p.lite).then(function (j) { return markLite(j, true); })
           .catch(function () { return fetchJson(p.full).then(function (j) { return markLite(j, false); }); });
@@ -908,10 +986,24 @@
       });
   }
 
+  function latestDate() {
+    return state.archive.length ? state.archive[0].date : null;
+  }
+
+  // Date of the issue on screen, or null when it is the latest one.
   function currentIssueDate() {
-    return state.issue && state.archive.length > 0 && state.issue.date !== state.archive[0].date
-      ? state.issue.date
-      : null;
+    return state.issue && latestDate() && state.issue.date !== latestDate() ? state.issue.date : null;
+  }
+
+  function homeHref() {
+    var date = currentIssueDate();
+    return date ? "?issue=" + date : "./";
+  }
+
+  // In-page addresses keep the issue being read, so "open in new tab" does not jump to today.
+  function hrefFor(key, value) {
+    var date = currentIssueDate();
+    return "?" + (date ? "issue=" + date + "&" : "") + key + "=" + encodeURIComponent(value);
   }
 
   var fullPending = null;
@@ -937,47 +1029,82 @@
     return fullPending;
   }
 
-  function initData() {
-    readUrlParams();
-    var p = new URLSearchParams(window.location.search);
-    var reqIssue = p.get("issue");
+  function itemById(id) {
+    return ((state.issue && state.issue.items) || []).find(function (i) { return i.id === id; }) ||
+           state.foreign[id] || state.savedMap[id];
+  }
 
-    var issuePromise;
-    var B = window.__boot;
-    if (!reqIssue && B && B.lang === state.lang && B.issuePromise) {
-      issuePromise = B.issuePromise.then(function (iss) {
-        if (iss) {
-          markLite(iss, B.lite !== false && !!iss.lite);
-          state.issueCache["latest:" + state.lang] = iss;
-          return iss;
-        }
-        return fetchIssueForLang(state.lang, null, false);
-      });
-    } else {
-      issuePromise = fetchIssueForLang(state.lang, reqIssue, false);
-    }
-
-    Promise.allSettled([
-      fetchJson("data/archive.json"),
-      fetchJson("data/tags.json"),
-      issuePromise
-    ]).then(function (res) {
-      document.documentElement.classList.remove("pending");
-      if (res[0].status === "fulfilled" && Array.isArray(res[0].value)) {
-        state.archive = res[0].value;
-      }
-      if (res[1].status === "fulfilled" && Array.isArray(res[1].value)) {
-        state.canonicalTags = res[1].value;
-      }
-      if (res[2].status === "fulfilled" && res[2].value) {
-        state.issue = res[2].value;
-      }
-      if (!state.issue) {
-        renderLoadError();
-        return;
-      }
-      renderAll();
+  // A shared shelf (?s=) or comparison (?cmp=) can mix issues; fetch the ones its ids name.
+  function loadForeignItems(iss) {
+    var dates = {};
+    state.sharedShelfIds.concat(state.cmpIds).forEach(function (id) {
+      var d = issueDateOfItem(id);
+      if (d && d !== iss.date && state.archive.some(function (e) { return e.date === d; })) dates[d] = true;
     });
+    return Promise.allSettled(Object.keys(dates).slice(0, 10).map(function (d) {
+      return fetchIssueForLang(state.lang, d === latestDate() ? null : d, false).then(function (other) {
+        other.items.forEach(function (i) { state.foreign[i.id] = i; });
+      });
+    })).then(function () { return iss; });
+  }
+
+  var indexReady = null;
+  function loadIndex() {
+    if (!indexReady) {
+      indexReady = Promise.allSettled([fetchJson("data/archive.json"), fetchJson("data/tags.json")]).then(function (res) {
+        if (res[0].status === "fulfilled" && Array.isArray(res[0].value)) {
+          state.archive = res[0].value.filter(function (e) { return e && validIssueDate(e.date); });
+        }
+        if (res[1].status === "fulfilled" && Array.isArray(res[1].value)) state.canonicalTags = res[1].value;
+      });
+    }
+    return indexReady;
+  }
+
+  function loadLatest() {
+    var B = window.__boot;
+    var boot = B && B.lang === state.lang && B.issuePromise;
+    if (!boot || state.issueCache["latest:" + state.lang]) return fetchIssueForLang(state.lang, null, false);
+    return boot.then(function (iss) {
+      if (!iss) return fetchIssueForLang(state.lang, null, false);
+      markLite(iss, B.lite !== false && !!iss.lite);
+      state.issueCache["latest:" + state.lang] = iss;
+      return iss;
+    });
+  }
+
+  // Resolves the address bar to an issue. A date we never published, or one that fails to load,
+  // becomes a visible notice over the latest issue instead of a silent jump to the front page.
+  var routeSeq = 0;
+  function openRoute() {
+    var seq = ++routeSeq;
+    var want = readUrlParams();
+    var notice = want.invalid ? { kind: "issue-invalid" } : null;
+    return loadIndex()
+      .then(function () {
+        if (notice || !want.date || want.date === latestDate()) return loadLatest();
+        if (state.archive.length && !state.archive.some(function (e) { return e.date === want.date; })) {
+          notice = { kind: "issue-missing", date: want.date };
+          return loadLatest();
+        }
+        return fetchIssueForLang(state.lang, want.date, false).catch(function () {
+          notice = { kind: "issue-failed", date: want.date };
+          return loadLatest();
+        });
+      })
+      .then(loadForeignItems)
+      .catch(function () { return null; })
+      .then(function (iss) {
+        if (seq !== routeSeq) return;
+        document.documentElement.classList.remove("pending");
+        if (iss) state.issue = iss;
+        if (!state.issue) {
+          renderLoadError();
+          return;
+        }
+        state.notice = notice;
+        renderAll();
+      });
   }
 
   function renderLoadError() {
@@ -991,26 +1118,42 @@
   }
 
   function loadIssueDate(dateStr) {
-    var latest = state.archive.length ? state.archive[0].date : null;
-    var wanted = dateStr === latest ? null : dateStr;
-    fetchIssueForLang(state.lang, wanted, false).then(function (iss) {
-      if (!iss) return;
-      state.issue = iss;
-      state.activeItemId = null;
-      pushUrl(false);
-      renderAll();
-    });
+    var seq = ++routeSeq;
+    var wanted = dateStr === latestDate() ? null : validIssueDate(dateStr);
+    fetchIssueForLang(state.lang, wanted, false)
+      .then(function (iss) {
+        if (seq !== routeSeq) return;
+        state.issue = iss;
+        state.activeItemId = null;
+        state.notice = null;
+        pushUrl(false);
+        renderAll();
+      })
+      .catch(function () {
+        if (seq !== routeSeq) return;
+        state.notice = { kind: "issue-failed", date: wanted };
+        renderAll();
+      });
   }
 
   function switchLanguage(nextLang) {
+    var seq = ++routeSeq;
     var date = currentIssueDate();
+    var prev = state.lang;
     state.lang = nextLang;
-    saveStr(STORAGE_KEYS.lang, state.lang);
-    fetchIssueForLang(state.lang, date, false).then(function (iss) {
-      if (iss) state.issue = iss;
-      pushUrl(true);
-      renderAll();
-    });
+    fetchIssueForLang(nextLang, date, false)
+      .then(function (iss) {
+        if (seq !== routeSeq) return;
+        saveStr(STORAGE_KEYS.lang, nextLang);
+        state.issue = iss;
+        if (!state.notice) pushUrl(true);
+        renderAll();
+      })
+      .catch(function () {
+        if (seq !== routeSeq) return;
+        state.lang = prev;
+        announce(tr().langFail);
+      });
   }
 
   // --- Filtering ---
@@ -1193,16 +1336,12 @@
     if (!state.issue || !state.issue.items) return [];
     if (state.sharedShelfIds.length > 0) {
       return state.sharedShelfIds
-        .map(function (id) {
-          return state.issue.items.find(function (i) { return i.id === id; }) || state.savedMap[id];
-        })
+        .map(itemById)
         .filter(Boolean);
     }
     if (state.savedOnly) {
       return Object.keys(state.savedMap)
-        .map(function (id) {
-          return state.issue.items.find(function (i) { return i.id === id; }) || state.savedMap[id];
-        })
+        .map(itemById)
         .filter(Boolean);
     }
     var list = state.issue.items.filter(function (i) { return matchesItem(i, false, false); });
@@ -1343,14 +1482,6 @@
     if (live) live.textContent = msg;
   }
 
-  // Weak lead: changelog / release / security-update / version-number headlines and Show HN posts.
-  // Mirrored by `is_weak_lead` in crates/engine/src/emit.rs.
-  var WEAK_LEAD_RE = /(changelog|\breleases?\b|\breleased\b|release notes|security updates? for|^\s*show hn\b|\bv\d+(\.\d+)+\b|\b\d+\.\d+\.\d+\b)/i;
-  function isWeakLead(it) {
-    return WEAK_LEAD_RE.test(it.headline || "") || WEAK_LEAD_RE.test(it.original_title || "") ||
-           /^show hn/i.test(it.source_name || "");
-  }
-
   // Front-page selection: one pick per area (top pick, else first; weak leads only as a last
   // resort), then non-weak, LLM summaries and papers first, then by score.
   // Mirrored exactly by `front_page_picks` in crates/engine/src/emit.rs (prerender).
@@ -1476,7 +1607,7 @@
       if (state.cmpIds.length > 0 && !state.comparing) {
         trayEl.hidden = false;
         trayGo.textContent = t.cmpGo(state.cmpIds.length);
-        trayGo.href = "?cmp=" + encodeURIComponent(state.cmpIds.join(","));
+        trayGo.href = hrefFor("cmp", state.cmpIds.join(","));
         trayClear.textContent = t.cmpClear;
       } else {
         trayEl.hidden = true;
@@ -1497,7 +1628,7 @@
         var cnt = allItems.filter(function (i) { return i.area === a.slug; }).length;
         var isOn = activeAreaSlug === a.slug;
         navHtml +=
-          '<li><a href="?area=' + esc(a.slug) + '" class="' + (isOn ? "on" : "") + '" data-area="' + esc(a.slug) + '"' +
+          '<li><a href="' + hrefFor("area", a.slug) + '" class="' + (isOn ? "on" : "") + '" data-area="' + esc(a.slug) + '"' +
           (isOn ? ' aria-current="page"' : "") + ">" +
           '<span class="rn">' + esc(a.numeral) + "</span>" +
           '<span class="t">' + esc(areaTitle(a)) + "</span>" +
@@ -1505,7 +1636,7 @@
           "</a></li>";
       });
       navHtml += "</ol>";
-      navHtml += '<a href="./" class="all" data-home="1">' + esc(t.allAreas) + "</a>";
+      navHtml += '<a href="' + homeHref() + '" class="all" data-home="1">' + esc(t.allAreas) + "</a>";
       navEl.innerHTML = navHtml;
     }
 
@@ -1583,7 +1714,7 @@
     var parts = [];
     if (opts.seq) parts.push('<span class="rn">' + pad2(opts.seq) + "</span>");
     if (opts.area) {
-      parts.push('<a class="rn" href="?area=' + esc(a.slug) + '" data-area="' + esc(a.slug) + '" title="' + esc(areaTitle(a)) + '">' + esc(a.numeral) + "</a>");
+      parts.push('<a class="rn" href="' + hrefFor("area", a.slug) + '" data-area="' + esc(a.slug) + '" title="' + esc(areaTitle(a)) + '">' + esc(a.numeral) + "</a>");
     }
     parts.push('<span class="src">' + esc(item.source_name) + "</span>");
     if (opts.badges !== false) {
@@ -1620,7 +1751,7 @@
     var tech = list ? techSummary(item) : "";
 
     var acts = [];
-    acts.push('<a href="?item=' + encodeURIComponent(item.id) + '" class="act go" data-item="' + esc(item.id) + '">' + esc(t.analysis) + "</a>");
+    acts.push('<a href="' + hrefFor("item", item.id) + '" class="act go" data-item="' + esc(item.id) + '">' + esc(t.analysis) + "</a>");
     if (primaryUrl !== "#") acts.push('<a href="' + esc(primaryUrl) + '" target="_blank" rel="noopener" class="act">' + esc(t.sourceExt) + "</a>");
     if (list) {
       if (links.pdf_url) acts.push('<a href="' + esc(safeUrl(links.pdf_url)) + '" target="_blank" rel="noopener" class="act">PDF</a>');
@@ -1637,7 +1768,7 @@
         }).join("") + "</p>"
       : "";
 
-    var head = '<h' + level + ' class="hl' + (list ? "" : " clamp4") + '"><a class="name" href="?item=' + encodeURIComponent(item.id) + '" data-item="' + esc(item.id) + '">' +
+    var head = '<h' + level + ' class="hl' + (list ? "" : " clamp4") + '"><a class="name" href="' + hrefFor("item", item.id) + '" data-item="' + esc(item.id) + '">' +
       formatMathHtml(cleanHeadline(item)) + "</a></h" + level + ">";
 
     var body =
@@ -1662,12 +1793,12 @@
     var a = getArea(item.area);
     return (
       '<article class="' + cls + '">' +
-        '<p class="dl"><a class="rn" href="?area=' + esc(a.slug) + '" data-area="' + esc(a.slug) + '">' + esc(a.numeral + " · " + areaShort(a)) + "</a>" +
+        '<p class="dl"><a class="rn" href="' + hrefFor("area", a.slug) + '" data-area="' + esc(a.slug) + '">' + esc(a.numeral + " · " + areaShort(a)) + "</a>" +
           '<span class="src">' + esc(item.source_name) + "</span>" +
           (item.is_paper ? '<span class="badge">' + esc(t.paperBadge) + "</span>" : "") +
           (isExtractive(item) ? '<span class="xq" title="' + esc(t.extractiveTip) + '">' + esc(t.extractive) + "</span>" : "") +
         "</p>" +
-        "<h" + level + ' class="hl' + (opts.clampHead ? " " + opts.clampHead : "") + '"><a href="?item=' + encodeURIComponent(item.id) + '" data-item="' + esc(item.id) + '">' +
+        "<h" + level + ' class="hl' + (opts.clampHead ? " " + opts.clampHead : "") + '"><a href="' + hrefFor("item", item.id) + '" data-item="' + esc(item.id) + '">' +
           formatMathHtml(cleanHeadline(item)) + "</a></h" + level + ">" +
         dekHtml(item, opts.clampDek) +
       "</article>"
@@ -1713,13 +1844,13 @@
     var tally = '<p class="tally">' + t.tally(stats.raw_items_scanned || 0, stats.sources_checked || 0, allItems.length, stats.top_picks_count || 0) + "</p>";
 
     var tryChips = t.tryQs.map(function (q) {
-      return '<a class="chip" href="?q=' + encodeURIComponent(q) + '" data-q="' + esc(q) + '">' + esc(q) + "</a>";
+      return '<a class="chip" href="' + hrefFor("q", q) + '" data-q="' + esc(q) + '">' + esc(q) + "</a>";
     }).join("");
 
     var fxHtml = AREAS.map(function (a) {
       var cnt = allItems.filter(function (i) { return i.area === a.slug; }).length;
       return (
-        '<li><a class="fx-a" href="?area=' + esc(a.slug) + '" data-area="' + esc(a.slug) + '">' +
+        '<li><a class="fx-a" href="' + hrefFor("area", a.slug) + '" data-area="' + esc(a.slug) + '">' +
           '<span class="fx-n">' + esc(a.numeral) + "</span>" +
           '<span class="fx-t">' + esc(areaTitle(a)) + "</span>" +
           '<span class="fx-c">' + esc(t.recCount(cnt)) + "</span>" +
@@ -1747,9 +1878,9 @@
         '<section class="area" id="sec-' + esc(a.slug) + '" aria-labelledby="h-' + esc(a.slug) + '">' +
           '<header class="area-h">' +
             '<span class="area-n" aria-hidden="true">' + esc(a.numeral) + "</span>" +
-            '<h2 class="area-t" id="h-' + esc(a.slug) + '"><a href="?area=' + esc(a.slug) + '" data-area="' + esc(a.slug) + '">' + esc(areaTitle(a)) + "</a></h2>" +
+            '<h2 class="area-t" id="h-' + esc(a.slug) + '"><a href="' + hrefFor("area", a.slug) + '" data-area="' + esc(a.slug) + '">' + esc(areaTitle(a)) + "</a></h2>" +
             '<p class="area-d">' + esc(areaDesc(a)) + "</p>" +
-            '<a class="area-more" href="?area=' + esc(a.slug) + '" data-area="' + esc(a.slug) + '">' + esc(t.seeAreaAll(areaItems.length)) + "</a>" +
+            '<a class="area-more" href="' + hrefFor("area", a.slug) + '" data-area="' + esc(a.slug) + '">' + esc(t.seeAreaAll(areaItems.length)) + "</a>" +
           "</header>" +
           '<div class="cols3">' +
             preview.map(function (item) {
@@ -1763,11 +1894,12 @@
 
     mainEl.innerHTML =
       '<div class="home">' +
+        oldIssueBar() +
         frontHtml +
         tally +
         indexHtml +
         areasHtml +
-        '<p class="allbtn"><a class="btn" href="?all=1" data-all="1">' + esc(t.seeFullList(allItems.length)) + "</a></p>" +
+        '<p class="allbtn"><a class="btn" href="' + hrefFor("all", "1") + '" data-all="1">' + esc(t.seeFullList(allItems.length)) + "</a></p>" +
       "</div>";
   }
 
@@ -1775,9 +1907,7 @@
     var t = tr();
     var allItems = state.issue.items || [];
     var cmpItems = state.cmpIds
-      .map(function (id) {
-        return allItems.find(function (i) { return i.id === id; }) || state.savedMap[id];
-      })
+      .map(itemById)
       .filter(Boolean);
 
     if (cmpItems.length === 0) {
@@ -1791,7 +1921,7 @@
       var host = extractHost(item.url);
       return (
         '<th scope="col">' +
-          '<a href="?item=' + encodeURIComponent(item.id) + '" data-item="' + esc(item.id) + '">' +
+          '<a href="' + hrefFor("item", item.id) + '" data-item="' + esc(item.id) + '">' +
             formatMathHtml(cleanHeadline(item)) +
           "</a>" +
           '<span class="host">' + esc(item.source_name) + (host ? " · " + esc(host) : "") + "</span>" +
@@ -1844,7 +1974,7 @@
 
     mainEl.innerHTML =
       '<div class="fieldpage">' +
-        '<p class="crumb"><a href="./" data-home="1">' + esc(t.fxHead) + "</a><b>›</b>" + esc(t.cmpTitle) + "</p>" +
+        '<p class="crumb"><a href="' + homeHref() + '" data-home="1">' + esc(t.fxHead) + "</a><b>›</b>" + esc(t.cmpTitle) + "</p>" +
         '<h1 class="ph">' + esc(t.cmpTitle) + ' <span class="n">' + cmpItems.length + "</span></h1>" +
         '<div class="cmpwrap" tabindex="0" role="region" aria-label="' + esc(t.cmpTitle) + '"><table class="cmp">' +
           '<thead><tr><td></td>' + headCols + "</tr></thead>" +
@@ -1859,7 +1989,7 @@
       return '<div class="none"><h2>' + esc(t.saved) + "</h2><p>" + esc(t.savedEmpty) + "</p></div>";
     }
     var tryChips = t.tryQs.slice(0, 6).map(function (q) {
-      return '<a class="chip" href="?q=' + encodeURIComponent(q) + '" data-q="' + esc(q) + '">' + esc(q) + "</a>";
+      return '<a class="chip" href="' + hrefFor("q", q) + '" data-q="' + esc(q) + '">' + esc(q) + "</a>";
     }).join("");
     var q = state.query.trim();
     var waiting = q && state.issue.__lite;
@@ -1871,13 +2001,37 @@
           : "<p>" + esc(t.empty) + "</p>") +
         '<div class="acts2">' +
           (q ? '<button type="button" class="btn primary" data-clear-search="1">' + esc(t.clearSearch) + "</button>" : "") +
-          '<a class="btn' + (q ? "" : " primary") + '" href="./" data-home="1">' + esc(t.clear) + "</a>" +
-          '<a class="btn" href="?all=1" data-all="1">' + esc(t.allDispatchesTitle) + "</a>" +
+          '<a class="btn' + (q ? "" : " primary") + '" href="' + homeHref() + '" data-home="1">' + esc(t.clear) + "</a>" +
+          '<a class="btn" href="' + hrefFor("all", "1") + '" data-all="1">' + esc(t.allDispatchesTitle) + "</a>" +
         "</div>" +
         '<p class="tryq"><span>' + esc(t.tryLbl) + "</span>" + tryChips + "</p>" +
         '<p class="hint">' + esc(t.searchHint) + "</p>" +
       "</div>"
     );
+  }
+
+  function renderNoticeView(mainEl) {
+    var t = tr();
+    var n = t.notices[state.notice.kind];
+    var day = state.notice.date ? longDate(state.notice.date, false) : "";
+    document.title = n.title + " — Ahbar";
+    state.visibleItems = [];
+    mainEl.innerHTML =
+      '<div class="none" role="alert"><h1>' + esc(n.title) + "</h1><p>" + esc(n.text(day)) + '</p><div class="acts2">' +
+        (state.notice.kind === "issue-failed" ? '<button type="button" class="btn primary" data-retry="1">' + esc(t.retry) + "</button>" : "") +
+        (state.notice.kind === "item-missing"
+          ? '<a class="btn primary" href="' + hrefFor("all", "1") + '" data-all="1">' + esc(t.noticeAll(day)) + "</a>"
+          : "") +
+        '<a class="btn" href="./" data-latest="1">' + esc(t.goLatest) + "</a>" +
+      "</div></div>";
+  }
+
+  // Shown on every page of an older issue, so nobody mistakes it for today's.
+  function oldIssueBar() {
+    var date = currentIssueDate();
+    if (!date) return "";
+    var t = tr();
+    return '<p class="oldbar"><span>' + esc(t.oldIssue(longDate(date, false))) + '</span> <a href="./" data-latest="1">' + esc(t.goLatest) + "</a></p>";
   }
 
   function renderFilteredView(mainEl) {
@@ -1887,7 +2041,7 @@
     state.visibleItems = filtered;
     state.kbIndex = -1;
 
-    var crumbHome = '<p class="crumb"><a href="./" data-home="1">' + esc(t.fxHead) + "</a><b>›</b>";
+    var crumbHome = '<p class="crumb"><a href="' + homeHref() + '" data-home="1">' + esc(t.fxHead) + "</a><b>›</b>";
     var headerHtml = "";
     if (state.savedOnly) {
       var shelfBar = filtered.length > 0
@@ -1923,6 +2077,7 @@
 
     mainEl.innerHTML =
       '<div class="fieldpage">' +
+        oldIssueBar() +
         headerHtml +
         (state.savedOnly ? "" : buildToolbarHtml(filtered.length, allItems.length)) +
         listHtml +
@@ -2091,7 +2246,7 @@
       ? '<section class="sec"><h2>' + esc(t.relatedHead) + '</h2><ul class="vs">' +
           related.map(function (r) {
             return "<li>" +
-              '<a href="?item=' + encodeURIComponent(r.id) + '" data-item="' + esc(r.id) + '">' + formatMathHtml(cleanHeadline(r)) + "</a>" +
+              '<a href="' + hrefFor("item", r.id) + '" data-item="' + esc(r.id) + '">' + formatMathHtml(cleanHeadline(r)) + "</a>" +
               '<span class="ax">' + esc(r.source_name) + "</span>" +
             "</li>";
           }).join("") +
@@ -2113,9 +2268,10 @@
 
     mainEl.innerHTML =
       '<div class="one">' +
+        (state.issue.items.indexOf(item) !== -1 ? oldIssueBar() : "") +
         '<p class="crumb">' +
-          '<a href="./" data-home="1">' + esc(t.fxHead) + "</a><b>›</b>" +
-          '<a href="?area=' + esc(aMeta.slug) + '" data-area="' + esc(aMeta.slug) + '">' + esc(aMeta.numeral + " · " + areaTitle(aMeta)) + "</a>" +
+          '<a href="' + homeHref() + '" data-home="1">' + esc(t.fxHead) + "</a><b>›</b>" +
+          '<a href="' + hrefFor("area", aMeta.slug) + '" data-area="' + esc(aMeta.slug) + '">' + esc(aMeta.numeral + " · " + areaTitle(aMeta)) + "</a>" +
         "</p>" +
         '<article class="art" data-item-id="' + esc(item.id) + '">' +
           '<span class="Z3988" title="' + esc(buildCoinsTitle(item)) + '"></span>' +
@@ -2137,7 +2293,7 @@
           (detail.bibtex ? '<section class="sec"><h2>BibTeX</h2><pre class="bibtex-pre">' + esc(detail.bibtex) + "</pre></section>" : "") +
           clusteredHtml +
           relatedHtml +
-          '<p class="onemore"><a class="btn" href="?area=' + esc(aMeta.slug) + '" data-area="' + esc(aMeta.slug) + '">' + esc(t.backArea) + "</a></p>" +
+          '<p class="onemore"><a class="btn" href="' + hrefFor("area", aMeta.slug) + '" data-area="' + esc(aMeta.slug) + '">' + esc(t.backArea) + "</a></p>" +
         "</article>" +
       "</div>";
 
@@ -2173,18 +2329,22 @@
       return;
     }
 
-    if (state.activeItemId) {
-      var found = (state.issue.items || []).find(function (i) { return i.id === state.activeItemId; }) ||
-                  state.savedMap[state.activeItemId];
+    if (!state.notice && state.activeItemId) {
+      var found = itemById(state.activeItemId);
       if (found) {
         renderDetailView(mainEl, found);
         bindToolbarEvents();
         return;
       }
-      state.activeItemId = null;
+      state.notice = { kind: "item-missing", date: state.issue.date };
     }
 
     clearAcademicMeta();
+
+    if (state.notice) {
+      renderNoticeView(mainEl);
+      return;
+    }
 
     if (isAtHome()) {
       document.title = "Ahbar — " + tr().issueLbl(state.issue.issue_number) + " · " + longDate(state.issue.date, false);
@@ -2679,6 +2839,7 @@
 
   // --- Global Events ---
   function resetToHome() {
+    state.notice = null;
     state.activeItemId = null;
     state.comparing = false;
     state.showAllList = false;
@@ -2698,6 +2859,7 @@
   }
 
   function navigate(replace) {
+    state.notice = null;
     pushUrl(!!replace);
     renderAll();
     scrollTopNow();
@@ -2744,6 +2906,7 @@
         clearTimeout(searchTimer);
         searchTimer = setTimeout(function () {
           state.query = qIn.value;
+          state.notice = null;
           state.activeItemId = null;
           state.comparing = false;
           state.savedOnly = false;
@@ -2765,6 +2928,7 @@
     if (savedBtn) {
       savedBtn.onclick = function () {
         state.savedOnly = !state.savedOnly;
+        state.notice = null;
         state.sharedShelfIds = [];
         state.activeItemId = null;
         state.comparing = false;
@@ -2985,6 +3149,22 @@
       if (e.defaultPrevented) return;
       var modified = e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1;
 
+      var latestLink = e.target.closest("[data-latest]");
+      if (latestLink && !modified) {
+        e.preventDefault();
+        resetToHome();
+        if (currentIssueDate()) loadIssueDate(latestDate());
+        else pushUrl(false), renderAll();
+        scrollTopNow();
+        focusMain();
+        return;
+      }
+
+      if (e.target.closest("[data-retry]")) {
+        openRoute();
+        return;
+      }
+
       var homeLink = e.target.closest("[data-home]");
       if (homeLink) {
         if (modified && homeLink.tagName === "A") return;
@@ -3197,8 +3377,9 @@
     }
 
     window.addEventListener("popstate", function () {
-      readUrlParams();
-      renderAll();
+      if (window.location.search === lastSearch) return; // only the #fragment changed
+      lastSearch = window.location.search;
+      openRoute();
     });
 
     // Keyboard shortcuts: / search · ? help · Ctrl/⌘K palette · j/k move · Enter open ·
@@ -3312,5 +3493,5 @@
 
   initTheme();
   bindEvents();
-  initData();
+  openRoute();
 })();
