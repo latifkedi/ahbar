@@ -143,7 +143,7 @@ pub fn resolve_canonical_tag(raw: &str) -> Option<&'static str> {
         // CS & Software aliases
         "c" | "cpp" | "c++" | "clang" | "cmake" => Some("c-cpp"),
         "golang" => Some("go"),
-        "js" | "javascript" | "ts" | "web" | "frontend" | "browser" | "wasm" | "webassembly" => {
+        "js" | "javascript" | "nodejs" | "node.js" | "ts" | "web" | "frontend" | "browser" | "wasm" | "webassembly" => {
             Some("typescript")
         }
         "compiler" | "llvm" | "programming-languages" | "cs.pl" | "type-systems" | "jit" => {
@@ -152,7 +152,7 @@ pub fn resolve_canonical_tag(raw: &str) -> Option<&'static str> {
         "db" | "database" | "sql" | "postgres" | "postgresql" | "sqlite" | "cs.db" | "storage" => {
             Some("databases")
         }
-        "distributed" | "cs.dc" | "raft" | "paxos" | "cloud" | "kubernetes" => {
+        "distributed" | "cs.dc" | "raft" | "paxos" | "cloud" | "kubernetes" | "k8s" => {
             Some("distributed-systems")
         }
         "algorithm" | "cs.ds" | "data-structures" | "complexity" | "cs.cc" => Some("algorithms"),
@@ -298,39 +298,16 @@ pub fn resolve_canonical_tag(raw: &str) -> Option<&'static str> {
 }
 
 /// Normalizes a list of raw tags into a deduplicated, ordered list of canonical tag slugs (max 4).
-pub fn normalize_tags(raw_tags: &[String], fallback_area_slug: &str) -> Vec<String> {
+/// Unknown tags are dropped; a record nothing is known about gets no tag rather than a guess.
+pub fn normalize_tags(raw_tags: &[String]) -> Vec<String> {
     let mut seen = HashSet::new();
-    let mut out = Vec::new();
-
-    for raw in raw_tags {
-        if let Some(canon) = resolve_canonical_tag(raw) {
-            if seen.insert(canon) {
-                out.push(canon.to_string());
-                if out.len() >= 4 {
-                    break;
-                }
-            }
-        }
-    }
-
-    if out.is_empty() {
-        let default_tag = match fallback_area_slug {
-            "cs" => "software-architecture",
-            "ai" => "ml-theory",
-            "math" => "algebra-geometry",
-            "physics" => "quantum-physics",
-            "systems" => "kernel-os",
-            "bio" => "bioinformatics",
-            "crypto" => "cryptography",
-            "econ" => "macroeconomics",
-            "geopolitics" => "geopolitics",
-            "philosophy" => "philosophy-of-science",
-            _ => "open-source",
-        };
-        out.push(default_tag.to_string());
-    }
-
-    out
+    raw_tags
+        .iter()
+        .filter_map(|raw| resolve_canonical_tag(raw))
+        .filter(|canon| seen.insert(*canon))
+        .take(4)
+        .map(str::to_string)
+        .collect()
 }
 
 #[cfg(test)]
@@ -375,29 +352,27 @@ mod tests {
     }
 
     #[test]
-    fn test_normalize_tags_dedup_cap_and_fallbacks() {
-        let raw = vec![
-            "LLMs".to_string(),
-            "gpt".to_string(),
-            "nlp".to_string(),
-            "rust".to_string(),
-            "zk".to_string(),
-            "lean4".to_string(),
-            "ebpf".to_string(),
-        ];
-        let norm = normalize_tags(&raw, "ai");
-        assert_eq!(norm, vec!["llm", "rust", "zkp", "formal-proofs"]);
-
-        for area in Area::ALL {
-            let fallback = normalize_tags(&[], area.slug());
-            assert_eq!(fallback.len(), 1);
-            assert!(
-                CANON_TAGS.iter().any(|t| t.slug == fallback[0]),
-                "fallback tag {:?} for area {} is not canonical",
-                fallback[0],
-                area.slug()
-            );
+    fn tags_with_special_characters_are_not_confused() {
+        for c_family in ["c", "C++", "c++", "CPP"] {
+            assert_eq!(resolve_canonical_tag(c_family), Some("c-cpp"), "{c_family}");
         }
-        assert_eq!(normalize_tags(&["unknown".to_string()], "other"), vec!["open-source"]);
+        assert_eq!(resolve_canonical_tag("k8s"), Some("distributed-systems"));
+        assert_eq!(resolve_canonical_tag("Node.js"), Some("typescript"));
+        assert_eq!(resolve_canonical_tag("llama.cpp"), Some("inference"));
+        // No canonical tag exists for these; they must not turn into C or anything else.
+        for unknown in ["C#", "c#", ".NET", "F#", "asp.net", "#", "+", "."] {
+            assert_eq!(resolve_canonical_tag(unknown), None, "{unknown}");
+        }
+    }
+
+    #[test]
+    fn test_normalize_tags_dedup_cap_and_no_guessing() {
+        let raw: Vec<String> = ["LLMs", "gpt", "nlp", "rust", "zk", "lean4", "ebpf"]
+            .iter()
+            .map(|s| s.to_string())
+            .collect();
+        assert_eq!(normalize_tags(&raw), vec!["llm", "rust", "zkp", "formal-proofs"]);
+        assert!(normalize_tags(&[]).is_empty());
+        assert!(normalize_tags(&["unknown".to_string(), "C#".to_string()]).is_empty());
     }
 }

@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import {
+  sanitizePreferences,
   hasControlChars,
   isValidEmail,
   constantTimeEqual,
@@ -686,4 +687,49 @@ test("subscribers schema defines lang column (default 'tr') and worker persists/
   );
   assert.equal(upd.status, 200);
   assert.equal(db.subscribers.get("en-user@example.org").lang, "tr");
+});
+
+test("every preference value offered by the subscribe form survives the worker unchanged", async () => {
+  const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  const optionsOf = (id) => {
+    const block = html.match(new RegExp(`<select id="${id}">([\\s\\S]*?)</select>`));
+    assert.ok(block, `#${id} exists in index.html`);
+    return [...block[1].matchAll(/<option value="([^"]+)"/g)].map((m) => m[1]);
+  };
+  const fields = [
+    ["sub-density", "density", "density"],
+    ["sub-mode", "mode", "mode"],
+    ["sub-freq", "frequency", "frequency"],
+    ["sub-cfilter", "content_filter", "contentFilter"]
+  ];
+  for (const [id, field, key] of fields) {
+    const values = optionsOf(id);
+    assert.ok(values.length >= 2, `#${id} offers choices`);
+    for (const v of values) assert.equal(sanitizePreferences({ [field]: v })[key], v);
+  }
+
+  const db = createMockD1();
+  const worker = createWorkerHandler({ limiter: createMemoryRateLimiter(), nowFn: () => 1764380000 });
+  const res = await worker.fetch(
+    new Request("https://api.example.org/api/subscribe", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "CF-Connecting-IP": "198.51.100.40" },
+      body: JSON.stringify({ email: "form@example.org", frequency: "weekdays-only", content_filter: "papers-only" })
+    }),
+    { AHBAR_HMAC_SECRET: TEST_SECRET, DB: db }
+  );
+  assert.equal(res.status, 202);
+  assert.equal(db.subscribers.get("form@example.org").frequency, "weekdays-only");
+  assert.equal(db.subscribers.get("form@example.org").content_filter, "papers-only");
+});
+
+test("legacy snake_case preferences are normalized and unknown values fall back", () => {
+  assert.deepEqual(
+    sanitizePreferences({ density: "three_per_area", frequency: "weekend_only", content_filter: "code_only", mode: "hybrid" }),
+    { mode: "hybrid", density: "three-per-area", frequency: "weekend-only", contentFilter: "code-only" }
+  );
+  assert.deepEqual(sanitizePreferences({ frequency: "hourly", content_filter: 7, mode: null }), {
+    mode: "standard", density: "three-per-area", frequency: "daily", contentFilter: "all"
+  });
+  assert.deepEqual(sanitizePreferences(undefined), sanitizePreferences({}));
 });

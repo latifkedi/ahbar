@@ -1,5 +1,5 @@
 use ahbar_shared::{
-    latex_to_html_math, sanitize_http_url, ArchiveEntry, Area, DailyIssue, NewsItem,
+    latex_to_html_math, sanitize_http_url, ArchiveEntry, Area, DailyIssue, EditionType, NewsItem,
     SourceHealthRecord, SummaryQuality, TechnicalDetail, CANON_TAGS,
 };
 use chrono::{Datelike, NaiveDate, Weekday};
@@ -27,12 +27,9 @@ pub fn emit_all(
     let data_dir = root_dir.join("data");
     let issues_dir = data_dir.join("issues");
     let feed_dir = root_dir.join("feed");
-    let k_tr_dir = root_dir.join("k");
-    let k_en_dir = k_tr_dir.join("en");
 
     fs::create_dir_all(&issues_dir).map_err(|e| e.to_string())?;
     fs::create_dir_all(&feed_dir).map_err(|e| e.to_string())?;
-    fs::create_dir_all(&k_en_dir).map_err(|e| e.to_string())?;
 
     // 1. Full bilingual data/latest.json + data/issues/<date>.json
     let latest_json = serde_json::to_string_pretty(issue).map_err(|e| e.to_string())?;
@@ -78,9 +75,6 @@ pub fn emit_all(
     fs::write(feed_dir.join("all.xml"), &all_atom).map_err(|e| e.to_string())?;
     fs::write(root_dir.join("feed.xml"), &all_atom).map_err(|e| e.to_string())?;
 
-    let podcast_xml = build_podcast_feed(issue, site_base_url);
-    fs::write(feed_dir.join("podcast.xml"), &podcast_xml).map_err(|e| e.to_string())?;
-
     for area in Area::ALL {
         let area_items: Vec<NewsItem> = issue
             .items
@@ -120,7 +114,16 @@ pub fn emit_all(
         fs::write(root_dir.join(&rel_path), xml).map_err(|e| e.to_string())?;
     }
 
-    // 7. Plain-text static editions
+    // 7. The pages that carry the asset version
+    emit_pages(root_dir, issue)
+}
+
+/// Writes the plain-text editions, the pre-rendered front page and the asset version into the
+/// shell as it is on disk. Also run on its own after a rebase: the shell may be a newer one then.
+pub fn emit_pages(root_dir: &Path, issue: &DailyIssue) -> Result<(), String> {
+    let k_tr_dir = root_dir.join("k");
+    let k_en_dir = k_tr_dir.join("en");
+    fs::create_dir_all(&k_en_dir).map_err(|e| e.to_string())?;
     let version = asset_version(root_dir);
     fs::write(
         k_tr_dir.join("index.html"),
@@ -133,7 +136,6 @@ pub fn emit_all(
     )
     .map_err(|e| e.to_string())?;
 
-    // 8. Pre-render the front page into index.html and stamp asset versions
     inject_prerender_into_index_html(root_dir, issue, &version)?;
     stamp_service_worker(root_dir, &version)?;
 
@@ -141,64 +143,41 @@ pub fn emit_all(
 }
 
 /// Single-language payload: `headline`, `summary`, `detail` already localized, `_tr`
-/// duplicates stripped. Struct-update syntax keeps any field added to `NewsItem` later
-/// (e.g. `summary_quality`) flowing through untouched.
+/// duplicates stripped, and `content_lang` naming the language the text is really in. A record
+/// is shown either wholly in Turkish or wholly in English, never half and half.
 fn build_localized_issue(issue: &DailyIssue, is_tr: bool) -> DailyIssue {
     let items = issue
         .items
         .iter()
         .map(|item| {
-            if !is_tr {
-                return NewsItem {
-                    headline_tr: None,
-                    summary_tr: None,
-                    summary_simple_tr: None,
-                    summary_technical_tr: None,
-                    detail: TechnicalDetail {
-                        problem_context_tr: None,
-                        method_architecture_tr: None,
-                        findings_tradeoffs_tr: None,
-                        ..item.detail.clone()
-                    },
-                    ..item.clone()
-                };
-            }
             let d = &item.detail;
-            NewsItem {
-                headline: item.headline_tr.clone().unwrap_or_else(|| item.headline.clone()),
-                summary: item.summary_tr.clone().unwrap_or_else(|| item.summary.clone()),
-                summary_simple: item
-                    .summary_simple_tr
-                    .clone()
-                    .or_else(|| item.summary_simple.clone()),
-                summary_technical: item
-                    .summary_technical_tr
-                    .clone()
-                    .or_else(|| item.summary_technical.clone()),
+            let mut out = NewsItem {
                 headline_tr: None,
                 summary_tr: None,
                 summary_simple_tr: None,
                 summary_technical_tr: None,
                 detail: TechnicalDetail {
-                    problem_context: d
-                        .problem_context_tr
-                        .clone()
-                        .unwrap_or_else(|| d.problem_context.clone()),
-                    method_architecture: d
-                        .method_architecture_tr
-                        .clone()
-                        .unwrap_or_else(|| d.method_architecture.clone()),
-                    findings_tradeoffs: d
-                        .findings_tradeoffs_tr
-                        .clone()
-                        .unwrap_or_else(|| d.findings_tradeoffs.clone()),
                     problem_context_tr: None,
                     method_architecture_tr: None,
                     findings_tradeoffs_tr: None,
                     ..d.clone()
                 },
+                content_lang: Some("en".to_string()),
                 ..item.clone()
+            };
+            if is_tr && item.has_turkish() {
+                out.content_lang = Some("tr".to_string());
+                out.headline = item.headline_tr.clone().unwrap_or_default();
+                out.summary = item.summary_tr.clone().unwrap_or_default();
+                out.summary_simple = item.summary_simple_tr.clone();
+                out.summary_technical = item.summary_technical_tr.clone();
+                out.detail.problem_context = d.problem_context_tr.clone().unwrap_or_default();
+                out.detail.method_architecture =
+                    d.method_architecture_tr.clone().unwrap_or_default();
+                out.detail.findings_tradeoffs =
+                    d.findings_tradeoffs_tr.clone().unwrap_or_default();
             }
+            out
         })
         .collect();
 
@@ -455,28 +434,45 @@ pub fn dek_adds_nothing(dek: &str, headline: &str) -> bool {
     d.chars().count() < 12 || d == norm(headline)
 }
 
-fn dek_html(sum: &str, head: &str, clamp: &str) -> String {
+fn dek_html(sum: &str, head: &str, clamp: &str, lang: &str) -> String {
     if dek_adds_nothing(sum, head) {
         return String::new();
     }
-    format!("<p class=\"dek {clamp}\">{}</p>", latex_to_html_math(sum))
+    format!("<p class=\"dek {clamp}\"{lang}>{}</p>", latex_to_html_math(sum))
+}
+
+/// For a record of a Turkish page whose text is English: the `lang` attribute of its texts and
+/// the note in its dateline. Both empty otherwise.
+fn foreign_text(item: &NewsItem, is_tr: bool) -> (&'static str, &'static str) {
+    if is_tr && item.content_lang.as_deref() == Some("en") {
+        (" lang=\"en\"", "<span class=\"lang-en\">İngilizce özgün metin</span>")
+    } else {
+        ("", "")
+    }
+}
+
+/// Source names are proper names: without `lang` a Turkish page upper-cases and reads them wrongly.
+fn source_html(name: &str) -> String {
+    let lang = if name.contains(['ğ', 'Ğ', 'ş', 'Ş', 'ı', 'İ']) { "tr" } else { "en" };
+    format!("<span class=\"src\" lang=\"{lang}\">{}</span>", escape_xml(name))
 }
 
 fn story_html(item: &NewsItem, cls: &str, clamp_head: &str, clamp_dek: &str) -> String {
     let area = item.area;
     let (sum, stripped) = card_summary(item);
     let head = clean_headline(&item.headline, &item.source_name);
+    let (lang, lang_note) = foreign_text(item, true);
     format!(
-        "<article class=\"{cls}\"><p class=\"dl\"><a class=\"rn\" href=\"?area={slug}\" data-area=\"{slug}\">{num} · {short}</a><span class=\"src\">{src}</span>{paper}{xq}</p><h3 class=\"hl {clamp_head}\"><a href=\"?item={id_enc}\" data-item=\"{id}\">{head}</a></h3>{dek}</article>",
+        "<article class=\"{cls}\"><p class=\"dl\"><a class=\"rn\" href=\"?area={slug}\" data-area=\"{slug}\">{num} · {short}</a>{src}{paper}{xq}{lang_note}</p><h3{lang} class=\"hl {clamp_head}\"><a href=\"?item={id_enc}\" data-item=\"{id}\">{head}</a></h3>{dek}</article>",
         slug = area.slug(),
         num = area.numeral(),
         short = escape_xml(area.short_label(true)),
-        src = escape_xml(&item.source_name),
+        src = source_html(&item.source_name),
         paper = if item.is_paper { "<span class=\"badge\">Makale</span>" } else { "" },
         xq = if is_extractive_flag(item, stripped) { XQ_TR } else { "" },
         id_enc = encode_uri_component(&item.id),
         id = escape_xml(&item.id),
-        dek = dek_html(&sum, &head, clamp_dek),
+        dek = dek_html(&sum, &head, clamp_dek, lang),
         head = latex_to_html_math(&head),
     )
 }
@@ -497,6 +493,8 @@ fn rec_card_html(item: &NewsItem, seq: usize) -> String {
     if is_extractive_flag(item, stripped) {
         badges.push_str(XQ_TR);
     }
+    let (lang, lang_note) = foreign_text(item, true);
+    badges.push_str(lang_note);
     let source_link = sanitize_http_url(&item.url)
         .map(|u| {
             format!(
@@ -506,11 +504,11 @@ fn rec_card_html(item: &NewsItem, seq: usize) -> String {
         })
         .unwrap_or_default();
     format!(
-        "<article class=\"rec\" data-item-id=\"{id}\"><p class=\"dl\"><span class=\"rn\">{seq:02}</span><span class=\"src\">{src}</span>{badges}</p><h3 class=\"hl clamp4\"><a class=\"name\" href=\"?item={id_enc}\" data-item=\"{id}\">{head}</a></h3>{dek}<div class=\"rec-f\"><a href=\"?item={id_enc}\" class=\"act go\" data-item=\"{id}\">Analiz</a>{source_link}<button type=\"button\" class=\"act\" data-cmp=\"{id}\" aria-pressed=\"false\">karşılaştır</button><button type=\"button\" class=\"act save\" data-save=\"{id}\" aria-pressed=\"false\" aria-label=\"Okuma listesine kaydet (s)\" title=\"Okuma listesine kaydet (s)\">☆</button></div></article>",
+        "<article class=\"rec\" data-item-id=\"{id}\"><p class=\"dl\"><span class=\"rn\">{seq:02}</span>{src}{badges}</p><h3{lang} class=\"hl clamp4\"><a class=\"name\" href=\"?item={id_enc}\" data-item=\"{id}\">{head}</a></h3>{dek}<div class=\"rec-f\"><a href=\"?item={id_enc}\" class=\"act go\" data-item=\"{id}\">Ayrıntı</a>{source_link}<button type=\"button\" class=\"act save\" data-save=\"{id}\" aria-pressed=\"false\" aria-label=\"Okuma listesine kaydet (s)\" title=\"Okuma listesine kaydet (s)\">☆</button></div></article>",
         id = escape_xml(&item.id),
         id_enc = encode_uri_component(&item.id),
-        src = escape_xml(&item.source_name),
-        dek = dek_html(&sum, &head, "clamp4"),
+        src = source_html(&item.source_name),
+        dek = dek_html(&sum, &head, "clamp4", lang),
         head = latex_to_html_math(&head),
     )
 }
@@ -533,12 +531,21 @@ pub fn render_prerendered_home_html(issue: &DailyIssue) -> String {
     let localized = build_localized_issue(issue, true);
     let issue = &localized;
     let mut out = String::with_capacity(65536);
-    out.push_str("<div class=\"home\" data-pre=\"1\">");
+    out.push_str(&format!(
+        "<div class=\"home\" data-pre=\"1\"><p class=\"quality\"><span>Yapay zekâ özeti: <b>{}/{total}</b></span><span>Türkçe metin: <b>{}/{total}</b></span></p>",
+        issue.stats.llm_count,
+        issue.stats.tr_count,
+        total = issue.items.len(),
+    ));
 
     let picks = front_page_picks(issue);
     let on_front: Vec<&str> = picks.iter().take(FRONT_PAGE_SLOTS).map(|i| i.id.as_str()).collect();
     if let Some(lead) = picks.first() {
-        out.push_str("<section class=\"front\" aria-labelledby=\"h-front\"><h2 class=\"kicker\" id=\"h-front\">Manşet<span>her alanın en güçlü kaydı, puana göre</span></h2><div class=\"front-grid\">");
+        out.push_str(&format!(
+            "<section class=\"front\" aria-labelledby=\"h-front\"><h2 class=\"kicker\" id=\"h-front\">Bugün 5 dakikada<span>{} kayıt, her alandan en çok bir tane</span></h2><div class=\"front-grid{}\">",
+            on_front.len(),
+            if picks.len() > 1 { "" } else { " solo" }
+        ));
         out.push_str(&story_html(lead, "lead", "clamp5", "clamp5"));
         out.push_str("<div class=\"seconds\">");
         for it in picks.iter().skip(1).take(2) {
@@ -627,6 +634,8 @@ pub fn render_prerendered_home_html(issue: &DailyIssue) -> String {
 
 /// Plain-text edition (`k/index.html` TR, `k/en/index.html` EN): no JavaScript at all.
 fn build_static_directory_html(issue: &DailyIssue, is_tr: bool, version: &str) -> String {
+    let localized = build_localized_issue(issue, is_tr);
+    let issue = &localized;
     let css_href = if is_tr { "../style.css" } else { "../../style.css" };
     let icon_href = if is_tr { "../icons/icon-192.svg" } else { "../../icons/icon-192.svg" };
     let home_href = if is_tr { "../?lang=tr" } else { "../../?lang=en" };
@@ -715,26 +724,17 @@ fn build_static_directory_html(issue: &DailyIssue, is_tr: bool, version: &str) -
         ));
 
         for item in area_items {
-            let raw_head = if is_tr {
-                item.headline_tr.as_deref().unwrap_or(&item.headline)
-            } else {
-                &item.headline
-            };
-            let raw_sum = if is_tr {
-                item.summary_tr.as_deref().unwrap_or(&item.summary)
-            } else {
-                &item.summary
-            };
-            let head = clean_headline(raw_head, &item.source_name);
-            let (sum, stripped) = strip_boilerplate(raw_sum);
+            let head = clean_headline(&item.headline, &item.source_name);
+            let (sum, stripped) = strip_boilerplate(&item.summary);
+            let (lang, lang_note) = foreign_text(item, is_tr);
             let safe_item_url = sanitize_http_url(&item.url);
             html.push_str(&format!(
                 "<article class=\"rec\"><div class=\"fol\" aria-hidden=\"true\">{seq:02}</div><div class=\"rb\">"
             ));
             seq += 1;
             html.push_str(&format!(
-                "<p class=\"dl\"><span class=\"src\">{}</span>{}</p>",
-                escape_xml(&item.source_name),
+                "<p class=\"dl\">{}{}{lang_note}</p>",
+                source_html(&item.source_name),
                 if is_extractive_flag(item, stripped) {
                     if is_tr {
                         "<span class=\"xq\">otomatik çıkarım</span>"
@@ -747,13 +747,15 @@ fn build_static_directory_html(issue: &DailyIssue, is_tr: bool, version: &str) -
             ));
             match &safe_item_url {
                 Some(u) => html.push_str(&format!(
-                    "<h3 class=\"hl\"><a href=\"{}\" rel=\"noopener\">{}</a></h3>",
+                    "<h3{lang} class=\"hl\"><a href=\"{}\" rel=\"noopener\">{}</a></h3>",
                     escape_xml(u),
                     latex_to_html_math(&head)
                 )),
-                None => html.push_str(&format!("<h3 class=\"hl\">{}</h3>", latex_to_html_math(&head))),
+                None => html.push_str(&format!("<h3{lang} class=\"hl\">{}</h3>", latex_to_html_math(&head))),
             }
-            html.push_str(&format!("<p class=\"dek\">{}</p>", latex_to_html_math(&sum)));
+            if !dek_adds_nothing(&sum, &head) {
+                html.push_str(&format!("<p class=\"dek\"{lang}>{}</p>", latex_to_html_math(&sum)));
+            }
             if !item.tags.is_empty() {
                 html.push_str("<p class=\"tags\">");
                 html.push_str(
@@ -917,19 +919,48 @@ fn inject_prerender_into_index_html(
         }
     }
 
+    stamp_masthead(&mut index_html, issue);
+
     index_html = set_asset_query_versions(&index_html, version);
     fs::write(&index_path, index_html).map_err(|e| e.to_string())?;
     Ok(())
 }
 
-fn update_archive_index(data_dir: &Path, issue: &DailyIssue) -> Result<(), String> {
-    let archive_path = data_dir.join("archive.json");
-    let mut entries: Vec<ArchiveEntry> = if archive_path.exists() {
-        let raw = fs::read_to_string(&archive_path).unwrap_or_default();
-        serde_json::from_str(&raw).unwrap_or_default()
-    } else {
-        Vec::new()
+/// Writes the issue number, edition and date into the static masthead, which is what search
+/// engines and readers without JavaScript see. The page marks the two places with comments; a
+/// missing place is reported and skipped.
+fn stamp_masthead(html: &mut String, issue: &DailyIssue) {
+    let (day, weekday) = long_date(&issue.date, true);
+    let edition = match issue.edition_type {
+        EditionType::Weekend => "Hafta sonu baskısı",
+        EditionType::Daily => "Günlük baskı",
     };
+    for (name, text) in [
+        ("AHBAR:ISSUE", format!("<b>Sayı {}</b> · {edition}", issue.issue_number)),
+        ("AHBAR:DATE", format!("<b>{}</b> · {}", escape_xml(&day), escape_xml(&weekday))),
+    ] {
+        let (open, close) = (format!("<!-- {name} -->"), format!("<!-- /{name} -->"));
+        let start = html.find(&open).map(|at| at + open.len());
+        match start.and_then(|s| Some((s, s + html[s..].find(&close)?))) {
+            Some((start, end)) => html.replace_range(start..end, &text),
+            None => println!("::warning::index.html içinde {name} işareti yok; sayı bilgisi yazılamadı."),
+        }
+    }
+}
+
+/// The list of published issues; empty only when there is no `data/archive.json` yet. A damaged
+/// file is an error: treating it as empty would replace the whole archive with today's entry.
+pub fn load_archive(data_dir: &Path) -> Result<Vec<ArchiveEntry>, String> {
+    let raw = match fs::read_to_string(data_dir.join("archive.json")) {
+        Ok(raw) => raw,
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(Vec::new()),
+        Err(e) => return Err(format!("data/archive.json okunamadı: {e}")),
+    };
+    serde_json::from_str(&raw).map_err(|e| format!("data/archive.json bozuk: {e}"))
+}
+
+fn update_archive_index(data_dir: &Path, issue: &DailyIssue) -> Result<(), String> {
+    let mut entries = load_archive(data_dir)?;
 
     entries.retain(|e| e.date != issue.date);
 
@@ -958,7 +989,7 @@ fn update_archive_index(data_dir: &Path, issue: &DailyIssue) -> Result<(), Strin
     }
 
     let json = serde_json::to_string_pretty(&entries).map_err(|e| e.to_string())?;
-    fs::write(archive_path, json).map_err(|e| e.to_string())?;
+    fs::write(data_dir.join("archive.json"), json).map_err(|e| e.to_string())?;
     Ok(())
 }
 
@@ -976,88 +1007,6 @@ fn emit_tags_metadata(data_dir: &Path) -> Result<(), String> {
     let json = serde_json::to_string_pretty(&list).map_err(|e| e.to_string())?;
     fs::write(data_dir.join("tags.json"), json).map_err(|e| e.to_string())?;
     Ok(())
-}
-
-fn build_podcast_feed(issue: &DailyIssue, base_url: &str) -> String {
-    let base = base_url.trim_end_matches('/');
-    let mut xml = String::new();
-    xml.push_str("<?xml version=\"1.0\" encoding=\"utf-8\"?>\n");
-    xml.push_str("<rss version=\"2.0\" xmlns:itunes=\"http://www.itunes.com/dtds/podcast-1.0.dtd\" xmlns:content=\"http://purl.org/rss/1.0/modules/content/\">\n");
-    xml.push_str("  <channel>\n");
-    xml.push_str("    <title>Ahbar — Günlük Bilim ve Teknoloji Sesli Bülteni</title>\n");
-    xml.push_str(&format!("    <link>{}/</link>\n", escape_xml(base)));
-    xml.push_str("    <description>Yazılım mimarisi, yapay zekâ, matematik, kuantum fiziği, biyoteknoloji, kriptografi, ekonomi ve jeopolitik alanlarında günlük 5 dakikalık teknik sesli özet.</description>\n");
-    xml.push_str("    <language>tr</language>\n");
-    xml.push_str("    <itunes:author>Ahbar Autonomous Synthesizer</itunes:author>\n");
-    xml.push_str("    <itunes:category text=\"Technology\"/>\n");
-    xml.push_str("    <itunes:category text=\"Science\"/>\n");
-    xml.push_str(&format!(
-        "    <itunes:image href=\"{}/icons/icon-512.svg\"/>\n",
-        escape_xml(base)
-    ));
-    xml.push_str("    <itunes:explicit>false</itunes:explicit>\n");
-
-    let mut picks = Vec::new();
-    for area in Area::ALL {
-        if let Some(item) = issue
-            .items
-            .iter()
-            .find(|i| i.area == area && i.is_top_pick)
-            .or_else(|| issue.items.iter().find(|i| i.area == area))
-        {
-            picks.push(item);
-        }
-    }
-
-    let mut desc_builder = String::new();
-    desc_builder.push_str(&format!(
-        "Ahbar Sayı #{} ({}):\n\n",
-        issue.issue_number, issue.date
-    ));
-    for (idx, item) in picks.iter().enumerate() {
-        let title = clean_headline(
-            item.headline_tr.as_deref().unwrap_or(&item.headline),
-            &item.source_name,
-        );
-        let (summary, _) = strip_boilerplate(item.summary_tr.as_deref().unwrap_or(&item.summary));
-        desc_builder.push_str(&format!(
-            "{}. [{}] {}\n{}\n\n",
-            idx + 1,
-            item.area.title_tr(),
-            title,
-            summary
-        ));
-    }
-
-    xml.push_str("    <item>\n");
-    xml.push_str(&format!(
-        "      <title>Ahbar Günlük Bülten — Sayı #{} ({})</title>\n",
-        issue.issue_number,
-        escape_xml(&issue.date)
-    ));
-    xml.push_str(&format!(
-        "      <link>{}/?date={}</link>\n",
-        escape_xml(base),
-        escape_xml(&issue.date)
-    ));
-    xml.push_str(&format!(
-        "      <guid isPermaLink=\"false\">ahbar:podcast:{}:issue:{}</guid>\n",
-        escape_xml(&issue.date),
-        issue.issue_number
-    ));
-    xml.push_str(&format!(
-        "      <pubDate>{}</pubDate>\n",
-        escape_xml(&issue.generated_at)
-    ));
-    xml.push_str(&format!(
-        "      <description>{}</description>\n",
-        escape_xml(&desc_builder)
-    ));
-    xml.push_str("      <itunes:duration>300</itunes:duration>\n");
-    xml.push_str("    </item>\n");
-    xml.push_str("  </channel>\n");
-    xml.push_str("</rss>\n");
-    xml
 }
 
 fn build_atom_feed(
@@ -1088,8 +1037,19 @@ fn build_atom_feed(
     xml.push_str(&format!("  <updated>{}</updated>\n", escape_xml(updated_iso)));
 
     for item in items.iter().take(40) {
-        let item_detail_url = format!("{}/?item={}", base, encode_uri_component(&item.id));
+        let item_detail_url = format!(
+            "{}/?issue={}&item={}",
+            base,
+            encode_uri_component(&item.issue_date),
+            encode_uri_component(&item.id)
+        );
         let safe_url = sanitize_http_url(&item.url).unwrap_or_else(|| item_detail_url.clone());
+        // `<updated>` is mandatory in Atom; an undated record gets the time of the issue.
+        let entry_updated = if item.published_at.trim().is_empty() {
+            updated_iso
+        } else {
+            &item.published_at
+        };
         xml.push_str("  <entry>\n");
         xml.push_str(&format!(
             "    <title>{}</title>\n",
@@ -1110,7 +1070,7 @@ fn build_atom_feed(
         ));
         xml.push_str(&format!(
             "    <updated>{}</updated>\n",
-            escape_xml(&item.published_at)
+            escape_xml(entry_updated)
         ));
         xml.push_str(&format!(
             "    <summary type=\"html\">{}</summary>\n",
@@ -1263,6 +1223,54 @@ mod tests {
         assert!(is_extractive_flag(&issue.items[0], false));
         assert!(!is_extractive_flag(&issue.items[1], false));
         assert!(is_extractive_flag(&issue.items[1], true), "boilerplate-stripped legacy text is still flagged");
+    }
+
+    #[test]
+    fn every_localized_record_names_the_language_it_is_really_in() {
+        let mut issue = sample_issue();
+        issue.items[1].headline_tr = None; // summary_tr alone would print a half-translated record
+        issue.items[2].summary_tr = Some("  ".into());
+
+        let tr = build_localized_issue(&issue, true);
+        let langs: Vec<_> = tr.items.iter().map(|i| i.content_lang.as_deref()).collect();
+        assert_eq!(langs, [Some("tr"), Some("en"), Some("en")]);
+        assert!(tr.items[0].headline.starts_with("TR "));
+        assert_eq!(tr.items[1].headline, issue.items[1].headline);
+        assert_eq!(tr.items[1].summary, issue.items[1].summary, "record stays wholly English");
+
+        let en = build_localized_issue(&issue, false);
+        assert!(en.items.iter().all(|i| i.content_lang.as_deref() == Some("en")));
+        let lite = build_lite_value(&tr).unwrap();
+        assert_eq!(lite["items"][0]["content_lang"], "tr");
+    }
+
+    #[test]
+    fn issues_published_before_the_new_fields_still_load() {
+        let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data/issues");
+        let mut loaded = 0;
+        for entry in fs::read_dir(dir).unwrap().flatten() {
+            let text = fs::read_to_string(entry.path()).unwrap();
+            if text.contains("\"lite\":true") {
+                continue; // lite payloads carry no detail and are never read back as an issue
+            }
+            let issue: DailyIssue = serde_json::from_str(&text)
+                .unwrap_or_else(|e| panic!("{}: {e}", entry.path().display()));
+            assert!(!issue.items.is_empty());
+            loaded += 1;
+        }
+        assert!(loaded > 0);
+    }
+
+    #[test]
+    fn atom_entries_have_a_date_a_lasting_link_and_a_stable_id() {
+        let mut issue = sample_issue();
+        issue.items[0].published_at = String::new();
+        let xml = build_atom_feed("t", "s", "https://x.org", "feed.xml", "2026-12-22T05:00:00Z", &issue.items);
+        assert!(!xml.contains("<updated></updated>"));
+        assert_eq!(xml.matches("<updated>2026-12-22T05:00:00Z</updated>").count(), 2);
+        // The link names its issue; the id stays as it was, or readers would show old entries anew.
+        assert!(xml.contains("<link href=\"https://x.org/?issue=2026-11-28&amp;item=cs-1\"/>"));
+        assert!(xml.contains("<id>https://x.org/item/cs-1</id>"));
     }
 
     #[test]
@@ -1443,6 +1451,59 @@ mod tests {
             1,
             "k/en/index.html must flag exactly the Extractive item even without boilerplate"
         );
+    }
+
+    /// The masthead stood at issue 41 of 28 November for weeks.
+    #[test]
+    fn masthead_follows_the_issue_and_survives_a_changed_page() {
+        let issue = sample_issue();
+        let page = |left: &str, right: &str| {
+            format!("<p id=\"ear-l\"><!-- AHBAR:ISSUE -->{left}<!-- /AHBAR:ISSUE --></p><p id=\"ear-r\"><!-- AHBAR:DATE -->{right}<!-- /AHBAR:DATE --></p><h1>Sayı 1</h1>")
+        };
+        let mut html = page("Günlük bülten", "Her sabah yeni sayı");
+        let want = page(
+            &format!("<b>Sayı {}</b> · Hafta sonu baskısı", issue.issue_number),
+            "<b>28 Kasım 2026</b> · Cumartesi",
+        );
+        for _ in 0..2 {
+            stamp_masthead(&mut html, &issue);
+            assert_eq!(html, want);
+        }
+        for odd in ["", "<main></main>", "<!-- AHBAR:ISSUE -->", "<!-- /AHBAR:DATE --> <!-- AHBAR:DATE -->"] {
+            let mut html = odd.to_string();
+            stamp_masthead(&mut html, &issue);
+            assert_eq!(html, odd);
+        }
+    }
+
+    #[test]
+    fn front_page_names_the_language_and_the_quality_of_what_it_shows() {
+        let mut issue = sample_issue();
+        issue.stats.llm_count = 1;
+        issue.stats.tr_count = 2;
+        issue.items[0].headline_tr = None;
+        issue.items[0].source_name = "Sarkaç (Türkiye Bilim Arşivi)".into();
+        let (total, html) = (issue.items.len(), render_prerendered_home_html(&issue));
+        assert!(html.starts_with(&format!("<div class=\"home\" data-pre=\"1\"><p class=\"quality\"><span>Yapay zekâ özeti: <b>1/{total}</b></span><span>Türkçe metin: <b>2/{total}</b></span></p>")), "{html}");
+        assert!(html.contains("Bugün 5 dakikada<span>"));
+        assert!(html.contains("<span class=\"src\" lang=\"tr\">Sarkaç"));
+        assert_eq!(html.matches("<span class=\"lang-en\">İngilizce özgün metin</span>").count(), 1);
+        assert_eq!(html.matches("<h3 lang=\"en\" class=\"hl ").count(), 1);
+        assert!(!html.contains("data-cmp") && !html.contains(">Analiz<"));
+        let plain = build_static_directory_html(&issue, true, "v");
+        assert_eq!(plain.matches("İngilizce özgün metin").count(), 1);
+        assert!(!build_static_directory_html(&issue, false, "v").contains("İngilizce özgün metin"));
+    }
+
+    #[test]
+    fn plain_text_edition_does_not_print_the_headline_twice() {
+        let mut issue = sample_issue();
+        issue.items.truncate(1);
+        issue.items[0].headline = "A headline that says everything".into();
+        issue.items[0].summary = "A headline that says everything.".into();
+        assert!(!build_static_directory_html(&issue, false, "v").contains("class=\"dek\""));
+        issue.items[0].summary = "The team measured something new.".into();
+        assert!(build_static_directory_html(&issue, false, "v").contains("class=\"dek\""));
     }
 
     #[test]

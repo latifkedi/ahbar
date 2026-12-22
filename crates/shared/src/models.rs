@@ -215,8 +215,11 @@ pub struct TechnicalDetail {
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ItemMetrics {
     pub base_score: f64,
-    pub llm_novelty: f64,
-    pub llm_rigor: f64,
+    /// Model ratings (1-10). Absent when no model read the record: a number is never made up.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub llm_novelty: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub llm_rigor: Option<f64>,
     pub final_score: f64,
     pub community_points: u32,
     pub cross_source_count: u32,
@@ -270,9 +273,22 @@ pub struct NewsItem {
     /// `"llm"` when the summary was synthesized by an LLM, `"extractive"` for the deterministic fallback.
     #[serde(default)]
     pub summary_quality: crate::guardrails::SummaryQuality,
+    /// Language the text of a single-language payload is really in (`"tr"` | `"en"`). A Turkish
+    /// edition shows a record in English when no Turkish text exists, and says so here. Absent
+    /// in the bilingual payload and in issues written before this field existed.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub content_lang: Option<String>,
 }
 
 impl NewsItem {
+    /// True when the record has both a Turkish headline and a Turkish summary; one without the
+    /// other would print a half-translated record.
+    pub fn has_turkish(&self) -> bool {
+        [&self.headline_tr, &self.summary_tr]
+            .into_iter()
+            .all(|t| t.as_deref().is_some_and(|s| !s.trim().is_empty()))
+    }
+
     pub fn simple_summary(&self, lang: &str) -> &str {
         if lang.eq_ignore_ascii_case("tr") {
             if let Some(ref s) = self.summary_simple_tr {
@@ -318,6 +334,12 @@ pub struct IssueStats {
     pub clusters_formed: usize,
     pub qualified_items: usize,
     pub top_picks_count: usize,
+    /// Records summarized by a model; the rest carry the source's own sentences.
+    #[serde(default)]
+    pub llm_count: usize,
+    /// Records that have Turkish text.
+    #[serde(default)]
+    pub tr_count: usize,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

@@ -1,0 +1,7 @@
+# Actions are pinned to a commit, so somebody has to say when a newer one is out.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"

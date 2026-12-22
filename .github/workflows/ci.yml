@@ -6,22 +6,27 @@ on:
   pull_request:
     branches: ["main"]
 
+permissions:
+  contents: read
+
 jobs:
   check-and-test:
-    name: Cargo Check & Unit Tests
+    name: Clippy & Tests
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Install Rust toolchain
-        uses: dtolnay/rust-toolchain@stable
+      # Rust comes with the runner image; nothing is downloaded.
+      - name: Show the preinstalled Rust toolchain
+        run: rustc --version && cargo clippy --version
 
       - name: Cache Cargo artifacts
-        uses: Swatinem/rust-cache@v2
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
 
-      - name: Check workspace compilation
-        run: cargo check --workspace --all-targets
+      - name: Lint (warnings are errors)
+        run: cargo clippy --workspace --all-targets -- -D warnings
 
-      - name: Run workspace unit tests (Taxonomy, LaTeX Guardrails, HMAC Auth, Mailer)
+      - name: Run workspace tests
         run: cargo test --workspace

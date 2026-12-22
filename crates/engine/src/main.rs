@@ -1,22 +1,28 @@
 mod emit;
 mod freshness;
 mod ingest;
+mod llm;
 mod mailer;
 mod seed;
+mod subscribers;
+#[cfg(test)]
+mod test_http;
+mod translate;
 mod triage;
 
 use ahbar_shared::{
     env_nonempty, Area, ContentFilter, DailyIssue, DigestDensity, DigestFrequency, DigestMode,
-    EditionType, IssueStats, SourceHealthRecord, SubscriptionPreferences, SOURCES,
+    EditionType, IssueStats, SourceHealthRecord, SubscriptionPreferences, SummaryQuality, SOURCES,
 };
 use chrono::{DateTime, Datelike, NaiveDate, Utc, Weekday};
 use chrono_tz::Europe::Istanbul;
-use hmac::{Hmac, Mac};
+use hmac::{Hmac, KeyInit, Mac};
 use sha2::Sha256;
-use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::env;
 use std::fs;
 use std::path::{Path, PathBuf};
+use std::time::Duration;
 
 const DEV_HMAC_SECRET: &str = "ahbar-default-dev-hmac-secret-key";
 const LEDGER_PREFIX: &str = "h1:";
@@ -50,21 +56,27 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let site_base_url = resolve_site_base_url_with(env_nonempty);
     let in_ci = env_nonempty("GITHUB_ACTIONS").is_some() || env_nonempty("CI").is_some();
     let (hmac_secret, secret_weak) = resolve_hmac_secret(env_nonempty("AHBAR_HMAC_SECRET"));
-    if in_ci && !offline_mode {
-        if secret_weak {
-            println!("::warning::AHBAR_HMAC_SECRET tanımsız veya varsayılan; geliştirme anahtarı kullanılıyor. Gerçek bir secret tanımlayın (eklenince o günün defteri atlanır, çift gönderim olmaz).");
-        }
-        if !has_llm_key() {
-            println!("::warning::Hiç LLM API anahtarı tanımlı değil; özetler çıkarımsal moda düşecek.");
-        }
+    // Delivery is a run of its own in the workflow: the issue is committed and pushed first, so
+    // no mail points at a page that is not there yet. This mode never builds anything.
+    let deliver_only = args.iter().any(|a| a == "--deliver-only");
+    if in_ci && !offline_mode && !deliver_only && !has_llm_key() {
+        println!("::warning::Hiç LLM API anahtarı tanımlı değil; özetler çıkarımsal moda düşecek.");
     }
 
     println!(
-        "[Ahbar Engine] Building {:?} Issue for {} (offline={})",
-        edition_type, date_str, offline_mode
+        "[Ahbar Engine] {:?} issue for {} (offline={}, deliver_only={})",
+        edition_type, date_str, offline_mode, deliver_only
     );
 
-    let force_regen = args.iter().any(|a| a == "--force-regenerate");
+    // Used by the workflow when somebody pushed while the issue was being built.
+    if args.iter().any(|a| a == "--refresh-pages") {
+        let issue = load_existing_issue(&root_dir, &date_str)
+            .ok_or_else(|| format!("{date_str} sayısı yok; sayfalar yenilenemedi"))?;
+        emit::emit_pages(&root_dir, &issue)?;
+        return Ok(());
+    }
+
+    let force_regen = !deliver_only && args.iter().any(|a| a == "--force-regenerate");
     let existing_issue = if force_regen {
         None
     } else {
@@ -81,7 +93,17 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             );
             (issue, None)
         }
+        None if deliver_only => {
+            println!("::warning::{date_str} sayısı yok; gönderilecek bir şey bulunamadı.");
+            return Ok(());
+        }
         None => {
+        // First of all, so that a damaged archive stops the run before anything is written.
+        let archive = emit::load_archive(&root_dir.join("data")).map_err(|e| {
+            println!("::error::{e}; sayı yayımlanmadı.");
+            e
+        })?;
+        let next_issue_number = issue_number_in(&archive, &date_str);
         let now_iso = now.to_rfc3339();
         let mut raw_candidates = Vec::new();
         let mut health_records = Vec::new();
@@ -110,12 +132,12 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         // Drop stale items and anything a recent issue already ran, so the same story
         // cannot sit on the front page day after day.
         if !offline_mode {
-            let recent_urls = freshness::recent_issue_urls(
+            let published = freshness::PublishedMemory::load(
                 &root_dir,
                 &date_str,
                 freshness::REPEAT_LOOKBACK_DAYS,
             );
-            let (kept, fstats) = freshness::filter_candidates(raw_candidates, now, &recent_urls);
+            let (kept, fstats) = freshness::filter_candidates(raw_candidates, now, &published);
             println!(
                 "[Ahbar Engine] Freshness: kept {}, dropped {} stale, {} already published in the last {} days",
                 fstats.kept,
@@ -126,38 +148,26 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             raw_candidates = kept;
         }
 
-        // Ensure every one of the 10 areas has at least 3 high-rigor dispatches
-        let baseline = seed::baseline_candidates(&now_iso);
-        let mut area_counts: HashMap<Area, usize> = HashMap::new();
-        for c in &raw_candidates {
-            *area_counts.entry(c.area).or_insert(0) += 1;
-        }
-        for base_cand in baseline {
-            if *area_counts.get(&base_cand.area).unwrap_or(&0) < 3 {
-                *area_counts.entry(base_cand.area).or_insert(0) += 1;
-                raw_candidates.push(base_cand);
-            }
-        }
+        let raw_candidates = issue_candidates(offline_mode, raw_candidates, &now_iso);
 
         let raw_items_scanned = fetched_count.max(raw_candidates.len());
         let clusters = triage::stage1_cluster_and_rank(raw_candidates);
         let clusters_formed = clusters.len();
 
-        let next_issue_number = compute_issue_number(&root_dir, &date_str);
+        let services = if offline_mode {
+            triage::Services::offline()
+        } else {
+            triage::Services::live()
+        };
         let items =
-            triage::stage2_evaluate_and_summarize(clusters, &date_str, next_issue_number).await;
-
-        if has_llm_key() && !offline_mode {
-            let extractive = items
-                .iter()
-                .filter(|i| i.summary_quality != ahbar_shared::SummaryQuality::Llm)
-                .count();
-            if !items.is_empty() && extractive == items.len() {
-                println!("::warning::Tüm LLM çağrıları başarısız oldu: {}/{} madde çıkarımsal (extractive) kaldı; sağlayıcı hata satırlarına bakın.", extractive, items.len());
-            } else if extractive > 0 {
-                println!("[Ahbar Engine] LLM özeti: {} llm, {} extractive", items.len() - extractive, extractive);
-            }
+            triage::stage2_evaluate_and_summarize(clusters, &date_str, next_issue_number, &services)
+                .await;
+        if items.is_empty() {
+            // An empty issue file would mark the day as published and block every later run.
+            println!("::error::Hiç kayıt toplanamadı; {} sayısı yayımlanmadı, sonraki koşu yeniden deneyecek.", date_str);
+            return Err("no items collected".into());
         }
+
         let top_picks_count = items.iter().filter(|i| i.is_top_pick).count();
         let sources_healthy = health_records
             .iter()
@@ -176,11 +186,19 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 clusters_formed,
                 qualified_items: items.len(),
                 top_picks_count,
+                llm_count: items
+                    .iter()
+                    .filter(|i| i.summary_quality == SummaryQuality::Llm)
+                    .count(),
+                tr_count: items.iter().filter(|i| i.has_turkish()).count(),
             },
             items,
         };
 
         emit::emit_all(&root_dir, &issue, &health_records, &site_base_url)?;
+        if !offline_mode {
+            report_quality(&issue.stats, has_llm_key());
+        }
 
         // Render sample email previews (10 areas × 3 items = 30 items) in both English and Turkish
         let default_prefs = SubscriptionPreferences {
@@ -195,162 +213,88 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             verified: true,
         };
         let selected_for_preview = mailer::select_items_for_subscriber(&issue, &default_prefs);
-        let preview_en = mailer::render_digest_email_bundle(
-            &issue,
-            &selected_for_preview,
-            &default_prefs.email,
-            &site_base_url,
-            &hmac_secret,
-            "en",
-        );
-        let preview_tr = mailer::render_digest_email_bundle(
-            &issue,
-            &selected_for_preview,
-            &default_prefs.email,
-            &site_base_url,
-            &hmac_secret,
-            "tr",
-        );
-        fs::write(root_dir.join("data").join("sample-email-en.html"), &preview_en.html)?;
-        fs::write(root_dir.join("data").join("sample-email-tr.html"), &preview_tr.html)?;
+        for lang in ["en", "tr"] {
+            let preview = mailer::render_digest_email_bundle(
+                &issue,
+                &selected_for_preview,
+                &sample_mail_links(&site_base_url, &default_prefs.email, lang),
+                &site_base_url,
+                lang,
+            );
+            let file = format!("sample-email-{lang}.html");
+            fs::write(root_dir.join("data").join(file), &preview.html)?;
+        }
             let n = selected_for_preview.len();
             (issue, Some(n))
         }
     };
 
-    let wants_send = args.iter().any(|a| a == "--send-emails");
-    let skip_send = wants_send && should_skip_send(in_ci, secret_weak);
-    if skip_send {
-        println!("::error::AHBAR_HMAC_SECRET tanımsız; e-posta gönderimi atlandı (abonelikten çıkma bağlantıları sahtelenebilirdi)");
+    if offline_mode {
+        // An offline issue is made of invented sample records: it is never delivered to anyone.
+        println!("[Ahbar Engine] Offline run: e-mail and Telegram delivery are disabled.");
+        return Ok(());
     }
-    if wants_send && !skip_send {
-        let client = reqwest::Client::new();
-        let default_lang = env_nonempty("AHBAR_EMAIL_LANG").unwrap_or_else(|| "tr".to_string());
+
+    let send_mail = args.iter().any(|a| a == "--send-emails");
+    let send_telegram = args.iter().any(|a| a == "--send-telegram");
+    if send_mail || send_telegram {
+        let client = reqwest::Client::builder()
+            .connect_timeout(Duration::from_secs(10))
+            .timeout(DELIVERY_TIMEOUT)
+            .build()?;
         let ledger_path = root_dir.join("data").join("dispatch-log.json");
-        let subscribers = collect_active_subscribers(&client, &root_dir, &default_lang).await;
-
-        let Some(mut ledger) = prepare_dispatch_session(&ledger_path, &hmac_secret, &subscribers) else {
-            if env_nonempty("AHBAR_TO_EMAIL").is_none() {
-                println!("::warning::Abone kaynağı yok — AHBAR_TO_EMAIL secret'ı tanımlayın");
-            }
-            println!("[Ahbar Engine] Notice: --send-emails specified but no active subscribers found (check AHBAR_SUBSCRIBERS_URL, RESEND_AUDIENCE_ID, AHBAR_SHEET_CSV_URL, or AHBAR_TO_EMAIL)");
-            return finalize_run(&args, &root_dir, &issue, preview_count, &site_base_url).await;
+        // Without the ledger nobody knows who already got today's issue: send nothing.
+        let mut ledger = open_ledger(&ledger_path, &hmac_secret).map_err(|e| {
+            println!("::error::{e}; çift gönderim olmasın diye hiçbir şey gönderilmedi.");
+            e
+        })?;
+        let mut delivery = Delivery {
+            client: &client,
+            apis: &mailer::Apis::default(),
+            lookup: &env_nonempty,
+            issue: &issue,
+            site_base_url: &site_base_url,
+            ledger_path: &ledger_path,
+            ledger: &mut ledger,
         };
-        let force_resend = args.iter().any(|a| a == "--force-send-emails" || a == "--force-resend");
-        let fp = ledger_fingerprint(&hmac_secret);
-        let key_mismatch = !force_resend && fingerprint_conflict(&ledger, &issue.date, &fp);
-        if key_mismatch {
-            println!("::warning::Defter anahtarı değişmiş (parmak izi uyuşmuyor); {} günü için kimlere gönderildiği bilinmiyor, çift gönderimi önlemek için bugünkü gönderim atlandı.", issue.date);
+        let mut complete = true;
+        if send_telegram {
+            if let Some((token, chat_id)) = resolve_telegram_credentials_with(env_nonempty) {
+                complete &= delivery.telegram(&token, &chat_id).await?;
+            }
         }
-        let mut dispatched_count = 0;
-
-        println!(
-            "[Ahbar Engine] Starting automated daily dispatch to {} unique subscriber(s)...",
-            subscribers.len()
-        );
-
-        for sub in subscribers.iter().filter(|_| !key_mismatch) {
-            let norm_email = normalize_email(&sub.email);
-            let key = ledger_key(&hmac_secret, &norm_email);
-            let tag = &key[LEDGER_PREFIX.len()..LEDGER_PREFIX.len() + 8];
-            if !force_resend
-                && ledger
-                    .get(&issue.date)
-                    .is_some_and(|sent| sent.contains(&key))
-            {
-                println!(
-                    "[Ahbar Engine] Skipping subscriber {}: already received today's issue ({}). Use --force-resend to override.",
-                    tag, issue.date
-                );
-                continue;
-            }
-
-            let selected = mailer::select_items_for_subscriber(&issue, sub);
-            if selected.is_empty() {
-                continue;
-            }
-            let bundle = mailer::render_digest_email_bundle(
-                &issue,
-                &selected,
-                &norm_email,
-                &site_base_url,
-                &hmac_secret,
-                &sub.lang,
-            );
-            let subject = if sub.lang == "tr" {
-                format!("Ahbar Sayı #{} — {}", issue.issue_number, issue.date)
-            } else {
-                format!("Ahbar Issue #{} — {}", issue.issue_number, issue.date)
-            };
-
-            match mailer::dispatch_email_multipart(
-                &client,
-                &norm_email,
-                &subject,
-                &bundle.text,
-                &bundle.html,
-                Some(&bundle.unsubscribe_url),
-            )
-            .await
-            {
-                Ok(provider) => {
-                    println!(
-                        "[Ahbar Engine] Successfully delivered issue to subscriber {} via {}",
-                        tag, provider
-                    );
-                    // Persist after EVERY success so a crash mid-run never causes a re-send.
-                    let day = ledger.entry(issue.date.clone()).or_default();
-                    day.insert(key);
-                    day.insert(fp.clone());
-                    save_dispatch_ledger(&ledger_path, &ledger);
-                    dispatched_count += 1;
+        // A setting that makes mailing impossible ends in a red run, or nobody would find out.
+        let mut blocked = None;
+        if send_mail {
+            match mailer::mail_provider(&env_nonempty) {
+                Ok(None) if subscribers::is_configured(&env_nonempty) => {
+                    blocked = Some("Alıcı tanımlı ama e-posta sağlayıcısı tanımlı değil (RESEND_API_KEY, BREVO_API_KEY ya da SMTP_USER + SMTP_PASS)".to_string());
                 }
-                Err(e) => println!(
-                    "::warning::Delivery failed for subscriber {}: {}",
-                    tag,
-                    e.replace(&norm_email, "<redacted>").replace(char::is_control, " ")
-                ),
+                Ok(None) => println!("[Ahbar Engine] Mailing is not set up."),
+                Ok(Some(_)) if should_skip_send(in_ci, secret_weak) => {
+                    blocked = Some("AHBAR_HMAC_SECRET tanımsız; e-posta gönderimi atlandı (abonelikten çıkma bağlantıları sahtelenebilirdi)".to_string());
+                }
+                Ok(Some(provider)) => {
+                    let force = args.iter().any(|a| a == "--force-send-emails" || a == "--force-resend");
+                    complete &= delivery.mail(provider, &root_dir, &hmac_secret, force).await?;
+                }
+                Err(e) => blocked = Some(e),
+            }
+            if let Some(why) = &blocked {
+                println!("::error::{why}");
+            }
+            // Without the mails (a manual run can leave them out) the day is not dealt with.
+            if send_telegram {
+                delivery.finish(complete && blocked.is_none())?;
             }
         }
-        println!("[Ahbar Engine] Dispatch complete: {} new delivery(ies).", dispatched_count);
-    }
-
-    finalize_run(&args, &root_dir, &issue, preview_count, &site_base_url).await
-}
-
-async fn finalize_run(
-    args: &[String],
-    _root_dir: &Path,
-    issue: &DailyIssue,
-    preview_count: Option<usize>,
-    site_base_url: &str,
-) -> Result<(), Box<dyn std::error::Error>> {
-    if preview_count.is_some()
-        && (args.iter().any(|a| a == "--send-telegram")
-            || env_nonempty("TELEGRAM_BOT_TOKEN").is_some())
-    {
-        if let Some((token, chat_id)) = resolve_telegram_credentials_with(env_nonempty) {
-            let client = reqwest::Client::new();
-            match mailer::dispatch_telegram_digest(
-                &client,
-                issue,
-                &token,
-                &chat_id,
-                site_base_url,
-            )
-            .await
-            {
-                Ok(_) => println!(
-                    "[Ahbar Engine] Dispatched Telegram daily digest to {}",
-                    chat_id
-                ),
-                Err(e) => eprintln!("[Ahbar Engine] Telegram dispatch error: {}", e),
-            }
+        if let Some(why) = blocked {
+            return Err(why.into());
         }
     }
 
     println!(
-        "[Ahbar Engine] Emitted Issue #{} ({}) -> {} qualified items ({} Top Picks, {} in 10x3 email)",
+        "[Ahbar Engine] Issue #{} ({}) -> {} qualified items ({} Top Picks, {} in 10x3 email)",
         issue.issue_number,
         issue.date,
         issue.stats.qualified_items,
@@ -361,6 +305,288 @@ async fn finalize_run(
     Ok(())
 }
 
+/// Longest wait for one delivery request. Without a limit a hanging connection held the job, and
+/// with it the queue of later runs, for hours.
+const DELIVERY_TIMEOUT: Duration = Duration::from_secs(30);
+
+/// Ledger entry of a day: the Telegram digest went out.
+const TELEGRAM_SENT: &str = "tg:sent";
+/// Ledger entry of a day, followed by the date: everybody who should get the issue has got it. The
+/// workflow gate looks for it; without it runs after 12:00 keep trying to deliver.
+const DELIVERED: &str = "done:";
+/// Ledger entry of a day, followed by a number: passes that ended with something undelivered.
+const TRIED: &str = "try:";
+/// After this many such passes the day counts as delivered. An address that is always refused must
+/// not keep the workflow busy until midnight every day.
+const MAX_PASSES: usize = 12;
+
+/// One delivery pass over an issue that is already published.
+struct Delivery<'a> {
+    client: &'a reqwest::Client,
+    apis: &'a mailer::Apis,
+    lookup: mailer::Lookup<'a>,
+    issue: &'a DailyIssue,
+    site_base_url: &'a str,
+    ledger_path: &'a Path,
+    ledger: &'a mut Ledger,
+}
+
+impl Delivery<'_> {
+    fn has(&self, entry: &str) -> bool {
+        self.ledger.get(&self.issue.date).is_some_and(|day| day.contains(entry))
+    }
+
+    /// Writes entries of the day to disk at once, so a crash later in the pass never causes a
+    /// second delivery. If that fails the pass must stop.
+    fn record(&mut self, entries: impl IntoIterator<Item = String>) -> Result<(), String> {
+        self.ledger.entry(self.issue.date.clone()).or_default().extend(entries);
+        save_dispatch_ledger(self.ledger_path, self.ledger).map_err(|e| {
+            println!("::error::Gönderim defteri yazılamadı ({e}); gönderim durduruldu.");
+            e
+        })
+    }
+
+    /// Closes a pass over all channels: notes that the day is delivered, or counts the attempt and
+    /// fails, so that the run turns red. The ledger is pushed and the next run tries again anyway.
+    fn finish(&mut self, complete: bool) -> Result<(), String> {
+        let done = format!("{DELIVERED}{}", self.issue.date);
+        if self.has(&done) {
+            return Ok(());
+        }
+        if complete {
+            return self.record([done]);
+        }
+        let day = self.ledger.entry(self.issue.date.clone()).or_default();
+        let tried = day.iter().find_map(|e| e.strip_prefix(TRIED)?.parse().ok()).unwrap_or(0) + 1;
+        day.retain(|e| !e.starts_with(TRIED));
+        if tried < MAX_PASSES {
+            self.record([format!("{TRIED}{tried}")])?;
+            println!("::error::Gönderim eksik kaldı ({tried}. deneme); sonraki koşu yeniden deneyecek.");
+        } else {
+            self.record([format!("{TRIED}{tried}"), done])?;
+            println!("::error::Gönderim {tried} denemede tamamlanamadı; bu gün için artık denenmeyecek.");
+        }
+        Err("delivery incomplete".into())
+    }
+
+    /// Sends the digest once a day; a failed attempt is repeated by the next pass. True once sent.
+    async fn telegram(&mut self, token: &str, chat_id: &str) -> Result<bool, String> {
+        if self.has(TELEGRAM_SENT) {
+            println!("[Ahbar Engine] Telegram digest for {} was already sent.", self.issue.date);
+            return Ok(true);
+        }
+        let sent = mailer::dispatch_telegram_digest(
+            self.client,
+            &self.apis.telegram,
+            self.issue,
+            token,
+            chat_id,
+            self.site_base_url,
+        )
+        .await;
+        match sent {
+            Ok(_) => {
+                println!("[Ahbar Engine] Telegram digest sent.");
+                self.record([TELEGRAM_SENT.to_string()])?;
+                Ok(true)
+            }
+            Err(e) => {
+                println!("::warning::Telegram gönderimi başarısız: {}", e.replace(char::is_control, " "));
+                Ok(false)
+            }
+        }
+    }
+
+    /// Mails every subscriber the ledger does not list for this day yet. False when somebody may
+    /// still be without the issue: a subscriber list could not be read, or a mail did not go out.
+    async fn mail(
+        &mut self,
+        provider: mailer::MailProvider,
+        root_dir: &Path,
+        hmac_secret: &str,
+        force_resend: bool,
+    ) -> Result<bool, String> {
+        let lookup = self.lookup;
+        let default_lang = lookup("AHBAR_EMAIL_LANG").unwrap_or_else(|| "tr".to_string());
+        let subscribers::SubscriberList { subscribers, failed, has_list, .. } = subscribers::collect(
+            self.client,
+            root_dir,
+            &default_lang,
+            lookup,
+            &self.apis.resend,
+            &self.apis.brevo,
+        )
+        .await;
+        let mut complete = failed.is_empty();
+        if subscribers.is_empty() {
+            // A subscriber list may be empty. An address that is missing or misspelt is a mistake.
+            if !has_list || lookup("AHBAR_TO_EMAIL").is_some() {
+                println!("::error::Hiç alıcı yok: AHBAR_TO_EMAIL ya da bir abone kaynağı tanımlı ve geçerli olmalı.");
+                complete = false;
+            }
+            println!("[Ahbar Engine] No active subscribers.");
+            return Ok(complete);
+        }
+        let issue = self.issue;
+        let fp = ledger_fingerprint(hmac_secret);
+        if !force_resend && fingerprint_conflict(self.ledger, &issue.date, &fp) {
+            println!("::warning::Defter anahtarı değişmiş (parmak izi uyuşmuyor); {} günü için kimlere gönderildiği bilinmiyor, çift gönderimi önlemek için bugünkü gönderim atlandı.", issue.date);
+            return Ok(false);
+        }
+        let api_base = lookup("AHBAR_API_URL");
+        let sender_mailbox = mailer::sender_mailbox_with(lookup);
+        if api_base.is_none() && sender_mailbox.is_none() {
+            println!("::warning::E-postalara abonelikten çıkma yolu konamıyor: AHBAR_API_URL ya da AHBAR_FROM_EMAIL tanımlayın.");
+        }
+
+        println!(
+            "[Ahbar Engine] Starting automated daily dispatch to {} unique subscriber(s)...",
+            subscribers.len()
+        );
+        let route =
+            mailer::MailRoute { client: self.client, apis: self.apis, lookup, provider };
+        let mut dispatched_count = 0;
+        for sub in &subscribers {
+            let norm_email = normalize_email(&sub.email);
+            let key = ledger_key(hmac_secret, &norm_email);
+            let tag = key[LEDGER_PREFIX.len()..LEDGER_PREFIX.len() + 8].to_string();
+            if !force_resend && self.has(&key) {
+                println!(
+                    "[Ahbar Engine] Skipping subscriber {}: already received today's issue ({}). Use --force-resend to override.",
+                    tag, issue.date
+                );
+                continue;
+            }
+
+            let selected = mailer::select_items_for_subscriber(issue, sub);
+            if selected.is_empty() {
+                continue;
+            }
+            let unsubscribe = mailer::Unsubscribe::new(
+                api_base.as_deref(),
+                sender_mailbox.as_deref(),
+                &norm_email,
+                hmac_secret,
+                &sub.lang,
+            );
+            let links =
+                mailer::MailLinks::new(self.site_base_url, &norm_email, hmac_secret, unsubscribe);
+            let bundle = mailer::render_digest_email_bundle(
+                issue,
+                &selected,
+                &links,
+                self.site_base_url,
+                &sub.lang,
+            );
+            let subject = if sub.lang == "tr" {
+                format!("Ahbar Sayı #{} — {}", issue.issue_number, issue.date)
+            } else {
+                format!("Ahbar Issue #{} — {}", issue.issue_number, issue.date)
+            };
+
+            // A forced repeat is meant to arrive again, so it must not look like the first mail.
+            let idempotency_key = (!force_resend).then(|| format!("{}/{key}", issue.date));
+            let sent = route
+                .send(&norm_email, &subject, &bundle, &links.unsubscribe, idempotency_key.as_deref())
+                .await;
+            match sent {
+                Ok(()) => {
+                    println!(
+                        "[Ahbar Engine] Successfully delivered issue to subscriber {tag} via {provider:?}"
+                    );
+                    self.record([key, fp.clone()])?;
+                    dispatched_count += 1;
+                }
+                Err(e) => {
+                    complete = false;
+                    println!(
+                        "::warning::Delivery failed for subscriber {}: {}",
+                        tag,
+                        e.replace(&norm_email, "<redacted>").replace(char::is_control, " ")
+                    );
+                }
+            }
+        }
+        println!("[Ahbar Engine] Dispatch complete: {} new delivery(ies).", dispatched_count);
+        Ok(complete)
+    }
+}
+
+/// Reports an issue that went out far below its usual quality. The issue is still published; the
+/// workflow marks the run as failed at its very end when `degraded` is set.
+fn report_quality(stats: &IssueStats, llm_expected: bool) {
+    let extractive = stats.qualified_items - stats.llm_count.min(stats.qualified_items);
+    if llm_expected && extractive > 0 {
+        println!("::warning::LLM özeti eksik: {}/{} madde çıkarımsal (extractive) kaldı.", extractive, stats.qualified_items);
+    }
+    let Some(problem) = quality_problem(stats, llm_expected) else {
+        return;
+    };
+    println!("::warning::{problem}");
+    if let Some(path) = env_nonempty("GITHUB_OUTPUT") {
+        let line = format!("degraded={problem}\n");
+        let written = fs::OpenOptions::new()
+            .append(true)
+            .open(path)
+            .and_then(|mut f| std::io::Write::write_all(&mut f, line.as_bytes()));
+        if let Err(e) = written {
+            println!("::warning::Kalite durumu iş akışına yazılamadı: {e}");
+        }
+    }
+}
+
+/// One line saying what is wrong when fewer than half of the records have what they should.
+fn quality_problem(stats: &IssueStats, llm_expected: bool) -> Option<String> {
+    let total = stats.qualified_items;
+    let mut lacking = Vec::new();
+    if llm_expected && stats.llm_count * 2 < total {
+        lacking.push(format!("{}/{total} kayıtta yapay zekâ özeti", stats.llm_count));
+    }
+    if stats.tr_count * 2 < total {
+        lacking.push(format!("{}/{total} kayıtta Türkçe metin", stats.tr_count));
+    }
+    (!lacking.is_empty())
+        .then(|| format!("Sayı düşük kaliteyle çıktı: yalnız {} var.", lacking.join(", ")))
+}
+
+/// Footer links of the published sample mails. Those files are public, so they carry neither the
+/// real sender address nor a token made with the real secret.
+fn sample_mail_links(site_base_url: &str, email: &str, lang: &str) -> mailer::MailLinks {
+    let unsubscribe =
+        mailer::Unsubscribe::new(None, Some("sender@example.org"), email, "sample", lang);
+    mailer::MailLinks::new(site_base_url, email, "sample", unsubscribe)
+}
+
+/// The records an issue is built from: the invented samples offline, only collected ones live.
+/// A live area with little news is reported and stays short; it is never padded.
+fn issue_candidates(
+    offline: bool,
+    collected: Vec<ingest::RawCandidate>,
+    now_iso: &str,
+) -> Vec<ingest::RawCandidate> {
+    if offline {
+        return seed::baseline_candidates(now_iso);
+    }
+    for area in thin_areas(&collected) {
+        println!("::warning::{} alanında bugün taze kayıt az; bu alan eksik kayıtla çıkıyor.", area.slug());
+    }
+    collected
+}
+
+/// Fewest fresh records an area should have before its thinness is worth a warning.
+const MIN_FRESH_PER_AREA: usize = 3;
+
+/// Areas with fewer than `MIN_FRESH_PER_AREA` collected records, in page order.
+fn thin_areas(candidates: &[ingest::RawCandidate]) -> Vec<Area> {
+    let mut counts: HashMap<Area, usize> = HashMap::new();
+    for c in candidates {
+        *counts.entry(c.area).or_insert(0) += 1;
+    }
+    Area::ALL
+        .into_iter()
+        .filter(|a| counts.get(a).copied().unwrap_or(0) < MIN_FRESH_PER_AREA)
+        .collect()
+}
 
 #[inline]
 fn normalize_email(raw: &str) -> String {
@@ -388,13 +614,6 @@ where
     lookup("TELEGRAM_BOT_TOKEN").zip(lookup("TELEGRAM_CHAT_ID"))
 }
 
-fn resolve_resend_audience_with<F>(lookup: F) -> Option<(String, String)>
-where
-    F: Fn(&str) -> Option<String>,
-{
-    lookup("RESEND_API_KEY").zip(lookup("RESEND_AUDIENCE_ID"))
-}
-
 /// Returns (secret, is_weak). A missing/blank/dev-default secret is weak: callers warn, never abort.
 fn resolve_hmac_secret(raw: Option<String>) -> (String, bool) {
     let secret = raw.map(|s| s.trim().to_string()).unwrap_or_default();
@@ -408,12 +627,7 @@ fn should_skip_send(in_ci: bool, secret_weak: bool) -> bool {
 }
 
 fn has_llm_key() -> bool {
-    [
-        "FREELLMAPI_KEY", "OPENAI_API_KEY", "GEMINI_API_KEY", "GROQ_API_KEY", "CEREBRAS_API_KEY",
-        "OPENROUTER_API_KEY", "MISTRAL_API_KEY", "GITHUB_MODELS_TOKEN",
-    ]
-    .iter()
-    .any(|k| env_nonempty(k).is_some())
+    llm::FreeLlmRouter::from_env().has_providers()
 }
 
 /// Short key fingerprint (first 8 hex of an HMAC), stored in each day's ledger set as `fp:<hex>`.
@@ -460,44 +674,34 @@ fn load_existing_issue(root_dir: &Path, date: &str) -> Option<DailyIssue> {
     serde_json::from_str::<DailyIssue>(&raw).ok().filter(|i| i.date == date)
 }
 
-fn load_dispatch_ledger(path: &Path) -> Ledger {
-    if path.exists() {
-        if let Ok(raw) = fs::read_to_string(path) {
-            if let Ok(map) = serde_json::from_str::<Ledger>(&raw) {
-                return map;
-            }
-        }
-    }
-    Ledger::new()
+/// Reads the ledger; only a file that does not exist yet counts as empty.
+fn load_dispatch_ledger(path: &Path) -> Result<Ledger, String> {
+    let raw = match fs::read_to_string(path) {
+        Ok(raw) => raw,
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(Ledger::new()),
+        Err(e) => return Err(format!("Gönderim defteri okunamadı: {e}")),
+    };
+    serde_json::from_str(&raw).map_err(|e| format!("Gönderim defteri bozuk: {e}"))
 }
 
 /// Atomic write: temp file in the same directory, then rename over the ledger.
-fn save_dispatch_ledger(path: &Path, ledger: &Ledger) {
-    if let Ok(json) = serde_json::to_string_pretty(ledger) {
-        let tmp = path.with_extension("json.tmp");
-        if fs::write(&tmp, json).is_ok() && fs::rename(&tmp, path).is_err() {
-            let _ = fs::remove_file(&tmp);
-            eprintln!("[Ahbar Engine] Warning: could not persist dispatch ledger");
-        }
-    }
+fn save_dispatch_ledger(path: &Path, ledger: &Ledger) -> Result<(), String> {
+    let json = serde_json::to_string_pretty(ledger).map_err(|e| e.to_string())?;
+    let tmp = path.with_extension("json.tmp");
+    fs::write(&tmp, json).and_then(|()| fs::rename(&tmp, path)).map_err(|e| {
+        let _ = fs::remove_file(&tmp);
+        e.to_string()
+    })
 }
 
-/// Always loads and migrates any legacy plaintext entries in `dispatch-log.json`
-/// BEFORE checking whether there are active subscribers (even when subscriber count is 0).
-fn prepare_dispatch_session(
-    ledger_path: &Path,
-    hmac_secret: &str,
-    subscribers: &[SubscriptionPreferences],
-) -> Option<Ledger> {
-    let mut ledger = load_dispatch_ledger(ledger_path);
+/// Loads the ledger and rewrites any legacy plain address in it before anything else happens,
+/// whether or not there is anyone to deliver to.
+fn open_ledger(path: &Path, hmac_secret: &str) -> Result<Ledger, String> {
+    let mut ledger = load_dispatch_ledger(path)?;
     if migrate_ledger(&mut ledger, hmac_secret) {
-        save_dispatch_ledger(ledger_path, &ledger);
+        save_dispatch_ledger(path, &ledger)?;
     }
-    if subscribers.is_empty() {
-        None
-    } else {
-        Some(ledger)
-    }
+    Ok(ledger)
 }
 
 fn is_valid_email(e: &str) -> bool {
@@ -507,234 +711,11 @@ fn is_valid_email(e: &str) -> bool {
     ahbar_shared::is_valid_email(e)
 }
 
-fn parse_subscribers_from_worker_json(
-    json: &serde_json::Value,
-    default_lang: &str,
-    seen_emails: &mut HashSet<String>,
-    subscribers: &mut Vec<SubscriptionPreferences>,
-) {
-    if let Some(list) = json.get("subscribers").and_then(|v| v.as_array()) {
-        for item in list {
-            if let Some(email) = item.get("email").and_then(|v| v.as_str()) {
-                let norm = normalize_email(email);
-                if !norm.is_empty() && seen_emails.insert(norm.clone()) {
-                    let lang = item
-                        .get("lang")
-                        .and_then(|v| v.as_str())
-                        .map(|s| s.trim().to_ascii_lowercase())
-                        .filter(|s| s == "tr" || s == "en")
-                        .unwrap_or_else(|| default_lang.to_string());
-                    subscribers.push(SubscriptionPreferences {
-                        email: norm,
-                        mode: DigestMode::Standard,
-                        density: DigestDensity::ThreePerArea,
-                        frequency: DigestFrequency::Daily,
-                        content_filter: ContentFilter::All,
-                        areas: Area::ALL.to_vec(),
-                        tags: Vec::new(),
-                        lang,
-                        verified: true,
-                    });
-                }
-            }
-        }
-    }
-}
-
-async fn collect_active_subscribers(
-    client: &reqwest::Client,
-    root_dir: &Path,
-    default_lang: &str,
-) -> Vec<SubscriptionPreferences> {
-    let mut subscribers: Vec<SubscriptionPreferences> = Vec::new();
-    let mut seen_emails = HashSet::new();
-
-    // 1. From local data/subscribers.json (if present)
-    let subs_file = root_dir.join("data").join("subscribers.json");
-    if subs_file.exists() {
-        if let Ok(raw) = fs::read_to_string(&subs_file) {
-            if let Ok(list) = serde_json::from_str::<Vec<SubscriptionPreferences>>(&raw) {
-                for mut s in list {
-                    let norm = normalize_email(&s.email);
-                    if !norm.is_empty() && s.verified && seen_emails.insert(norm.clone()) {
-                        s.email = norm;
-                        subscribers.push(s);
-                    }
-                }
-            }
-        }
-    }
-
-    // 2. From Google Sheets published CSV (AHBAR_SHEET_CSV_URL)
-    if let Some(sheet_url) = env_nonempty("AHBAR_SHEET_CSV_URL") {
-        if let Ok(resp) = client.get(&sheet_url).send().await {
-            if resp.status().is_success() {
-                if let Ok(csv_text) = resp.text().await {
-                    parse_subscribers_from_csv(&csv_text, default_lang, &mut seen_emails, &mut subscribers);
-                }
-            }
-        }
-    }
-
-    // 3. From Cloudflare Worker API (AHBAR_SUBSCRIBERS_URL)
-    if let Some(worker_url) = env_nonempty("AHBAR_SUBSCRIBERS_URL") {
-        let secret = env_nonempty("AHBAR_HMAC_SECRET").unwrap_or_else(|| DEV_HMAC_SECRET.to_string());
-        if let Ok(resp) = client.get(&worker_url).bearer_auth(&secret).send().await {
-            if resp.status().is_success() {
-                if let Ok(json) = resp.json::<serde_json::Value>().await {
-                    parse_subscribers_from_worker_json(&json, default_lang, &mut seen_emails, &mut subscribers);
-                }
-            }
-        }
-    }
-
-    // 4. From Resend Audience API (if RESEND_AUDIENCE_ID and RESEND_API_KEY are configured)
-    if let Some((resend_key, aud_id)) = resolve_resend_audience_with(env_nonempty) {
-        let url = format!("https://api.resend.com/audiences/{}/contacts", aud_id);
-        if let Ok(resp) = client.get(&url).bearer_auth(&resend_key).send().await {
-            if resp.status().is_success() {
-                if let Ok(json) = resp.json::<serde_json::Value>().await {
-                    if let Some(contacts) = json.get("data").and_then(|v| v.as_array()) {
-                        for c in contacts {
-                            let unsub = c.get("unsubscribed").and_then(|v| v.as_bool()).unwrap_or(false);
-                            if !unsub {
-                                if let Some(em) = c.get("email").and_then(|v| v.as_str()) {
-                                    let norm = normalize_email(em);
-                                    if !norm.is_empty() && seen_emails.insert(norm.clone()) {
-                                        subscribers.push(SubscriptionPreferences {
-                                            email: norm,
-                                            mode: DigestMode::Standard,
-                                            density: DigestDensity::ThreePerArea,
-                                            frequency: DigestFrequency::Daily,
-                                            content_filter: ContentFilter::All,
-                                            areas: Area::ALL.to_vec(),
-                                            tags: Vec::new(),
-                                            lang: default_lang.to_string(),
-                                            verified: true,
-                                        });
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    // 5. From Brevo Contacts API (if BREVO_API_KEY is configured)
-    if let Some(brevo_key) = env_nonempty("BREVO_API_KEY") {
-        let url = if let Some(list_id) = env_nonempty("BREVO_LIST_ID") {
-            format!("https://api.brevo.com/v3/contacts/lists/{}/contacts?limit=500", list_id)
-        } else {
-            "https://api.brevo.com/v3/contacts?limit=500".to_string()
-        };
-        if let Ok(resp) = client.get(&url).header("api-key", &brevo_key).send().await {
-            if resp.status().is_success() {
-                if let Ok(json) = resp.json::<serde_json::Value>().await {
-                    if let Some(contacts) = json.get("contacts").and_then(|v| v.as_array()) {
-                        for c in contacts {
-                            let blacklisted = c.get("emailBlacklisted").and_then(|v| v.as_bool()).unwrap_or(false);
-                            if !blacklisted {
-                                if let Some(em) = c.get("email").and_then(|v| v.as_str()) {
-                                    let norm = normalize_email(em);
-                                    if !norm.is_empty() && seen_emails.insert(norm.clone()) {
-                                        subscribers.push(SubscriptionPreferences {
-                                            email: norm,
-                                            mode: DigestMode::Standard,
-                                            density: DigestDensity::ThreePerArea,
-                                            frequency: DigestFrequency::Daily,
-                                            content_filter: ContentFilter::All,
-                                            areas: Area::ALL.to_vec(),
-                                            tags: Vec::new(),
-                                            lang: default_lang.to_string(),
-                                            verified: true,
-                                        });
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    // 6. From AHBAR_TO_EMAIL environment fallback
-    if let Some(direct_emails) = env_nonempty("AHBAR_TO_EMAIL") {
-        for em in direct_emails.split(',').map(normalize_email).filter(|s| !s.is_empty()) {
-            if seen_emails.insert(em.clone()) {
-                subscribers.push(SubscriptionPreferences {
-                    email: em,
-                    mode: DigestMode::Standard,
-                    density: DigestDensity::ThreePerArea,
-                    frequency: DigestFrequency::Daily,
-                    content_filter: ContentFilter::All,
-                    areas: Area::ALL.to_vec(),
-                    tags: Vec::new(),
-                    lang: default_lang.to_string(),
-                    verified: true,
-                });
-            }
-        }
-    }
-
-    subscribers.retain(|s| is_valid_email(&s.email));
-    subscribers
-}
-
-fn compute_issue_number(root_dir: &Path, date_str: &str) -> u32 {
-    let archive_path = root_dir.join("data").join("archive.json");
-    if let Ok(raw) = fs::read_to_string(archive_path) {
-        if let Ok(entries) = serde_json::from_str::<Vec<ahbar_shared::ArchiveEntry>>(&raw) {
-            if let Some(existing) = entries.iter().find(|e| e.date == date_str) {
-                return existing.issue_number;
-            }
-            return entries.iter().map(|e| e.issue_number).max().unwrap_or(0) + 1;
-        }
-    }
-    1
-}
-
-fn parse_subscribers_from_csv(
-    csv_text: &str,
-    default_lang: &str,
-    seen_emails: &mut HashSet<String>,
-    subscribers: &mut Vec<SubscriptionPreferences>,
-) {
-    let text = csv_text.trim_start_matches('\u{feff}');
-    let mut reader = csv::ReaderBuilder::new()
-        .has_headers(false)
-        .flexible(true)
-        .trim(csv::Trim::All)
-        .from_reader(text.as_bytes());
-    // A header row (or any junk row) simply has no valid e-mail field and is skipped.
-    for record in reader.records().flatten() {
-        let email_candidate = record
-            .iter()
-            .map(|f| f.trim().trim_matches('"').trim())
-            .find(|f| f.contains('@') && !f.starts_with("http") && is_valid_email(&normalize_email(f)));
-        if let Some(em) = email_candidate {
-            let norm = normalize_email(em);
-            if seen_emails.insert(norm.clone()) {
-                let sub_lang = record
-                    .iter()
-                    .find(|f| f.eq_ignore_ascii_case("tr") || f.eq_ignore_ascii_case("en"))
-                    .map(|l| l.to_lowercase())
-                    .unwrap_or_else(|| default_lang.to_string());
-                subscribers.push(SubscriptionPreferences {
-                    email: norm,
-                    mode: DigestMode::Standard,
-                    density: DigestDensity::ThreePerArea,
-                    frequency: DigestFrequency::Daily,
-                    content_filter: ContentFilter::All,
-                    areas: Area::ALL.to_vec(),
-                    tags: Vec::new(),
-                    lang: sub_lang,
-                    verified: true,
-                });
-            }
-        }
+/// Number of the issue of `date_str`: its old number when it is rebuilt, else the next one.
+fn issue_number_in(archive: &[ahbar_shared::ArchiveEntry], date_str: &str) -> u32 {
+    match archive.iter().find(|e| e.date == date_str) {
+        Some(existing) => existing.issue_number,
+        None => archive.iter().map(|e| e.issue_number).max().unwrap_or(0) + 1,
     }
 }
 
@@ -743,26 +724,25 @@ mod tests {
     use super::*;
 
     #[test]
-    fn test_parse_google_sheets_csv() {
-        let sample_csv = "Zaman damgası,E-posta,Bülten Dili\n\
-                          \"2026/10/20 18:30:00\",alice@example.com,tr\n\
-                          \"2026/10/20 18:35:00\",Bob@Example.Com,EN\n\
-                          \"2026/10/20 18:40:00\",ALICE@example.com,tr\n"; // duplicate
-        let mut seen = HashSet::new();
-        let mut subs = Vec::new();
-        parse_subscribers_from_csv(sample_csv, "tr", &mut seen, &mut subs);
-
-        assert_eq!(subs.len(), 2);
-        assert_eq!(subs[0].email, "alice@example.com");
-        assert_eq!(subs[0].lang, "tr");
-        assert_eq!(subs[1].email, "bob@example.com");
-        assert_eq!(subs[1].lang, "en");
-    }
-
-    #[test]
     fn test_normalize_email_trims_and_lowercases() {
         assert_eq!(normalize_email("  User@Example.COM  "), "user@example.com");
         assert_eq!(normalize_email("test.email+tag@gmail.com"), "test.email+tag@gmail.com");
+    }
+
+    /// 19.10 and 20.10.2026: each live issue carried 26 invented sample papers as if they were real.
+    #[test]
+    fn live_issue_is_never_padded_with_sample_records() {
+        let now = "2026-12-22T05:00:00Z";
+        assert!(issue_candidates(false, Vec::new(), now).is_empty());
+
+        let mut real = seed::baseline_candidates(now).remove(0);
+        real.title = "A collected record".into();
+        let live = issue_candidates(false, vec![real], now);
+        assert_eq!(live.len(), 1, "one real record stays one record");
+        assert_eq!(live[0].title, "A collected record");
+        assert_eq!(thin_areas(&live), Area::ALL.to_vec());
+
+        assert_eq!(issue_candidates(true, Vec::new(), now).len(), 30);
     }
 
     fn tmp_dir(tag: &str) -> PathBuf {
@@ -775,16 +755,18 @@ mod tests {
     fn test_ledger_is_hashed_atomic_and_persistent() {
         let dir = tmp_dir("ledger");
         let path = dir.join("dispatch-log.json");
-        let mut ledger = load_dispatch_ledger(&path);
+        let mut ledger = load_dispatch_ledger(&path).unwrap();
         let key = ledger_key("s3cret", "Reader@Example.org ");
         assert_eq!(key, ledger_key("s3cret", "reader@example.org"));
         assert_ne!(key, ledger_key("other", "reader@example.org"));
         ledger.entry("2026-10-20".into()).or_default().insert(key.clone());
-        save_dispatch_ledger(&path, &ledger);
+        save_dispatch_ledger(&path, &ledger).unwrap();
         assert!(!path.with_extension("json.tmp").exists());
         let raw = fs::read_to_string(&path).unwrap();
         assert!(!raw.contains('@'));
-        assert!(load_dispatch_ledger(&path)["2026-10-20"].contains(&key));
+        assert!(load_dispatch_ledger(&path).unwrap()["2026-10-20"].contains(&key));
+        fs::write(&path, "{\"2026-10-20\": [").unwrap();
+        assert!(load_dispatch_ledger(&path).is_err(), "a damaged ledger is not an empty one");
         let _ = fs::remove_dir_all(&dir);
     }
 
@@ -798,6 +780,17 @@ mod tests {
         assert!(!ledger["2026-10-20"].iter().any(|e| e.contains('@')));
     }
 
+    /// Values computed with Python's hmac module. If a library upgrade ever changed them, nobody
+    /// would be found in the ledger any more and everybody would get the issue twice.
+    #[test]
+    fn ledger_digests_never_change() {
+        assert_eq!(
+            ledger_key("fixed-test-secret", " Reader@Example.org"),
+            "h1:03e15645411333e73e19a7377da849146e7196cc6048e9855ac6fdd18b923b63"
+        );
+        assert_eq!(ledger_fingerprint("fixed-test-secret"), "fp:a9869e2d");
+    }
+
     #[test]
     fn test_partial_ledger_only_unsent_remain() {
         let mut ledger = Ledger::new();
@@ -807,6 +800,169 @@ mod tests {
             .filter(|e| !ledger["d"].contains(&ledger_key("k", e)))
             .collect();
         assert_eq!(todo, vec!["b@example.org"]);
+    }
+
+    #[test]
+    fn quality_is_reported_when_most_records_lack_a_summary_or_turkish() {
+        let stats = |llm_count, tr_count| IssueStats {
+            qualified_items: 90,
+            llm_count,
+            tr_count,
+            ..Default::default()
+        };
+        assert_eq!(quality_problem(&stats(45, 45), true), None);
+        let both = quality_problem(&stats(0, 0), true).unwrap();
+        assert!(both.contains("0/90 kayıtta yapay zekâ özeti, 0/90 kayıtta Türkçe"), "{both}");
+        assert!(!both.contains('\n'), "it becomes one line of GITHUB_OUTPUT");
+        assert!(quality_problem(&stats(44, 90), true).is_some());
+        assert_eq!(quality_problem(&stats(0, 90), false), None, "no key, no expectation");
+        assert_eq!(quality_problem(&IssueStats::default(), true), None);
+    }
+
+    /// One run of the workflow against `server`: Telegram if asked for, then mail to two readers.
+    async fn pass(dir: &Path, server: &test_http::MockServer, telegram: bool, vars: &[(&str, &str)]) -> bool {
+        let repo = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let mut issue = load_existing_issue(&repo, "2026-12-17").unwrap();
+        issue.date = "2026-12-22".into();
+        issue.items.truncate(3);
+        let path = dir.join("dispatch-log.json");
+        let lookup = |k: &str| vars.iter().find(|(n, _)| *n == k).map(|(_, v)| v.to_string());
+        let url = || server.url.clone();
+        // Every pass reads the ledger from disk, as a new run does.
+        let mut ledger = open_ledger(&path, "k").unwrap();
+        let mut delivery = Delivery {
+            client: &reqwest::Client::new(),
+            apis: &mailer::Apis { telegram: url(), resend: url(), brevo: url() },
+            lookup: &lookup,
+            issue: &issue,
+            site_base_url: "https://example.org",
+            ledger_path: &path,
+            ledger: &mut ledger,
+        };
+        let mut complete = true;
+        if telegram {
+            complete &= delivery.telegram("1:t", "42").await.unwrap();
+        }
+        if let Some(provider) = mailer::mail_provider(&lookup).unwrap() {
+            complete &= delivery.mail(provider, dir, "k", false).await.unwrap();
+        }
+        assert_eq!(delivery.finish(complete).is_ok(), complete, "an incomplete pass is a red run");
+        complete
+    }
+
+    fn day_entries(dir: &Path) -> Vec<String> {
+        let ledger = load_dispatch_ledger(&dir.join("dispatch-log.json")).unwrap();
+        ledger["2026-12-22"].iter().cloned().collect()
+    }
+
+    /// Telegram used to be tried only by the run that built the issue: a failure was final.
+    #[tokio::test]
+    async fn telegram_goes_out_once_and_is_repeated_after_a_failure() {
+        let dir = tmp_dir("telegram");
+        let _ = fs::remove_file(dir.join("dispatch-log.json"));
+        let server = test_http::MockServer::start(vec![
+            ("500 Internal Server Error", "{\"ok\":false}".to_string()),
+            ("200 OK", "{\"ok\":true}".to_string()),
+        ])
+        .await;
+        for (hits, sent, entries) in [
+            (1, false, vec!["try:1"]),
+            (2, true, vec!["done:2026-12-22", TELEGRAM_SENT, "try:1"]),
+            (2, true, vec!["done:2026-12-22", TELEGRAM_SENT, "try:1"]),
+        ] {
+            assert_eq!(pass(&dir, &server, true, &[]).await, sent);
+            assert_eq!((server.hits(), day_entries(&dir)), (hits, entries.iter().map(|e| e.to_string()).collect()));
+        }
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    /// The day was marked as delivered after any pass, so a failed mail was never repeated after 12:00.
+    #[tokio::test]
+    async fn the_day_is_done_only_when_every_reader_has_the_mail() {
+        let dir = tmp_dir("mail");
+        let _ = fs::remove_file(dir.join("dispatch-log.json"));
+        let ok = || ("200 OK", "{}".to_string());
+        let down = || ("503 Service Unavailable", String::new());
+        let server = test_http::MockServer::start(vec![
+            down(),                     // pass 1: the subscriber list cannot be read
+            ok(),                       //         the known reader still gets the mail
+            ("200 OK", "b@example.org,tr".to_string()), // pass 2: the list is back
+            down(),                     //         but the mail to its reader fails
+            ("200 OK", "b@example.org,tr".to_string()), // pass 3
+            ok(),
+        ])
+        .await;
+        let list_url = server.url.clone();
+        let vars = [
+            ("RESEND_API_KEY", "re"),
+            ("AHBAR_TO_EMAIL", "a@example.org"),
+            ("AHBAR_SHEET_CSV_URL", list_url.as_str()),
+        ];
+        let done = "done:2026-12-22".to_string();
+        assert!(!pass(&dir, &server, false, &vars).await);
+        assert!(!day_entries(&dir).contains(&done));
+        assert!(!pass(&dir, &server, false, &vars).await);
+        assert!(!day_entries(&dir).contains(&done));
+        assert!(pass(&dir, &server, false, &vars).await);
+        assert!(day_entries(&dir).contains(&done));
+        assert_eq!(server.hits(), 6, "the first reader got one mail only");
+
+        // The repeated mail carries the key of the failed one, so Resend cannot send it twice.
+        let key = |i: usize| {
+            let head = server.request_head(i);
+            head.lines().find(|l| l.to_lowercase().starts_with("idempotency-key: 2026-12-22/h1:")).unwrap().to_string()
+        };
+        assert_eq!(key(3), key(5));
+        assert_ne!(key(1), key(3));
+        assert!(!key(3).contains("example"));
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    /// One channel that fails neither stops the other nor lets the day pass for delivered.
+    #[tokio::test]
+    async fn both_channels_must_succeed_and_none_is_repeated_for_the_other() {
+        let dir = tmp_dir("both");
+        let _ = fs::remove_file(dir.join("dispatch-log.json"));
+        let server = test_http::MockServer::start(vec![
+            ("500 Internal Server Error", "{\"ok\":false}".to_string()), // pass 1: Telegram
+            ("200 OK", "{}".to_string()),                               //         mail
+            ("200 OK", "{\"ok\":true}".to_string()),                    // pass 2: Telegram only
+        ])
+        .await;
+        let vars = [("RESEND_API_KEY", "re"), ("AHBAR_TO_EMAIL", "a@example.org")];
+        assert!(!pass(&dir, &server, true, &vars).await);
+        assert_eq!(server.hits(), 2);
+        assert!(pass(&dir, &server, true, &vars).await);
+        assert_eq!(server.hits(), 3);
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    /// With another key nobody can tell who has the mail already: none is sent, and that is no
+    /// delivered day.
+    #[tokio::test]
+    async fn a_ledger_of_another_key_leaves_the_day_open() {
+        let dir = tmp_dir("rekeyed");
+        fs::write(dir.join("dispatch-log.json"), r#"{"2026-12-22":["fp:00000000"]}"#).unwrap();
+        let server = test_http::MockServer::start(Vec::new()).await;
+        let vars = [("RESEND_API_KEY", "re"), ("AHBAR_TO_EMAIL", "a@example.org")];
+        assert!(!pass(&dir, &server, false, &vars).await);
+        assert_eq!((server.hits(), day_entries(&dir)), (0, vec!["fp:00000000".into(), "try:1".into()]));
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[tokio::test]
+    async fn an_address_that_is_always_refused_ends_the_day_after_enough_passes() {
+        let dir = tmp_dir("refused");
+        let _ = fs::remove_file(dir.join("dispatch-log.json"));
+        let refusals = vec![("422 Unprocessable Entity", String::new()); MAX_PASSES];
+        let server = test_http::MockServer::start(refusals).await;
+        let vars = [("RESEND_API_KEY", "re"), ("AHBAR_TO_EMAIL", "a@example.org")];
+        for n in 1..=MAX_PASSES {
+            assert!(!pass(&dir, &server, false, &vars).await);
+            let given_up = day_entries(&dir).contains(&"done:2026-12-22".to_string());
+            assert_eq!(given_up, n == MAX_PASSES, "pass {n}");
+        }
+        let _ = fs::remove_dir_all(&dir);
     }
 
     #[test]
@@ -846,22 +1002,6 @@ mod tests {
     }
 
     #[test]
-    fn test_csv_variants_bom_crlf_quotes_blank_header() {
-        let csv = "\u{feff}\"Zaman, damgası\",E-posta,Dil\r\n\r\n\"2026/10/20, 18:30\",\"a@example.com\",tr\r\n,,\r\n\"x, y\",not-an-email,en\r\n2026/10/20,B@Example.com,EN\r\n";
-        let (mut seen, mut subs) = (HashSet::new(), Vec::new());
-        parse_subscribers_from_csv(csv, "tr", &mut seen, &mut subs);
-        let got: Vec<_> = subs.iter().map(|s| (s.email.as_str(), s.lang.as_str())).collect();
-        assert_eq!(got, vec![("a@example.com", "tr"), ("b@example.com", "en")]);
-    }
-
-    #[test]
-    fn test_csv_no_header_first_row_kept() {
-        let (mut seen, mut subs) = (HashSet::new(), Vec::new());
-        parse_subscribers_from_csv("first@example.com,tr\nsecond@example.com,en", "tr", &mut seen, &mut subs);
-        assert_eq!(subs.len(), 2);
-    }
-
-    #[test]
     fn test_email_validation() {
         assert!(is_valid_email("a.b+c@example.co.uk"));
         for bad in ["", "a@b", "a@@b.com", "@b.com", "a b@c.com", "a@-b.com", "a@b..com", "a\r\nBcc: x@y.com@z.com"] {
@@ -882,8 +1022,7 @@ mod tests {
         let path = dir.join("dispatch-log.json");
         fs::write(&path, r#"{"2026-10-20":["legacy@example.org"]}"#).unwrap();
 
-        let session = prepare_dispatch_session(&path, "test-secret-1234", &[]);
-        assert!(session.is_none(), "0 subscribers returns None for dispatch");
+        open_ledger(&path, "test-secret-1234").unwrap();
 
         let raw = fs::read_to_string(&path).unwrap();
         assert!(!raw.contains('@'), "plaintext address must not remain on disk");
@@ -929,48 +1068,12 @@ mod tests {
             "https://latifkedi.github.io/ahbar"
         );
 
-        // Blank/missing Telegram or Resend audience values yield None
+        // Half a Telegram configuration is none
         let partial_tg = |k: &str| match k {
             "TELEGRAM_CHAT_ID" => Some("12345".to_string()),
             _ => None,
         };
         assert_eq!(resolve_telegram_credentials_with(partial_tg), None);
-
-        let partial_resend = |k: &str| match k {
-            "RESEND_API_KEY" => Some("re_test".to_string()),
-            _ => None,
-        };
-        assert_eq!(resolve_resend_audience_with(partial_resend), None);
-    }
-
-    #[test]
-    fn test_parse_subscribers_from_worker_json_reads_lang() {
-        let payload = serde_json::json!({
-            "ok": true,
-            "subscribers": [
-                { "email": "Alice@Example.org", "lang": "en", "verified": 1 },
-                { "email": "bob@example.org", "lang": "TR", "verified": 1 },
-                { "email": "carol@example.org", "verified": 1 },
-                { "email": "dave@example.org", "lang": "de", "verified": 1 }
-            ]
-        });
-        let mut seen = HashSet::new();
-        let mut subs = Vec::new();
-        parse_subscribers_from_worker_json(&payload, "tr", &mut seen, &mut subs);
-
-        let got: Vec<_> = subs
-            .iter()
-            .map(|s| (s.email.as_str(), s.lang.as_str()))
-            .collect();
-        assert_eq!(
-            got,
-            vec![
-                ("alice@example.org", "en"),
-                ("bob@example.org", "tr"),
-                ("carol@example.org", "tr"),
-                ("dave@example.org", "tr"),
-            ]
-        );
     }
 
     #[test]

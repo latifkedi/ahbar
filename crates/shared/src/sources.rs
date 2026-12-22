@@ -19,10 +19,12 @@ pub struct SourceDescriptor {
     pub url: &'static str,
     pub authority_weight: f64,
     pub is_academic_paper: bool,
+    /// Tags true for everything the source publishes. Empty for sources that cover many subjects:
+    /// there the tags come from each record's own categories and text.
     pub default_tags: &'static [&'static str],
 }
 
-/// 90 verified primary scientific, mathematical, systems engineering, economic, geopolitical,
+/// 102 primary scientific, mathematical, systems engineering, economic, geopolitical,
 /// and philosophical sources balanced across the 10 areas of Ahbar.
 pub const SOURCES: &[SourceDescriptor] = &[
     // =========================================================================
@@ -36,7 +38,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://export.arxiv.org/api/query?search_query=cat:cs.PL+OR+cat:cs.SE+OR+cat:cs.DB+OR+cat:cs.DC+OR+cat:cs.DS&sortBy=submittedDate&sortOrder=descending&max_results=30",
         authority_weight: 8.9,
         is_academic_paper: true,
-        default_tags: &["compilers", "distributed-systems"],
+        default_tags: &[],
     },
     SourceDescriptor {
         id: "arxiv-cs-fl-lo",
@@ -46,7 +48,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://export.arxiv.org/api/query?search_query=cat:cs.FL+OR+cat:cs.LO+OR+cat:cs.SC&sortBy=submittedDate&sortOrder=descending&max_results=20",
         authority_weight: 8.8,
         is_academic_paper: true,
-        default_tags: &["formal-proofs", "compilers"],
+        default_tags: &[],
     },
     SourceDescriptor {
         id: "hacker-news-top",
@@ -56,7 +58,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=35",
         authority_weight: 8.2,
         is_academic_paper: false,
-        default_tags: &["software-architecture", "open-source"],
+        default_tags: &[],
     },
     SourceDescriptor {
         id: "hn-show",
@@ -68,7 +70,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://hn.algolia.com/api/v1/search_by_date?tags=show_hn&numericFilters=points%3E%3D40&hitsPerPage=30",
         authority_weight: 8.5,
         is_academic_paper: false,
-        default_tags: &["trending-repo", "open-source"],
+        default_tags: &["trending-repo"],
     },
     SourceDescriptor {
         id: "github-blog",
@@ -78,7 +80,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://github.blog/feed/",
         authority_weight: 8.8,
         is_academic_paper: false,
-        default_tags: &["open-source", "software-architecture"],
+        default_tags: &[],
     },
     SourceDescriptor {
         id: "lobsters",
@@ -88,7 +90,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://lobste.rs/rss",
         authority_weight: 8.6,
         is_academic_paper: false,
-        default_tags: &["rust", "compilers"],
+        default_tags: &[],
     },
     SourceDescriptor {
         id: "rust-blog",
@@ -98,7 +100,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://blog.rust-lang.org/feed.xml",
         authority_weight: 9.0,
         is_academic_paper: false,
-        default_tags: &["rust", "compilers"],
+        default_tags: &["rust"],
     },
     SourceDescriptor {
         id: "go-blog",
@@ -108,7 +110,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://go.dev/blog/feed.atom",
         authority_weight: 8.7,
         is_academic_paper: false,
-        default_tags: &["compilers", "distributed-systems"],
+        default_tags: &["go"],
     },
     SourceDescriptor {
         id: "jepsen-io",
@@ -128,7 +130,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://feeds.feedburner.com/martinkl?format=xml",
         authority_weight: 9.2,
         is_academic_paper: false,
-        default_tags: &["distributed-systems", "databases"],
+        default_tags: &["distributed-systems"],
     },
     SourceDescriptor {
         id: "stripe-eng",
@@ -138,7 +140,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://stripe.com/blog/feed.rss",
         authority_weight: 8.8,
         is_academic_paper: false,
-        default_tags: &["distributed-systems", "software-architecture"],
+        default_tags: &[],
     },
     SourceDescriptor {
         id: "discord-eng",
@@ -148,7 +150,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://discord.com/blog/rss.xml",
         authority_weight: 8.7,
         is_academic_paper: false,
-        default_tags: &["rust", "databases"],
+        default_tags: &[],
     },
 
     // =========================================================================
@@ -162,7 +164,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://huggingface.co/api/daily_papers",
         authority_weight: 9.4,
         is_academic_paper: true,
-        default_tags: &["llm", "open-weights"],
+        default_tags: &[],
     },
     SourceDescriptor {
         id: "hf-blog",
@@ -172,7 +174,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://huggingface.co/blog/feed.xml",
         authority_weight: 9.2,
         is_academic_paper: false,
-        default_tags: &["open-weights", "ai-models", "llm"],
+        default_tags: &["ai-models"],
     },
     SourceDescriptor {
         id: "ollama-blog",
@@ -182,7 +184,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://ollama.com/blog/rss.xml",
         authority_weight: 9.0,
         is_academic_paper: false,
-        default_tags: &["open-weights", "ai-models", "inference"],
+        default_tags: &["ai-models", "inference"],
     },
     SourceDescriptor {
         id: "arxiv-ai-ml",
@@ -192,7 +194,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.LG+OR+cat:cs.CL+OR+cat:cs.CV+OR+cat:cs.RO&sortBy=submittedDate&sortOrder=descending&max_results=35",
         authority_weight: 9.0,
         is_academic_paper: true,
-        default_tags: &["llm", "ml-theory"],
+        default_tags: &[],
     },
     SourceDescriptor {
         id: "arxiv-stat-ml",
@@ -202,7 +204,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://export.arxiv.org/api/query?search_query=cat:stat.ML&sortBy=submittedDate&sortOrder=descending&max_results=25",
         authority_weight: 9.1,
         is_academic_paper: true,
-        default_tags: &["ml-theory", "probability-stats"],
+        default_tags: &["ml-theory"],
     },
     SourceDescriptor {
         id: "jmlr-papers",
@@ -212,7 +214,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://www.jmlr.org/jmlr.xml",
         authority_weight: 9.5,
         is_academic_paper: true,
-        default_tags: &["ml-theory", "reinforcement-learning"],
+        default_tags: &["ml-theory"],
     },
     SourceDescriptor {
         id: "bair-blog",
@@ -222,7 +224,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://bair.berkeley.edu/blog/feed.xml",
         authority_weight: 9.2,
         is_academic_paper: false,
-        default_tags: &["robotics", "reinforcement-learning"],
+        default_tags: &[],
     },
     SourceDescriptor {
         id: "lilian-weng",
@@ -232,7 +234,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://lilianweng.github.io/index.xml",
         authority_weight: 9.3,
         is_academic_paper: false,
-        default_tags: &["llm", "agents"],
+        default_tags: &["llm"],
     },
     SourceDescriptor {
         id: "simon-willison",
@@ -242,7 +244,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://simonwillison.net/atom/entries/",
         authority_weight: 8.7,
         is_academic_paper: false,
-        default_tags: &["llm", "agents"],
+        default_tags: &[],
     },
     SourceDescriptor {
         id: "the-gradient",
@@ -252,7 +254,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://thegradient.pub/rss/",
         authority_weight: 9.0,
         is_academic_paper: false,
-        default_tags: &["ml-theory", "llm", "ai-ethics"],
+        default_tags: &[],
     },
     SourceDescriptor {
         id: "nature-mach-intell",
@@ -262,7 +264,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://www.nature.com/natmachintell.rss",
         authority_weight: 9.3,
         is_academic_paper: true,
-        default_tags: &["ml-theory", "computer-vision"],
+        default_tags: &[],
     },
     SourceDescriptor {
         id: "deepmind-blog",
@@ -272,7 +274,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://deepmind.google/blog/rss.xml",
         authority_weight: 9.3,
         is_academic_paper: false,
-        default_tags: &["llm", "reinforcement-learning"],
+        default_tags: &[],
     },
     SourceDescriptor {
         id: "openai-research",
@@ -282,7 +284,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://openai.com/news/rss.xml",
         authority_weight: 9.1,
         is_academic_paper: false,
-        default_tags: &["llm", "agents"],
+        default_tags: &[],
     },
 
     // =========================================================================
@@ -296,7 +298,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://export.arxiv.org/api/query?search_query=cat:math.NT+OR+cat:math.CO+OR+cat:math.AG+OR+cat:math.LO+OR+cat:math.AT+OR+cat:math.GR&sortBy=submittedDate&sortOrder=descending&max_results=30",
         authority_weight: 9.3,
         is_academic_paper: true,
-        default_tags: &["number-theory", "combinatorics"],
+        default_tags: &[],
     },
     SourceDescriptor {
         id: "arxiv-math-applied",
@@ -306,7 +308,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://export.arxiv.org/api/query?search_query=cat:math.AP+OR+cat:math.PR+OR+cat:math.NA+OR+cat:math.OC+OR+cat:math.DS&sortBy=submittedDate&sortOrder=descending&max_results=25",
         authority_weight: 9.1,
         is_academic_paper: true,
-        default_tags: &["analysis-pde", "probability-stats"],
+        default_tags: &[],
     },
     SourceDescriptor {
         id: "quanta-math",
@@ -316,7 +318,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://www.quantamagazine.org/mathematics/feed/",
         authority_weight: 9.4,
         is_academic_paper: false,
-        default_tags: &["number-theory", "combinatorics"],
+        default_tags: &[],
     },
     SourceDescriptor {
         id: "terence-tao",
@@ -326,7 +328,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://terrytao.wordpress.com/feed/",
         authority_weight: 9.7,
         is_academic_paper: false,
-        default_tags: &["analysis-pde", "formal-proofs"],
+        default_tags: &[],
     },
     SourceDescriptor {
         id: "lean-community",
@@ -336,7 +338,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://leanprover-community.github.io/blog/rss.xml",
         authority_weight: 9.2,
         is_academic_paper: false,
-        default_tags: &["formal-proofs", "algebra-geometry"],
+        default_tags: &["formal-proofs"],
     },
     SourceDescriptor {
         id: "tim-gowers",
@@ -346,7 +348,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://gowers.wordpress.com/feed/",
         authority_weight: 9.4,
         is_academic_paper: false,
-        default_tags: &["combinatorics", "formal-proofs"],
+        default_tags: &[],
     },
     SourceDescriptor {
         id: "gil-kalai",
@@ -356,7 +358,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://gilkalai.wordpress.com/feed/",
         authority_weight: 9.0,
         is_academic_paper: false,
-        default_tags: &["combinatorics", "quantum-computing"],
+        default_tags: &[],
     },
     SourceDescriptor {
         id: "ams-math",
@@ -366,7 +368,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://www.ams.org/cgi-bin/content/news_items.cgi?rss=1",
         authority_weight: 9.1,
         is_academic_paper: false,
-        default_tags: &["number-theory", "algebra-geometry"],
+        default_tags: &[],
     },
 
     // =========================================================================
@@ -380,7 +382,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://export.arxiv.org/api/query?search_query=cat:quant-ph+OR+cat:cond-mat.supr-con+OR+cat:cond-mat.mes-hall+OR+cat:cond-mat.str-el&sortBy=submittedDate&sortOrder=descending&max_results=30",
         authority_weight: 9.2,
         is_academic_paper: true,
-        default_tags: &["quantum-computing", "condensed-matter"],
+        default_tags: &[],
     },
     SourceDescriptor {
         id: "arxiv-physics-hep-astro",
@@ -390,7 +392,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://export.arxiv.org/api/query?search_query=cat:hep-th+OR+cat:gr-qc+OR+cat:astro-ph.CO+OR+cat:astro-ph.HE+OR+cat:physics.optics&sortBy=submittedDate&sortOrder=descending&max_results=25",
         authority_weight: 9.1,
         is_academic_paper: true,
-        default_tags: &["high-energy", "astrophysics"],
+        default_tags: &[],
     },
     SourceDescriptor {
         id: "quanta-physics",
@@ -400,7 +402,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://www.quantamagazine.org/physics/feed/",
         authority_weight: 9.3,
         is_academic_paper: false,
-        default_tags: &["quantum-physics", "high-energy"],
+        default_tags: &[],
     },
     SourceDescriptor {
         id: "aps-physics",
@@ -410,7 +412,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://feeds.aps.org/rss/recent/physics.xml",
         authority_weight: 9.2,
         is_academic_paper: false,
-        default_tags: &["quantum-physics", "condensed-matter"],
+        default_tags: &[],
     },
     SourceDescriptor {
         id: "nature-physics",
@@ -420,7 +422,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://www.nature.com/nphys.rss",
         authority_weight: 9.4,
         is_academic_paper: true,
-        default_tags: &["quantum-physics", "optics-photonics"],
+        default_tags: &[],
     },
     SourceDescriptor {
         id: "quantum-journal",
@@ -430,7 +432,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://quantum-journal.org/feed/",
         authority_weight: 9.3,
         is_academic_paper: true,
-        default_tags: &["quantum-computing", "quantum-physics"],
+        default_tags: &["quantum-computing"],
     },
     SourceDescriptor {
         id: "scott-aaronson",
@@ -440,7 +442,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://scottaaronson.blog/?feed=rss2",
         authority_weight: 9.3,
         is_academic_paper: false,
-        default_tags: &["quantum-computing", "algorithms"],
+        default_tags: &[],
     },
     SourceDescriptor {
         id: "cern-news",
@@ -450,7 +452,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://cerncourier.com/feed/",
         authority_weight: 9.1,
         is_academic_paper: false,
-        default_tags: &["high-energy", "quantum-physics"],
+        default_tags: &["high-energy"],
     },
     SourceDescriptor {
         id: "phys-org-quantum",
@@ -460,7 +462,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://phys.org/rss-feed/physics-news/quantum-physics/",
         authority_weight: 8.7,
         is_academic_paper: false,
-        default_tags: &["quantum-physics", "condensed-matter"],
+        default_tags: &[],
     },
 
     // =========================================================================
@@ -474,7 +476,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://feeds.arstechnica.com/arstechnica/technology-lab",
         authority_weight: 8.7,
         is_academic_paper: false,
-        default_tags: &["consumer-tech", "hardware", "semiconductors"],
+        default_tags: &[],
     },
     SourceDescriptor {
         id: "mit-tech-review",
@@ -484,7 +486,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://www.technologyreview.com/feed/",
         authority_weight: 8.9,
         is_academic_paper: false,
-        default_tags: &["consumer-tech", "hardware"],
+        default_tags: &[],
     },
     SourceDescriptor {
         id: "arxiv-systems-arch",
@@ -494,7 +496,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://export.arxiv.org/api/query?search_query=cat:cs.OS+OR+cat:cs.AR+OR+cat:cs.NI+OR+cat:cs.PF&sortBy=submittedDate&sortOrder=descending&max_results=25",
         authority_weight: 8.9,
         is_academic_paper: true,
-        default_tags: &["computer-architecture", "kernel-os"],
+        default_tags: &[],
     },
     SourceDescriptor {
         id: "lwn-net",
@@ -504,7 +506,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://lwn.net/headlines/rss",
         authority_weight: 9.2,
         is_academic_paper: false,
-        default_tags: &["kernel-os", "performance"],
+        default_tags: &["kernel-os"],
     },
     SourceDescriptor {
         id: "project-zero",
@@ -514,7 +516,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://googleprojectzero.blogspot.com/feeds/posts/default?alt=rss",
         authority_weight: 9.5,
         is_academic_paper: false,
-        default_tags: &["infosec", "kernel-os"],
+        default_tags: &["infosec"],
     },
     SourceDescriptor {
         id: "trail-of-bits",
@@ -524,7 +526,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://blog.trailofbits.com/feed/",
         authority_weight: 9.1,
         is_academic_paper: false,
-        default_tags: &["infosec", "cryptography"],
+        default_tags: &["infosec"],
     },
     SourceDescriptor {
         id: "chips-and-cheese",
@@ -534,7 +536,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://chipsandcheese.com/feed/",
         authority_weight: 9.1,
         is_academic_paper: false,
-        default_tags: &["computer-architecture", "semiconductors"],
+        default_tags: &["computer-architecture"],
     },
     SourceDescriptor {
         id: "phoronix",
@@ -544,7 +546,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://www.phoronix.com/rss.php",
         authority_weight: 8.5,
         is_academic_paper: false,
-        default_tags: &["kernel-os", "semiconductors"],
+        default_tags: &["kernel-os"],
     },
     SourceDescriptor {
         id: "cloudflare-blog",
@@ -554,7 +556,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://blog.cloudflare.com/rss/",
         authority_weight: 8.8,
         is_academic_paper: false,
-        default_tags: &["networking", "performance"],
+        default_tags: &[],
     },
     SourceDescriptor {
         id: "brendan-gregg",
@@ -564,7 +566,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://www.brendangregg.com/blog/rss.xml",
         authority_weight: 9.3,
         is_academic_paper: false,
-        default_tags: &["kernel-os", "performance"],
+        default_tags: &["performance"],
     },
     SourceDescriptor {
         id: "krebs-security",
@@ -574,7 +576,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://krebsonsecurity.com/feed/",
         authority_weight: 8.8,
         is_academic_paper: false,
-        default_tags: &["infosec", "networking"],
+        default_tags: &["infosec"],
     },
     SourceDescriptor {
         id: "ieee-spectrum",
@@ -584,7 +586,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://spectrum.ieee.org/feeds/feed.rss",
         authority_weight: 8.9,
         is_academic_paper: false,
-        default_tags: &["semiconductors", "computer-architecture"],
+        default_tags: &[],
     },
 
     // =========================================================================
@@ -598,7 +600,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://export.arxiv.org/api/query?search_query=cat:q-bio.QM+OR+cat:q-bio.GN+OR+cat:q-bio.NC+OR+cat:q-bio.BM+OR+cat:cond-mat.mtrl-sci&sortBy=submittedDate&sortOrder=descending&max_results=25",
         authority_weight: 9.0,
         is_academic_paper: true,
-        default_tags: &["bioinformatics", "genomics-proteins"],
+        default_tags: &[],
     },
     SourceDescriptor {
         id: "nature-bt-comp",
@@ -608,7 +610,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://www.nature.com/natcomputsci.rss",
         authority_weight: 9.4,
         is_academic_paper: true,
-        default_tags: &["bioinformatics", "materials-science"],
+        default_tags: &[],
     },
     SourceDescriptor {
         id: "nature-biotech",
@@ -618,7 +620,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://www.nature.com/nbt.rss",
         authority_weight: 9.4,
         is_academic_paper: true,
-        default_tags: &["genomics-proteins", "bioinformatics"],
+        default_tags: &[],
     },
     SourceDescriptor {
         id: "quanta-biology",
@@ -628,7 +630,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://www.quantamagazine.org/biology/feed/",
         authority_weight: 9.2,
         is_academic_paper: false,
-        default_tags: &["neuroscience", "genomics-proteins"],
+        default_tags: &[],
     },
     SourceDescriptor {
         id: "in-the-pipeline",
@@ -638,7 +640,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://www.science.org/blogs/pipeline/feed",
         authority_weight: 9.2,
         is_academic_paper: false,
-        default_tags: &["genomics-proteins", "materials-science"],
+        default_tags: &[],
     },
     SourceDescriptor {
         id: "biorxiv-bioinfo",
@@ -648,7 +650,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://connect.biorxiv.org/biorxiv_xml.php?subject=bioinformatics",
         authority_weight: 9.0,
         is_academic_paper: true,
-        default_tags: &["bioinformatics", "genomics-proteins"],
+        default_tags: &["bioinformatics"],
     },
 
     // =========================================================================
@@ -662,7 +664,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://eprint.iacr.org/rss/rss.xml",
         authority_weight: 9.6,
         is_academic_paper: true,
-        default_tags: &["cryptography", "zkp"],
+        default_tags: &["cryptography"],
     },
     SourceDescriptor {
         id: "arxiv-crypto",
@@ -672,7 +674,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://export.arxiv.org/api/query?search_query=cat:cs.CR&sortBy=submittedDate&sortOrder=descending&max_results=25",
         authority_weight: 9.0,
         is_academic_paper: true,
-        default_tags: &["cryptography", "zkp"],
+        default_tags: &["cryptography"],
     },
     SourceDescriptor {
         id: "cryptography-engineering",
@@ -682,7 +684,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://blog.cryptographyengineering.com/feed/",
         authority_weight: 9.3,
         is_academic_paper: false,
-        default_tags: &["cryptography", "post-quantum"],
+        default_tags: &["cryptography"],
     },
     SourceDescriptor {
         id: "ethresearch",
@@ -692,7 +694,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://ethresear.ch/latest.rss",
         authority_weight: 8.8,
         is_academic_paper: false,
-        default_tags: &["zkp", "consensus"],
+        default_tags: &["consensus"],
     },
     SourceDescriptor {
         id: "vitalik-blog",
@@ -702,7 +704,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://vitalik.eth.limo/feed.xml",
         authority_weight: 9.3,
         is_academic_paper: false,
-        default_tags: &["zkp", "consensus"],
+        default_tags: &[],
     },
     SourceDescriptor {
         id: "a16z-crypto-research",
@@ -712,7 +714,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://a16zcrypto.com/feed/",
         authority_weight: 8.7,
         is_academic_paper: false,
-        default_tags: &["zkp", "consensus"],
+        default_tags: &[],
     },
 
     // =========================================================================
@@ -726,7 +728,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://export.arxiv.org/api/query?search_query=cat:econ.EM+OR+cat:econ.GN+OR+cat:econ.TH&sortBy=submittedDate&sortOrder=descending&max_results=25",
         authority_weight: 9.3,
         is_academic_paper: true,
-        default_tags: &["econometrics", "macroeconomics"],
+        default_tags: &[],
     },
     SourceDescriptor {
         id: "arxiv-qfin",
@@ -736,7 +738,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://export.arxiv.org/api/query?search_query=cat:q-fin.ST+OR+cat:q-fin.MF+OR+cat:q-fin.TR+OR+cat:q-fin.CP+OR+cat:q-fin.EC&sortBy=submittedDate&sortOrder=descending&max_results=25",
         authority_weight: 9.2,
         is_academic_paper: true,
-        default_tags: &["quant-finance", "market-design"],
+        default_tags: &["quant-finance"],
     },
     // 15.12.2026: NBER's `www.nber.org/rss/new.xml` only redirects to the now-dead
     // `back.nber.org` host (connection failure). Removed until a working feed exists.
@@ -748,7 +750,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://cepr.org/rss/vox-content",
         authority_weight: 9.3,
         is_academic_paper: false,
-        default_tags: &["macroeconomics", "monetary-policy"],
+        default_tags: &[],
     },
     SourceDescriptor {
         id: "bis-research",
@@ -758,7 +760,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://www.bis.org/doclist/bis_fsi_publs.rss",
         authority_weight: 9.4,
         is_academic_paper: true,
-        default_tags: &["monetary-policy", "quant-finance"],
+        default_tags: &["monetary-policy"],
     },
     SourceDescriptor {
         id: "ecb-publications",
@@ -768,7 +770,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://www.ecb.europa.eu/rss/pub.html",
         authority_weight: 9.3,
         is_academic_paper: false,
-        default_tags: &["monetary-policy", "macroeconomics"],
+        default_tags: &["monetary-policy"],
     },
     SourceDescriptor {
         id: "fed-liberty-street",
@@ -778,7 +780,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://libertystreeteconomics.newyorkfed.org/feed/",
         authority_weight: 9.2,
         is_academic_paper: false,
-        default_tags: &["monetary-policy", "macroeconomics", "quant-finance"],
+        default_tags: &["monetary-policy"],
     },
     SourceDescriptor {
         id: "piie-econ",
@@ -788,7 +790,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://www.piie.com/rss/update.xml",
         authority_weight: 9.1,
         is_academic_paper: false,
-        default_tags: &["trade-industry", "monetary-policy"],
+        default_tags: &[],
     },
     SourceDescriptor {
         id: "mahfi-egilmez",
@@ -798,7 +800,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://www.mahfiegilmez.com/feeds/posts/default?alt=rss",
         authority_weight: 9.0,
         is_academic_paper: false,
-        default_tags: &["macroeconomics", "monetary-policy"],
+        default_tags: &["macroeconomics"],
     },
 
     // =========================================================================
@@ -812,7 +814,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://www.foreignaffairs.com/rss.xml",
         authority_weight: 9.4,
         is_academic_paper: false,
-        default_tags: &["geopolitics", "defense-strategy"],
+        default_tags: &["geopolitics"],
     },
     SourceDescriptor {
         id: "atlantic-council",
@@ -822,7 +824,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://www.atlanticcouncil.org/feed/",
         authority_weight: 9.1,
         is_academic_paper: false,
-        default_tags: &["geopolitics", "defense-strategy", "tech-policy"],
+        default_tags: &["geopolitics"],
     },
     SourceDescriptor {
         id: "war-on-the-rocks",
@@ -832,7 +834,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://warontherocks.com/feed/",
         authority_weight: 9.0,
         is_academic_paper: false,
-        default_tags: &["defense-strategy", "geopolitics"],
+        default_tags: &["defense-strategy"],
     },
     SourceDescriptor {
         id: "ecfr-eu",
@@ -842,7 +844,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://ecfr.eu/feed/",
         authority_weight: 9.0,
         is_academic_paper: false,
-        default_tags: &["geopolitics", "energy-security"],
+        default_tags: &["geopolitics"],
     },
     SourceDescriptor {
         id: "sipri-research",
@@ -852,7 +854,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://www.sipri.org/rss/combined.xml",
         authority_weight: 9.3,
         is_academic_paper: false,
-        default_tags: &["defense-strategy", "international-law"],
+        default_tags: &["defense-strategy"],
     },
     SourceDescriptor {
         id: "chatham-house",
@@ -862,7 +864,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://www.chathamhouse.org/path/whatsnew.xml",
         authority_weight: 9.2,
         is_academic_paper: false,
-        default_tags: &["geopolitics", "tech-policy", "energy-security"],
+        default_tags: &["geopolitics"],
     },
     SourceDescriptor {
         id: "meduza-en",
@@ -872,7 +874,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://meduza.io/rss/en/all",
         authority_weight: 8.6,
         is_academic_paper: false,
-        default_tags: &["geopolitics", "energy-security"],
+        default_tags: &["geopolitics"],
     },
     SourceDescriptor {
         id: "uik-panorama",
@@ -882,7 +884,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://www.uikpanorama.com/feed/",
         authority_weight: 8.9,
         is_academic_paper: false,
-        default_tags: &["geopolitics", "defense-strategy"],
+        default_tags: &["geopolitics"],
     },
 
     // =========================================================================
@@ -896,7 +898,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://export.arxiv.org/api/query?search_query=cat:cs.GT+OR+cat:nlin.AO+OR+cat:physics.soc-ph+OR+cat:physics.hist-ph&sortBy=submittedDate&sortOrder=descending&max_results=25",
         authority_weight: 9.2,
         is_academic_paper: true,
-        default_tags: &["decision-theory", "complex-systems"],
+        default_tags: &[],
     },
     SourceDescriptor {
         id: "stanford-encyclopedia",
@@ -906,7 +908,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://plato.stanford.edu/rss/sep.xml",
         authority_weight: 9.6,
         is_academic_paper: true,
-        default_tags: &["philosophy-of-science", "epistemology"],
+        default_tags: &[],
     },
     SourceDescriptor {
         id: "aeon-essays",
@@ -916,7 +918,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://aeon.co/feed.rss",
         authority_weight: 9.0,
         is_academic_paper: false,
-        default_tags: &["philosophy-of-science", "cognitive-science"],
+        default_tags: &[],
     },
     SourceDescriptor {
         id: "daily-nous",
@@ -926,7 +928,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://dailynous.com/feed/",
         authority_weight: 8.8,
         is_academic_paper: false,
-        default_tags: &["epistemology", "ai-ethics"],
+        default_tags: &[],
     },
     SourceDescriptor {
         id: "mit-press-reader",
@@ -936,7 +938,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://thereader.mitpress.mit.edu/feed/",
         authority_weight: 8.9,
         is_academic_paper: false,
-        default_tags: &["cognitive-science", "philosophy-of-science"],
+        default_tags: &[],
     },
     SourceDescriptor {
         id: "santa-fe-institute",
@@ -946,7 +948,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://www.santafe.edu/news-center/feed/",
         authority_weight: 9.3,
         is_academic_paper: false,
-        default_tags: &["complex-systems", "decision-theory"],
+        default_tags: &["complex-systems"],
     },
     // 15.12.2026: Sarkaç feed is consistently HTTP 403 for the CI fetcher — removed.
     // 12.12.2026: diversification — one more voice per field so no single feed dominates.
@@ -958,7 +960,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://jvns.ca/atom.xml",
         authority_weight: 8.0,
         is_academic_paper: false,
-        default_tags: &["software-architecture", "networking"],
+        default_tags: &[],
     },
     SourceDescriptor {
         id: "mozilla-hacks",
@@ -968,7 +970,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://hacks.mozilla.org/feed/",
         authority_weight: 8.0,
         is_academic_paper: false,
-        default_tags: &["open-source", "software-architecture"],
+        default_tags: &[],
     },
     SourceDescriptor {
         id: "google-research-blog",
@@ -978,7 +980,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://research.google/blog/rss/",
         authority_weight: 8.6,
         is_academic_paper: false,
-        default_tags: &["ml-theory", "llm"],
+        default_tags: &[],
     },
     // 15.12.2026: Substack `importai.substack.com/feed` is consistently HTTP 403
     // for the CI fetcher — removed.
@@ -990,7 +992,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://physicsworld.com/feed/",
         authority_weight: 8.4,
         is_academic_paper: false,
-        default_tags: &["quantum-physics", "astrophysics"],
+        default_tags: &[],
     },
     SourceDescriptor {
         id: "nasa-news",
@@ -1000,7 +1002,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://www.nasa.gov/news-release/feed/",
         authority_weight: 8.5,
         is_academic_paper: false,
-        default_tags: &["astrophysics", "high-energy"],
+        default_tags: &[],
     },
     SourceDescriptor {
         id: "the-register",
@@ -1013,7 +1015,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://api.theregister.com/api/v1/article?orderBy=published&site_id=2&remapper=rss&content=node",
         authority_weight: 7.6,
         is_academic_paper: false,
-        default_tags: &["infosec", "hardware"],
+        default_tags: &[],
     },
     SourceDescriptor {
         id: "elife-recent",
@@ -1023,7 +1025,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://elifesciences.org/rss/recent.xml",
         authority_weight: 8.7,
         is_academic_paper: true,
-        default_tags: &["neuroscience", "genomics-proteins"],
+        default_tags: &[],
     },
     SourceDescriptor {
         id: "stat-news",
@@ -1033,7 +1035,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://www.statnews.com/feed/",
         authority_weight: 8.0,
         is_academic_paper: false,
-        default_tags: &["genomics-proteins", "bioinformatics"],
+        default_tags: &[],
     },
     SourceDescriptor {
         id: "schneier-security",
@@ -1043,7 +1045,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://www.schneier.com/feed/atom/",
         authority_weight: 8.8,
         is_academic_paper: false,
-        default_tags: &["cryptography", "post-quantum"],
+        default_tags: &["infosec"],
     },
     SourceDescriptor {
         id: "bitcoin-optech",
@@ -1053,7 +1055,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://bitcoinops.org/feed.xml",
         authority_weight: 8.3,
         is_academic_paper: false,
-        default_tags: &["consensus", "cryptography"],
+        default_tags: &["consensus"],
     },
     SourceDescriptor {
         id: "marginal-revolution",
@@ -1063,7 +1065,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://marginalrevolution.com/feed",
         authority_weight: 8.0,
         is_academic_paper: false,
-        default_tags: &["macroeconomics", "market-design"],
+        default_tags: &[],
     },
     SourceDescriptor {
         id: "the-diplomat",
@@ -1073,7 +1075,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://thediplomat.com/feed/",
         authority_weight: 8.2,
         is_academic_paper: false,
-        default_tags: &["geopolitics", "defense-strategy"],
+        default_tags: &["geopolitics"],
     },
     // 15.12.2026: `www.brookings.edu/feed/` redirects to the HTML homepage
     // ("no root element") — removed until a real feed endpoint is restored.
@@ -1085,7 +1087,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://nautil.us/feed/",
         authority_weight: 8.1,
         is_academic_paper: false,
-        default_tags: &["philosophy-of-science", "cognitive-science"],
+        default_tags: &[],
     },
     SourceDescriptor {
         id: "psyche-essays",
@@ -1095,7 +1097,7 @@ pub const SOURCES: &[SourceDescriptor] = &[
         url: "https://psyche.co/feed",
         authority_weight: 8.0,
         is_academic_paper: false,
-        default_tags: &["cognitive-science", "epistemology"],
+        default_tags: &[],
     },
 ];
 
@@ -1219,15 +1221,24 @@ mod tests {
         }
     }
 
+    /// Every Lobste.rs link used to be tagged "rust" and every Hacker News link "open-source".
+    #[test]
+    fn general_sources_claim_no_subject_for_everything_they_publish() {
+        for id in [
+            "hacker-news-top", "lobsters", "github-blog", "discord-eng", "stripe-eng",
+            "arstechnica-tech", "mit-tech-review", "the-register", "simon-willison",
+            "hf-daily-papers", "arxiv-cs-pl-se", "arxiv-ai-ml", "arxiv-math-pure",
+        ] {
+            let src = SOURCES.iter().find(|s| s.id == id).unwrap_or_else(|| panic!("{id}"));
+            assert!(src.default_tags.is_empty(), "{id}: {:?}", src.default_tags);
+        }
+        assert_eq!(SOURCES.len(), 102, "keep the count in the SOURCES comment in step");
+    }
+
     #[test]
     fn test_source_default_tags_are_canonical_and_unique() {
         let canon_slugs: HashSet<&str> = CANON_TAGS.iter().map(|t| t.slug).collect();
         for src in SOURCES {
-            assert!(
-                !src.default_tags.is_empty(),
-                "source {} must declare at least one default tag",
-                src.id
-            );
             let mut per_source = HashSet::new();
             for tag in src.default_tags {
                 assert!(
