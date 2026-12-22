@@ -1,5 +1,5 @@
 use ahbar_shared::{
-    extract_arxiv_links, resolve_canonical_tag, sanitize_http_url, Area, SourceDescriptor,
+    extract_arxiv_links, sanitize_http_url, Area, SourceDescriptor,
     SourceHealthRecord, SourceKind, SOURCES,
 };
 use chrono::Utc;
@@ -576,7 +576,7 @@ fn parse_rss_or_atom(bytes: &[u8], src: &SourceDescriptor) -> Result<Vec<RawCand
             // An undated record stays undated: today's date would be made up.
             .unwrap_or_default();
 
-        let area = infer_area_override(src.area, &raw_title, &raw_summary, &final_url, &raw_tags);
+        let area = infer_area_override(src.area, &raw_title, &raw_summary, &final_url);
 
         out.push(RawCandidate {
             source_id: src.id.to_string(),
@@ -657,8 +657,8 @@ fn parse_hn_algolia(bytes: &[u8], src: &SourceDescriptor) -> Result<Vec<RawCandi
         };
 
         let mut raw_tags: Vec<String> = src.default_tags.iter().map(|s| s.to_string()).collect();
-        infer_tags_from_text(&title, &final_url, &mut raw_tags);
-        let area = infer_area_override(src.area, &title, "", &final_url, &raw_tags);
+        infer_tags_from_text(&title, "", &mut raw_tags);
+        let area = infer_area_override(src.area, &title, "", &final_url);
 
         out.push(RawCandidate {
             source_id: src.id.to_string(),
@@ -813,134 +813,172 @@ pub fn extract_github_repo_url(text: &str) -> Option<String> {
     })
 }
 
-pub fn infer_tags_from_text(title: &str, summary: &str, tags: &mut Vec<String>) {
-    let combined = format!("{} {}", title, summary).to_ascii_lowercase();
-    let keyword_map = [
-        ("rust", "rust"),
-        ("compiler", "compilers"),
-        ("llvm", "compilers"),
-        ("wasm", "typescript"),
-        ("webassembly", "typescript"),
-        ("postgres", "databases"),
-        ("sqlite", "databases"),
-        ("database", "databases"),
-        ("distributed", "distributed-systems"),
-        ("consensus", "consensus"),
-        ("zero-knowledge", "zkp"),
-        ("zk-snark", "zkp"),
-        ("snark", "zkp"),
-        ("post-quantum", "post-quantum"),
-        ("lattice", "post-quantum"),
-        ("smart contract", "smart-contracts"),
-        ("ethereum", "consensus"),
-        ("lean 4", "formal-proofs"),
-        ("lean4", "formal-proofs"),
-        ("coq", "formal-proofs"),
-        ("rocq", "formal-proofs"),
-        ("theorem", "logic"),
-        ("prime", "number-theory"),
-        ("graph", "combinatorics"),
-        ("manifold", "topology"),
-        ("pde", "analysis-pde"),
-        ("qubit", "quantum-computing"),
-        ("quantum error", "quantum-computing"),
-        ("superconduct", "condensed-matter"),
-        ("black hole", "astrophysics"),
-        ("cosmolog", "astrophysics"),
-        ("photon", "optics-photonics"),
-        ("linux kernel", "kernel-os"),
-        ("ebpf", "kernel-os"),
-        ("risc-v", "semiconductors"),
-        ("semiconductor", "semiconductors"),
-        ("vulnerability", "infosec"),
-        ("exploit", "infosec"),
-        ("protein", "genomics-proteins"),
-        ("genome", "genomics-proteins"),
-        ("crispr", "genomics-proteins"),
-        ("neural", "neuroscience"),
-        ("fusion", "clean-tech"),
-        ("battery", "materials-science"),
-        ("quantization", "inference"),
-        ("vllm", "inference"),
-        ("agent", "agents"),
-        ("retrieval", "rag"),
-        ("diffusion", "computer-vision"),
-        ("robot", "robotics"),
-        ("reinforcement learning", "reinforcement-learning"),
-    ];
+/// True when `text` (lower case) contains `term` as a word of its own, plural included.
+/// "trust" does not mention "rust". A term ending in `*` matches any word starting with it.
+fn mentions(text: &str, term: &str) -> bool {
+    let (stem, open_end) = match term.strip_suffix('*') {
+        Some(stem) => (stem, true),
+        None => (term, false),
+    };
+    text.match_indices(stem).any(|(at, _)| {
+        let starts_word = !text[..at].chars().next_back().is_some_and(char::is_alphanumeric);
+        let rest = &text[at + stem.len()..];
+        let ends_word = |r: &str| !r.chars().next().is_some_and(char::is_alphanumeric);
+        // "c++" is complete by itself: "c++26" is still C++.
+        let own_end = !stem.ends_with(char::is_alphanumeric);
+        starts_word
+            && (open_end
+                || own_end
+                || ends_word(rest)
+                || rest.strip_prefix('s').is_some_and(ends_word))
+    })
+}
 
-    for (kw, canon) in keyword_map {
-        if combined.contains(kw) {
-            if let Some(resolved) = resolve_canonical_tag(canon) {
-                tags.push(resolved.to_string());
-            }
+/// Adds the canonical tags a record's own words name. Words with a second everyday meaning
+/// (graph, fusion, prime, agent, neural, exploit...) count only in an unambiguous phrase.
+pub fn infer_tags_from_text(title: &str, summary: &str, tags: &mut Vec<String>) {
+    const TERMS: &[(&str, &[&str])] = &[
+        ("rust", &["rust", "rustc"]),
+        ("c-cpp", &["c++"]),
+        ("go", &["golang"]),
+        ("python", &["python", "cpython"]),
+        ("typescript", &["typescript", "javascript", "node.js", "wasm", "webassembly"]),
+        ("compilers", &["compiler", "llvm"]),
+        ("databases", &["postgres", "postgresql", "sqlite", "database"]),
+        ("distributed-systems", &["distributed system", "distributed database", "kubernetes", "k8s"]),
+        (
+            "consensus",
+            &["consensus protocol", "consensus algorithm", "byzantine", "ethereum", "blockchain"],
+        ),
+        ("zkp", &["zero-knowledge", "zk-snark", "snark"]),
+        ("post-quantum", &["post-quantum", "lattice-based"]),
+        ("smart-contracts", &["smart contract"]),
+        ("formal-proofs", &["lean 4", "lean4", "coq", "rocq", "isabelle", "formal verification"]),
+        ("logic", &["mathematical logic", "model theory", "set theory"]),
+        ("number-theory", &["number theory", "prime number"]),
+        ("combinatorics", &["graph theory", "combinatori*"]),
+        ("topology", &["homotopy", "cobordism", "knot theory", "topology"]),
+        ("analysis-pde", &["pde", "partial differential equation"]),
+        ("quantum-computing", &["qubit", "quantum comput*", "quantum error"]),
+        ("condensed-matter", &["superconduct*"]),
+        ("astrophysics", &["black hole", "cosmolog*", "astrophys*"]),
+        ("optics-photonics", &["photon", "photonic*"]),
+        ("kernel-os", &["linux kernel", "ebpf"]),
+        ("semiconductors", &["risc-v", "semiconductor"]),
+        (
+            "infosec",
+            &["vulnerabilit*", "zero-day", "malware", "ransomware", "remote code execution"],
+        ),
+        ("genomics-proteins", &["protein", "genome", "genomic*", "crispr"]),
+        ("neuroscience", &["neuroscience", "neuron", "cortex", "cortical"]),
+        ("clean-tech", &["nuclear fusion", "fusion reactor", "tokamak"]),
+        ("materials-science", &["battery", "batteries"]),
+        ("inference", &["vllm", "gguf", "llm inference", "quantized model"]),
+        ("agents", &["ai agent", "llm agent", "coding agent", "multi-agent", "agentic"]),
+        ("rag", &["retrieval-augmented"]),
+        ("computer-vision", &["diffusion model", "image generation", "computer vision"]),
+        ("robotics", &["robot", "robotic*"]),
+        ("reinforcement-learning", &["reinforcement learning"]),
+        ("llm", &["llm", "large language model"]),
+    ];
+    let text = normalize_whitespace(&format!("{title} {summary}")).to_lowercase();
+    for (canon, terms) in TERMS {
+        if terms.iter().any(|term| mentions(&text, term)) {
+            tags.push(canon.to_string());
         }
     }
 }
 
-fn infer_area_override(
-    default_area: Area,
-    title: &str,
-    summary: &str,
-    url: &str,
-    raw_tags: &[String],
-) -> Area {
+/// General software feeds (all filed under CS) also carry stories of other fields; moves such a
+/// story to the field its own words name.
+fn infer_area_override(default_area: Area, title: &str, summary: &str, url: &str) -> Area {
+    const TERMS: &[(Area, &[&str])] = &[
+        (Area::Crypto, &["zero-knowledge", "zk-snark", "ethereum", "cryptograph*"]),
+        (Area::Physics, &["qubit", "quantum", "superconduct*", "astrophys*"]),
+        (Area::Math, &["lean 4", "theorem", "conjecture", "number theory"]),
+        (Area::Ai, &["llm", "transformer model", "language model"]),
+        (Area::Systems, &["linux kernel", "cve", "zero-day", "risc-v", "semiconductor"]),
+        (Area::Bio, &["crispr", "protein folding", "genomic*", "bioinformatics"]),
+    ];
     if default_area != Area::Cs {
         return default_area;
     }
-    let combined = format!("{} {} {}", title, summary, url).to_ascii_lowercase();
-    if combined.contains("zero-knowledge")
-        || combined.contains("zk-snark")
-        || combined.contains("eprint.iacr.org")
-        || combined.contains("ethereum")
-        || combined.contains("cryptograph")
-    {
-        return Area::Crypto;
+    let host = Url::parse(url).ok().and_then(|u| u.host_str().map(str::to_lowercase));
+    match host.as_deref() {
+        Some("eprint.iacr.org") => return Area::Crypto,
+        Some("huggingface.co") => return Area::Ai,
+        _ => {}
     }
-    if combined.contains("qubit")
-        || combined.contains("quantum")
-        || combined.contains("superconduct")
-        || combined.contains("astrophys")
-    {
-        return Area::Physics;
-    }
-    if combined.contains("lean 4")
-        || combined.contains("theorem")
-        || combined.contains("conjecture")
-        || combined.contains("number theory")
-    {
-        return Area::Math;
-    }
-    if combined.contains("llm")
-        || combined.contains("transformer")
-        || combined.contains("language model")
-        || combined.contains("huggingface.co")
-    {
-        return Area::Ai;
-    }
-    if combined.contains("linux kernel")
-        || combined.contains("cve-")
-        || combined.contains("zero-day")
-        || combined.contains("risc-v")
-        || combined.contains("semiconductor")
-    {
-        return Area::Systems;
-    }
-    if combined.contains("crispr")
-        || combined.contains("protein folding")
-        || combined.contains("genomic")
-        || combined.contains("bioinformatics")
-    {
-        return Area::Bio;
-    }
-    let _ = raw_tags;
-    default_area
+    let text = normalize_whitespace(&format!("{title} {summary}")).to_lowercase();
+    TERMS
+        .iter()
+        .find(|(_, terms)| terms.iter().any(|term| mentions(&text, term)))
+        .map_or(default_area, |(area, _)| *area)
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use ahbar_shared::resolve_canonical_tag;
     use std::str::FromStr;
+
+    fn tags_of(title: &str) -> Vec<String> {
+        let mut tags = Vec::new();
+        infer_tags_from_text(title, "", &mut tags);
+        tags
+    }
+
+    #[test]
+    fn words_inside_other_words_give_no_tag() {
+        for title in [
+            "Building trust in robust industrial systems",      // rust
+            "A paradigm for graphics and paragraph layout",      // graph
+            "Confusion about the new primer",                    // fusion, prime
+            "Neural network pruning finds a travel agent",       // neural, agent
+            "We exploit symmetry in heat diffusion",             // exploit, diffusion
+            "Second quantization on a crystal lattice",
+            "Scoqed intercoqs",
+        ] {
+            assert_eq!(tags_of(title), Vec::<String>::new(), "{title}");
+        }
+    }
+
+    #[test]
+    fn words_of_their_own_give_their_tag() {
+        for (title, tag) in [
+            ("Rust 1.95: what is new", "rust"),
+            ("(Rust) async traits", "rust"),
+            ("C++26 reflection in practice", "c-cpp"),
+            ("Why we left C++", "c-cpp"),
+            ("Running k8s on a laptop", "distributed-systems"),
+            ("Two compilers walk into a bar", "compilers"),
+            ("Unpatched critical vulnerabilities in orjson", "infosec"),
+            ("Superconductivity near room temperature", "condensed-matter"),
+            ("Node.js streams explained", "typescript"),
+            ("LLMs for everyone", "llm"),
+        ] {
+            assert!(tags_of(title).contains(&tag.to_string()), "{title}: {:?}", tags_of(title));
+        }
+        // No canonical tag exists for these; they must not be filed under C or C++.
+        assert!(tags_of("C# 15 and .NET 11 released").is_empty());
+        for inferred in tags_of("Rust compiler, C++, robots, qubits, LLM agents, tokamak") {
+            assert_eq!(resolve_canonical_tag(&inferred), Some(inferred.as_str()));
+        }
+    }
+
+    #[test]
+    fn a_story_changes_field_only_for_its_own_words() {
+        let area = |title: &str, url: &str| infer_area_override(Area::Cs, title, "", url);
+        let plain = "https://example.org/x";
+        assert_eq!(area("Hallmarks of good software", plain), Area::Cs);
+        assert_eq!(area("Power transformers in the city grid", plain), Area::Cs);
+        assert_eq!(area("My blog moved", "https://example.org/llm-quantum-theorem"), Area::Cs);
+        assert_eq!(area("My blog moved", "https://evil.example/huggingface.co"), Area::Cs);
+        assert_eq!(area("A small model", "https://huggingface.co/a/b"), Area::Ai);
+        assert_eq!(area("Patch for CVE-2026-1234", plain), Area::Systems);
+        assert_eq!(area("Fine-tuning LLMs at home", plain), Area::Ai);
+        assert_eq!(infer_area_override(Area::Bio, "Quantum LLM", "", plain), Area::Bio);
+    }
 
     #[test]
     fn test_alternate_user_agent_swaps_browser_and_bot() {

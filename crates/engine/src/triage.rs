@@ -370,7 +370,7 @@ pub async fn stage2_evaluate_with_quality(
 
         let mut merged_raw_tags = cluster.primary.raw_tags.clone();
         merged_raw_tags.extend(llm_eval.tags);
-        let tags = normalize_tags(&merged_raw_tags, cluster.primary.area.slug());
+        let tags = normalize_tags(&merged_raw_tags);
 
         let final_score = final_score(cluster.base_score, llm_eval.novelty, llm_eval.rigor);
 
