@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import { createRequire } from "node:module";
 
 const ui = createRequire(import.meta.url)("../app.js");
@@ -58,4 +59,41 @@ test("apiBaseFrom accepts https or the page's own origin only", () => {
   for (const bad of ["", null, "http://api.example.org", "javascript:alert(1)", "api.example.org"]) {
     assert.equal(ui.apiBaseFrom(bad, origin), "", String(bad));
   }
+});
+
+test("scores are shown only for records a language model actually read", () => {
+  const metrics = { final_score: 13.17, llm_novelty: 7.8, llm_rigor: 8.2 };
+  const none = { final: null, novelty: null, rigor: null };
+  assert.deepEqual(ui.shownScores({ summary_quality: "extractive", metrics }), none);
+  assert.deepEqual(ui.shownScores({ metrics }), none, "issues before summary_quality existed");
+  assert.deepEqual(ui.shownScores({ summary_quality: "llm", metrics }), { final: 13.17, novelty: 7.8, rigor: 8.2 });
+  assert.deepEqual(ui.shownScores({ summary_quality: "llm", metrics: { final_score: 9 } }), { final: 9, novelty: null, rigor: null });
+  assert.deepEqual(ui.shownScores({ summary_quality: "llm", metrics: { final_score: "<b>9</b>" } }), none);
+  assert.deepEqual(ui.shownScores({ summary_quality: "llm" }), none);
+});
+
+test("committed issues never expose the engine's placeholder scores", () => {
+  const dir = new URL("../data/issues/", import.meta.url);
+  for (const name of ["2026-10-25.json", "2026-12-21.json"]) {
+    const issue = JSON.parse(fs.readFileSync(new URL(name, dir), "utf8"));
+    for (const item of issue.items) assert.equal(ui.shownScores(item).rigor, null, item.id);
+  }
+});
+
+test("quality line and language label depend on fields the engine really sent", () => {
+  assert.deepEqual(ui.qualityCounts({ llm_count: 0, tr_count: 90 }, 90), { llm: 0, tr: 90 });
+  assert.deepEqual(ui.qualityCounts({ sources_checked: 102 }, 90), { llm: null, tr: null });
+  assert.deepEqual(ui.qualityCounts(undefined, 90), { llm: null, tr: null });
+  assert.deepEqual(ui.qualityCounts({ llm_count: 91, tr_count: "<b>" }, 90), { llm: null, tr: null });
+
+  assert.equal(ui.foreignLang({ content_lang: "en" }, "tr"), "en");
+  assert.equal(ui.foreignLang({ content_lang: "tr" }, "tr"), "");
+  assert.equal(ui.foreignLang({}, "tr"), "");
+  assert.equal(ui.foreignLang({ content_lang: "en" }, "en"), "");
+});
+
+test("mechanical summaries of early issues count as no summary", () => {
+  assert.equal(ui.stripBoilerplate("X aracılığıyla yayınlandı. Bağlantılı kaynakta birincil tartışma ve teknik özellikler mevcuttur."), "");
+  assert.equal(ui.stripBoilerplate("  A real sentence. "), "A real sentence.");
+  assert.equal(ui.stripBoilerplate(null), "");
 });

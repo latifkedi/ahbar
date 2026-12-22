@@ -241,12 +241,16 @@
       },
       recCount: function (n) { return n + " kayıt"; },
       extractive: "otomatik çıkarım",
+      inEnglish: "İngilizce özgün metin",
+      extractiveNote: "Bu kayıt yapay zekâ ile özetlenmedi. Metin, kaynağın ilk cümlelerinden otomatik çıkarıldı.",
+      noSummaryNote: "Bu kayıt için özet yok. İçerik için birincil kaynağı aç.",
+      qualityLlm: function (n, total) { return "Yapay zekâ özeti: <b>" + n + "/" + total + "</b>"; },
+      qualityTr: function (n, total) { return "Türkçe metin: <b>" + n + "/" + total + "</b>"; },
       extractiveTip: "Bu özet yapay zekâ ile yazılmadı; kaynağın ilk cümlelerinden otomatik çıkarıldı.",
       unsaveTip: "Okuma listesinden çıkar (s)",
       savedAnn: "Okuma listesine eklendi",
       unsavedAnn: "Okuma listesinden çıkarıldı",
       techLbl: "Teknik mekanizma",
-      simpleLbl: "Sade özet",
       loadingDetail: "Teknik analiz yükleniyor…",
       removeTag: function (tg) { return "#" + tg + " süzgecini kaldır"; },
       issuePick: "Sayı seç",
@@ -256,7 +260,7 @@
       searching: "Tam metinde aranıyor…",
       emptyQuery: function (qHtml) { return "“" + qHtml + "” için bu sayıda kayıt bulunamadı. Yazımı değiştirmeyi, tek bir terim denemeyi ya da süzgeçleri kaldırmayı dene."; },
       clearSearch: "Aramayı temizle",
-      searchHint: "İpucu: #etiket · yazar:ad · alan:ai · min:9 · is:paper · is:code",
+      searchHint: "İpucu: #etiket · yazar:ad · alan:ai · is:paper · is:code",
       discussion: "Tartışma",
       scoreLbl: "Puan",
       noveltyLbl: "Yenilik",
@@ -424,12 +428,16 @@
       },
       recCount: function (n) { return n + (n === 1 ? " dispatch" : " dispatches"); },
       extractive: "extractive",
+      inEnglish: "English original",
+      extractiveNote: "This dispatch was not summarized by AI. The text was taken automatically from the source's opening sentences.",
+      noSummaryNote: "There is no summary for this dispatch. Open the primary source to read it.",
+      qualityLlm: function (n, total) { return "AI summaries: <b>" + n + "/" + total + "</b>"; },
+      qualityTr: function (n, total) { return "Turkish text: <b>" + n + "/" + total + "</b>"; },
       extractiveTip: "This summary was not written by the language model; it was extracted automatically from the source's opening sentences.",
       unsaveTip: "Remove from reading list (s)",
       savedAnn: "Added to reading list",
       unsavedAnn: "Removed from reading list",
       techLbl: "Technical mechanism",
-      simpleLbl: "Plain summary",
       loadingDetail: "Loading technical analysis…",
       removeTag: function (tg) { return "Remove #" + tg + " filter"; },
       issuePick: "Choose issue",
@@ -439,7 +447,7 @@
       searching: "Searching the full text…",
       emptyQuery: function (qHtml) { return "Nothing in this issue matches “" + qHtml + "”. Try another spelling, a single term, or remove filters."; },
       clearSearch: "Clear search",
-      searchHint: "Tip: #tag · author:name · area:ai · min:9 · is:paper · is:code",
+      searchHint: "Tip: #tag · author:name · area:ai · is:paper · is:code",
       discussion: "Discussion",
       scoreLbl: "Score",
       noveltyLbl: "Novelty",
@@ -528,6 +536,51 @@
            /^show hn/i.test(it.source_name || "");
   }
 
+  // Mechanical prefixes produced by older engine runs; stripped for display.
+  var BOILERPLATE = [
+    /^[\s\S]{0,260}?tarafından yayımlanan [^:]{0,90}:\s*/,
+    /^[\s\S]{0,220}?kaynağında sunulan [^:]{0,80}:\s*/,
+    /^[\s\S]{0,220}?darboğazlarını inceler:\s*/
+  ];
+  // Whole summaries that say nothing about the item (issues before 2026-11-29).
+  var EMPTY_SUMMARY = /Bağlantılı kaynakta birincil tartışma ve teknik özellikler mevcuttur\.?$|discussion and technical specification available at the linked source\.?$/i;
+
+  function stripBoilerplate(text) {
+    var s = String(text == null ? "" : text).trim();
+    if (EMPTY_SUMMARY.test(s)) return "";
+    for (var i = 0; i < BOILERPLATE.length; i++) {
+      if (BOILERPLATE[i].test(s)) return s.replace(BOILERPLATE[i], "").trim();
+    }
+    return s;
+  }
+
+  // Only records marked "llm" were read by a language model. Issues before 2026-11-29 have no
+  // summary_quality at all, and every one of their scores is the engine's fixed placeholder.
+  function isExtractive(item) {
+    return item.summary_quality !== "llm";
+  }
+
+  // Scores worth showing: extractive records carry invented constants in older JSON files.
+  function shownScores(item) {
+    var m = item.metrics || {};
+    var num = function (v) { return typeof v === "number" && isFinite(v) ? v : null; };
+    if (isExtractive(item)) return { final: null, novelty: null, rigor: null };
+    return { final: num(m.final_score), novelty: num(m.llm_novelty), rigor: num(m.llm_rigor) };
+  }
+
+  // Language of a record's text when it differs from the edition: the Turkish edition falls back
+  // to the English original when there is no translation.
+  function foreignLang(item, lang) {
+    return lang === "tr" && item.content_lang === "en" ? "en" : "";
+  }
+
+  // { llm, tr } counts for the issue's quality line; null for anything the engine did not report.
+  function qualityCounts(stats, total) {
+    var ok = function (v) { return Number.isInteger(v) && v >= 0 && v <= total ? v : null; };
+    var s = stats || {};
+    return { llm: ok(s.llm_count), tr: ok(s.tr_count) };
+  }
+
   // The subscription service is a separate Worker. Only an https: address (or this very origin,
   // for local testing) counts as configured.
   function apiBaseFrom(raw, origin) {
@@ -556,6 +609,11 @@
       validIssueDate: validIssueDate,
       issueDateOfItem: issueDateOfItem,
       requestedIssue: requestedIssue,
+      stripBoilerplate: stripBoilerplate,
+      isExtractive: isExtractive,
+      shownScores: shownScores,
+      foreignLang: foreignLang,
+      qualityCounts: qualityCounts,
       apiBaseFrom: apiBaseFrom,
       isEmail: isEmail,
       unsubState: unsubState
@@ -1424,31 +1482,8 @@
   }
 
   // --- Presentation helpers -------------------------------------------------------
-  // Mechanical LLM-fallback prefixes produced by older engine runs. They are stripped for
-  // display and the record is labelled "otomatik çıkarım" (extractive) so readers know.
-  var BOILERPLATE = [
-    /^[\s\S]{0,260}?tarafından yayımlanan [^:]{0,90}:\s*/,
-    /^[\s\S]{0,220}?kaynağında sunulan [^:]{0,80}:\s*/,
-    /^[\s\S]{0,220}?darboğazlarını inceler:\s*/
-  ];
-  var JUNK_TECH = /^Introduces a formal mechanism, empirical framework, and analysis published via/i;
-
-  function stripBoilerplate(text) {
-    var s = String(text == null ? "" : text).trim();
-    for (var i = 0; i < BOILERPLATE.length; i++) {
-      if (BOILERPLATE[i].test(s)) return { text: s.replace(BOILERPLATE[i], "").trim(), hit: true };
-    }
-    return { text: s, hit: false };
-  }
-
-  function isExtractive(item) {
-    if (item.summary_quality === "extractive") return true;
-    if (item.summary_quality === "llm") return false;
-    return stripBoilerplate(itemSummarySimple(item)).hit;
-  }
-
   function cardSummary(item) {
-    return stripBoilerplate(itemSummarySimple(item)).text;
+    return stripBoilerplate(itemSummarySimple(item));
   }
 
   // True when a card's dek would add nothing: empty, a few characters, or the headline again
@@ -1462,12 +1497,13 @@
   function dekHtml(item, clamp) {
     var sum = cardSummary(item);
     if (dekAddsNothing(sum, cleanHeadline(item))) return "";
-    return '<p class="dek ' + clamp + '">' + formatMathHtml(sum) + "</p>";
+    return '<p class="dek ' + clamp + '"' + langAttr(item) + ">" + formatMathHtml(sum) + "</p>";
   }
 
   function techSummary(item) {
-    var s = stripBoilerplate(itemSummaryTechnical(item)).text;
-    if (!s || JUNK_TECH.test(s)) return "";
+    if (isExtractive(item)) return ""; // the "mechanism" would be the source's second sentence
+    var s = stripBoilerplate(itemSummaryTechnical(item));
+    if (!s) return "";
     if (s === cardSummary(item)) return "";
     return s;
   }
@@ -1497,6 +1533,41 @@
       if (isArea) h = m[1].trim();
     }
     return h || item.original_title || item.headline || "";
+  }
+
+  function fmt1(n) {
+    var s = n.toFixed(1);
+    return state.lang === "tr" ? s.replace(".", ",") : s;
+  }
+
+  function langAttr(item) {
+    var l = foreignLang(item, state.lang);
+    return l ? ' lang="' + l + '"' : "";
+  }
+
+  // Source names are proper names; without lang a Turkish page upper-cases and reads them wrongly.
+  function textLang(text) {
+    return /[ğĞşŞıİ]/.test(text || "") ? "tr" : "en";
+  }
+
+  function sourceHtml(name) {
+    return '<span class="src" lang="' + textLang(name) + '">' + esc(name) + "</span>";
+  }
+
+  function qualityMarks(item) {
+    var t = tr();
+    return (isExtractive(item) ? '<span class="xq" title="' + esc(t.extractiveTip) + '">' + esc(t.extractive) + "</span>" : "") +
+      (foreignLang(item, state.lang) ? '<span class="lang-en">' + esc(t.inEnglish) + "</span>" : "");
+  }
+
+  function qualityLine() {
+    var t = tr();
+    var total = (state.issue.items || []).length;
+    var q = qualityCounts(state.issue.stats, total);
+    var parts = [];
+    if (q.llm !== null) parts.push(t.qualityLlm(q.llm, total));
+    if (q.tr !== null && state.lang === "tr") parts.push(t.qualityTr(q.tr, total));
+    return parts.length ? '<p class="quality"><span>' + parts.join("</span><span>") + "</span></p>" : "";
   }
 
   function pad2(n) {
@@ -1775,13 +1846,15 @@
     if (opts.area) {
       parts.push('<a class="rn" href="' + hrefFor("area", a.slug) + '" data-area="' + esc(a.slug) + '" title="' + esc(areaTitle(a)) + '">' + esc(a.numeral) + "</a>");
     }
-    parts.push('<span class="src">' + esc(item.source_name) + "</span>");
+    parts.push(sourceHtml(item.source_name));
     if (opts.badges !== false) {
       if (item.is_top_pick && opts.pick !== false) parts.push('<span class="badge seal">' + esc(t.topPickBadge) + "</span>");
       if (item.is_paper) parts.push('<span class="badge">' + esc(t.paperBadge) + "</span>");
       if (item.links && item.links.code_url) parts.push('<span class="badge">' + esc(t.codeBadge) + "</span>");
     }
-    if (isExtractive(item)) parts.push('<span class="xq" title="' + esc(t.extractiveTip) + '">' + esc(t.extractive) + "</span>");
+    var sc = shownScores(item).final;
+    if (opts.score && sc !== null) parts.push("<span>" + esc(t.scoreLbl) + " " + fmt1(sc) + "</span>");
+    parts.push(qualityMarks(item));
     return '<p class="dl">' + parts.join("") + "</p>";
   }
 
@@ -1827,11 +1900,11 @@
         }).join("") + "</p>"
       : "";
 
-    var head = '<h' + level + ' class="hl' + (list ? "" : " clamp4") + '"><a class="name" href="' + hrefFor("item", item.id) + '" data-item="' + esc(item.id) + '">' +
+    var head = '<h' + level + langAttr(item) + ' class="hl' + (list ? "" : " clamp4") + '"><a class="name" href="' + hrefFor("item", item.id) + '" data-item="' + esc(item.id) + '">' +
       formatMathHtml(cleanHeadline(item)) + "</a></h" + level + ">";
 
     var body =
-      dateline(item, { seq: list ? 0 : seqIndex, area: !!opts.area }) +
+      dateline(item, { seq: list ? 0 : seqIndex, area: !!opts.area, score: list }) +
       head +
       dekHtml(item, list ? "clamp5" : "clamp4") +
       (tech
@@ -1853,11 +1926,11 @@
     return (
       '<article class="' + cls + '">' +
         '<p class="dl"><a class="rn" href="' + hrefFor("area", a.slug) + '" data-area="' + esc(a.slug) + '">' + esc(a.numeral + " · " + areaShort(a)) + "</a>" +
-          '<span class="src">' + esc(item.source_name) + "</span>" +
+          sourceHtml(item.source_name) +
           (item.is_paper ? '<span class="badge">' + esc(t.paperBadge) + "</span>" : "") +
-          (isExtractive(item) ? '<span class="xq" title="' + esc(t.extractiveTip) + '">' + esc(t.extractive) + "</span>" : "") +
+          qualityMarks(item) +
         "</p>" +
-        "<h" + level + ' class="hl' + (opts.clampHead ? " " + opts.clampHead : "") + '"><a href="' + hrefFor("item", item.id) + '" data-item="' + esc(item.id) + '">' +
+        "<h" + level + langAttr(item) + ' class="hl' + (opts.clampHead ? " " + opts.clampHead : "") + '"><a href="' + hrefFor("item", item.id) + '" data-item="' + esc(item.id) + '">' +
           formatMathHtml(cleanHeadline(item)) + "</a></h" + level + ">" +
         dekHtml(item, opts.clampDek) +
       "</article>"
@@ -1954,6 +2027,7 @@
     mainEl.innerHTML =
       '<div class="home">' +
         oldIssueBar() +
+        qualityLine() +
         frontHtml +
         tally +
         indexHtml +
@@ -1990,9 +2064,10 @@
     }).join("");
 
     function rowHtml(label, cellFn) {
+      if (cmpItems.every(function (item) { return !cellFn(item); })) return "";
       return (
         '<tr><th scope="row">' + esc(label) + "</th>" +
-        cmpItems.map(function (item) { return "<td>" + cellFn(item) + "</td>"; }).join("") +
+        cmpItems.map(function (item) { return "<td>" + (cellFn(item) || "—") + "</td>"; }).join("") +
         "</tr>"
       );
     }
@@ -2006,13 +2081,13 @@
         return formatMathHtml(cardSummary(item));
       }),
       rowHtml(t.cmpRows.problem, function (item) {
-        return formatMathHtml(stripBoilerplate(itemDetailField(item, "problem_context")).text) || "—";
+        return isExtractive(item) ? "" : formatMathHtml(stripBoilerplate(itemDetailField(item, "problem_context")));
       }),
       rowHtml(t.cmpRows.method, function (item) {
-        return formatMathHtml(stripBoilerplate(itemDetailField(item, "method_architecture")).text) || "—";
+        return isExtractive(item) ? "" : formatMathHtml(stripBoilerplate(itemDetailField(item, "method_architecture")));
       }),
       rowHtml(t.cmpRows.findings, function (item) {
-        return formatMathHtml(itemDetailField(item, "findings_tradeoffs")) || "—";
+        return isExtractive(item) ? "" : formatMathHtml(itemDetailField(item, "findings_tradeoffs"));
       }),
       rowHtml(t.cmpRows.source, function (item) {
         return esc(item.original_title) + (item.authors && item.authors.length ? '<br><span class="n">' + esc(item.authors.join(", ")) + "</span>" : "");
@@ -2262,28 +2337,31 @@
     }).join("");
 
     var m = item.metrics || {};
+    var s = shownScores(item);
     var scores = [
-      t.scoreLbl + " <b>" + score(item).toFixed(1) + "</b>",
-      m.llm_novelty != null ? t.noveltyLbl + " <b>" + Number(m.llm_novelty).toFixed(1) + "</b>" : "",
-      m.llm_rigor != null ? t.rigorLbl + " <b>" + Number(m.llm_rigor).toFixed(1) + "</b>" : "",
-      m.community_points ? t.pointsLbl + " <b>" + m.community_points + "</b>" : "",
-      m.citation_count ? esc(t.citationsLbl) + " <b>" + m.citation_count + "</b>" + (m.influential_citations ? " (" + m.influential_citations + " " + esc(t.influentialLbl) + ")" : "") : "",
-      m.cross_source_count > 1 ? t.crossLbl + " <b>" + m.cross_source_count + "</b>" : ""
-    ].filter(Boolean).join("<span aria-hidden=\"true\">·</span>");
+      s.final !== null ? t.scoreLbl + " <b>" + fmt1(s.final) + "</b>" : "",
+      s.novelty !== null ? t.noveltyLbl + " <b>" + fmt1(s.novelty) + "</b>" : "",
+      s.rigor !== null ? t.rigorLbl + " <b>" + fmt1(s.rigor) + "</b>" : "",
+      m.community_points ? t.pointsLbl + " <b>" + esc(m.community_points) + "</b>" : "",
+      m.citation_count ? esc(t.citationsLbl) + " <b>" + esc(m.citation_count) + "</b>" + (m.influential_citations ? " (" + esc(m.influential_citations) + " " + esc(t.influentialLbl) + ")" : "") : "",
+      m.cross_source_count > 1 ? t.crossLbl + " <b>" + esc(m.cross_source_count) + "</b>" : ""
+    ].filter(Boolean).map(function (x) { return "<span>" + x + "</span>"; }).join("");
 
+    var extractive = isExtractive(item);
     var simple = cardSummary(item);
+    if (dekAddsNothing(simple, headline)) simple = "";
     var tech = techSummary(item);
 
     function section(num, title, text) {
       text = String(text || "").trim();
-      if (!text || JUNK_TECH.test(text) || text === simple || text === tech) return "";
+      if (!text || text === simple || text === tech) return "";
       return '<section class="sec"><h2><span class="rn">' + num + "</span>" + esc(title.replace(/^[IVX]+\.\s*/, "")) + "</h2><p>" + formatMathHtml(text) + "</p></section>";
     }
 
-    var sectionsHtml = waiting
+    var sectionsHtml = extractive ? "" : waiting
       ? '<p class="sec" role="status">' + esc(t.loadingDetail) + "</p>"
-      : section("I", t.sec1, stripBoilerplate(itemDetailField(item, "problem_context")).text) +
-        section("II", t.sec2, stripBoilerplate(itemDetailField(item, "method_architecture")).text) +
+      : section("I", t.sec1, stripBoilerplate(itemDetailField(item, "problem_context"))) +
+        section("II", t.sec2, stripBoilerplate(itemDetailField(item, "method_architecture"))) +
         section("III", t.sec3, itemDetailField(item, "findings_tradeoffs"));
 
     var clusters = (links.clustered_sources || []).filter(function (cs) { return cs && cs.url && safeUrl(cs.url) !== primaryUrl; });
@@ -2292,7 +2370,7 @@
           clusters.map(function (cs) {
             return "<li>" +
               '<a href="' + esc(safeUrl(cs.url)) + '" target="_blank" rel="noopener">' + esc(cs.title || cs.source_name) + " ↗</a>" +
-              '<span class="ax">' + esc(cs.source_name) + (cs.points ? " · " + cs.points + " pts" : "") + "</span>" +
+              '<span class="ax">' + esc(cs.source_name) + (cs.points ? " · " + esc(cs.points) + " pts" : "") + "</span>" +
             "</li>";
           }).join("") +
         "</ul></section>"
@@ -2335,19 +2413,19 @@
         '<article class="art" data-item-id="' + esc(item.id) + '">' +
           '<span class="Z3988" title="' + esc(buildCoinsTitle(item)) + '"></span>' +
           dateline(item, { area: false, pick: true }) +
-          '<h1 class="art-h">' + (primaryUrl !== "#"
+          '<h1 class="art-h"' + langAttr(item) + ">" + (primaryUrl !== "#"
             ? '<a href="' + esc(primaryUrl) + '" target="_blank" rel="noopener">' + formatMathHtml(headline) + "</a>"
             : formatMathHtml(headline)) + "</h1>" +
           '<div class="art-meta">' + metaRows.join("") + "</div>" +
-          '<p class="lbl art-lbl">' + esc(t.simpleLbl) + "</p>" +
-          '<p class="art-dek">' + formatMathHtml(simple) + "</p>" +
+          (extractive ? '<p class="art-note">' + esc(simple || detail.abstract_excerpt ? t.extractiveNote : t.noSummaryNote) + "</p>" : "") +
+          (simple ? '<p class="art-dek"' + langAttr(item) + ">" + formatMathHtml(simple) + "</p>" : "") +
           (tech ? '<div class="art-tech"><span class="lbl">' + esc(t.techLbl) + "</span>" + formatMathHtml(tech) + "</div>" : "") +
           '<div class="visit">' + visitBtns.join("") + "</div>" +
           (scores ? '<p class="scores">' + scores + "</p>" : "") +
           (tagsHtml ? '<p class="tags">' + tagsHtml + "</p>" : "") +
           sectionsHtml +
           (detail.abstract_excerpt
-            ? '<details class="abs"><summary>' + esc(t.absHead) + "</summary><p>" + formatMathHtml(detail.abstract_excerpt) + "</p></details>"
+            ? '<details class="abs"' + (extractive ? " open" : "") + "><summary>" + esc(t.absHead) + '</summary><p lang="' + textLang(detail.abstract_excerpt) + '">' + formatMathHtml(detail.abstract_excerpt) + "</p></details>"
             : "") +
           (detail.bibtex ? '<section class="sec"><h2>BibTeX</h2><pre class="bibtex-pre">' + esc(detail.bibtex) + "</pre></section>" : "") +
           clusteredHtml +
@@ -2760,30 +2838,28 @@
       "date: " + JSON.stringify(item.issue_date || new Date().toISOString().slice(0, 10)),
       "authors: " + authorsStr,
       "tags: [" + tags.map(function (t) { return '"' + t + '"'; }).join(", ") + "]",
-      "score: " + (item.metrics && item.metrics.final_score ? item.metrics.final_score.toFixed(1) : "0.0"),
+      "summary: " + JSON.stringify(isExtractive(item) ? "extractive" : "llm"),
+      shownScores(item).final !== null ? "score: " + shownScores(item).final.toFixed(1) : null,
       item.metrics && item.metrics.citation_count ? "citations: " + item.metrics.citation_count : null,
       d.author_institutions && d.author_institutions.length ? "institutions: " + JSON.stringify(d.author_institutions) : null,
       "---",
       "",
       "# " + itemHeadline(item),
       "",
-      "> **" + (state.lang === "tr" ? "Sade Özet" : "Simple Summary") + ":** " + itemSummarySimple(item),
-      itemSummaryTechnical(item) && itemSummaryTechnical(item).trim() !== itemSummarySimple(item).trim() ? "> **" + (state.lang === "tr" ? "Teknik Detay" : "Technical Detail") + ":** " + itemSummaryTechnical(item) : null,
+      cardSummary(item) ? "> " + cardSummary(item) : null,
+      techSummary(item) ? ">\n> **" + tr().techLbl + ":** " + techSummary(item) : null,
       "",
       "- **" + (state.lang === "tr" ? "Kaynak" : "Source") + ":** [" + item.source_name + "](" + item.url + ")",
       links.pdf_url ? "- **PDF:** [" + links.pdf_url + "](" + links.pdf_url + ")" : null,
       links.code_url ? "- **" + (state.lang === "tr" ? "Kod" : "Code") + ":** [" + links.code_url + "](" + links.code_url + ")" : null,
       "",
-      "## 1. " + (state.lang === "tr" ? "Problem ve Teknik Bağlam" : "Problem & Technical Context"),
-      itemDetailField(item, "problem_context") || itemSummary(item),
-      "",
-      "## 2. " + (state.lang === "tr" ? "Yöntem ve Mimari" : "Method & Architecture"),
-      itemDetailField(item, "method_architecture") || "—",
-      "",
-      "## 3. " + (state.lang === "tr" ? "Bulgular ve Ödünleşimler" : "Findings & Trade-offs"),
-      itemDetailField(item, "findings_tradeoffs") || "—",
-      ""
     ];
+    if (!isExtractive(item)) {
+      [["sec1", "problem_context"], ["sec2", "method_architecture"], ["sec3", "findings_tradeoffs"]].forEach(function (sec) {
+        var text = stripBoilerplate(itemDetailField(item, sec[1]));
+        if (text) lines.push("## " + tr()[sec[0]], text, "");
+      });
+    }
     if (d.abstract_excerpt) {
       lines.push("## " + (state.lang === "tr" ? "Özet Parçası (Abstract)" : "Abstract Excerpt"));
       lines.push("> " + d.abstract_excerpt);
@@ -2860,7 +2936,8 @@
     var item = audioState.items[audioState.index];
     var aMeta = getArea(item.area);
     var head = itemHeadline(item);
-    var sum = itemSummary(item);
+    var sum = cardSummary(item);
+    var voice = foreignLang(item, state.lang) || state.lang;
 
     var text = (state.lang === "tr")
       ? (aMeta.numeral + ". Kategori: " + areaTitle(aMeta) + ". " + head + ". " + sum)
@@ -2868,8 +2945,8 @@
 
     var utter = new SpeechSynthesisUtterance(text);
     utter.rate = audioState.rate;
-    utter.voice = getSpeechVoice(state.lang);
-    utter.lang = state.lang === "tr" ? "tr-TR" : "en-US";
+    utter.voice = getSpeechVoice(voice);
+    utter.lang = voice === "tr" ? "tr-TR" : "en-US";
 
     utter.onend = function () {
       if (audioState.speaking && !audioState.paused) {
@@ -3179,6 +3256,12 @@
           var clean = list.map(function (i) {
             var c = {};
             Object.keys(i).forEach(function (k) { if (k.charAt(0) !== "_") c[k] = i[k]; });
+            if (isExtractive(i) && i.metrics) {
+              c.metrics = Object.assign({}, i.metrics);
+              delete c.metrics.llm_novelty;
+              delete c.metrics.llm_rigor;
+              delete c.metrics.final_score;
+            }
             return c;
           });
           downloadFile("ahbar-dispatches.json", JSON.stringify(clean, null, 2), "application/json;charset=utf-8");
