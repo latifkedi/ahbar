@@ -1,13 +1,14 @@
 use crate::ingest::{clean_html_text, normalize_whitespace, RawCandidate};
+use crate::llm::{llm_client, FreeLlmRouter, LlmEvalOutput, ENGINE_USER_AGENT};
+use crate::translate::{is_likely_turkish, GtxTranslator};
 use ahbar_shared::{
-    canonicalize_url, compute_base_score, env_nonempty, extract_canonical_arxiv_id,
+    canonicalize_url, compute_base_score, extract_canonical_arxiv_id,
     hamming_distance, is_sponsored_or_clickbait, normalize_tags, sanitize_and_validate_latex,
     simhash_64, token_jaccard_similarity, Area, ClusteredSource, ItemLinks, ItemMetrics, NewsItem,
     SummaryQuality, TechnicalDetail,
 };
 use regex::Regex;
-use reqwest::{Client, StatusCode};
-use serde::{Deserialize, Serialize};
+use reqwest::Client;
 use std::collections::{HashMap, HashSet};
 use std::sync::OnceLock;
 use std::time::Duration;
@@ -17,9 +18,6 @@ use std::time::Duration;
 pub const TITLE_JACCARD_THRESHOLD: f64 = 0.62;
 const SIMHASH_MAX_HAMMING: u32 = 6;
 const SIMHASH_MIN_JACCARD: f64 = 0.55;
-const DEFAULT_MAX_RETRIES_PER_PROVIDER: usize = 2;
-const DEFAULT_BACKOFF_BASE: Duration = Duration::from_millis(200);
-const MAX_BACKOFF: Duration = Duration::from_secs(2);
 
 #[derive(Debug, Clone)]
 pub struct ClusteredCandidate {
@@ -194,323 +192,6 @@ pub fn stage1_cluster_and_rank(candidates: Vec<RawCandidate>) -> Vec<ClusteredCa
     clusters
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-enum ProviderKind {
-    Gemini,
-    OpenAiCompatible,
-}
-
-#[derive(Debug, Clone)]
-struct LlmProvider {
-    name: &'static str,
-    kind: ProviderKind,
-    endpoint: String,
-    api_key: String,
-    model: String,
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-enum ProviderFailure {
-    /// HTTP 429: immediately fail over to the next provider without sleeping/retrying.
-    RateLimited,
-    /// Permanent client/auth error (400/401/403/404): move directly to next provider.
-    Permanent,
-    /// Transient transport/5xx/408/malformed-response error: eligible for exponential backoff retry.
-    Transient,
-}
-
-/// Multi-provider Free LLM Router configuration (inspired by `tashfeenahmed/freellmapi`).
-/// Stacks free tiers across FreeLLMAPI proxy, Google Gemini, Groq, Cerebras, OpenRouter `:free`,
-/// Mistral La Plateforme, and GitHub Models with exponential backoff on transient failures
-/// and immediate failover on rate-limit (`429`).
-#[derive(Debug, Default)]
-struct ProviderState {
-    last_call: Option<tokio::time::Instant>,
-    consecutive_rate_limits: usize,
-    consecutive_failures: usize,
-    disabled: bool,
-}
-
-/// Free tiers allow only a handful of requests per minute. Without pacing, 90 back-to-back
-/// calls burned the Gemini quota after ~18 items and every later item fell back to extractive.
-const DEFAULT_LLM_MIN_INTERVAL_MS: u64 = 6_500;
-/// Longest wait we honour from a provider's `retryDelay` before giving up on that call.
-const MAX_RATE_LIMIT_WAIT: Duration = Duration::from_secs(65);
-/// After this many 429s in a row, a provider is skipped for the rest of the run.
-const RATE_LIMIT_TRIP: usize = 4;
-/// After this many failed calls in a row of any kind (three items' worth of retries), a provider
-/// is skipped for the rest of the run, so a broken one can't add half an hour of retries.
-const FAILURE_TRIP: usize = 9;
-
-#[derive(Debug)]
-struct FreeLlmRouter {
-    providers: Vec<LlmProvider>,
-    max_retries: usize,
-    backoff_base: Duration,
-    min_interval: Duration,
-    max_rate_limit_wait: Duration,
-    state: std::sync::Mutex<Vec<ProviderState>>,
-}
-
-impl FreeLlmRouter {
-    fn from_env() -> Self {
-        let mut providers = Vec::new();
-
-        if let Some(base_url) =
-            env_nonempty("FREELLMAPI_URL").or_else(|| env_nonempty("OPENAI_BASE_URL"))
-        {
-            let endpoint = if base_url.ends_with("/chat/completions") {
-                base_url
-            } else {
-                format!("{}/v1/chat/completions", base_url.trim_end_matches('/'))
-            };
-            let api_key = env_nonempty("FREELLMAPI_KEY")
-                .or_else(|| env_nonempty("OPENAI_API_KEY"))
-                .unwrap_or_else(|| "freellmapi".to_string());
-            let model = env_nonempty("FREELLMAPI_MODEL").unwrap_or_else(|| "auto".to_string());
-            providers.push(LlmProvider {
-                name: "freellmapi",
-                kind: ProviderKind::OpenAiCompatible,
-                endpoint,
-                api_key,
-                model,
-            });
-        }
-
-        if let Some(key) = env_nonempty("GEMINI_API_KEY") {
-            let model = gemini_model_from(env_nonempty("GEMINI_MODEL"));
-            providers.push(LlmProvider {
-                name: "gemini",
-                kind: ProviderKind::Gemini,
-                // The key travels in the `x-goog-api-key` header, never in the URL.
-                endpoint: gemini_endpoint(&model),
-                api_key: key,
-                model,
-            });
-        }
-
-        if let Some(key) = env_nonempty("GROQ_API_KEY") {
-            providers.push(LlmProvider {
-                name: "groq",
-                kind: ProviderKind::OpenAiCompatible,
-                endpoint: "https://api.groq.com/openai/v1/chat/completions".to_string(),
-                api_key: key,
-                model: "llama-3.3-70b-versatile".to_string(),
-            });
-        }
-
-        if let Some(key) = env_nonempty("CEREBRAS_API_KEY") {
-            providers.push(LlmProvider {
-                name: "cerebras",
-                kind: ProviderKind::OpenAiCompatible,
-                endpoint: "https://api.cerebras.ai/v1/chat/completions".to_string(),
-                api_key: key,
-                model: "llama-3.3-70b".to_string(),
-            });
-        }
-
-        if let Some(key) = env_nonempty("OPENROUTER_API_KEY") {
-            providers.push(LlmProvider {
-                name: "openrouter",
-                kind: ProviderKind::OpenAiCompatible,
-                endpoint: "https://openrouter.ai/api/v1/chat/completions".to_string(),
-                api_key: key,
-                model: "meta-llama/llama-3.3-70b-instruct:free".to_string(),
-            });
-        }
-
-        if let Some(key) = env_nonempty("MISTRAL_API_KEY") {
-            providers.push(LlmProvider {
-                name: "mistral",
-                kind: ProviderKind::OpenAiCompatible,
-                endpoint: "https://api.mistral.ai/v1/chat/completions".to_string(),
-                api_key: key,
-                model: "mistral-small-latest".to_string(),
-            });
-        }
-
-        // GitHub Models works with the workflow's own GITHUB_TOKEN (`permissions: models: read`),
-        // so it is a free second provider that needs no extra account or secret.
-        if let Some(key) = env_nonempty("GITHUB_MODELS_TOKEN") {
-            providers.push(LlmProvider {
-                name: "github-models",
-                kind: ProviderKind::OpenAiCompatible,
-                endpoint: "https://models.github.ai/inference/chat/completions".to_string(),
-                api_key: key,
-                model: env_nonempty("GITHUB_MODELS_MODEL")
-                    .unwrap_or_else(|| "openai/gpt-4o-mini".to_string()),
-            });
-        }
-
-        let min_interval_ms = env_nonempty("AHBAR_LLM_MIN_INTERVAL_MS")
-            .and_then(|v| v.trim().parse::<u64>().ok())
-            .unwrap_or(DEFAULT_LLM_MIN_INTERVAL_MS);
-
-        Self {
-            providers,
-            max_retries: DEFAULT_MAX_RETRIES_PER_PROVIDER,
-            backoff_base: DEFAULT_BACKOFF_BASE,
-            min_interval: Duration::from_millis(min_interval_ms),
-            max_rate_limit_wait: MAX_RATE_LIMIT_WAIT,
-            state: std::sync::Mutex::new(Vec::new()),
-        }
-    }
-
-    /// Router with no pacing; tests fill in `providers` and the retry settings.
-    #[cfg(test)]
-    fn bare() -> Self {
-        Self {
-            providers: Vec::new(),
-            max_retries: 0,
-            backoff_base: Duration::ZERO,
-            min_interval: Duration::ZERO,
-            max_rate_limit_wait: Duration::ZERO,
-            state: std::sync::Mutex::new(Vec::new()),
-        }
-    }
-
-    fn with_state<R>(&self, idx: usize, f: impl FnOnce(&mut ProviderState) -> R) -> R {
-        let mut guard = self.state.lock().unwrap_or_else(|e| e.into_inner());
-        if guard.len() < self.providers.len() {
-            guard.resize_with(self.providers.len(), ProviderState::default);
-        }
-        f(&mut guard[idx])
-    }
-
-    /// Sleeps until `min_interval` has passed since this provider's previous call.
-    async fn pace(&self, idx: usize) {
-        if self.min_interval.is_zero() {
-            return;
-        }
-        let wait = self.with_state(idx, |st| {
-            st.last_call.and_then(|t| {
-                let next = t + self.min_interval;
-                next.checked_duration_since(tokio::time::Instant::now())
-            })
-        });
-        if let Some(w) = wait {
-            tokio::time::sleep(w).await;
-        }
-        self.with_state(idx, |st| st.last_call = Some(tokio::time::Instant::now()));
-    }
-
-    fn any_provider_left_after(&self, idx: usize) -> bool {
-        (idx + 1..self.providers.len()).any(|j| !self.with_state(j, |st| st.disabled))
-    }
-
-    async fn evaluate(&self, client: &Client, cluster: &ClusteredCandidate) -> Option<LlmEvalOutput> {
-        for (idx, provider) in self.providers.iter().enumerate() {
-            if self.with_state(idx, |st| st.disabled) {
-                continue;
-            }
-            for attempt in 0..=self.max_retries {
-                self.pace(idx).await;
-                let outcome = match provider.kind {
-                    ProviderKind::Gemini => {
-                        call_gemini_eval(client, &provider.endpoint, &provider.api_key, cluster)
-                            .await
-                    }
-                    ProviderKind::OpenAiCompatible => {
-                        call_openai_compatible_eval(
-                            client,
-                            &provider.endpoint,
-                            &provider.api_key,
-                            &provider.model,
-                            cluster,
-                        )
-                        .await
-                    }
-                };
-                if let Err((failure, detail)) = &outcome {
-                    eprintln!(
-                        "[Ahbar Engine] LLM provider {} failed ({:?}, attempt {}/{}): {}",
-                        provider.name,
-                        failure,
-                        attempt + 1,
-                        self.max_retries + 1,
-                        detail
-                    );
-                    let tripped = self.with_state(idx, |st| {
-                        st.consecutive_failures += 1;
-                        if st.consecutive_failures >= FAILURE_TRIP {
-                            st.disabled = true;
-                        }
-                        st.disabled
-                    });
-                    if tripped {
-                        eprintln!(
-                            "[Ahbar Engine] LLM provider {} skipped for the rest of this run ({} failed calls in a row).",
-                            provider.name, FAILURE_TRIP
-                        );
-                        break;
-                    }
-                }
-                if let Err((ProviderFailure::RateLimited, detail)) = &outcome {
-                    let tripped = self.with_state(idx, |st| {
-                        st.consecutive_rate_limits += 1;
-                        if detail.contains("[daily-quota]")
-                            || st.consecutive_rate_limits >= RATE_LIMIT_TRIP
-                        {
-                            st.disabled = true;
-                        }
-                        st.disabled
-                    });
-                    if tripped {
-                        eprintln!(
-                            "[Ahbar Engine] LLM provider {} skipped for the rest of this run (quota exhausted).",
-                            provider.name
-                        );
-                        break;
-                    }
-                    // Last provider standing: wait as long as it asks (bounded) instead of
-                    // dropping straight to an extractive summary.
-                    if !self.any_provider_left_after(idx) && attempt < self.max_retries {
-                        let wait = parse_hint_retry_after(detail)
-                            .map(Duration::from_secs)
-                            .unwrap_or(self.min_interval.saturating_mul(2))
-                            .min(self.max_rate_limit_wait);
-                        if !wait.is_zero() {
-                            tokio::time::sleep(wait).await;
-                            continue;
-                        }
-                    }
-                } else if outcome.is_ok() {
-                    self.with_state(idx, |st| {
-                        st.consecutive_rate_limits = 0;
-                        st.consecutive_failures = 0;
-                    });
-                }
-                let outcome = outcome.map_err(|(failure, _)| failure);
-
-                match outcome {
-                    Ok(mut eval) => {
-                        eval.quality = SummaryQuality::Llm;
-                        return Some(eval);
-                    }
-                    Err(ProviderFailure::RateLimited) | Err(ProviderFailure::Permanent) => {
-                        // Immediately fail over to the next provider without sleeping or retrying.
-                        break;
-                    }
-                    Err(ProviderFailure::Transient) => {
-                        if attempt < self.max_retries {
-                            let shift = attempt.min(6) as u32;
-                            let delay = self
-                                .backoff_base
-                                .saturating_mul(1u32 << shift)
-                                .min(MAX_BACKOFF);
-                            if !delay.is_zero() {
-                                tokio::time::sleep(delay).await;
-                            }
-                        }
-                    }
-                }
-            }
-        }
-
-        None
-    }
-}
-
 /// Longest headline we accept from the model; past this it reads as a paragraph.
 const MAX_HEADLINE_CHARS: usize = 140;
 
@@ -594,6 +275,39 @@ fn final_score(base: f64, novelty: Option<f64>, rigor: Option<f64>) -> f64 {
     (score * 100.0).round() / 100.0
 }
 
+/// Network services stage 2 uses; tests point them at local servers.
+pub struct Services {
+    llm: Option<(Client, FreeLlmRouter)>,
+    http: Option<Client>,
+    translator: GtxTranslator,
+    sample_texts: bool,
+}
+
+impl Services {
+    pub fn live() -> Self {
+        Services {
+            llm: llm_client().map(|c| (c, FreeLlmRouter::from_env())),
+            http: Client::builder()
+                .user_agent(ENGINE_USER_AGENT)
+                .timeout(Duration::from_secs(18))
+                .build()
+                .ok(),
+            translator: GtxTranslator::default(),
+            sample_texts: false,
+        }
+    }
+
+    /// No clients at all, so an offline run cannot reach the network.
+    pub fn offline() -> Self {
+        Services {
+            llm: None,
+            http: None,
+            translator: GtxTranslator::default(),
+            sample_texts: true,
+        }
+    }
+}
+
 /// Stage 2: Selects top candidates per Area across all 10 areas (`I` – `X`),
 /// runs bilingual LLM technical evaluation & synthesis via `FreeLlmRouter` with clean
 /// extractive fallback (zero template filler), validates canonical tags & LaTeX,
@@ -602,7 +316,7 @@ pub async fn stage2_evaluate_with_quality(
     clusters: Vec<ClusteredCandidate>,
     issue_date: &str,
     issue_number: u32,
-    offline: bool,
+    services: &Services,
 ) -> Vec<EvaluatedItem> {
     // Group by area and take up to 9 top candidates per area (~90 items total max across 10 areas)
     let mut by_area: HashMap<Area, Vec<ClusteredCandidate>> = HashMap::new();
@@ -628,35 +342,29 @@ pub async fn stage2_evaluate_with_quality(
     // if the free LLM quota runs out mid-run, the stories that lead the page still got the LLM.
     selected_clusters = interleave_by_area_rank(selected_clusters);
 
-    let router = FreeLlmRouter::from_env();
-    // Offline runs have no client at all, so nothing below can reach the network.
-    let http_client = if offline {
-        None
-    } else {
-        Client::builder()
-            .user_agent(ENGINE_USER_AGENT)
-            .timeout(Duration::from_secs(18))
-            .build()
-            .ok()
+    let http_client = services.http.as_ref();
+    let llm_evals = match &services.llm {
+        Some((client, router)) => router.evaluate_all(client, &selected_clusters).await,
+        None => selected_clusters.iter().map(|_| None).collect(),
     };
 
     let mut evaluated = Vec::new();
-    for (idx, cluster) in selected_clusters.into_iter().enumerate() {
+    for (idx, (cluster, llm_eval)) in selected_clusters.into_iter().zip(llm_evals).enumerate() {
         let item_id = make_item_id(issue_date, idx + 1, &cluster.primary.title);
 
-        let llm_eval = if let Some(ref client) = http_client {
-            if let Some(eval) = router.evaluate(client, &cluster).await {
-                eval
-            } else {
-                extractive_summary_synthesis(Some(client), &cluster).await
-            }
-        } else {
-            let mut eval = extractive_summary_synthesis(None, &cluster).await;
-            if offline {
-                apply_sample_turkish(&mut eval, &cluster.primary.title);
-            }
-            eval
-        };
+        let mut llm_eval = llm_eval.unwrap_or_else(|| extractive_summary(&cluster));
+        if services.sample_texts {
+            apply_sample_turkish(&mut llm_eval, &cluster.primary.title);
+        }
+        if llm_eval.headline_tr.is_none() || llm_eval.summary_tr.is_none() {
+            let turkish = synthesize_turkish_companion(
+                http_client.map(|c| (c, &services.translator)),
+                &llm_eval.headline,
+                &llm_eval.summary,
+            )
+            .await;
+            (llm_eval.headline_tr, llm_eval.summary_tr) = turkish.unzip();
+        }
 
         let summary_quality = llm_eval.quality;
 
@@ -686,7 +394,7 @@ pub async fn stage2_evaluate_with_quality(
         };
 
         let mut academic_meta = AcademicGraphData::default();
-        if let Some(ref client) = http_client {
+        if let Some(client) = http_client {
             if let Some(arx_id) = extract_arxiv_id(&cluster.primary.url) {
                 if let Some(meta) = fetch_academic_graph_metadata(client, &arx_id).await {
                     academic_meta = meta;
@@ -775,6 +483,10 @@ pub async fn stage2_evaluate_with_quality(
         });
     }
 
+    if let Some(report) = services.translator.failure_report() {
+        println!("::warning::{report}");
+    }
+
     // Sort all items descending by final_score
     evaluated.sort_by(|a, b| {
         b.item
@@ -802,333 +514,19 @@ pub async fn stage2_evaluate_and_summarize(
     clusters: Vec<ClusteredCandidate>,
     issue_date: &str,
     issue_number: u32,
-    offline: bool,
+    services: &Services,
 ) -> Vec<NewsItem> {
-    stage2_evaluate_with_quality(clusters, issue_date, issue_number, offline)
+    stage2_evaluate_with_quality(clusters, issue_date, issue_number, services)
         .await
         .into_iter()
         .map(|e| e.item)
         .collect()
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
-struct LlmEvalOutput {
-    headline: String,
-    summary: String,
-    #[serde(default)]
-    headline_tr: Option<String>,
-    #[serde(default)]
-    summary_tr: Option<String>,
-    #[serde(default)]
-    summary_simple: Option<String>,
-    #[serde(default)]
-    summary_simple_tr: Option<String>,
-    #[serde(default)]
-    summary_technical: Option<String>,
-    #[serde(default)]
-    summary_technical_tr: Option<String>,
-    #[serde(default)]
-    problem_context: String,
-    #[serde(default)]
-    method_architecture: String,
-    #[serde(default)]
-    findings_tradeoffs: String,
-    #[serde(default)]
-    problem_context_tr: Option<String>,
-    #[serde(default)]
-    method_architecture_tr: Option<String>,
-    #[serde(default)]
-    findings_tradeoffs_tr: Option<String>,
-    #[serde(default)]
-    novelty: Option<f64>,
-    #[serde(default)]
-    rigor: Option<f64>,
-    #[serde(default)]
-    tags: Vec<String>,
-    #[serde(skip)]
-    quality: SummaryQuality,
-}
-
-fn classify_http_failure(status: StatusCode) -> ProviderFailure {
-    if status == StatusCode::TOO_MANY_REQUESTS {
-        ProviderFailure::RateLimited
-    } else if status.is_server_error() || status == StatusCode::REQUEST_TIMEOUT {
-        ProviderFailure::Transient
-    } else {
-        ProviderFailure::Permanent
-    }
-}
-
-fn parse_llm_json_payload(raw_text: &str) -> Result<LlmEvalOutput, ProviderFailure> {
-    let cleaned = raw_text
-        .trim()
-        .trim_start_matches("```json")
-        .trim_start_matches("```")
-        .trim_end_matches("```")
-        .trim();
-    let parsed: LlmEvalOutput =
-        serde_json::from_str(cleaned).map_err(|_| ProviderFailure::Transient)?;
-    if parsed.headline.trim().is_empty() || parsed.summary.trim().is_empty() {
-        return Err(ProviderFailure::Transient);
-    }
-    Ok(parsed)
-}
-
-const GEMINI_DEFAULT_MODEL: &str = "gemini-3.6-flash";
-
-/// Resolves the Gemini model: `GEMINI_MODEL` when set and non-blank, otherwise the default.
-fn gemini_model_from(env_value: Option<String>) -> String {
-    env_value
-        .map(|v| v.trim().to_string())
-        .filter(|v| !v.is_empty())
-        .unwrap_or_else(|| GEMINI_DEFAULT_MODEL.to_string())
-}
-
-fn gemini_endpoint(model: &str) -> String {
-    format!(
-        "https://generativelanguage.googleapis.com/v1beta/models/{}:generateContent",
-        model
-    )
-}
-
-/// Short, secret-free description of a provider failure: status code plus a trimmed body
-/// excerpt with the API key (and any `key=` query value) removed.
-fn describe_http_failure(status: StatusCode, body: &str, api_key: &str) -> String {
-    format!("HTTP {} {}", status.as_u16(), sanitize_snippet(body, api_key))
-}
-
-fn sanitize_snippet(text: &str, api_key: &str) -> String {
-    let mut out = text.split_whitespace().collect::<Vec<_>>().join(" ");
-    if !api_key.is_empty() {
-        out = out.replace(api_key, "[redacted]");
-    }
-    // Strip `key=<value>` query fragments that might be echoed back inside a URL.
-    let mut cleaned = String::with_capacity(out.len());
-    let mut rest = out.as_str();
-    while let Some(pos) = rest.find("key=") {
-        cleaned.push_str(&rest[..pos]);
-        cleaned.push_str("key=[redacted]");
-        let tail = &rest[pos + 4..];
-        let end = tail
-            .find(|c: char| !(c.is_ascii_alphanumeric() || c == '-' || c == '_'))
-            .unwrap_or(tail.len());
-        rest = &tail[end..];
-    }
-    cleaned.push_str(rest);
-    cleaned.chars().take(200).collect()
-}
-
-type EvalError = (ProviderFailure, String);
-
-fn transport_error(e: reqwest::Error) -> EvalError {
-    // `without_url` guarantees no request URL (and thus no query secret) is printed.
-    (ProviderFailure::Transient, format!("transport error: {}", e.without_url()))
-}
-
-const GITHUB_API_VERSION: &str = "2022-11-28";
-const ENGINE_USER_AGENT: &str = concat!("ahbar-engine/", env!("CARGO_PKG_VERSION"));
-
-fn is_github_models_endpoint(endpoint: &str) -> bool {
-    endpoint.starts_with("https://models.github.ai/")
-}
-
-/// Reads a 2xx body as JSON. When it is not JSON, the error says what came back (status,
-/// content type, the first characters), so a misbehaving provider can be diagnosed from the log.
-async fn read_json_body(resp: reqwest::Response, api_key: &str) -> Result<serde_json::Value, EvalError> {
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get(reqwest::header::CONTENT_TYPE)
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("none")
-        .to_string();
-    let final_url = resp.url().clone();
-    let text = resp.text().await.map_err(transport_error)?;
-    serde_json::from_str(&text).map_err(|_| {
-        (
-            ProviderFailure::Transient,
-            describe_unreadable_body(status, &content_type, final_url.host_str(), &text, api_key),
-        )
-    })
-}
-
-fn describe_unreadable_body(
-    status: StatusCode,
-    content_type: &str,
-    host: Option<&str>,
-    body: &str,
-    api_key: &str,
-) -> String {
-    let snippet = sanitize_snippet(body, api_key);
-    format!(
-        "unreadable JSON response (HTTP {}, content-type {}, host {}, {} bytes): {}",
-        status.as_u16(),
-        content_type,
-        host.unwrap_or("?"),
-        body.len(),
-        if snippet.is_empty() { "<empty body>".to_string() } else { snippet }
-    )
-}
-
-async fn http_failure(resp: reqwest::Response, api_key: &str) -> EvalError {
-    let status = resp.status();
-    let body = resp.text().await.unwrap_or_default();
-    let failure = classify_http_failure(status);
-    let mut detail = describe_http_failure(status, &body, api_key);
-    if failure == ProviderFailure::RateLimited {
-        // The snippet is cut at 200 chars, so surface the quota facts before it.
-        let (per_day, retry) = rate_limit_hints(&body);
-        let mut prefix = String::new();
-        if per_day {
-            prefix.push_str("[daily-quota] ");
-        }
-        if let Some(secs) = retry {
-            prefix.push_str(&format!("[retry-after={}s] ", secs));
-        }
-        detail = format!("{}{}", prefix, detail);
-    }
-    (failure, detail)
-}
-
-/// Reads a provider's 429 body: is it a per-day quota, and how long does it ask us to wait?
-fn rate_limit_hints(body: &str) -> (bool, Option<u64>) {
-    let lower = body.to_ascii_lowercase();
-    let per_day = lower.contains("perday") || lower.contains("per_day") || lower.contains("per day");
-    let retry = lower.find("retrydelay").and_then(|pos| {
-        let tail = &lower[pos..];
-        let digits_start = tail.find(|c: char| c.is_ascii_digit())?;
-        let digits: String = tail[digits_start..]
-            .chars()
-            .take_while(|c| c.is_ascii_digit())
-            .collect();
-        digits.parse::<u64>().ok()
-    });
-    (per_day, retry)
-}
-
-fn parse_hint_retry_after(detail: &str) -> Option<u64> {
-    let pos = detail.find("[retry-after=")?;
-    let tail = &detail[pos + "[retry-after=".len()..];
-    let digits: String = tail.chars().take_while(|c| c.is_ascii_digit()).collect();
-    digits.parse().ok()
-}
-
-async fn call_gemini_eval(
-    client: &Client,
-    endpoint: &str,
-    api_key: &str,
-    cluster: &ClusteredCandidate,
-) -> Result<LlmEvalOutput, EvalError> {
-    let prompt = build_llm_prompt(cluster);
-    let payload = serde_json::json!({
-        "contents": [{ "parts": [{ "text": prompt }] }],
-        "generationConfig": {
-            "temperature": 0.2,
-            "responseMimeType": "application/json"
-        }
-    });
-
-    let resp = client
-        .post(endpoint)
-        .header("x-goog-api-key", api_key)
-        .json(&payload)
-        .send()
-        .await
-        .map_err(transport_error)?;
-    if !resp.status().is_success() {
-        return Err(http_failure(resp, api_key).await);
-    }
-    let body = read_json_body(resp, api_key).await?;
-    let text = body["candidates"][0]["content"]["parts"][0]["text"]
-        .as_str()
-        .ok_or((ProviderFailure::Transient, "no candidate text in response".to_string()))?;
-    parse_llm_json_payload(text).map_err(|f| (f, "malformed model JSON".to_string()))
-}
-
-async fn call_openai_compatible_eval(
-    client: &Client,
-    endpoint: &str,
-    api_key: &str,
-    model: &str,
-    cluster: &ClusteredCandidate,
-) -> Result<LlmEvalOutput, EvalError> {
-    let prompt = build_llm_prompt(cluster);
-    let payload = serde_json::json!({
-        "model": model,
-        "temperature": 0.2,
-        "response_format": { "type": "json_object" },
-        "messages": [
-            {
-                "role": "system",
-                "content": "You are a strict bilingual (English & Turkish) technical editor for Ahbar, a scientific, engineering, economic, and strategic digest. Respond only with valid JSON matching the requested schema. Never use marketing hype."
-            },
-            {
-                "role": "user",
-                "content": prompt
-            }
-        ]
-    });
-
-    let mut req = client.post(endpoint).bearer_auth(api_key);
-    if is_github_models_endpoint(endpoint) {
-        // GitHub's REST conventions (Accept + API version), as its docs show for this endpoint.
-        req = req
-            .header(reqwest::header::ACCEPT, "application/vnd.github+json")
-            .header("X-GitHub-Api-Version", GITHUB_API_VERSION);
-    } else {
-        req = req.header(reqwest::header::ACCEPT, "application/json");
-    }
-    let resp = req.json(&payload).send().await.map_err(transport_error)?;
-    if !resp.status().is_success() {
-        return Err(http_failure(resp, api_key).await);
-    }
-    let body = read_json_body(resp, api_key).await?;
-    let text = body["choices"][0]["message"]["content"]
-        .as_str()
-        .ok_or((ProviderFailure::Transient, "no message content in response".to_string()))?;
-    parse_llm_json_payload(text).map_err(|f| (f, "malformed model JSON".to_string()))
-}
-
-fn build_llm_prompt(cluster: &ClusteredCandidate) -> String {
-    format!(
-        r#"Analyze this technical/scientific/strategic entry and return a JSON object with keys:
-- "headline": a short newspaper-style headline in English, at most 12 words and 90 characters, one clause, no trailing period, stating what was proved, built, measured, or analyzed (zero hype). Put the details in "summary", not here.
-- "summary": 1 concise technical paragraph in English (3-4 sentences) explaining the mechanism, method, and result (use $...$ for math formulas).
-- "summary_simple": 1-2 plain, accessible, layman sentences in English explaining what this means in practice, its real-world impact, or why it matters to everyday users and developers (no heavy jargon).
-- "summary_technical": 2-3 precise sentences in English detailing the specific mechanism, mathematical model, architecture, or benchmark metric.
-- "headline_tr": a short newspaper-style headline in natural Turkish, at most 12 words and 90 characters, one clause, no trailing period, stating what was proved, built, measured, or analyzed.
-- "summary_tr": 1 concise technical paragraph in natural Turkish explaining the mechanism, method, and result.
-- "summary_simple_tr": 1-2 plain, accessible, layman sentences in Turkish explaining the real-world impact (halka ve sektöre yansıyan sade özet, jargonsuz).
-- "summary_technical_tr": 2-3 precise sentences in Turkish on the technical mechanism, architecture, and metric.
-- "problem_context": 2-3 sentences in English on the bottleneck or open problem addressed.
-- "method_architecture": 2-3 sentences in English on the mathematical proof, algorithm, empirical model, or system architecture.
-- "findings_tradeoffs": 2-3 sentences in English on empirical benchmarks, complexity bounds, policy implications, and practical trade-offs.
-- "problem_context_tr": Natural Turkish translation of problem_context.
-- "method_architecture_tr": Natural Turkish translation of method_architecture.
-- "findings_tradeoffs_tr": Natural Turkish translation of findings_tradeoffs.
-- "novelty": float 1.0 to 10.0 rating technical novelty.
-- "rigor": float 1.0 to 10.0 rating empirical or formal rigor.
-- "tags": array of 2-3 lowercase canonical technical tags.
-
-Source: {} ({})
-Title: {}
-Abstract/Content: {}
-URL: {}"#,
-        cluster.primary.source_name,
-        cluster.primary.area.title(),
-        cluster.primary.title,
-        cluster.primary.summary,
-        cluster.primary.url
-    )
-}
-
 /// Clean extractive fallback used only when every LLM provider fails or is unconfigured.
 /// Extracts the first 1–2 meaningful sentences with HTML/boilerplate removed and
 /// NEVER emits canned mechanical template filler.
-async fn extractive_summary_synthesis(
-    client: Option<&Client>,
-    cluster: &ClusteredCandidate,
-) -> LlmEvalOutput {
+fn extractive_summary(cluster: &ClusteredCandidate) -> LlmEvalOutput {
     let raw_title = clean_extractive_text(&cluster.primary.title);
     let cleaned_summary = clean_extractive_text(&cluster.primary.summary);
 
@@ -1144,19 +542,13 @@ async fn extractive_summary_synthesis(
         raw_title.clone()
     };
 
-    let (headline_tr, summary_tr) =
-        match synthesize_turkish_companion(client, &headline, &summary).await {
-            Some((h_tr, s_tr)) => (Some(h_tr), Some(s_tr)),
-            None => (None, None),
-        };
-
     // The source's sentences are not a problem/method/findings analysis and nobody rated the
     // record, so those fields stay empty instead of being filled with look-alikes.
     LlmEvalOutput {
         headline,
         summary,
-        headline_tr,
-        summary_tr,
+        headline_tr: None,
+        summary_tr: None,
         summary_simple: None,
         summary_simple_tr: None,
         summary_technical: None,
@@ -1182,9 +574,9 @@ fn apply_sample_turkish(eval: &mut LlmEvalOutput, title: &str) {
     }
 }
 
-/// Turkish headline and summary for an extractive record, or `None` when there is no honest one.
+/// Turkish headline and summary for a record without them, or `None` when there is no honest one.
 async fn synthesize_turkish_companion(
-    client: Option<&Client>,
+    translator: Option<(&Client, &GtxTranslator)>,
     headline_en: &str,
     summary_en: &str,
 ) -> Option<(String, String)> {
@@ -1194,11 +586,11 @@ async fn synthesize_turkish_companion(
     }
 
     // 2. Zero-key machine translation (GTX endpoint) with math formula preservation.
-    let client = client?;
+    let (client, gtx) = translator?;
     let headline = headline_en.replace('\n', " ");
     let summary = truncate_chars(&summary_en.replace('\n', " "), 420);
     tokio::time::sleep(Duration::from_millis(55)).await;
-    let translated = translate_en_to_tr_gtx(client, &format!("{headline}\n{summary}")).await?;
+    let translated = gtx.translate(client, &format!("{headline}\n{summary}")).await?;
     let mut lines = translated.lines().map(str::trim).filter(|s| !s.is_empty());
     // Anything but exactly two lines means the texts can no longer be told apart.
     match (lines.next(), lines.next(), lines.next()) {
@@ -1215,204 +607,6 @@ fn truncate_chars(s: &str, max_chars: usize) -> String {
         out.push('…');
         out
     }
-}
-
-/// Calls the public zero-key `translate.googleapis.com/translate_a/single?client=gtx` endpoint
-/// while masking inline `$...$` LaTeX formulas as `[[M0]]`, `[[M1]]` and technical acronyms as
-/// `[[A0]]`, `[[A1]]` so both stay bit-exact (no "LLM" -> "Yüksek Lisans" mistranslation).
-async fn translate_en_to_tr_gtx(client: &Client, input: &str) -> Option<String> {
-    let (math_masked, math_spans) = mask_latex_spans(input);
-    let (masked, acronym_spans) = mask_acronyms(&math_masked);
-    let resp = client
-        .get("https://translate.googleapis.com/translate_a/single")
-        .query(&[
-            ("client", "gtx"),
-            ("sl", "en"),
-            ("tl", "tr"),
-            ("dt", "t"),
-            ("q", masked.as_str()),
-        ])
-        .send()
-        .await
-        .ok()?;
-
-    if !resp.status().is_success() {
-        return None;
-    }
-
-    let json: serde_json::Value = resp.json().await.ok()?;
-    let sentences = json.get(0)?.as_array()?;
-    let mut translated = String::new();
-    for seg in sentences {
-        if let Some(piece) = seg.get(0).and_then(|v| v.as_str()) {
-            translated.push_str(piece);
-        }
-    }
-
-    if translated.trim().is_empty() {
-        return None;
-    }
-
-    let translated = unmask_latex_spans(&translated, &math_spans);
-    let translated = unmask_acronyms(&translated, &acronym_spans);
-    Some(restore_mistranslated_acronyms(input, &translated))
-}
-
-/// Acronyms that must never be lowercase-translated by the extractive EN->TR layer.
-const PRESERVED_ACRONYMS: &[&str] = &[
-    "LLM", "GPU", "API", "CPU", "RAM", "HTTP", "TCP", "UDP", "SQL", "JSON", "XML", "YAML",
-    "CLI", "IDE", "NLP", "ML", "AI", "TLS", "HBM", "SSD", "NVMe", "EVM", "zkVM",
-];
-
-/// Masks standalone uppercase technical acronyms as `[[A0]]`, `[[A1]]` ... before they
-/// reach the machine-translation endpoint. A token is masked only when it is an exact
-/// entry in `PRESERVED_ACRONYMS` and is not glued to other word characters (so
-/// "LLMs" or "api" are left alone). LaTeX spans are masked first, so their `[[M0]]`
-/// placeholders are never picked up here.
-fn mask_acronyms(text: &str) -> (String, Vec<String>) {
-    let chars: Vec<char> = text.chars().collect();
-    let mut out = String::with_capacity(text.len());
-    let mut spans: Vec<String> = Vec::new();
-    let mut i = 0;
-
-    while i < chars.len() {
-        if chars[i].is_ascii_uppercase() {
-            let start = i;
-            while i < chars.len() && (chars[i].is_ascii_uppercase() || chars[i].is_ascii_digit()) {
-                i += 1;
-            }
-            let token: String = chars[start..i].iter().collect();
-            let glued_right = i < chars.len() && chars[i].is_alphabetic();
-            let glued_left = start > 0 && chars[start - 1].is_alphanumeric();
-            if PRESERVED_ACRONYMS.contains(&token.as_str()) && !glued_left && !glued_right {
-                let idx = spans.len();
-                spans.push(token);
-                out.push_str(&format!("[[A{}]]", idx));
-            } else {
-                out.push_str(&token);
-            }
-        } else {
-            out.push(chars[i]);
-            i += 1;
-        }
-    }
-
-    (out, spans)
-}
-
-/// Restores `[[A0]]` style placeholders after translation, tolerating whitespace
-/// MT engines sometimes inject inside the bracket token.
-fn unmask_acronyms(text: &str, spans: &[String]) -> String {
-    if spans.is_empty() {
-        return text.to_string();
-    }
-    static TOKEN_RE: OnceLock<Option<Regex>> = OnceLock::new();
-    let re = TOKEN_RE.get_or_init(|| Regex::new(r"\[\s*\[\s*[Aa]\s*(\d+)\s*\]\s*\]").ok());
-    match re {
-        Some(re) => re
-            .replace_all(text, |caps: &regex::Captures| {
-                let idx = caps[1].parse::<usize>().unwrap_or(usize::MAX);
-                spans
-                    .get(idx)
-                    .cloned()
-                    .unwrap_or_else(|| caps[0].to_string())
-            })
-            .into_owned(),
-        None => text.to_string(),
-    }
-}
-
-/// Safety net: MT engines sometimes expand "LLM" to "Yüksek Lisans". Only repair
-/// this when the English source actually contained that acronym, so genuine
-/// "master's degree" prose is never rewritten.
-fn restore_mistranslated_acronyms(original_en: &str, translated_tr: &str) -> String {
-    const WRONG_EXPANSIONS: &[(&str, &[&str])] = &[
-        ("LLM", &["Yüksek Lisans", "yüksek lisans", "Lisans Üstü", "lisans üstü"]),
-        ("GPU", &["Grafik İşlem Birimi", "grafik işlem birimi"]),
-        ("API", &["Uygulama Programlama Arayüzü", "uygulama programlama arayüzü"]),
-        ("CPU", &["Merkezi İşlem Birimi", "merkezi işlem birimi"]),
-    ];
-
-    let mut out = translated_tr.to_string();
-    for (acronym, wrong_forms) in WRONG_EXPANSIONS {
-        let present = original_en.match_indices(acronym).any(|(idx, _)| {
-            let left = original_en[..idx].chars().next_back();
-            let right = original_en[idx + acronym.len()..].chars().next();
-            left.map_or(true, |c| !c.is_alphanumeric())
-                && right.map_or(true, |c| !c.is_alphanumeric())
-        });
-        if present {
-            for wrong in *wrong_forms {
-                out = out.replace(wrong, acronym);
-            }
-        }
-    }
-    out
-}
-
-fn mask_latex_spans(text: &str) -> (String, Vec<String>) {
-    let mut spans = Vec::new();
-    let mut out = String::with_capacity(text.len());
-    let chars: Vec<char> = text.chars().collect();
-    let mut i = 0;
-
-    while i < chars.len() {
-        if chars[i] == '$' {
-            let is_display = i + 1 < chars.len() && chars[i + 1] == '$';
-            let delim_len = if is_display { 2 } else { 1 };
-            let mut j = i + delim_len;
-            let mut end = None;
-            while j < chars.len() {
-                if is_display {
-                    if j + 1 < chars.len() && chars[j] == '$' && chars[j + 1] == '$' {
-                        end = Some(j + 2);
-                        break;
-                    }
-                } else if chars[j] == '$' {
-                    end = Some(j + 1);
-                    break;
-                }
-                j += 1;
-            }
-            if let Some(end_idx) = end {
-                let inner: String = chars[i + delim_len..end_idx - delim_len].iter().collect();
-                if is_display || ahbar_shared::is_likely_latex_math(&inner) {
-                    let raw_math: String = chars[i..end_idx].iter().collect();
-                    let idx = spans.len();
-                    spans.push(raw_math);
-                    out.push_str(&format!("[[M{}]]", idx));
-                    i = end_idx;
-                    continue;
-                }
-            }
-        }
-        out.push(chars[i]);
-        i += 1;
-    }
-
-    (out, spans)
-}
-
-fn unmask_latex_spans(text: &str, spans: &[String]) -> String {
-    let mut out = text.to_string();
-    for (idx, span) in spans.iter().enumerate() {
-        let pat1 = format!("[[M{}]]", idx);
-        let pat2 = format!("[ [M{}] ]", idx);
-        let pat3 = format!("[[m{}]]", idx);
-        out = out
-            .replace(&pat1, span)
-            .replace(&pat2, span)
-            .replace(&pat3, span);
-    }
-    out
-}
-
-fn is_likely_turkish(s: &str) -> bool {
-    let has_tr_chars = s
-        .chars()
-        .any(|c| matches!(c, 'ğ' | 'Ğ' | 'ş' | 'Ş' | 'ı' | 'İ'));
-    let low = s.to_ascii_lowercase();
-    has_tr_chars || low.contains(" için ") || low.contains(" olarak ") || low.contains(" ve ")
 }
 
 /// Removes HTML tags, scripts/styles, and common RSS/arXiv/HN/WordPress boilerplate
@@ -1582,7 +776,7 @@ pub fn extract_clean_sentences(cleaned: &str, max_sentences: usize) -> Vec<Strin
     meaningful
 }
 
-fn truncate_at_word(s: &str, max_len: usize) -> String {
+pub fn truncate_at_word(s: &str, max_len: usize) -> String {
     if s.len() <= max_len {
         return s.to_string();
     }
@@ -1717,131 +911,8 @@ fn generate_bibtex(
 
 #[cfg(test)]
 mod tests {
-    #[test]
-    fn gemini_model_env_override_and_default() {
-        assert_eq!(gemini_model_from(None), GEMINI_DEFAULT_MODEL);
-        assert_eq!(gemini_model_from(Some("  ".into())), GEMINI_DEFAULT_MODEL);
-        assert_eq!(gemini_model_from(Some(" gemini-x-test ".into())), "gemini-x-test");
-        assert!(gemini_endpoint("m1").contains("/models/m1:generateContent"));
-        assert!(!gemini_endpoint("m1").contains("key="));
-    }
-
-    #[test]
-    fn failure_log_text_never_contains_api_key() {
-        let key = "AIzaSyFAKEKEY1234567890";
-        let body = format!(
-            "{{\"error\":{{\"message\":\"bad url https://x/y?key={k}&a=1 token {k}\"}}}}",
-            k = key
-        );
-        let msg = describe_http_failure(StatusCode::NOT_FOUND, &body, key);
-        assert!(msg.starts_with("HTTP 404"));
-        assert!(!msg.contains(key), "key leaked: {msg}");
-        assert!(!msg.contains("FAKEKEY"));
-        assert!(msg.chars().count() <= 210);
-        assert!(sanitize_snippet("?key=abcDEF123&x=1", "").contains("key=[redacted]&x=1"));
-    }
-
     use super::*;
-    use std::sync::atomic::{AtomicUsize, Ordering};
-    use std::sync::Arc;
-    use tokio::io::{AsyncReadExt, AsyncWriteExt};
-    use tokio::net::TcpListener;
-
-    /// Asserts that technical acronyms in a headline survive the extractive EN->TR
-    /// translation layer bit-exact (masked, round-tripped, and repaired if MT expands them).
-    fn assert_acronyms_preserved(title: &str, acronyms: &[&str]) {
-        let (masked, spans) = mask_acronyms(title);
-        assert_eq!(
-            spans.len(),
-            acronyms.len(),
-            "unexpected mask count for '{}': '{}'",
-            title,
-            masked
-        );
-        for acronym in acronyms {
-            assert!(
-                !masked.contains(acronym),
-                "acronym '{}' was sent to the translator unmasked in '{}'",
-                acronym,
-                masked
-            );
-        }
-        assert_eq!(
-            unmask_acronyms(&masked, &spans),
-            title,
-            "acronym mask/unmask round trip failed for '{}'",
-            title
-        );
-
-        // MT engines sometimes inject whitespace inside bracket tokens.
-        let spaced = masked.replace("[[A", "[ [ A");
-        assert_eq!(
-            unmask_acronyms(&spaced, &spans),
-            title,
-            "whitespace-tolerant unmask failed for '{}'",
-            title
-        );
-
-        if title.contains("LLM") {
-            let mistranslated = format!("{} / Yüksek Lisans çağı", title);
-            let repaired = restore_mistranslated_acronyms(title, &mistranslated);
-            assert!(repaired.contains("LLM"), "LLM lost: {}", repaired);
-            assert!(
-                !repaired.contains("Yüksek Lisans"),
-                "known LLM mistranslation survived: {}",
-                repaired
-            );
-        }
-    }
-
-    #[test]
-    fn test_acronym_preserved_go_contributions_in_llm_era() {
-        // 15.12.2026 live issue: "LLM" was published as "Yüksek Lisans".
-        assert_acronyms_preserved("Go Contributions in the LLM Era", &["LLM"]);
-    }
-
-    #[test]
-    fn test_acronym_preserved_llm_memory_calculator() {
-        // 15.12.2026 live issue: second occurrence of the same mistranslation.
-        assert_acronyms_preserved("LLM Memory Calculator", &["LLM"]);
-    }
-
-    #[test]
-    fn test_acronym_preserved_gpu_kernel_fusion_and_api_latency() {
-        assert_acronyms_preserved(
-            "GPU Kernel Fusion Cuts API Latency by 40%",
-            &["GPU", "API"],
-        );
-    }
-
-    #[test]
-    fn test_acronym_preserved_cpu_cache_line_redesign() {
-        assert_acronyms_preserved(
-            "CPU Cache Line Redesign Speeds Up Rust Services",
-            &["CPU"],
-        );
-    }
-
-    #[test]
-    fn test_acronym_preserved_rust_api_bindings_llm_on_cpu() {
-        assert_acronyms_preserved(
-            "Rust API Bindings for On-Device LLM Inference on CPU",
-            &["API", "LLM", "CPU"],
-        );
-    }
-
-    #[test]
-    fn test_acronym_repair_leaves_genuine_masters_degree_alone() {
-        let out = restore_mistranslated_acronyms(
-            "A master's degree in physics",
-            "Fizik alanında Yüksek Lisans",
-        );
-        assert!(
-            out.contains("Yüksek Lisans"),
-            "real 'master's degree' prose must not be rewritten: {}",
-            out
-        );
-    }
+    use crate::test_http::MockServer;
 
     fn make_candidate(area: Area, title: &str, summary: &str, url: &str) -> RawCandidate {
         RawCandidate {
@@ -1863,60 +934,6 @@ mod tests {
             raw_tags: Vec::new(),
             published_at: "2026-11-29T00:00:00Z".to_string(),
         }
-    }
-
-    async fn spawn_mock_http_server(
-        responses: Vec<(&'static str, String)>,
-    ) -> (String, Arc<AtomicUsize>) {
-        let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
-        let addr = listener.local_addr().unwrap();
-        let hits = Arc::new(AtomicUsize::new(0));
-        let hits_clone = Arc::clone(&hits);
-
-        tokio::spawn(async move {
-            for (status_line, body) in responses {
-                if let Ok((mut stream, _)) = listener.accept().await {
-                    hits_clone.fetch_add(1, Ordering::SeqCst);
-                    let mut buf = [0u8; 4096];
-                    let _ = stream.read(&mut buf).await;
-                    let resp = format!(
-                        "HTTP/1.1 {}\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{}",
-                        status_line,
-                        body.len(),
-                        body
-                    );
-                    let _ = stream.write_all(resp.as_bytes()).await;
-                    let _ = stream.shutdown().await;
-                }
-            }
-        });
-
-        (format!("http://127.0.0.1:{}", addr.port()), hits)
-    }
-
-    fn valid_openai_eval_body() -> String {
-        let eval_json = serde_json::json!({
-            "headline": "Linear-time verifier cuts ZK prover memory by 4x.",
-            "summary": "A binary-field polynomial commitment reduces prover RAM usage by 4x on ARM64.",
-            "headline_tr": "Doğrusal zamanlı doğrulayıcı ZK bellek kullanımını 4 kat düşürdü.",
-            "summary_tr": "İkili cisim polinom taahhüdü ARM64 üzerinde bellek kullanımını 4 kat azaltır.",
-            "summary_simple": "Zero-knowledge proofs now run with 4x less memory on phones.",
-            "summary_simple_tr": "Sıfır-bilgi kanıtları artık telefonlarda 4 kat daha az bellekle çalışıyor.",
-            "summary_technical": "Binary-field sumcheck replaces FRI folding with 2.3x ARM64 speedup.",
-            "summary_technical_tr": "İkili cisim toplam kontrolü FRI katlamasının yerini alarak 2.3 kat hızlanma sağlar.",
-            "problem_context": "High prover memory blocks client-side ZK.",
-            "method_architecture": "Uses binary tower fields and linear-time encoding.",
-            "findings_tradeoffs": "4x lower RAM with 2.3x faster proving; slightly larger proofs.",
-            "novelty": 8.9,
-            "rigor": 9.1,
-            "tags": ["zkp", "cryptography"]
-        });
-        serde_json::json!({
-            "choices": [{
-                "message": { "content": eval_json.to_string() }
-            }]
-        })
-        .to_string()
     }
 
     #[test]
@@ -2029,8 +1046,8 @@ mod tests {
         assert_eq!(stage1_cluster_and_rank(empty_url_items).len(), 2);
     }
 
-    #[tokio::test]
-    async fn test_extractive_summary_clean_and_zero_template_filler() {
+    #[test]
+    fn test_extractive_summary_clean_and_zero_template_filler() {
         let noisy_html = "<style>.ad{display:none}</style><script>track()</script>\
             arXiv:2611.12345v1 Announce Type: new Abstract: \
             We introduce a linear-time verifier (e.g. for $O(n)$ circuits) running at 3.14x speed. \
@@ -2052,7 +1069,7 @@ mod tests {
             base_score: 5.0,
         };
 
-        let eval = extractive_summary_synthesis(None, &cluster).await;
+        let eval = extractive_summary(&cluster);
         assert_eq!(eval.quality, SummaryQuality::Extractive);
         assert_eq!(eval.headline, "Linear-Time ZK Verifier v1.2");
         assert!(eval.summary.contains("We introduce a linear-time verifier (e.g. for $O(n)$ circuits) running at 3.14x speed."));
@@ -2080,7 +1097,7 @@ mod tests {
             base_score: 6.0,
         };
 
-        let empty_eval = extractive_summary_synthesis(None, &empty_cluster).await;
+        let empty_eval = extractive_summary(&empty_cluster);
         assert_eq!(empty_eval.quality, SummaryQuality::Extractive);
         assert_eq!(empty_eval.summary, "datasette-charts 0.4a0");
 
@@ -2116,295 +1133,6 @@ mod tests {
         }
     }
 
-    #[tokio::test]
-    async fn test_llm_router_429_immediate_failover() {
-        let (ep1, hits1) = spawn_mock_http_server(vec![
-            ("429 Too Many Requests", r#"{"error":"rate_limit"}"#.to_string()),
-            ("200 OK", valid_openai_eval_body()),
-        ])
-        .await;
-        let (ep2, hits2) =
-            spawn_mock_http_server(vec![("200 OK", valid_openai_eval_body())]).await;
-
-        let router = FreeLlmRouter {
-            providers: vec![
-                LlmProvider {
-                    name: "test",
-                    kind: ProviderKind::OpenAiCompatible,
-                    endpoint: ep1,
-                    api_key: "k1".to_string(),
-                    model: "m1".to_string(),
-                },
-                LlmProvider {
-                    name: "test",
-                    kind: ProviderKind::OpenAiCompatible,
-                    endpoint: ep2,
-                    api_key: "k2".to_string(),
-                    model: "m2".to_string(),
-                },
-            ],
-            max_retries: 2,
-            backoff_base: Duration::from_millis(200),
-        ..FreeLlmRouter::bare()
-        };
-
-        let cluster = ClusteredCandidate {
-            primary: make_candidate(
-                Area::Crypto,
-                "Linear-Time ZK Verifier",
-                "We introduce a linear-time verifier.",
-                "https://arxiv.org/abs/2611.12345",
-            ),
-            fingerprint: 0,
-            cross_source_count: 1,
-            total_community_points: 0,
-            clustered_sources: Vec::new(),
-            base_score: 5.0,
-        };
-
-        let client = Client::builder().timeout(Duration::from_secs(5)).build().unwrap();
-        let res = router.evaluate(&client, &cluster).await;
-        let eval = res.expect("second provider should succeed after 429 failover");
-        assert_eq!(eval.quality, SummaryQuality::Llm);
-        assert_eq!(
-            hits1.load(Ordering::SeqCst),
-            1,
-            "429 must immediately advance to next provider without retrying"
-        );
-        assert_eq!(hits2.load(Ordering::SeqCst), 1);
-    }
-
-    #[tokio::test]
-    async fn test_llm_router_5xx_exponential_backoff_retry() {
-        let (ep1, hits1) = spawn_mock_http_server(vec![
-            ("503 Service Unavailable", r#"{"error":"overloaded"}"#.to_string()),
-            ("502 Bad Gateway", r#"{"error":"bad_gateway"}"#.to_string()),
-            ("200 OK", valid_openai_eval_body()),
-        ])
-        .await;
-
-        let router = FreeLlmRouter {
-            providers: vec![LlmProvider {
-                name: "test",
-                kind: ProviderKind::OpenAiCompatible,
-                endpoint: ep1,
-                api_key: "k1".to_string(),
-                model: "m1".to_string(),
-            }],
-            max_retries: 2,
-            backoff_base: Duration::from_millis(15),
-        ..FreeLlmRouter::bare()
-        };
-
-        let cluster = ClusteredCandidate {
-            primary: make_candidate(
-                Area::Crypto,
-                "Linear-Time ZK Verifier",
-                "We introduce a linear-time verifier.",
-                "https://arxiv.org/abs/2611.12345",
-            ),
-            fingerprint: 0,
-            cross_source_count: 1,
-            total_community_points: 0,
-            clustered_sources: Vec::new(),
-            base_score: 5.0,
-        };
-
-        let start = std::time::Instant::now();
-        let client = Client::builder().timeout(Duration::from_secs(5)).build().unwrap();
-        let eval = router
-            .evaluate(&client, &cluster)
-            .await
-            .expect("provider should recover on 3rd attempt");
-        let elapsed = start.elapsed();
-
-        assert_eq!(eval.quality, SummaryQuality::Llm);
-        assert_eq!(hits1.load(Ordering::SeqCst), 3);
-        // Backoff: 15ms + 30ms = 45ms minimum
-        assert!(
-            elapsed >= Duration::from_millis(40),
-            "expected exponential backoff >= 40ms, got {:?}",
-            elapsed
-        );
-    }
-
-    #[tokio::test]
-    async fn test_llm_router_all_fail_returns_none_for_extractive_fallback() {
-        let (ep1, _) =
-            spawn_mock_http_server(vec![("429 Too Many Requests", "{}".to_string())]).await;
-        let (ep2, _) = spawn_mock_http_server(vec![
-            ("200 OK", r#"{"choices":[{"message":{"content":"{\"headline\":\"\",\"summary\":\"\"}"}}]}"#.to_string()),
-            ("500 Internal Server Error", "{}".to_string()),
-        ])
-        .await;
-
-        let router = FreeLlmRouter {
-            providers: vec![
-                LlmProvider {
-                    name: "test",
-                    kind: ProviderKind::OpenAiCompatible,
-                    endpoint: ep1,
-                    api_key: "k1".to_string(),
-                    model: "m1".to_string(),
-                },
-                LlmProvider {
-                    name: "test",
-                    kind: ProviderKind::OpenAiCompatible,
-                    endpoint: ep2,
-                    api_key: "k2".to_string(),
-                    model: "m2".to_string(),
-                },
-            ],
-            max_retries: 1,
-            backoff_base: Duration::from_millis(1),
-        ..FreeLlmRouter::bare()
-        };
-
-        let cluster = ClusteredCandidate {
-            primary: make_candidate(
-                Area::Ai,
-                "Sparse Attention Benchmarks on ARM64",
-                "We benchmark sparse attention kernels across three ARM64 server chips. Memory bandwidth drops by 42% with no perplexity loss.",
-                "https://example.org/sparse",
-            ),
-            fingerprint: 0,
-            cross_source_count: 1,
-            total_community_points: 0,
-            clustered_sources: Vec::new(),
-            base_score: 5.0,
-        };
-
-        let client = Client::builder().timeout(Duration::from_secs(5)).build().unwrap();
-        assert!(router.evaluate(&client, &cluster).await.is_none());
-
-        let fallback = extractive_summary_synthesis(None, &cluster).await;
-        assert_eq!(fallback.quality, SummaryQuality::Extractive);
-        assert!(fallback.summary.contains("Memory bandwidth drops by 42%"));
-    }
-
-    #[tokio::test]
-    async fn non_json_success_body_is_described_and_trips_the_provider() {
-        let html = "<!DOCTYPE html><html><body>Sign in</body></html>".to_string();
-        let (ep, hits) = spawn_mock_http_server(vec![("200 OK", html); FAILURE_TRIP + 3]).await;
-        let router = FreeLlmRouter {
-            providers: vec![LlmProvider {
-                name: "test",
-                kind: ProviderKind::OpenAiCompatible,
-                endpoint: ep.clone(),
-                api_key: "k1".to_string(),
-                model: "m1".to_string(),
-            }],
-            max_retries: 2,
-            backoff_base: Duration::from_millis(1),
-            ..FreeLlmRouter::bare()
-        };
-        let cluster = ClusteredCandidate {
-            primary: make_candidate(
-                Area::Ai,
-                "Sparse Attention Benchmarks on ARM64",
-                "We benchmark sparse attention kernels across three ARM64 server chips.",
-                "https://example.org/sparse",
-            ),
-            fingerprint: 0,
-            cross_source_count: 1,
-            total_community_points: 0,
-            clustered_sources: Vec::new(),
-            base_score: 5.0,
-        };
-        let client = Client::builder().timeout(Duration::from_secs(5)).build().unwrap();
-
-        let err = call_openai_compatible_eval(&client, &ep, "k1", "m1", &cluster)
-            .await
-            .unwrap_err();
-        assert_eq!(err.0, ProviderFailure::Transient);
-        assert!(err.1.contains("HTTP 200"), "{}", err.1);
-        assert!(err.1.contains("content-type application/json"), "{}", err.1);
-        assert!(err.1.contains("<!DOCTYPE html>"), "{}", err.1);
-
-        // After FAILURE_TRIP failed calls in a row the provider is skipped, not retried forever.
-        for _ in 0..4 {
-            assert!(router.evaluate(&client, &cluster).await.is_none());
-        }
-        assert_eq!(hits.load(Ordering::SeqCst), 1 + FAILURE_TRIP);
-    }
-
-    #[test]
-    fn only_the_github_models_endpoint_gets_github_headers() {
-        assert!(is_github_models_endpoint("https://models.github.ai/inference/chat/completions"));
-        assert!(!is_github_models_endpoint("https://api.groq.com/openai/v1/chat/completions"));
-        assert!(!is_github_models_endpoint("https://models.github.ai.evil.example/x"));
-    }
-
-    #[tokio::test]
-    async fn test_llm_router_401_skips_retries_and_turkish_extractive_preserves_utf8() {
-        let (ep1, hits1) =
-            spawn_mock_http_server(vec![("401 Unauthorized", "{}".to_string())]).await;
-        let (ep2, hits2) =
-            spawn_mock_http_server(vec![("200 OK", valid_openai_eval_body())]).await;
-
-        let router = FreeLlmRouter {
-            providers: vec![
-                LlmProvider {
-                    name: "test",
-                    kind: ProviderKind::OpenAiCompatible,
-                    endpoint: ep1,
-                    api_key: "bad".to_string(),
-                    model: "m1".to_string(),
-                },
-                LlmProvider {
-                    name: "test",
-                    kind: ProviderKind::OpenAiCompatible,
-                    endpoint: ep2,
-                    api_key: "good".to_string(),
-                    model: "m2".to_string(),
-                },
-            ],
-            max_retries: 2,
-            backoff_base: Duration::from_millis(100),
-        ..FreeLlmRouter::bare()
-        };
-
-        let tr_cluster = ClusteredCandidate {
-            primary: make_candidate(
-                Area::Econ,
-                "Merkez Bankası Enflasyon Raporu ve Para Politikası Analizi",
-                "<p>Türkiye ekonomisinde çekirdek enflasyon eğilimi üçüncü çeyrekte belirgin biçimde yavaşladı. Sıkı para politikası ve makro ihtiyati adımlar talep dengelenmesini destekliyor.</p>",
-                "https://example.org/tr-rapor",
-            ),
-            fingerprint: 0,
-            cross_source_count: 1,
-            total_community_points: 0,
-            clustered_sources: Vec::new(),
-            base_score: 5.0,
-        };
-
-        let client = Client::builder().timeout(Duration::from_secs(5)).build().unwrap();
-        let eval = router.evaluate(&client, &tr_cluster).await.unwrap();
-        assert_eq!(eval.quality, SummaryQuality::Llm);
-        assert_eq!(hits1.load(Ordering::SeqCst), 1, "401 must not retry");
-        assert_eq!(hits2.load(Ordering::SeqCst), 1);
-
-        // Native Turkish extractive fallback keeps clean Turkish without template filler
-        let tr_fallback = extractive_summary_synthesis(None, &tr_cluster).await;
-        assert_eq!(tr_fallback.quality, SummaryQuality::Extractive);
-        assert_eq!(
-            tr_fallback.headline_tr.as_deref(),
-            Some("Merkez Bankası Enflasyon Raporu ve Para Politikası Analizi")
-        );
-        let tr_sum = tr_fallback.summary_tr.as_deref().unwrap_or("");
-        assert!(tr_sum.contains("çekirdek enflasyon eğilimi"));
-        assert!(!tr_sum.contains("tarafından yayımlanan"));
-
-        // Verify EvaluatedItem JSON serialization includes summary_quality
-        let evaluated = stage2_evaluate_with_quality(vec![tr_cluster], "2026-11-29", 42, false).await;
-        assert_eq!(evaluated.len(), 1);
-        let json = evaluated[0].to_json_with_quality().unwrap();
-        assert!(matches!(
-            json["summary_quality"].as_str(),
-            Some("llm") | Some("extractive")
-        ));
-    }
-
     #[test]
     fn ranking_uses_only_real_signals_when_no_model_rated_the_record() {
         assert_eq!(final_score(8.0, Some(9.0), Some(7.0)), 8.05);
@@ -2423,7 +1151,7 @@ mod tests {
              The kernels use a blocked layout. Accuracy does not change at all.",
             "https://example.org/sparse",
         )]);
-        let out = stage2_evaluate_with_quality(cluster, "2026-12-22", 1, true).await;
+        let out = stage2_evaluate_with_quality(cluster, "2026-12-22", 1, &Services::offline()).await;
         let v = out[0].to_json_with_quality().unwrap();
         assert_eq!(v["summary_quality"], "extractive");
         assert!(v["metrics"].get("llm_novelty").is_none(), "{v}");
@@ -2432,6 +1160,77 @@ mod tests {
             assert_eq!(v["detail"][section], "", "{section}");
         }
         assert!(v["detail"]["abstract_excerpt"].as_str().unwrap().contains("blocked layout"));
+    }
+
+    /// A partial LLM answer costs only the record it left out, and that one gets the fallback.
+    #[tokio::test]
+    async fn only_the_record_missing_from_the_batch_falls_back() {
+        let answer = serde_json::json!({ "items": [{
+            "id": "r1",
+            "headline": "Model headline",
+            "summary": "Model summary.",
+            "headline_tr": "Model başlığı",
+            "summary_tr": "Modelin yazdığı özet.",
+            "novelty": 8.0,
+            "rigor": 7.0
+        }]});
+        let body = serde_json::json!({ "choices": [{ "message": { "content": answer.to_string() } }] });
+        let llm = MockServer::start(vec![("200 OK", body.to_string())]).await;
+        let gtx = MockServer::start(vec![(
+            "200 OK",
+            r#"[[["Çevrilmiş başlık\n","x"],["Çevrilmiş özet cümlesi.","y"]]]"#.to_string(),
+        )])
+        .await;
+        let services = Services {
+            llm: Some((Client::new(), FreeLlmRouter::for_test(&llm.url))),
+            http: Some(Client::new()),
+            translator: GtxTranslator::with_endpoint(&gtx.url),
+            sample_texts: false,
+        };
+        let mut first = make_candidate(Area::Ai, "First story here", "First text.", "https://example.org/1");
+        first.community_points = 500;
+        let second = make_candidate(
+            Area::Ai,
+            "Unrelated kernel benchmark",
+            "Second source sentence.",
+            "https://example.org/2",
+        );
+        let clusters = stage1_cluster_and_rank(vec![first, second]);
+        let out = stage2_evaluate_with_quality(clusters, "2026-12-22", 1, &services).await;
+
+        let by_url = |u: &str| &out.iter().find(|e| e.item.url == u).unwrap().item;
+        let (a, b) = (by_url("https://example.org/1"), by_url("https://example.org/2"));
+        assert_eq!(a.summary_quality, SummaryQuality::Llm);
+        assert_eq!(a.headline, "Model headline");
+        assert_eq!(a.metrics.llm_novelty, Some(8.0));
+        assert_eq!(b.summary_quality, SummaryQuality::Extractive);
+        assert_eq!(b.summary, "Second source sentence.");
+        assert_eq!(b.headline_tr.as_deref(), Some("Çevrilmiş başlık"));
+        assert_eq!(b.summary_tr.as_deref(), Some("Çevrilmiş özet cümlesi."));
+        assert_eq!(b.metrics.llm_novelty, None);
+        assert_eq!(gtx.hits(), 1, "the summarized record needs no translation");
+    }
+
+    #[tokio::test]
+    async fn turkish_source_text_is_kept_as_the_turkish_version() {
+        let clusters = stage1_cluster_and_rank(vec![make_candidate(
+            Area::Econ,
+            "Merkez Bankası Enflasyon Raporu ve Para Politikası Analizi",
+            "<p>Türkiye ekonomisinde çekirdek enflasyon eğilimi üçüncü çeyrekte belirgin biçimde yavaşladı. Sıkı para politikası ve makro ihtiyati adımlar talep dengelenmesini destekliyor.</p>",
+            "https://example.org/tr-rapor",
+        )]);
+        let out = stage2_evaluate_with_quality(clusters, "2026-11-29", 42, &Services::offline()).await;
+        assert_eq!(out.len(), 1);
+        let item = &out[0].item;
+        assert_eq!(item.summary_quality, SummaryQuality::Extractive);
+        assert_eq!(
+            item.headline_tr.as_deref(),
+            Some("Merkez Bankası Enflasyon Raporu ve Para Politikası Analizi")
+        );
+        let tr_sum = item.summary_tr.as_deref().unwrap_or("");
+        assert!(tr_sum.contains("çekirdek enflasyon eğilimi"));
+        assert!(!tr_sum.contains("tarafından yayımlanan"));
+        assert_eq!(out[0].to_json_with_quality().unwrap()["summary_quality"], "extractive");
     }
 
     #[test]

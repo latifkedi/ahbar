@@ -150,6 +150,15 @@ fn queued_run_moves_to_the_branch_tip_before_the_gate_decides() {
     assert_eq!(git(&sb.second, &["rev-parse", "HEAD"]), git(&sb.first, &["rev-parse", "HEAD"]));
 }
 
+/// GitHub Models was shut down on 30.07.2026; the job must not keep asking for its permission.
+#[test]
+fn workflow_grants_no_permission_nobody_uses() {
+    let wf = workflow_source();
+    assert!(!wf.contains("GITHUB_MODELS"));
+    assert!(!wf.contains("models: read"));
+    assert!(wf.contains("permissions:\n  contents: write\n"));
+}
+
 /// Publishing from a tree of unknown age is worse than not publishing: the step must fail.
 #[test]
 fn sync_step_fails_closed_when_the_tip_cannot_be_fetched() {

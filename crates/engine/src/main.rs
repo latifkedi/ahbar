@@ -1,8 +1,12 @@
 mod emit;
 mod freshness;
 mod ingest;
+mod llm;
 mod mailer;
 mod seed;
+#[cfg(test)]
+mod test_http;
+mod translate;
 mod triage;
 #[cfg(test)]
 mod workflow_tests;
@@ -134,9 +138,14 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         let clusters = triage::stage1_cluster_and_rank(raw_candidates);
         let clusters_formed = clusters.len();
 
+        let services = if offline_mode {
+            triage::Services::offline()
+        } else {
+            triage::Services::live()
+        };
         let next_issue_number = compute_issue_number(&root_dir, &date_str);
         let items =
-            triage::stage2_evaluate_and_summarize(clusters, &date_str, next_issue_number, offline_mode)
+            triage::stage2_evaluate_and_summarize(clusters, &date_str, next_issue_number, &services)
                 .await;
         if items.is_empty() {
             // An empty issue file would mark the day as published and block every later run.
@@ -152,7 +161,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             if !items.is_empty() && extractive == items.len() {
                 println!("::warning::Tüm LLM çağrıları başarısız oldu: {}/{} madde çıkarımsal (extractive) kaldı; sağlayıcı hata satırlarına bakın.", extractive, items.len());
             } else if extractive > 0 {
-                println!("[Ahbar Engine] LLM özeti: {} llm, {} extractive", items.len() - extractive, extractive);
+                println!("::warning::LLM özeti eksik: {}/{} madde çıkarımsal (extractive) kaldı.", extractive, items.len());
             }
         }
         let top_picks_count = items.iter().filter(|i| i.is_top_pick).count();
@@ -449,7 +458,7 @@ fn should_skip_send(in_ci: bool, secret_weak: bool) -> bool {
 fn has_llm_key() -> bool {
     [
         "FREELLMAPI_KEY", "OPENAI_API_KEY", "GEMINI_API_KEY", "GROQ_API_KEY", "CEREBRAS_API_KEY",
-        "OPENROUTER_API_KEY", "MISTRAL_API_KEY", "GITHUB_MODELS_TOKEN",
+        "OPENROUTER_API_KEY", "MISTRAL_API_KEY",
     ]
     .iter()
     .any(|k| env_nonempty(k).is_some())

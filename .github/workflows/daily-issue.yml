@@ -35,8 +35,6 @@ on:
 
 permissions:
   contents: write
-  # Lets the engine use GitHub Models with the workflow token as a free second LLM provider.
-  models: read
 
 # One run at a time; never cancel a run that may be mid-delivery.
 concurrency:
@@ -121,8 +119,6 @@ jobs:
           CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
-          GITHUB_MODELS_TOKEN: ${{ secrets.GITHUB_MODELS_TOKEN || github.token }}
-          GITHUB_MODELS_MODEL: ${{ secrets.GITHUB_MODELS_MODEL }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           RESEND_AUDIENCE_ID: ${{ secrets.RESEND_AUDIENCE_ID }}
           EMAIL_PROVIDER: ${{ secrets.EMAIL_PROVIDER }}
