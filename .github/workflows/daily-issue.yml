@@ -84,9 +84,9 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
         run: |
           SKIP=false
-          TODAY=$(TZ=Europe/Istanbul date +%Y-%m-%d)
+          # One call: two could fall on either side of midnight.
+          read -r TODAY HOUR <<< "$(TZ=Europe/Istanbul date '+%Y-%m-%d %H')"
           if [ "$EVENT_NAME" = "schedule" ]; then
-            HOUR=$(TZ=Europe/Istanbul date +%H)
             if [ -f "data/issues/${TODAY}.json" ]; then
               if [ "$HOUR" -ge 12 ] && grep -qs "\"done:${TODAY}\"" data/dispatch-log.json; then
                 SKIP=true
@@ -158,6 +158,8 @@ jobs:
             echo "No changes to publish."
             exit 0
           fi
+          # The pages are made from this tree: its app.js and style.css give the version stamp.
+          PAGES_FROM=$(git rev-parse HEAD)
           git commit -m "$MESSAGE"
           for ATTEMPT in 1 2 3; do
             echo "Sync & push attempt ${ATTEMPT}/3..."
@@ -192,6 +194,20 @@ jobs:
                 sleep 2
                 continue
               fi
+            fi
+            # Somebody pushed meanwhile. Pages made from the old tree would undo a change to
+            # index.html and carry an old version stamp, which fails the tests of every later run:
+            # take the new shell and write today's issue into it again.
+            TIP=$(git rev-parse "origin/${GITHUB_REF_NAME}")
+            if [ "$TIP" != "$PAGES_FROM" ] && [[ " $* " == *" index.html "* ]]; then
+              git checkout "$TIP" -- index.html sw.js
+              if ! cargo run --release -p ahbar-engine -- --root . --date "$ISSUE_DATE" --refresh-pages; then
+                echo "::error::Pages could not be rebuilt on the new branch tip"
+                exit 1
+              fi
+              git add index.html sw.js k/
+              git commit --amend --no-edit -q
+              PAGES_FROM="$TIP"
             fi
             if git push origin "HEAD:${GITHUB_REF_NAME}"; then
               exit 0

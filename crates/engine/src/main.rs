@@ -9,8 +9,6 @@ mod subscribers;
 mod test_http;
 mod translate;
 mod triage;
-#[cfg(test)]
-mod workflow_tests;
 
 use ahbar_shared::{
     env_nonempty, Area, ContentFilter, DailyIssue, DigestDensity, DigestFrequency, DigestMode,
@@ -69,6 +67,14 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         "[Ahbar Engine] {:?} issue for {} (offline={}, deliver_only={})",
         edition_type, date_str, offline_mode, deliver_only
     );
+
+    // Used by the workflow when somebody pushed while the issue was being built.
+    if args.iter().any(|a| a == "--refresh-pages") {
+        let issue = load_existing_issue(&root_dir, &date_str)
+            .ok_or_else(|| format!("{date_str} sayısı yok; sayfalar yenilenemedi"))?;
+        emit::emit_pages(&root_dir, &issue)?;
+        return Ok(());
+    }
 
     let force_regen = !deliver_only && args.iter().any(|a| a == "--force-regenerate");
     let existing_issue = if force_regen {

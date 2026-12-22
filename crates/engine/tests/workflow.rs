@@ -173,7 +173,7 @@ fn sync_step_fails_closed_when_the_tip_cannot_be_fetched() {
 /// Runs the gate as a scheduled run at `hour` o'clock TSİ of 2026-12-22; true when it skips.
 fn gate_skips(repo: &Path, event: &str, hour: &str) -> bool {
     let script = step_script(&workflow_source(), "Decide whether this run has work to do");
-    let clock = "date() { case \"$1\" in +%H) echo \"$FAKE_HOUR\";; *) echo 2026-12-22;; esac; }\n";
+    let clock = "date() { echo \"2026-12-22 $FAKE_HOUR\"; }\n";
     let output = repo.parent().unwrap().join("gate-output");
     let _ = fs::remove_file(&output);
     let out = run_script(
@@ -227,6 +227,11 @@ fn publish(repo: &Path, step: &str) -> Output {
     let helper = step_script(&wf, "Prepare the push helper").replace("sleep 2", ":");
     let out = run_script(&helper, repo, &envs);
     assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
+    // `cargo run ... -- <arguments>` starts the engine that was built for this test.
+    let file = repo.parent().unwrap().join("commit-and-push.sh");
+    let engine = env!("CARGO_BIN_EXE_ahbar-engine").replace('\\', "/");
+    let cargo = format!("cargo() {{ while [ \"$1\" != -- ]; do shift; done; shift; \"{engine}\" \"$@\"; }}\n");
+    fs::write(&file, cargo + &fs::read_to_string(&file).unwrap()).unwrap();
     run_script(&step_script(&wf, step), repo, &envs)
 }
 
@@ -282,6 +287,75 @@ fn issue_is_pushed_before_delivery_and_the_ledger_after_it_whatever_happens() {
     let head = git(&sb.first, &["rev-parse", "HEAD"]);
     assert!(publish(&sb.first, "Push the dispatch ledger").status.success());
     assert_eq!(git(&sb.first, &["rev-parse", "HEAD"]), head);
+}
+
+fn engine(repo: &Path, args: &[&str]) {
+    let out = Command::new(env!("CARGO_BIN_EXE_ahbar-engine"))
+        .args(["--date", "2026-12-22", "--root"])
+        .arg(repo)
+        .args(args)
+        .env_remove("GITHUB_OUTPUT")
+        .output()
+        .unwrap();
+    assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
+}
+
+/// The version stamp of a page or of sw.js.
+fn stamp(text: &str, before: &str) -> String {
+    let at = text.find(before).unwrap_or_else(|| panic!("no {before}")) + before.len();
+    text[at..].chars().take_while(char::is_ascii_hexdigit).collect()
+}
+
+/// While an issue is built, somebody pushes a new app.js with its new index.html and sw.js. The
+/// issue's own copies used to win the rebase: the new page was undone, the stamp no longer matched
+/// app.js, and `cargo test` stopped every later run.
+#[test]
+fn a_page_change_pushed_while_the_issue_is_built_survives_with_the_right_stamp() {
+    let sb = Sandbox::new("race");
+    let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..");
+    for name in ["index.html", "sw.js", "app.js", "style.css", "boot.js", "manifest.json"] {
+        fs::copy(root.join(name), sb.first.join(name)).unwrap();
+    }
+    git(&sb.first, &["add", "."]);
+    git(&sb.first, &["commit", "-q", "-m", "shell"]);
+    git(&sb.first, &["push", "-q", "origin", "main"]);
+    git(&sb.second, &["pull", "-q"]);
+
+    // The run builds its issue from the old tree.
+    engine(&sb.first, &["--offline"]);
+
+    // Meanwhile: new code, a page changed right beside the generated parts, new stamps.
+    let edit = |name: &str, f: &dyn Fn(String) -> String| {
+        let path = sb.second.join(name);
+        fs::write(&path, f(fs::read_to_string(&path).unwrap())).unwrap();
+    };
+    let old = stamp(&fs::read_to_string(sb.second.join("sw.js")).unwrap(), "const VERSION = \"");
+    edit("app.js", &|t| t + "\n// new code\n");
+    edit("index.html", &|t| {
+        t.replace(&old, "aaaaaaaaaaaa").replace("<!-- AHBAR:DATE -->", "<i>new page</i><!-- AHBAR:DATE -->")
+    });
+    edit("sw.js", &|t| t.replace(&old, "aaaaaaaaaaaa"));
+    git(&sb.second, &["commit", "-q", "-am", "new page"]);
+    git(&sb.second, &["push", "-q", "origin", "main"]);
+
+    let out = publish(&sb.first, "Commit & push daily issue artifacts");
+    assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
+
+    git(&sb.second, &["pull", "-q"]);
+    let read = |name: &str| fs::read_to_string(sb.second.join(name)).unwrap();
+    let page = read("index.html");
+    assert!(read("app.js").contains("// new code"));
+    assert!(page.contains("<i>new page</i><!-- AHBAR:DATE --><b>22 Aralık 2026</b>"), "{page}");
+    assert!(page.contains("data-pre=\"1\""), "today's issue is on the page");
+    assert!(sb.second.join("data/issues/2026-12-22.json").exists());
+
+    // What a run of the engine on the published tree would write is already there.
+    let stamps = || [stamp(&read("index.html"), "app.js?v="), stamp(&read("sw.js"), "const VERSION = \""), stamp(&read("k/index.html"), "?v=")];
+    let published = stamps();
+    assert!(published.iter().all(|s| *s == published[0] && *s != old && *s != "aaaaaaaaaaaa"), "{published:?}");
+    engine(&sb.second, &["--refresh-pages"]);
+    assert_eq!(stamps(), published);
+    assert_eq!(git(&sb.second, &["status", "--short", "index.html", "sw.js", "k"]), "");
 }
 
 #[test]

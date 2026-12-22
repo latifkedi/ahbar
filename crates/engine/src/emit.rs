@@ -27,12 +27,9 @@ pub fn emit_all(
     let data_dir = root_dir.join("data");
     let issues_dir = data_dir.join("issues");
     let feed_dir = root_dir.join("feed");
-    let k_tr_dir = root_dir.join("k");
-    let k_en_dir = k_tr_dir.join("en");
 
     fs::create_dir_all(&issues_dir).map_err(|e| e.to_string())?;
     fs::create_dir_all(&feed_dir).map_err(|e| e.to_string())?;
-    fs::create_dir_all(&k_en_dir).map_err(|e| e.to_string())?;
 
     // 1. Full bilingual data/latest.json + data/issues/<date>.json
     let latest_json = serde_json::to_string_pretty(issue).map_err(|e| e.to_string())?;
@@ -117,7 +114,16 @@ pub fn emit_all(
         fs::write(root_dir.join(&rel_path), xml).map_err(|e| e.to_string())?;
     }
 
-    // 7. Plain-text static editions
+    // 7. The pages that carry the asset version
+    emit_pages(root_dir, issue)
+}
+
+/// Writes the plain-text editions, the pre-rendered front page and the asset version into the
+/// shell as it is on disk. Also run on its own after a rebase: the shell may be a newer one then.
+pub fn emit_pages(root_dir: &Path, issue: &DailyIssue) -> Result<(), String> {
+    let k_tr_dir = root_dir.join("k");
+    let k_en_dir = k_tr_dir.join("en");
+    fs::create_dir_all(&k_en_dir).map_err(|e| e.to_string())?;
     let version = asset_version(root_dir);
     fs::write(
         k_tr_dir.join("index.html"),
@@ -130,7 +136,6 @@ pub fn emit_all(
     )
     .map_err(|e| e.to_string())?;
 
-    // 8. Pre-render the front page into index.html and stamp asset versions
     inject_prerender_into_index_html(root_dir, issue, &version)?;
     stamp_service_worker(root_dir, &version)?;
 
