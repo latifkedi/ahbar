@@ -12,11 +12,13 @@ on:
     #   - after 12:00 TSİ, with today's issue published, a run exits at once.
     # Even hourly runs get skipped or delayed for hours, so the morning window (02:00-08:59 UTC =
     # 05:00-11:59 TSİ) has two extra triggers at other off-peak minutes (:41 and :53), i.e. three
-    # chances per hour there. Extra runs are safe: runs queue under the concurrency group below
-    # (a running job is never cancelled; at most one waiting run is replaced by a newer one), a
-    # published day is never rebuilt, and e-mail goes out once per subscriber (dispatch ledger,
-    # saved after every send). Note: before 12:00 TSİ a run on a published day still does the full
-    # build/test/send pass (~10 min); the repo is public, so Actions minutes are free.
+    # chances per hour there. Runs queue under the concurrency group below (a running job is never
+    # cancelled; at most one waiting run is replaced by a newer one). Queueing alone does NOT make
+    # extra runs safe: a queued run is pinned to the commit that existed when it was triggered, so
+    # it would not see the issue and the dispatch ledger the previous run just pushed (15.12.2026:
+    # the same issue was built and mailed twice). That is why the job checks out the branch tip and
+    # re-syncs to it before the gate decides anything. Before 12:00 TSİ a run on a published day
+    # still does the build/test/deliver pass (~10 min); the repo is public, so minutes are free.
     - cron: "17 * * * *"
     - cron: "41 2-8 * * *"
     - cron: "53 2-8 * * *"
@@ -46,8 +48,34 @@ jobs:
     name: Ingest, Triage, Synthesize & Publish Issue
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      # Without `ref`, checkout takes the SHA of the triggering event, which is stale for a run
+      # that waited in the queue. The branch name makes it take the tip instead.
+      - name: Checkout branch tip
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      # Belt and braces: the gate reads data/issues and the dispatch ledger, so it must never run
+      # on an old tree. If the tip cannot be fetched the run stops here instead of guessing.
+      - name: Sync to the current branch tip
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          SYNCED=0
+          for ATTEMPT in 1 2 3; do
+            if git fetch --no-tags origin "$BRANCH"; then
+              SYNCED=1
+              break
+            fi
+            echo "::warning::branch tip fetch failed (attempt ${ATTEMPT}/3)"
+            sleep $((ATTEMPT * 5))
+          done
+          if [ "$SYNCED" -ne 1 ]; then
+            echo "::error::Could not fetch ${BRANCH}; stopping so an old tree is never published."
+            exit 1
+          fi
+          git reset --hard FETCH_HEAD
+          git log -1 --format='Working on %h (%cI) %s'
 
       - name: Decide whether this run has work to do
         id: gate

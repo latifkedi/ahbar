@@ -4,6 +4,8 @@ mod ingest;
 mod mailer;
 mod seed;
 mod triage;
+#[cfg(test)]
+mod workflow_tests;
 
 use ahbar_shared::{
     env_nonempty, Area, ContentFilter, DailyIssue, DigestDensity, DigestFrequency, DigestMode,
