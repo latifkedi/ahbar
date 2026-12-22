@@ -116,12 +116,12 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         // Drop stale items and anything a recent issue already ran, so the same story
         // cannot sit on the front page day after day.
         if !offline_mode {
-            let recent_urls = freshness::recent_issue_urls(
+            let published = freshness::PublishedMemory::load(
                 &root_dir,
                 &date_str,
                 freshness::REPEAT_LOOKBACK_DAYS,
             );
-            let (kept, fstats) = freshness::filter_candidates(raw_candidates, now, &recent_urls);
+            let (kept, fstats) = freshness::filter_candidates(raw_candidates, now, &published);
             println!(
                 "[Ahbar Engine] Freshness: kept {}, dropped {} stale, {} already published in the last {} days",
                 fstats.kept,

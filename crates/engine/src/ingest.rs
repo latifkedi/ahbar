@@ -488,7 +488,6 @@ async fn fetch_single_source(
 fn parse_rss_or_atom(bytes: &[u8], src: &SourceDescriptor) -> Result<Vec<RawCandidate>, String> {
     let feed = feed_rs::parser::parse(bytes).map_err(|e| e.to_string())?;
     let mut out = Vec::new();
-    let now_iso = Utc::now().to_rfc3339();
 
     for entry in feed.entries.into_iter().take(35) {
         let raw_title = entry
@@ -574,7 +573,8 @@ fn parse_rss_or_atom(bytes: &[u8], src: &SourceDescriptor) -> Result<Vec<RawCand
             .published
             .or(entry.updated)
             .map(|dt| dt.to_rfc3339())
-            .unwrap_or_else(|| now_iso.clone());
+            // An undated record stays undated: today's date would be made up.
+            .unwrap_or_default();
 
         let area = infer_area_override(src.area, &raw_title, &raw_summary, &final_url, &raw_tags);
 
@@ -623,7 +623,6 @@ struct HnHit {
 fn parse_hn_algolia(bytes: &[u8], src: &SourceDescriptor) -> Result<Vec<RawCandidate>, String> {
     let parsed: HnAlgoliaResponse = serde_json::from_slice(bytes).map_err(|e| e.to_string())?;
     let mut out = Vec::new();
-    let now_iso = Utc::now().to_rfc3339();
 
     for hit in parsed.hits {
         let title = match hit.title {
@@ -678,7 +677,7 @@ fn parse_hn_algolia(bytes: &[u8], src: &SourceDescriptor) -> Result<Vec<RawCandi
             discussion_label: Some(format!("HN ({} pts)", points)),
             community_points: points,
             raw_tags,
-            published_at: hit.created_at.unwrap_or_else(|| now_iso.clone()),
+            published_at: hit.created_at.unwrap_or_default(),
         });
     }
 
@@ -716,7 +715,6 @@ fn parse_hf_daily_papers(
     let entries: Vec<HfDailyPaperEntry> =
         serde_json::from_slice(bytes).map_err(|e| e.to_string())?;
     let mut out = Vec::new();
-    let now_iso = Utc::now().to_rfc3339();
 
     for entry in entries.into_iter().take(25) {
         let p = entry.paper;
@@ -775,7 +773,7 @@ fn parse_hf_daily_papers(
             discussion_label: Some(format!("HF Papers ({}▲)", upvotes)),
             community_points: upvotes * 3,
             raw_tags,
-            published_at: entry.published_at.unwrap_or_else(|| now_iso.clone()),
+            published_at: entry.published_at.unwrap_or_default(),
         });
     }
 

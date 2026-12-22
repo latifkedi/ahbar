@@ -1067,6 +1067,12 @@ fn build_atom_feed(
     for item in items.iter().take(40) {
         let item_detail_url = format!("{}/?item={}", base, encode_uri_component(&item.id));
         let safe_url = sanitize_http_url(&item.url).unwrap_or_else(|| item_detail_url.clone());
+        // `<updated>` is mandatory in Atom; an undated record gets the time of the issue.
+        let entry_updated = if item.published_at.trim().is_empty() {
+            updated_iso
+        } else {
+            &item.published_at
+        };
         xml.push_str("  <entry>\n");
         xml.push_str(&format!(
             "    <title>{}</title>\n",
@@ -1087,7 +1093,7 @@ fn build_atom_feed(
         ));
         xml.push_str(&format!(
             "    <updated>{}</updated>\n",
-            escape_xml(&item.published_at)
+            escape_xml(entry_updated)
         ));
         xml.push_str(&format!(
             "    <summary type=\"html\">{}</summary>\n",
@@ -1276,6 +1282,15 @@ mod tests {
             loaded += 1;
         }
         assert!(loaded > 0);
+    }
+
+    #[test]
+    fn undated_record_still_gives_a_valid_atom_entry() {
+        let mut issue = sample_issue();
+        issue.items[0].published_at = String::new();
+        let xml = build_atom_feed("t", "s", "https://x.org", "feed.xml", "2026-12-22T05:00:00Z", &issue.items);
+        assert!(!xml.contains("<updated></updated>"));
+        assert_eq!(xml.matches("<updated>2026-12-22T05:00:00Z</updated>").count(), 2);
     }
 
     #[test]
