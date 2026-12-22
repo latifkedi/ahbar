@@ -15,7 +15,7 @@ impl Root {
         fs::create_dir_all(dir.join("data")).unwrap();
         // The static shell the engine writes into, as it is in the repository.
         let repo = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
-        for name in ["index.html", "sw.js", "app.js", "style.css", "boot.js", "manifest.webmanifest"] {
+        for name in ["index.html", "sw.js", "app.js", "style.css", "boot.js", "manifest.json"] {
             if repo.join(name).exists() {
                 fs::copy(repo.join(name), dir.join(name)).unwrap();
             }
@@ -79,6 +79,10 @@ fn offline_run_writes_a_complete_issue() {
     assert_eq!(root.json("data/latest.en.json")["date"], DATE);
     assert_eq!(root.json("data/archive.json")[0]["date"], DATE);
     assert!(fs::read_to_string(root.0.join("feed.xml")).unwrap().contains("<feed"));
+    // The real shell still has the places the engine writes the day into.
+    let index = fs::read_to_string(root.0.join("index.html")).unwrap();
+    assert!(index.contains("<b>22 Aralık 2026</b> · Salı"));
+    assert!(!stdout(&out).contains("index.html içinde"), "{}", stdout(&out));
 }
 
 /// Sample records are invented, so an offline run must not deliver them even when asked to.

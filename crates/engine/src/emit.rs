@@ -1,5 +1,5 @@
 use ahbar_shared::{
-    latex_to_html_math, sanitize_http_url, ArchiveEntry, Area, DailyIssue, NewsItem,
+    latex_to_html_math, sanitize_http_url, ArchiveEntry, Area, DailyIssue, EditionType, NewsItem,
     SourceHealthRecord, SummaryQuality, TechnicalDetail, CANON_TAGS,
 };
 use chrono::{Datelike, NaiveDate, Weekday};
@@ -730,7 +730,9 @@ fn build_static_directory_html(issue: &DailyIssue, is_tr: bool, version: &str) -
                 )),
                 None => html.push_str(&format!("<h3 class=\"hl\">{}</h3>", latex_to_html_math(&head))),
             }
-            html.push_str(&format!("<p class=\"dek\">{}</p>", latex_to_html_math(&sum)));
+            if !dek_adds_nothing(&sum, &head) {
+                html.push_str(&format!("<p class=\"dek\">{}</p>", latex_to_html_math(&sum)));
+            }
             if !item.tags.is_empty() {
                 html.push_str("<p class=\"tags\">");
                 html.push_str(
@@ -894,9 +896,59 @@ fn inject_prerender_into_index_html(
         }
     }
 
+    stamp_masthead(&mut index_html, issue);
+
     index_html = set_asset_query_versions(&index_html, version);
     fs::write(&index_path, index_html).map_err(|e| e.to_string())?;
     Ok(())
+}
+
+/// Writes the issue number, edition, date and record count into the static masthead, which is
+/// what search engines and readers without JavaScript see. The headline sentence belongs to the
+/// page: only its two numbers are replaced. A missing place is reported and skipped.
+fn stamp_masthead(html: &mut String, issue: &DailyIssue) {
+    let (day, weekday) = long_date(&issue.date, true);
+    let edition = match issue.edition_type {
+        EditionType::Weekend => "Hafta sonu baskısı",
+        EditionType::Daily => "Günlük baskı",
+    };
+    let missing = |what: &str| println!("::warning::index.html içinde {what} bulunamadı; eski metin kaldı.");
+
+    for (id, text) in [
+        ("ear-l", format!("<b>Sayı {}</b> · {edition}", issue.issue_number)),
+        ("ear-r", format!("<b>{}</b> · {}", escape_xml(&day), escape_xml(&weekday))),
+    ] {
+        match element_text_range(html, id) {
+            Some(range) => html.replace_range(range, &text),
+            None => missing(&format!("id=\"{id}\"")),
+        }
+    }
+
+    static NUMBERS: OnceLock<[Regex; 2]> = OnceLock::new();
+    let [number, count] = NUMBERS.get_or_init(|| {
+        [r"Sayı \d+", r"<em>\d+</em>"].map(|p| Regex::new(p).expect("valid masthead pattern"))
+    });
+    let Some(range) = element_text_range(html, "hero") else {
+        return missing("id=\"hero\"");
+    };
+    let hero = html[range.clone()].to_string();
+    if !number.is_match(&hero) || !count.is_match(&hero) {
+        return missing("başlıktaki sayı ve kayıt adedi");
+    }
+    let hero = number.replace(&hero, format!("Sayı {}", issue.issue_number));
+    let hero = count.replace(&hero, format!("<em>{}</em>", issue.items.len()));
+    html.replace_range(range, &hero);
+}
+
+/// Byte range of the content of the element with this id. Enough for the masthead, whose
+/// elements never contain another element of their own kind.
+fn element_text_range(html: &str, id: &str) -> Option<std::ops::Range<usize>> {
+    let at = html.find(&format!(" id=\"{id}\""))?;
+    let open = html[..at].rfind('<')?;
+    let tag: String = html[open + 1..].chars().take_while(char::is_ascii_alphanumeric).collect();
+    let start = at + html[at..].find('>')? + 1;
+    let end = start + html[start..].find(&format!("</{tag}>"))?;
+    Some(start..end)
 }
 
 fn update_archive_index(data_dir: &Path, issue: &DailyIssue) -> Result<(), String> {
@@ -1479,6 +1531,39 @@ mod tests {
             1,
             "k/en/index.html must flag exactly the Extractive item even without boilerplate"
         );
+    }
+
+    /// The masthead stood at issue 41 of 28 November for weeks.
+    #[test]
+    fn masthead_follows_the_issue_and_survives_a_changed_page() {
+        let issue = sample_issue();
+        let mut html = "<p class=\"ear\" id=\"ear-l\"><b>Sayı 1</b> · eski</p>\n<p id=\"ear-r\">eski</p>\n<h1 class=\"hero\" id=\"hero\">Sayı 1: <em>90</em> kayıt, 3 dilde.</h1><p>kalan</p>".to_string();
+        stamp_masthead(&mut html, &issue);
+        let (no, n) = (issue.issue_number, issue.items.len());
+        assert_eq!(
+            html,
+            format!("<p class=\"ear\" id=\"ear-l\"><b>Sayı {no}</b> · Hafta sonu baskısı</p>\n<p id=\"ear-r\"><b>28 Kasım 2026</b> · Cumartesi</p>\n<h1 class=\"hero\" id=\"hero\">Sayı {no}: <em>{n}</em> kayıt, 3 dilde.</h1><p>kalan</p>")
+        );
+        let once = html.clone();
+        stamp_masthead(&mut html, &issue);
+        assert_eq!(html, once, "idempotent");
+
+        for odd in ["", "<main></main>", "<h1 id=\"hero\">Başka bir cümle</h1>", "<p id=\"ear-l\">", "<p id=\"ear-l\""] {
+            let mut html = odd.to_string();
+            stamp_masthead(&mut html, &issue);
+            assert_eq!(html, odd);
+        }
+    }
+
+    #[test]
+    fn plain_text_edition_does_not_print_the_headline_twice() {
+        let mut issue = sample_issue();
+        issue.items.truncate(1);
+        issue.items[0].headline = "A headline that says everything".into();
+        issue.items[0].summary = "A headline that says everything.".into();
+        assert!(!build_static_directory_html(&issue, false, "v").contains("class=\"dek\""));
+        issue.items[0].summary = "The team measured something new.".into();
+        assert!(build_static_directory_html(&issue, false, "v").contains("class=\"dek\""));
     }
 
     #[test]
