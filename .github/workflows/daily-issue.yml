@@ -8,8 +8,9 @@ on:
     # "gate" step below keeps the extra runs cheap:
     #   - before 05:00 TSİ nothing is built (arXiv and the morning feeds are not in yet);
     #   - the first run from 05:00 TSİ builds today's issue;
-    #   - later runs until 12:00 TSİ only resume e-mail delivery (the engine is idempotent);
-    #   - after 12:00 TSİ, with today's issue published, a run exits at once.
+    #   - later runs until 12:00 TSİ only resume delivery (the engine is idempotent);
+    #   - after 12:00 TSİ a run exits at once if today's issue is published and the dispatch ledger
+    #     shows that a delivery pass ran for it.
     # Even hourly runs get skipped or delayed for hours, so the morning window (02:00-08:59 UTC =
     # 05:00-11:59 TSİ) has two extra triggers at other off-peak minutes (:41 and :53), i.e. three
     # chances per hour there. Runs queue under the concurrency group below (a running job is never
@@ -45,6 +46,8 @@ jobs:
   publish-daily-issue:
     name: Ingest, Triage, Synthesize & Publish Issue
     runs-on: ubuntu-latest
+    # The default is six hours, during which a hung run would block every later one.
+    timeout-minutes: 75
     steps:
       # Without `ref`, checkout takes the SHA of the triggering event, which is stale for a run
       # that waited in the queue. The branch name makes it take the tip instead.
@@ -77,15 +80,17 @@ jobs:
 
       - name: Decide whether this run has work to do
         id: gate
+        env:
+          EVENT_NAME: ${{ github.event_name }}
         run: |
           SKIP=false
-          if [ "${{ github.event_name }}" = "schedule" ]; then
+          TODAY=$(TZ=Europe/Istanbul date +%Y-%m-%d)
+          if [ "$EVENT_NAME" = "schedule" ]; then
             HOUR=$(TZ=Europe/Istanbul date +%H)
-            TODAY=$(TZ=Europe/Istanbul date +%Y-%m-%d)
             if [ -f "data/issues/${TODAY}.json" ]; then
-              if [ "$HOUR" -ge 12 ]; then
+              if [ "$HOUR" -ge 12 ] && grep -qs "\"${TODAY}\"" data/dispatch-log.json; then
                 SKIP=true
-                echo "Issue ${TODAY} is already published and it is past 12:00 TSİ; nothing to do."
+                echo "Issue ${TODAY} is published and delivered and it is past 12:00 TSİ; nothing to do."
               fi
             elif [ "$HOUR" -lt 5 ]; then
               SKIP=true
@@ -93,6 +98,8 @@ jobs:
             fi
           fi
           echo "skip=${SKIP}" >> "$GITHUB_OUTPUT"
+          # One date for the whole job, so a run across midnight delivers the issue it built.
+          echo "date=${TODAY}" >> "$GITHUB_OUTPUT"
 
       - name: Install Rust toolchain
         if: steps.gate.outputs.skip != 'true'
@@ -106,9 +113,13 @@ jobs:
         if: steps.gate.outputs.skip != 'true'
         run: cargo test --workspace
 
-      - name: Run Ahbar Engine (Ingest + Triage + Emit Issue & Atom Feeds)
+      - name: Build today's issue
+        id: build
         if: steps.gate.outputs.skip != 'true'
+        timeout-minutes: 40
         env:
+          ISSUE_DATE: ${{ steps.gate.outputs.date }}
+          FORCE_REGENERATE: ${{ github.event.inputs.force_regenerate }}
           FREELLMAPI_URL: ${{ secrets.FREELLMAPI_URL }}
           FREELLMAPI_KEY: ${{ secrets.FREELLMAPI_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
@@ -119,6 +130,94 @@ jobs:
           CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          AHBAR_SITE_URL: "https://latifkedi.github.io/ahbar"
+        run: |
+          FORCE_FLAG=""
+          if [ "$FORCE_REGENERATE" = "true" ]; then
+            FORCE_FLAG="--force-regenerate"
+          fi
+          cargo run --release -p ahbar-engine -- --root . --date "$ISSUE_DATE" $FORCE_FLAG
+
+      # Used twice below: for the issue before anything is sent, for the ledger afterwards.
+      - name: Prepare the push helper
+        if: steps.gate.outputs.skip != 'true'
+        run: |
+          cat > "$RUNNER_TEMP/commit-and-push.sh" <<'HELPER'
+          # usage: commit-and-push.sh <commit message> <path>...
+          set -eo pipefail
+          MESSAGE="$1"
+          shift
+          git config user.name "ahbar-bot"
+          git config user.email "actions@github.com"
+          git add "$@"
+          # data/subscribers.json is gitignored (personal data) and must never be staged.
+          git rm --cached --ignore-unmatch -q data/subscribers.json
+          if git diff --cached --quiet; then
+            echo "No changes to publish."
+            exit 0
+          fi
+          git commit -m "$MESSAGE"
+          for ATTEMPT in 1 2 3; do
+            echo "Sync & push attempt ${ATTEMPT}/3..."
+            if ! git fetch origin "${GITHUB_REF_NAME}"; then
+              echo "::warning::git fetch failed on attempt ${ATTEMPT}/3"
+              sleep 2
+              continue
+            fi
+            # During rebase, 'theirs' is our freshly generated commit while 'ours' is upstream.
+            if ! git rebase -X theirs "origin/${GITHUB_REF_NAME}"; then
+              CONFLICTS=$(git diff --name-only --diff-filter=U)
+              SAFE_ONLY=1
+              if [ -n "$CONFLICTS" ]; then
+                while IFS= read -r f; do
+                  case "$f" in
+                    data/*|feed.xml|feed/*|k/*|index.html|sw.js)
+                      git checkout --theirs -- "$f" && git add -- "$f"
+                      ;;
+                    *)
+                      SAFE_ONLY=0
+                      ;;
+                  esac
+                done <<< "$CONFLICTS"
+              else
+                SAFE_ONLY=0
+              fi
+              if [ "$SAFE_ONLY" -eq 1 ] && GIT_EDITOR=true git rebase --continue; then
+                echo "Resolved generated artifact conflict in favor of current dispatch."
+              else
+                echo "::warning::Unresolvable rebase conflict on attempt ${ATTEMPT}/3"
+                git rebase --abort || true
+                sleep 2
+                continue
+              fi
+            fi
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              exit 0
+            fi
+            echo "::warning::git push rejected on attempt ${ATTEMPT}/3; retrying..."
+            sleep 2
+          done
+          echo "::error::Push failed after 3 attempts: ${MESSAGE}"
+          exit 1
+          HELPER
+
+      # Before delivery: a mail must not link to a page that is not published, and a run that
+      # cannot push must not send, because the next run would build and send the issue again.
+      - name: Commit & push daily issue artifacts
+        if: steps.gate.outputs.skip != 'true'
+        env:
+          ISSUE_DATE: ${{ steps.gate.outputs.date }}
+        run: |
+          bash "$RUNNER_TEMP/commit-and-push.sh" "chore(issue): publish daily dispatch for ${ISSUE_DATE}" \
+            data/ feed.xml feed/ k/ index.html sw.js
+
+      - name: Deliver the published issue
+        id: deliver
+        if: steps.gate.outputs.skip != 'true'
+        timeout-minutes: 15
+        env:
+          ISSUE_DATE: ${{ steps.gate.outputs.date }}
+          SEND_EMAILS: ${{ github.event.inputs.send_emails }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           RESEND_AUDIENCE_ID: ${{ secrets.RESEND_AUDIENCE_ID }}
           EMAIL_PROVIDER: ${{ secrets.EMAIL_PROVIDER }}
@@ -141,74 +240,32 @@ jobs:
           AHBAR_API_URL: ${{ secrets.AHBAR_API_URL }}
         run: |
           SEND_EMAIL_FLAG=""
-          if [ "${{ github.event.inputs.send_emails }}" != "false" ]; then
+          if [ "$SEND_EMAILS" != "false" ]; then
             SEND_EMAIL_FLAG="--send-emails"
           fi
-          FORCE_FLAG=""
-          if [ "${{ github.event.inputs.force_regenerate }}" = "true" ]; then
-            FORCE_FLAG="--force-regenerate"
-          fi
-          cargo run --release -p ahbar-engine -- --root . $SEND_EMAIL_FLAG $FORCE_FLAG --send-telegram
+          cargo run --release -p ahbar-engine -- --root . --date "$ISSUE_DATE" --deliver-only --send-telegram $SEND_EMAIL_FLAG
 
-
-      - name: Commit & push daily issue artifacts
-        if: steps.gate.outputs.skip != 'true'
+      # Whatever became of the delivery (failed, timed out, cancelled), the ledger of what did go
+      # out must reach the branch, or the next run sends it again.
+      - name: Push the dispatch ledger
+        if: always() && contains(fromJSON('["success", "failure", "cancelled"]'), steps.deliver.outcome)
+        env:
+          ISSUE_DATE: ${{ steps.gate.outputs.date }}
         run: |
-          git config user.name "ahbar-bot"
-          git config user.email "actions@github.com"
-          # data/subscribers.json is gitignored (personal data) and must never be staged.
-          git add data/ feed.xml feed/ k/ index.html sw.js
-          git rm --cached --ignore-unmatch -q data/subscribers.json
-          if git diff --cached --quiet; then
-            echo "No changes in issue artifacts."
-          else
-            ISSUE_DATE=$(TZ=Europe/Istanbul date +"%Y-%m-%d")
-            git commit -m "chore(issue): publish daily dispatch for ${ISSUE_DATE}"
-            PUSHED=0
-            for ATTEMPT in 1 2 3; do
-              echo "Sync & push attempt ${ATTEMPT}/3..."
-              if ! git fetch origin "${GITHUB_REF_NAME}"; then
-                echo "::warning::git fetch failed on attempt ${ATTEMPT}/3"
-                sleep 2
-                continue
-              fi
-              # During rebase, 'theirs' is our freshly generated commit while 'ours' is upstream.
-              if ! git rebase -X theirs "origin/${GITHUB_REF_NAME}"; then
-                CONFLICTS=$(git diff --name-only --diff-filter=U)
-                SAFE_ONLY=1
-                if [ -n "$CONFLICTS" ]; then
-                  while IFS= read -r f; do
-                    case "$f" in
-                      data/*|feed.xml|feed/*|k/*|index.html|sw.js)
-                        git checkout --theirs -- "$f" && git add -- "$f"
-                        ;;
-                      *)
-                        SAFE_ONLY=0
-                        ;;
-                    esac
-                  done <<< "$CONFLICTS"
-                else
-                  SAFE_ONLY=0
-                fi
-                if [ "$SAFE_ONLY" -eq 1 ] && GIT_EDITOR=true git rebase --continue; then
-                  echo "Resolved generated artifact conflict in favor of current dispatch."
-                else
-                  echo "::warning::Unresolvable rebase conflict on attempt ${ATTEMPT}/3"
-                  git rebase --abort || true
-                  sleep 2
-                  continue
-                fi
-              fi
-              if git push origin "HEAD:${GITHUB_REF_NAME}"; then
-                PUSHED=1
-                break
-              fi
-              echo "::warning::git push rejected on attempt ${ATTEMPT}/3; retrying..."
-              sleep 2
-            done
-            if [ "$PUSHED" -ne 1 ]; then
-              echo "::error::Failed to push daily issue artifacts after 3 attempts."
-              exit 1
-            fi
+          if [ ! -f data/dispatch-log.json ]; then
+            echo "No ledger yet."
+            exit 0
           fi
+          # Leftovers of an interrupted delivery must not stop the rebase.
+          rm -f data/dispatch-log.json.tmp
+          bash "$RUNNER_TEMP/commit-and-push.sh" "chore(issue): record deliveries for ${ISSUE_DATE}" \
+            data/dispatch-log.json
 
+      # The issue is out either way; a red run is how somebody finds out that it is a poor one.
+      - name: Flag a low-quality issue
+        if: always() && steps.build.outputs.degraded != ''
+        env:
+          PROBLEM: ${{ steps.build.outputs.degraded }}
+        run: |
+          echo "::error::${PROBLEM}"
+          exit 1

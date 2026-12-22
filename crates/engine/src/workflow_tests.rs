@@ -169,3 +169,130 @@ fn sync_step_fails_closed_when_the_tip_cannot_be_fetched() {
     let out = run_script(&script, &sb.second, &[("BRANCH", "main")]);
     assert!(!out.status.success());
 }
+
+/// Runs the gate as a scheduled run at `hour` o'clock TSİ of 2026-12-22; true when it skips.
+fn gate_skips(repo: &Path, event: &str, hour: &str) -> bool {
+    let script = step_script(&workflow_source(), "Decide whether this run has work to do");
+    let clock = "date() { case \"$1\" in +%H) echo \"$FAKE_HOUR\";; *) echo 2026-12-22;; esac; }\n";
+    let output = repo.parent().unwrap().join("gate-output");
+    let _ = fs::remove_file(&output);
+    let out = run_script(
+        &format!("{clock}{script}"),
+        repo,
+        &[
+            ("EVENT_NAME", event),
+            ("FAKE_HOUR", hour),
+            ("GITHUB_OUTPUT", &output.to_string_lossy().replace('\\', "/")),
+        ],
+    );
+    assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
+    let text = fs::read_to_string(output).unwrap();
+    assert!(text.contains("date=2026-12-22\n"), "{text}");
+    text.contains("skip=true")
+}
+
+#[test]
+fn gate_keeps_working_until_the_issue_is_built_and_delivered() {
+    let sb = Sandbox::new("gate");
+    let repo = &sb.first;
+    assert!(gate_skips(repo, "schedule", "04"), "too early to build");
+    assert!(!gate_skips(repo, "schedule", "05"));
+    assert!(!gate_skips(repo, "schedule", "16"), "a late first run still builds");
+
+    commit_file(repo, "data/issues/2026-12-22.json", "{}\n", "issue");
+    assert!(!gate_skips(repo, "schedule", "11"), "until noon delivery is resumed");
+    assert!(!gate_skips(repo, "schedule", "16"), "published but never delivered");
+
+    commit_file(repo, "data/dispatch-log.json", "{\"2026-12-22\":[\"run:done\"]}\n", "ledger");
+    assert!(!gate_skips(repo, "schedule", "11"));
+    assert!(gate_skips(repo, "schedule", "12"));
+    assert!(!gate_skips(repo, "workflow_dispatch", "16"), "a manual run always works");
+}
+
+/// Runs a publishing step, the push helper installed first, as the job does.
+fn publish(repo: &Path, step: &str) -> Output {
+    let wf = workflow_source();
+    let temp = repo.parent().unwrap().to_string_lossy().replace('\\', "/");
+    let envs = [
+        ("RUNNER_TEMP", temp.as_str()),
+        ("GITHUB_REF_NAME", "main"),
+        ("ISSUE_DATE", "2026-12-22"),
+    ];
+    let helper = step_script(&wf, "Prepare the push helper").replace("sleep 2", ":");
+    let out = run_script(&helper, repo, &envs);
+    assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
+    run_script(&step_script(&wf, step), repo, &envs)
+}
+
+fn write_artifacts(repo: &Path, text: &str) {
+    for rel in ["data/latest.json", "feed.xml", "feed/all.xml", "k/index.html", "index.html", "sw.js"] {
+        let path = repo.join(rel);
+        fs::create_dir_all(path.parent().unwrap()).unwrap();
+        fs::write(path, text).unwrap();
+    }
+}
+
+#[test]
+fn issue_is_pushed_before_delivery_and_the_ledger_after_it_whatever_happens() {
+    let wf = workflow_source();
+    let at = |name: &str| wf.find(&format!("- name: {name}\n")).unwrap_or_else(|| panic!("{name}"));
+    let order = [
+        at("Build today's issue"),
+        at("Commit & push daily issue artifacts"),
+        at("Deliver the published issue"),
+        at("Push the dispatch ledger"),
+        at("Flag a low-quality issue"),
+    ];
+    assert!(order.windows(2).all(|w| w[0] < w[1]));
+    let (build, deliver) = (&wf[order[0]..order[1]], &wf[order[2]..order[3]]);
+    assert!(!build.contains("--send-") && !build.contains("TELEGRAM") && !build.contains("SMTP_"));
+    assert!(deliver.contains("--deliver-only") && deliver.contains("--send-telegram"));
+    assert!(!deliver.contains("always()"), "an issue that could not be pushed is not delivered");
+    assert!(wf[order[3]..order[4]].contains("if: always() && contains("));
+
+    let sb = Sandbox::new("publish");
+    write_artifacts(&sb.first, "issue");
+    fs::write(sb.first.join("data/subscribers.json"), "secret").unwrap();
+    let out = publish(&sb.first, "Commit & push daily issue artifacts");
+    assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
+    let files = git(&sb.first, &["ls-tree", "-r", "--name-only", "origin/main"]);
+    assert!(files.contains("k/index.html"), "{files}");
+    assert!(!files.contains("subscribers.json"), "{files}");
+
+    // Somebody pushes while the mails go out; the delivery then dies half way.
+    git(&sb.second, &["pull", "-q"]);
+    commit_file(&sb.second, "app.js", "new code\n", "code");
+    git(&sb.second, &["push", "-q", "origin", "main"]);
+    fs::write(sb.first.join("data/dispatch-log.json"), "{\"2026-12-22\":[\"h1:abc\"]}\n").unwrap();
+    fs::write(sb.first.join("data/dispatch-log.json.tmp"), "half").unwrap();
+    let out = publish(&sb.first, "Push the dispatch ledger");
+    assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
+    git(&sb.second, &["pull", "-q"]);
+    let ledger = fs::read_to_string(sb.second.join("data/dispatch-log.json")).unwrap();
+    assert!(ledger.contains("h1:abc"));
+    assert!(sb.second.join("app.js").exists(), "the other push is kept");
+
+    // Nothing new: no empty commit, no failure.
+    let head = git(&sb.first, &["rev-parse", "HEAD"]);
+    assert!(publish(&sb.first, "Push the dispatch ledger").status.success());
+    assert_eq!(git(&sb.first, &["rev-parse", "HEAD"]), head);
+}
+
+#[test]
+fn failed_push_fails_the_step() {
+    let sb = Sandbox::new("push-fail");
+    write_artifacts(&sb.first, "issue");
+    git(&sb.first, &["remote", "set-url", "origin", "missing.git"]);
+    let out = publish(&sb.first, "Commit & push daily issue artifacts");
+    assert!(!out.status.success());
+    assert!(String::from_utf8_lossy(&out.stdout).contains("::error::Push failed"));
+}
+
+#[test]
+fn low_quality_issue_ends_in_a_red_run() {
+    let sb = Sandbox::new("quality");
+    let script = step_script(&workflow_source(), "Flag a low-quality issue");
+    let out = run_script(&script, &sb.first, &[("PROBLEM", "Sayı düşük kaliteyle çıktı")]);
+    assert!(!out.status.success());
+    assert!(String::from_utf8_lossy(&out.stdout).contains("::error::Sayı düşük"));
+}

@@ -23,6 +23,7 @@ use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::env;
 use std::fs;
 use std::path::{Path, PathBuf};
+use std::time::Duration;
 
 const DEV_HMAC_SECRET: &str = "ahbar-default-dev-hmac-secret-key";
 const LEDGER_PREFIX: &str = "h1:";
@@ -56,21 +57,19 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let site_base_url = resolve_site_base_url_with(env_nonempty);
     let in_ci = env_nonempty("GITHUB_ACTIONS").is_some() || env_nonempty("CI").is_some();
     let (hmac_secret, secret_weak) = resolve_hmac_secret(env_nonempty("AHBAR_HMAC_SECRET"));
-    if in_ci && !offline_mode {
-        if secret_weak {
-            println!("::warning::AHBAR_HMAC_SECRET tanımsız veya varsayılan; geliştirme anahtarı kullanılıyor. Gerçek bir secret tanımlayın (eklenince o günün defteri atlanır, çift gönderim olmaz).");
-        }
-        if !has_llm_key() {
-            println!("::warning::Hiç LLM API anahtarı tanımlı değil; özetler çıkarımsal moda düşecek.");
-        }
+    // Delivery is a run of its own in the workflow: the issue is committed and pushed first, so
+    // no mail points at a page that is not there yet. This mode never builds anything.
+    let deliver_only = args.iter().any(|a| a == "--deliver-only");
+    if in_ci && !offline_mode && !deliver_only && !has_llm_key() {
+        println!("::warning::Hiç LLM API anahtarı tanımlı değil; özetler çıkarımsal moda düşecek.");
     }
 
     println!(
-        "[Ahbar Engine] Building {:?} Issue for {} (offline={})",
-        edition_type, date_str, offline_mode
+        "[Ahbar Engine] {:?} issue for {} (offline={}, deliver_only={})",
+        edition_type, date_str, offline_mode, deliver_only
     );
 
-    let force_regen = args.iter().any(|a| a == "--force-regenerate");
+    let force_regen = !deliver_only && args.iter().any(|a| a == "--force-regenerate");
     let existing_issue = if force_regen {
         None
     } else {
@@ -86,6 +85,10 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 issue.issue_number, issue.date
             );
             (issue, None)
+        }
+        None if deliver_only => {
+            println!("::warning::{date_str} sayısı yok; gönderilecek bir şey bulunamadı.");
+            return Ok(());
         }
         None => {
         // First of all, so that a damaged archive stops the run before anything is written.
@@ -158,17 +161,6 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             return Err("no items collected".into());
         }
 
-        if has_llm_key() && !offline_mode {
-            let extractive = items
-                .iter()
-                .filter(|i| i.summary_quality != SummaryQuality::Llm)
-                .count();
-            if !items.is_empty() && extractive == items.len() {
-                println!("::warning::Tüm LLM çağrıları başarısız oldu: {}/{} madde çıkarımsal (extractive) kaldı; sağlayıcı hata satırlarına bakın.", extractive, items.len());
-            } else if extractive > 0 {
-                println!("::warning::LLM özeti eksik: {}/{} madde çıkarımsal (extractive) kaldı.", extractive, items.len());
-            }
-        }
         let top_picks_count = items.iter().filter(|i| i.is_top_pick).count();
         let sources_healthy = health_records
             .iter()
@@ -197,6 +189,9 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         };
 
         emit::emit_all(&root_dir, &issue, &health_records, &site_base_url)?;
+        if !offline_mode {
+            report_quality(&issue.stats, has_llm_key());
+        }
 
         // Render sample email previews (10 areas × 3 items = 30 items) in both English and Turkish
         let default_prefs = SubscriptionPreferences {
@@ -233,31 +228,132 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         return Ok(());
     }
 
-    let wants_send = args.iter().any(|a| a == "--send-emails");
-    let skip_send = wants_send && should_skip_send(in_ci, secret_weak);
-    if skip_send {
-        println!("::error::AHBAR_HMAC_SECRET tanımsız; e-posta gönderimi atlandı (abonelikten çıkma bağlantıları sahtelenebilirdi)");
-    }
-    if wants_send && !skip_send {
-        let client = reqwest::Client::new();
-        let default_lang = env_nonempty("AHBAR_EMAIL_LANG").unwrap_or_else(|| "tr".to_string());
+    let send_mail = args.iter().any(|a| a == "--send-emails");
+    let send_telegram = args.iter().any(|a| a == "--send-telegram");
+    if send_mail || send_telegram {
+        let client = reqwest::Client::builder()
+            .connect_timeout(Duration::from_secs(10))
+            .timeout(DELIVERY_TIMEOUT)
+            .build()?;
         let ledger_path = root_dir.join("data").join("dispatch-log.json");
-        let subscribers = collect_active_subscribers(&client, &root_dir, &default_lang).await;
+        // Without the ledger nobody knows who already got today's issue: send nothing.
+        let mut ledger = open_ledger(&ledger_path, &hmac_secret).map_err(|e| {
+            println!("::error::{e}; çift gönderim olmasın diye hiçbir şey gönderilmedi.");
+            e
+        })?;
+        let mut delivery = Delivery {
+            client: &client,
+            issue: &issue,
+            site_base_url: &site_base_url,
+            ledger_path: &ledger_path,
+            ledger: &mut ledger,
+        };
+        if send_telegram {
+            if let Some((token, chat_id)) = resolve_telegram_credentials_with(env_nonempty) {
+                delivery.telegram(mailer::TELEGRAM_API, &token, &chat_id).await?;
+            }
+        }
+        if send_mail {
+            if should_skip_send(in_ci, secret_weak) {
+                println!("::error::AHBAR_HMAC_SECRET tanımsız; e-posta gönderimi atlandı (abonelikten çıkma bağlantıları sahtelenebilirdi)");
+            } else {
+                let force = args.iter().any(|a| a == "--force-send-emails" || a == "--force-resend");
+                delivery.mail(&root_dir, &hmac_secret, force).await?;
+            }
+        }
+        delivery.record([PASS_DONE.to_string()])?;
+    }
 
-        let Some(mut ledger) = prepare_dispatch_session(&ledger_path, &hmac_secret, &subscribers) else {
+    println!(
+        "[Ahbar Engine] Issue #{} ({}) -> {} qualified items ({} Top Picks, {} in 10x3 email)",
+        issue.issue_number,
+        issue.date,
+        issue.stats.qualified_items,
+        issue.stats.top_picks_count,
+        preview_count.unwrap_or(0)
+    );
+
+    Ok(())
+}
+
+/// Longest wait for one delivery request. Without a limit a hanging connection held the job, and
+/// with it the queue of later runs, for hours.
+const DELIVERY_TIMEOUT: Duration = Duration::from_secs(30);
+
+/// Ledger entry of a day: the Telegram digest went out.
+const TELEGRAM_SENT: &str = "tg:sent";
+/// Ledger entry of a day: one delivery pass ran to its end. The workflow gate looks for the day in
+/// the ledger, so that an issue whose delivery never ran is still delivered after 12:00.
+const PASS_DONE: &str = "run:done";
+
+/// One delivery pass over an issue that is already published.
+struct Delivery<'a> {
+    client: &'a reqwest::Client,
+    issue: &'a DailyIssue,
+    site_base_url: &'a str,
+    ledger_path: &'a Path,
+    ledger: &'a mut Ledger,
+}
+
+impl Delivery<'_> {
+    fn has(&self, entry: &str) -> bool {
+        self.ledger.get(&self.issue.date).is_some_and(|day| day.contains(entry))
+    }
+
+    /// Writes entries of the day to disk at once, so a crash later in the pass never causes a
+    /// second delivery. If that fails the pass must stop.
+    fn record(&mut self, entries: impl IntoIterator<Item = String>) -> Result<(), String> {
+        self.ledger.entry(self.issue.date.clone()).or_default().extend(entries);
+        save_dispatch_ledger(self.ledger_path, self.ledger).map_err(|e| {
+            println!("::error::Gönderim defteri yazılamadı ({e}); gönderim durduruldu.");
+            e
+        })
+    }
+
+    /// Sends the digest once a day; a failed attempt is repeated by the next pass.
+    async fn telegram(&mut self, api: &str, token: &str, chat_id: &str) -> Result<(), String> {
+        if self.has(TELEGRAM_SENT) {
+            println!("[Ahbar Engine] Telegram digest for {} was already sent.", self.issue.date);
+            return Ok(());
+        }
+        let sent = mailer::dispatch_telegram_digest(
+            self.client,
+            api,
+            self.issue,
+            token,
+            chat_id,
+            self.site_base_url,
+        )
+        .await;
+        match sent {
+            Ok(_) => {
+                println!("[Ahbar Engine] Telegram digest sent.");
+                self.record([TELEGRAM_SENT.to_string()])
+            }
+            Err(e) => {
+                println!("::warning::Telegram gönderimi başarısız: {}", e.replace(char::is_control, " "));
+                Ok(())
+            }
+        }
+    }
+
+    /// Mails every subscriber the ledger does not list for this day yet.
+    async fn mail(&mut self, root_dir: &Path, hmac_secret: &str, force_resend: bool) -> Result<(), String> {
+        let default_lang = env_nonempty("AHBAR_EMAIL_LANG").unwrap_or_else(|| "tr".to_string());
+        let subscribers = collect_active_subscribers(self.client, root_dir, &default_lang).await;
+        if subscribers.is_empty() {
             if env_nonempty("AHBAR_TO_EMAIL").is_none() {
                 println!("::warning::Abone kaynağı yok — AHBAR_TO_EMAIL secret'ı tanımlayın");
             }
             println!("[Ahbar Engine] Notice: --send-emails specified but no active subscribers found (check AHBAR_SUBSCRIBERS_URL, RESEND_AUDIENCE_ID, AHBAR_SHEET_CSV_URL, or AHBAR_TO_EMAIL)");
-            return finalize_run(&args, &root_dir, &issue, preview_count, &site_base_url).await;
-        };
-        let force_resend = args.iter().any(|a| a == "--force-send-emails" || a == "--force-resend");
-        let fp = ledger_fingerprint(&hmac_secret);
-        let key_mismatch = !force_resend && fingerprint_conflict(&ledger, &issue.date, &fp);
-        if key_mismatch {
-            println!("::warning::Defter anahtarı değişmiş (parmak izi uyuşmuyor); {} günü için kimlere gönderildiği bilinmiyor, çift gönderimi önlemek için bugünkü gönderim atlandı.", issue.date);
+            return Ok(());
         }
-        let mut dispatched_count = 0;
+        let issue = self.issue;
+        let fp = ledger_fingerprint(hmac_secret);
+        if !force_resend && fingerprint_conflict(self.ledger, &issue.date, &fp) {
+            println!("::warning::Defter anahtarı değişmiş (parmak izi uyuşmuyor); {} günü için kimlere gönderildiği bilinmiyor, çift gönderimi önlemek için bugünkü gönderim atlandı.", issue.date);
+            return Ok(());
+        }
         let api_base = env_nonempty("AHBAR_API_URL");
         let sender_mailbox = mailer::sender_mailbox_with(env_nonempty);
         if api_base.is_none() && sender_mailbox.is_none() {
@@ -268,16 +364,12 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             "[Ahbar Engine] Starting automated daily dispatch to {} unique subscriber(s)...",
             subscribers.len()
         );
-
-        for sub in subscribers.iter().filter(|_| !key_mismatch) {
+        let mut dispatched_count = 0;
+        for sub in &subscribers {
             let norm_email = normalize_email(&sub.email);
-            let key = ledger_key(&hmac_secret, &norm_email);
-            let tag = &key[LEDGER_PREFIX.len()..LEDGER_PREFIX.len() + 8];
-            if !force_resend
-                && ledger
-                    .get(&issue.date)
-                    .is_some_and(|sent| sent.contains(&key))
-            {
+            let key = ledger_key(hmac_secret, &norm_email);
+            let tag = key[LEDGER_PREFIX.len()..LEDGER_PREFIX.len() + 8].to_string();
+            if !force_resend && self.has(&key) {
                 println!(
                     "[Ahbar Engine] Skipping subscriber {}: already received today's issue ({}). Use --force-resend to override.",
                     tag, issue.date
@@ -285,7 +377,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 continue;
             }
 
-            let selected = mailer::select_items_for_subscriber(&issue, sub);
+            let selected = mailer::select_items_for_subscriber(issue, sub);
             if selected.is_empty() {
                 continue;
             }
@@ -293,16 +385,16 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 api_base.as_deref(),
                 sender_mailbox.as_deref(),
                 &norm_email,
-                &hmac_secret,
+                hmac_secret,
                 &sub.lang,
             );
             let links =
-                mailer::MailLinks::new(&site_base_url, &norm_email, &hmac_secret, unsubscribe);
+                mailer::MailLinks::new(self.site_base_url, &norm_email, hmac_secret, unsubscribe);
             let bundle = mailer::render_digest_email_bundle(
-                &issue,
+                issue,
                 &selected,
                 &links,
-                &site_base_url,
+                self.site_base_url,
                 &sub.lang,
             );
             let subject = if sub.lang == "tr" {
@@ -312,7 +404,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             };
 
             match mailer::dispatch_email_multipart(
-                &client,
+                self.client,
                 &norm_email,
                 &subject,
                 &bundle.text,
@@ -326,11 +418,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                         "[Ahbar Engine] Successfully delivered issue to subscriber {} via {}",
                         tag, provider
                     );
-                    // Persist after EVERY success so a crash mid-run never causes a re-send.
-                    let day = ledger.entry(issue.date.clone()).or_default();
-                    day.insert(key);
-                    day.insert(fp.clone());
-                    save_dispatch_ledger(&ledger_path, &ledger);
+                    self.record([key, fp.clone()])?;
                     dispatched_count += 1;
                 }
                 Err(e) => println!(
@@ -341,54 +429,46 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             }
         }
         println!("[Ahbar Engine] Dispatch complete: {} new delivery(ies).", dispatched_count);
+        Ok(())
     }
-
-    finalize_run(&args, &root_dir, &issue, preview_count, &site_base_url).await
 }
 
-async fn finalize_run(
-    args: &[String],
-    _root_dir: &Path,
-    issue: &DailyIssue,
-    preview_count: Option<usize>,
-    site_base_url: &str,
-) -> Result<(), Box<dyn std::error::Error>> {
-    if preview_count.is_some()
-        && (args.iter().any(|a| a == "--send-telegram")
-            || env_nonempty("TELEGRAM_BOT_TOKEN").is_some())
-    {
-        if let Some((token, chat_id)) = resolve_telegram_credentials_with(env_nonempty) {
-            let client = reqwest::Client::new();
-            match mailer::dispatch_telegram_digest(
-                &client,
-                issue,
-                &token,
-                &chat_id,
-                site_base_url,
-            )
-            .await
-            {
-                Ok(_) => println!(
-                    "[Ahbar Engine] Dispatched Telegram daily digest to {}",
-                    chat_id
-                ),
-                Err(e) => eprintln!("[Ahbar Engine] Telegram dispatch error: {}", e),
-            }
+/// Reports an issue that went out far below its usual quality. The issue is still published; the
+/// workflow marks the run as failed at its very end when `degraded` is set.
+fn report_quality(stats: &IssueStats, llm_expected: bool) {
+    let extractive = stats.qualified_items - stats.llm_count.min(stats.qualified_items);
+    if llm_expected && extractive > 0 {
+        println!("::warning::LLM özeti eksik: {}/{} madde çıkarımsal (extractive) kaldı.", extractive, stats.qualified_items);
+    }
+    let Some(problem) = quality_problem(stats, llm_expected) else {
+        return;
+    };
+    println!("::warning::{problem}");
+    if let Some(path) = env_nonempty("GITHUB_OUTPUT") {
+        let line = format!("degraded={problem}\n");
+        let written = fs::OpenOptions::new()
+            .append(true)
+            .open(path)
+            .and_then(|mut f| std::io::Write::write_all(&mut f, line.as_bytes()));
+        if let Err(e) = written {
+            println!("::warning::Kalite durumu iş akışına yazılamadı: {e}");
         }
     }
-
-    println!(
-        "[Ahbar Engine] Emitted Issue #{} ({}) -> {} qualified items ({} Top Picks, {} in 10x3 email)",
-        issue.issue_number,
-        issue.date,
-        issue.stats.qualified_items,
-        issue.stats.top_picks_count,
-        preview_count.unwrap_or(0)
-    );
-
-    Ok(())
 }
 
+/// One line saying what is wrong when fewer than half of the records have what they should.
+fn quality_problem(stats: &IssueStats, llm_expected: bool) -> Option<String> {
+    let total = stats.qualified_items;
+    let mut lacking = Vec::new();
+    if llm_expected && stats.llm_count * 2 < total {
+        lacking.push(format!("{}/{total} kayıtta yapay zekâ özeti", stats.llm_count));
+    }
+    if stats.tr_count * 2 < total {
+        lacking.push(format!("{}/{total} kayıtta Türkçe metin", stats.tr_count));
+    }
+    (!lacking.is_empty())
+        .then(|| format!("Sayı düşük kaliteyle çıktı: yalnız {} var.", lacking.join(", ")))
+}
 
 /// Footer links of the published sample mails. Those files are public, so they carry neither the
 /// real sender address nor a token made with the real secret.
@@ -527,44 +607,34 @@ fn load_existing_issue(root_dir: &Path, date: &str) -> Option<DailyIssue> {
     serde_json::from_str::<DailyIssue>(&raw).ok().filter(|i| i.date == date)
 }
 
-fn load_dispatch_ledger(path: &Path) -> Ledger {
-    if path.exists() {
-        if let Ok(raw) = fs::read_to_string(path) {
-            if let Ok(map) = serde_json::from_str::<Ledger>(&raw) {
-                return map;
-            }
-        }
-    }
-    Ledger::new()
+/// Reads the ledger; only a file that does not exist yet counts as empty.
+fn load_dispatch_ledger(path: &Path) -> Result<Ledger, String> {
+    let raw = match fs::read_to_string(path) {
+        Ok(raw) => raw,
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(Ledger::new()),
+        Err(e) => return Err(format!("Gönderim defteri okunamadı: {e}")),
+    };
+    serde_json::from_str(&raw).map_err(|e| format!("Gönderim defteri bozuk: {e}"))
 }
 
 /// Atomic write: temp file in the same directory, then rename over the ledger.
-fn save_dispatch_ledger(path: &Path, ledger: &Ledger) {
-    if let Ok(json) = serde_json::to_string_pretty(ledger) {
-        let tmp = path.with_extension("json.tmp");
-        if fs::write(&tmp, json).is_ok() && fs::rename(&tmp, path).is_err() {
-            let _ = fs::remove_file(&tmp);
-            eprintln!("[Ahbar Engine] Warning: could not persist dispatch ledger");
-        }
-    }
+fn save_dispatch_ledger(path: &Path, ledger: &Ledger) -> Result<(), String> {
+    let json = serde_json::to_string_pretty(ledger).map_err(|e| e.to_string())?;
+    let tmp = path.with_extension("json.tmp");
+    fs::write(&tmp, json).and_then(|()| fs::rename(&tmp, path)).map_err(|e| {
+        let _ = fs::remove_file(&tmp);
+        e.to_string()
+    })
 }
 
-/// Always loads and migrates any legacy plaintext entries in `dispatch-log.json`
-/// BEFORE checking whether there are active subscribers (even when subscriber count is 0).
-fn prepare_dispatch_session(
-    ledger_path: &Path,
-    hmac_secret: &str,
-    subscribers: &[SubscriptionPreferences],
-) -> Option<Ledger> {
-    let mut ledger = load_dispatch_ledger(ledger_path);
+/// Loads the ledger and rewrites any legacy plain address in it before anything else happens,
+/// whether or not there is anyone to deliver to.
+fn open_ledger(path: &Path, hmac_secret: &str) -> Result<Ledger, String> {
+    let mut ledger = load_dispatch_ledger(path)?;
     if migrate_ledger(&mut ledger, hmac_secret) {
-        save_dispatch_ledger(ledger_path, &ledger);
+        save_dispatch_ledger(path, &ledger)?;
     }
-    if subscribers.is_empty() {
-        None
-    } else {
-        Some(ledger)
-    }
+    Ok(ledger)
 }
 
 fn is_valid_email(e: &str) -> bool {
@@ -853,16 +923,18 @@ mod tests {
     fn test_ledger_is_hashed_atomic_and_persistent() {
         let dir = tmp_dir("ledger");
         let path = dir.join("dispatch-log.json");
-        let mut ledger = load_dispatch_ledger(&path);
+        let mut ledger = load_dispatch_ledger(&path).unwrap();
         let key = ledger_key("s3cret", "Reader@Example.org ");
         assert_eq!(key, ledger_key("s3cret", "reader@example.org"));
         assert_ne!(key, ledger_key("other", "reader@example.org"));
         ledger.entry("2026-10-20".into()).or_default().insert(key.clone());
-        save_dispatch_ledger(&path, &ledger);
+        save_dispatch_ledger(&path, &ledger).unwrap();
         assert!(!path.with_extension("json.tmp").exists());
         let raw = fs::read_to_string(&path).unwrap();
         assert!(!raw.contains('@'));
-        assert!(load_dispatch_ledger(&path)["2026-10-20"].contains(&key));
+        assert!(load_dispatch_ledger(&path).unwrap()["2026-10-20"].contains(&key));
+        fs::write(&path, "{\"2026-10-20\": [").unwrap();
+        assert!(load_dispatch_ledger(&path).is_err(), "a damaged ledger is not an empty one");
         let _ = fs::remove_dir_all(&dir);
     }
 
@@ -885,6 +957,57 @@ mod tests {
             .filter(|e| !ledger["d"].contains(&ledger_key("k", e)))
             .collect();
         assert_eq!(todo, vec!["b@example.org"]);
+    }
+
+    #[test]
+    fn quality_is_reported_when_most_records_lack_a_summary_or_turkish() {
+        let stats = |llm_count, tr_count| IssueStats {
+            qualified_items: 90,
+            llm_count,
+            tr_count,
+            ..Default::default()
+        };
+        assert_eq!(quality_problem(&stats(45, 45), true), None);
+        let both = quality_problem(&stats(0, 0), true).unwrap();
+        assert!(both.contains("0/90 kayıtta yapay zekâ özeti, 0/90 kayıtta Türkçe"), "{both}");
+        assert!(!both.contains('\n'), "it becomes one line of GITHUB_OUTPUT");
+        assert!(quality_problem(&stats(44, 90), true).is_some());
+        assert_eq!(quality_problem(&stats(0, 90), false), None, "no key, no expectation");
+        assert_eq!(quality_problem(&IssueStats::default(), true), None);
+    }
+
+    /// Telegram used to be tried only by the run that built the issue: a failure was final.
+    #[tokio::test]
+    async fn telegram_goes_out_once_and_is_repeated_after_a_failure() {
+        let dir = tmp_dir("telegram");
+        let path = dir.join("dispatch-log.json");
+        let _ = fs::remove_file(&path);
+        let server = test_http::MockServer::start(vec![
+            ("500 Internal Server Error", "{\"ok\":false}".to_string()),
+            ("200 OK", "{\"ok\":true}".to_string()),
+        ])
+        .await;
+        let issue: DailyIssue = serde_json::from_value(serde_json::json!({
+            "issue_number": 7, "date": "2026-12-22", "edition_type": "daily",
+            "generated_at": "2026-12-22T05:00:00Z", "stats": IssueStats::default(), "items": []
+        }))
+        .unwrap();
+        let client = reqwest::Client::new();
+        for (pass, hits, sent) in [(1, 1, false), (2, 2, true), (3, 2, true)] {
+            // Every pass reads the ledger from disk, as a new run does.
+            let mut ledger = open_ledger(&path, "k").unwrap();
+            let mut delivery = Delivery {
+                client: &client,
+                issue: &issue,
+                site_base_url: "https://example.org",
+                ledger_path: &path,
+                ledger: &mut ledger,
+            };
+            delivery.telegram(&server.url, "1:t", "42").await.unwrap();
+            assert_eq!(server.hits(), hits, "pass {pass}");
+            assert_eq!(delivery.has(TELEGRAM_SENT), sent, "pass {pass}");
+        }
+        let _ = fs::remove_dir_all(&dir);
     }
 
     #[test]
@@ -960,8 +1083,7 @@ mod tests {
         let path = dir.join("dispatch-log.json");
         fs::write(&path, r#"{"2026-10-20":["legacy@example.org"]}"#).unwrap();
 
-        let session = prepare_dispatch_session(&path, "test-secret-1234", &[]);
-        assert!(session.is_none(), "0 subscribers returns None for dispatch");
+        open_ledger(&path, "test-secret-1234").unwrap();
 
         let raw = fs::read_to_string(&path).unwrap();
         assert!(!raw.contains('@'), "plaintext address must not remain on disk");

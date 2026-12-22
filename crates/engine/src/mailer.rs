@@ -1751,15 +1751,18 @@ pub fn build_telegram_digest_text(issue: &DailyIssue, site_base_url: &str) -> St
 }
 
 /// Dispatches a high-priority summary of the daily issue to Telegram via Bot API.
+pub const TELEGRAM_API: &str = "https://api.telegram.org";
+
 pub async fn dispatch_telegram_digest(
     client: &Client,
+    api: &str,
     issue: &DailyIssue,
     bot_token: &str,
     chat_id: &str,
     site_base_url: &str,
 ) -> Result<String, String> {
     let text = build_telegram_digest_text(issue, site_base_url);
-    let url = format!("https://api.telegram.org/bot{}/sendMessage", bot_token);
+    let url = format!("{}/bot{}/sendMessage", api, bot_token);
     let payload = serde_json::json!({
         "chat_id": chat_id,
         "text": text,

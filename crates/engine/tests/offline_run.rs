@@ -23,7 +23,7 @@ impl Root {
         Root(dir)
     }
 
-    fn run(&self, extra: &[&str], envs: &[(&str, &str)]) -> Output {
+    fn engine(&self, extra: &[&str], envs: &[(&str, &str)]) -> Output {
         let mut cmd = Command::new(env!("CARGO_BIN_EXE_ahbar-engine"));
         cmd.env_clear();
         for keep in ["PATH", "SystemRoot", "TEMP", "TMP", "TMPDIR", "HOME"] {
@@ -31,11 +31,15 @@ impl Root {
                 cmd.env(keep, v);
             }
         }
-        cmd.args(["--offline", "--date", DATE, "--root"])
+        cmd.args(["--date", DATE, "--root"])
             .arg(&self.0)
             .args(extra)
             .envs(envs.iter().copied());
         cmd.output().expect("run engine")
+    }
+
+    fn run(&self, extra: &[&str], envs: &[(&str, &str)]) -> Output {
+        self.engine(&[&["--offline"], extra].concat(), envs)
     }
 
     fn json(&self, rel: &str) -> serde_json::Value {
@@ -97,6 +101,32 @@ fn damaged_archive_stops_the_run_and_stays_as_it_is() {
     assert!(stdout(&out).contains("::error::data/archive.json bozuk"), "{}", stdout(&out));
     assert_eq!(fs::read_to_string(&archive).unwrap(), "[{\"issue_number\": 63,");
     assert!(!root.0.join("data/latest.json").exists(), "nothing else is written either");
+}
+
+/// The delivery run of the workflow, here without any address or key: nothing to send, but the
+/// pass is recorded, nothing is rebuilt, and a damaged ledger stops everything.
+#[test]
+fn delivery_run_builds_nothing_and_needs_a_readable_ledger() {
+    let root = Root::new("deliver");
+    let deliver = ["--deliver-only", "--send-emails", "--send-telegram", "--force-regenerate"];
+    let out = root.engine(&deliver, &[]);
+    assert!(out.status.success(), "{}", stdout(&out));
+    assert!(!root.0.join("data/latest.json").exists(), "no issue, nothing built");
+    assert!(!root.0.join("data/dispatch-log.json").exists());
+
+    assert!(root.run(&[], &[]).status.success());
+    let issue_file = root.0.join(format!("data/issues/{DATE}.json"));
+    let before = fs::read_to_string(&issue_file).unwrap();
+    let out = root.engine(&deliver, &[]);
+    assert!(out.status.success(), "{}", stdout(&out));
+    assert_eq!(fs::read_to_string(&issue_file).unwrap(), before);
+    assert_eq!(root.json("data/dispatch-log.json")[DATE][0], "run:done");
+
+    fs::write(root.0.join("data/dispatch-log.json"), "{").unwrap();
+    let out = root.engine(&deliver, &[]);
+    assert!(!out.status.success());
+    assert!(stdout(&out).contains("::error::Gönderim defteri bozuk"), "{}", stdout(&out));
+    assert_eq!(fs::read_to_string(root.0.join("data/dispatch-log.json")).unwrap(), "{");
 }
 
 /// Sample records are invented, so an offline run must not deliver them even when asked to.
