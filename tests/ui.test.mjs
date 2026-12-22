@@ -97,3 +97,36 @@ test("mechanical summaries of early issues count as no summary", () => {
   assert.equal(ui.stripBoilerplate("  A real sentence. "), "A real sentence.");
   assert.equal(ui.stripBoilerplate(null), "");
 });
+
+test("formulas put every character in a MathML token element", () => {
+  const m = ui.latexToMathml;
+  assert.equal(m("1/15"), "<mrow><mn>1</mn><mo>/</mo><mn>15</mn></mrow>");
+  assert.equal(m("x_i^2"), "<mrow><msubsup><mi>x</mi><mrow><mi>i</mi></mrow><mrow><mn>2</mn></mrow></msubsup></mrow>");
+  assert.equal(m("\\frac{n}{4}"), "<mrow><mfrac><mrow><mi>n</mi></mrow><mrow><mn>4</mn></mrow></mfrac></mrow>");
+  assert.match(m("\\mathbb{R}"), /<mi>ℝ<\/mi>/);
+  assert.match(m("O(\\log n)"), /<mtext>log<\/mtext><mi>n<\/mi>/);
+  assert.match(m("<img src=x>"), /^<mrow><mo>&lt;<\/mo>/);
+  assert.doesNotMatch(m("\\text{<img src=x>}\\constructor"), /<img|function/);
+
+  const dir = new URL("../data/issues/", import.meta.url);
+  const files = fs.readdirSync(dir).filter((f) => f.endsWith(".en.json")).slice(-20);
+  let count = 0;
+  for (const f of files) {
+    for (const [, expr] of fs.readFileSync(new URL(f, dir), "utf8").matchAll(/\$([^$"]{1,150})\$/g)) {
+      const html = m(expr.replace(/\\\\/g, "\\"));
+      const bare = html.replace(/<(mi|mn|mo|mtext)>[^<]*<\/\1>/g, "").replace(/<[^>]+>/g, "");
+      assert.equal(bare, "", expr);
+      const stack = [];
+      for (const [, close, name] of html.matchAll(/<(\/?)([a-z]+)[^>]*>/g)) close ? assert.equal(stack.pop(), name, expr) : stack.push(name);
+      assert.equal(stack.length, 0, expr);
+      count++;
+    }
+  }
+  assert.ok(count > 200);
+});
+
+test("malformed and deeply nested formulas do not throw", () => {
+  for (const s of ["", "{", "}", "^", "_", "x^", "\\frac", "\\", "\\frac{a", "a}}b", "{".repeat(150), "^".repeat(150), "\\sqrt".repeat(30)]) {
+    assert.equal(typeof ui.latexToMathml(s), "string");
+  }
+});

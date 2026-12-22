@@ -71,7 +71,7 @@ kbd{display:inline-block;min-width:1.7em;text-align:center;font:500 11.5px/1.6 v
   background:var(--field);border:1px solid var(--rule);border-bottom-width:2px;border-radius:4px;padding:0 5px}
 code{font:.86em var(--mono);background:var(--panel);border-radius:3px;padding:.05em .35em}
 mark{background:var(--mark);color:inherit;padding:0 2px;border-radius:2px}
-math.m{font-family:var(--serif);font-size:1.02em;color:inherit}
+math.m{font-family:math;font-size:1.02em;color:inherit}
 math.m-block{display:block;margin:10px 0;font-size:1.08em;overflow-x:auto}
 .rn{font-family:var(--serif);font-weight:600;color:var(--seal);font-variant-numeric:lining-nums;letter-spacing:.02em}
 .n,.num{font:500 12px/1 var(--mono);color:var(--ink3);font-variant-numeric:tabular-nums lining-nums}
@@ -212,7 +212,7 @@ body.calm .side{display:none}
 .hl{margin:0;font-weight:600;letter-spacing:-.012em;text-wrap:balance;font-variant-numeric:lining-nums}
 .hl a{text-decoration:none;color:var(--ink)}
 .hl a:hover{color:var(--seal);text-decoration:underline;text-decoration-thickness:1px}
-.lead .hl{font-size:clamp(28px,3.3vw,44px);line-height:1.08;letter-spacing:-.022em}
+.lead .hl{padding-bottom:.12em;font-size:clamp(28px,3.3vw,44px);line-height:1.08;letter-spacing:-.022em}
 .second .hl{font-size:23px;line-height:1.18}
 .brief .hl{font-size:17.5px;line-height:1.25}
 .dek{margin:12px 0 0;color:var(--ink2);overflow-wrap:break-word}

@@ -581,6 +581,23 @@
     return { llm: ok(s.llm_count), tr: ok(s.tr_count) };
   }
 
+  var MATH_SYM = {
+    times: "×", cdot: "·", le: "≤", leq: "≤", leqslant: "≤", ge: "≥", geq: "≥", geqslant: "≥", neq: "≠", ne: "≠",
+    approx: "≈", sim: "∼", simeq: "≃", cong: "≅", equiv: "≡", propto: "∝", ll: "≪", gg: "≫", lesssim: "≲", gtrsim: "≳",
+    to: "→", rightarrow: "→", leftarrow: "←", mapsto: "↦", Rightarrow: "⇒", leftrightarrow: "↔", infty: "∞", pm: "±", mp: "∓",
+    "in": "∈", notin: "∉", subset: "⊂", subseteq: "⊆", supset: "⊃", supseteq: "⊇", cup: "∪", cap: "∩", setminus: "∖", emptyset: "∅",
+    forall: "∀", exists: "∃", nabla: "∇", partial: "∂", sum: "∑", prod: "∏", "int": "∫", circ: "∘", ast: "∗", star: "⋆",
+    otimes: "⊗", oplus: "⊕", wedge: "∧", vee: "∨", parallel: "∥", perp: "⊥", mid: "∣", sharp: "♯", dagger: "†", prime: "′",
+    langle: "⟨", rangle: "⟩", lfloor: "⌊", rfloor: "⌋", lceil: "⌈", rceil: "⌉", dots: "…", ldots: "…", cdots: "⋯",
+    alpha: "α", beta: "β", gamma: "γ", delta: "δ", epsilon: "ε", varepsilon: "ε", zeta: "ζ", eta: "η", theta: "θ", iota: "ι",
+    kappa: "κ", lambda: "λ", mu: "μ", nu: "ν", xi: "ξ", pi: "π", rho: "ρ", sigma: "σ", tau: "τ", upsilon: "υ", phi: "φ",
+    varphi: "φ", chi: "χ", psi: "ψ", omega: "ω", Gamma: "Γ", Delta: "Δ", Theta: "Θ", Lambda: "Λ", Xi: "Ξ", Pi: "Π",
+    Sigma: "Σ", Phi: "Φ", Psi: "Ψ", Omega: "Ω", ell: "ℓ", hbar: "ℏ", Re: "ℜ", Im: "ℑ", aleph: "ℵ"
+  };
+  var MATH_ACCENT = { tilde: "~", widetilde: "~", bar: "¯", overline: "¯", hat: "^", widehat: "^", dot: "˙", ddot: "¨", vec: "→" };
+  var MATH_BB = { C: "ℂ", H: "ℍ", N: "ℕ", P: "ℙ", Q: "ℚ", R: "ℝ", Z: "ℤ" };
+  var MATH_CAL = { B: "ℬ", E: "ℰ", F: "ℱ", H: "ℋ", I: "ℐ", L: "ℒ", M: "ℳ", R: "ℛ" };
+
   // The subscription service is a separate Worker. Only an https: address (or this very origin,
   // for local testing) counts as configured.
   function apiBaseFrom(raw, origin) {
@@ -610,6 +627,7 @@
       issueDateOfItem: issueDateOfItem,
       requestedIssue: requestedIssue,
       stripBoilerplate: stripBoilerplate,
+      latexToMathml: latexToMathml,
       isExtractive: isExtractive,
       shownScores: shownScores,
       foreignLang: foreignLang,
@@ -740,7 +758,102 @@
     return true;
   }
 
-  // Zero-CDN LaTeX-to-MathML formatter matching Rust's `latex_to_html_math`
+  // Small LaTeX subset to native MathML. Text placed directly inside <mrow> is never painted, so
+  // every character has to end up in a token element (mi, mn, mo, mtext).
+  function mathLetters(text, base, special) {
+    return text.replace(/[A-Z]/g, function (c) {
+      return special[c] || String.fromCodePoint(base + c.charCodeAt(0) - 65);
+    });
+  }
+
+  function latexToMathml(src) {
+    var toks = String(src).match(/\\[a-zA-Z]+|\\[\s\S]|\d+(?:\.\d+)?|\s+|[\uD800-\uDBFF][\uDC00-\uDFFF]|[\s\S]/g) || [];
+    var i = 0;
+    var tag = function (name, body) { return "<" + name + ">" + body + "</" + name + ">"; };
+
+    // Raw text of a {...} argument, for \text{...} and letter styles.
+    function rawArg() {
+      while (/^\s+$/.test(toks[i] || "")) i += 1;
+      if (toks[i] !== "{") return i < toks.length ? toks[i++] : "";
+      var depth = 1;
+      var out = "";
+      i += 1;
+      while (i < toks.length) {
+        var k = toks[i++];
+        if (k === "{") depth += 1;
+        else if (k === "}" && --depth === 0) break;
+        else if (k !== "}") out += k.length > 1 && k.charAt(0) === "\\" ? MATH_SYM[k.slice(1)] || k.slice(1) : k;
+      }
+      return out;
+    }
+
+    function row(untilBrace) {
+      var out = "";
+      while (i < toks.length) {
+        if (toks[i] === "}") {
+          i += 1;
+          if (untilBrace) break;
+          continue;
+        }
+        out += scripted();
+      }
+      return tag("mrow", out);
+    }
+
+    function arg() {
+      while (/^\s+$/.test(toks[i] || "")) i += 1;
+      return i < toks.length && toks[i] !== "}" ? atom() : "<mrow></mrow>";
+    }
+
+    function scripted() {
+      var base = toks[i] === "^" || toks[i] === "_" ? "<mrow></mrow>" : atom();
+      var sup = "";
+      var sub = "";
+      while (toks[i] === "^" || toks[i] === "_") {
+        if (toks[i++] === "^") sup += arg();
+        else sub += arg();
+      }
+      if (sup && sub) return tag("msubsup", base + tag("mrow", sub) + tag("mrow", sup));
+      if (sup) return tag("msup", base + tag("mrow", sup));
+      if (sub) return tag("msub", base + tag("mrow", sub));
+      return base;
+    }
+
+    function atom() {
+      var k = toks[i++];
+      if (k === "{") return row(true);
+      if (/^\s+$/.test(k)) return "";
+      if (/^\d/.test(k)) return tag("mn", k);
+      if (k.length > 1 && k.charAt(0) === "\\") {
+        var name = k.slice(1);
+        if (/^(left|right|bf|it|rm|cal|[bB]ig+[lrm]?|displaystyle|limits|,|;|!|:)$/.test(name)) return "";
+        if (/^(quad|qquad|\s)$/.test(name)) return tag("mtext", "\u00a0");
+        if (/^[dt]?frac$/.test(name)) return tag("mfrac", arg() + arg());
+        if (name === "binom") return "<mrow><mo>(</mo><mfrac linethickness=\"0\">" + arg() + arg() + "</mfrac><mo>)</mo></mrow>";
+        if (name === "sqrt") return tag("msqrt", arg());
+        if (name === "mathbb") return tag("mi", esc(mathLetters(rawArg(), 0x1d538, MATH_BB)));
+        if (name === "mathcal" || name === "mathscr") return tag("mi", esc(mathLetters(rawArg(), 0x1d49c, MATH_CAL)));
+        if (name === "mathbf" || name === "boldsymbol" || name === "bm") return tag("mi", esc(mathLetters(rawArg(), 0x1d400, {})));
+        if (/^(text|textit|textbf|textrm|mathrm|mathsf|mathtt|mathit|operatorname)$/.test(name)) return tag("mtext", esc(rawArg()));
+        if (hasOwn(MATH_ACCENT, name)) return tag("mover", arg() + tag("mo", MATH_ACCENT[name]));
+        if (hasOwn(MATH_SYM, name)) return tag(/^[α-ωΑ-Ωℓℏℜℑℵ∞∅]$/.test(MATH_SYM[name]) ? "mi" : "mo", MATH_SYM[name]);
+        return tag(/^[a-zA-Z]/.test(name) ? "mtext" : "mo", esc(name)); // \log, \max, \%, \{ and anything unknown
+      }
+      return tag(/[a-zA-Z\u00C0-\u024F\u0370-\u03FF]/.test(k) || k.length > 1 ? "mi" : "mo", esc(k === "-" ? "−" : k));
+    }
+
+    return row(false);
+  }
+
+  function hasOwn(obj, key) {
+    return Object.prototype.hasOwnProperty.call(obj, key);
+  }
+
+  function renderMathExpr(expr, isDisplay) {
+    return '<math display="' + (isDisplay ? "block" : "inline") + '" class="m' + (isDisplay ? " m-block" : "") + '">' +
+      latexToMathml(expr) + "</math>";
+  }
+
   function formatMathHtml(input) {
     var s = String(input == null ? "" : input);
     if (s.indexOf("$") === -1) return esc(s);
@@ -771,85 +884,6 @@
       i += 1;
     }
     return out;
-  }
-
-  function renderMathExpr(expr, isDisplay) {
-    var u = expr
-      .replace(/\\(?:left|right)(?![a-zA-Z])/g, "")
-      .replace(/\\times(?![a-zA-Z])/g, "×")
-      .replace(/\\cdot(?![a-zA-Z])/g, "·")
-      .replace(/\\leq?(?![a-zA-Z])/g, "≤")
-      .replace(/\\geq?(?![a-zA-Z])/g, "≥")
-      .replace(/\\neq(?![a-zA-Z])/g, "≠")
-      .replace(/\\approx(?![a-zA-Z])/g, "≈")
-      .replace(/\\sim(?![a-zA-Z])/g, "∼")
-      .replace(/\\ll(?![a-zA-Z])/g, "≪")
-      .replace(/\\gg(?![a-zA-Z])/g, "≫")
-      .replace(/\\(?:to|rightarrow)(?![a-zA-Z])/g, "→")
-      .replace(/\\infty(?![a-zA-Z])/g, "∞")
-      .replace(/\\pm(?![a-zA-Z])/g, "±")
-      .replace(/\\%/g, "%")
-      .replace(/\\mathbb\{F\}/g, "𝔽")
-      .replace(/\\mathbb\{R\}/g, "ℝ")
-      .replace(/\\mathbb\{Z\}/g, "ℤ")
-      .replace(/\\mathbb\{N\}/g, "ℕ")
-      .replace(/\\mathbb\{E\}/g, "𝔼")
-      .replace(/\\mathcal\{O\}/g, "𝒪")
-      .replace(/\\alpha(?![a-zA-Z])/g, "α")
-      .replace(/\\beta(?![a-zA-Z])/g, "β")
-      .replace(/\\gamma(?![a-zA-Z])/g, "γ")
-      .replace(/\\delta(?![a-zA-Z])/g, "δ")
-      .replace(/\\Delta(?![a-zA-Z])/g, "Δ")
-      .replace(/\\(?:varepsilon|epsilon)(?![a-zA-Z])/g, "ε")
-      .replace(/\\theta(?![a-zA-Z])/g, "θ")
-      .replace(/\\lambda(?![a-zA-Z])/g, "λ")
-      .replace(/\\mu(?![a-zA-Z])/g, "μ")
-      .replace(/\\nu(?![a-zA-Z])/g, "ν")
-      .replace(/\\pi(?![a-zA-Z])/g, "π")
-      .replace(/\\rho(?![a-zA-Z])/g, "ρ")
-      .replace(/\\sigma(?![a-zA-Z])/g, "σ")
-      .replace(/\\tau(?![a-zA-Z])/g, "τ")
-      .replace(/\\omega(?![a-zA-Z])/g, "ω")
-      .replace(/\\Omega(?![a-zA-Z])/g, "Ω")
-      .replace(/\{,\}/g, ",")
-      .replace(/\\text\{([^}]*)\}/g, "$1")
-      .replace(/\\([a-zA-Z]+)/g, "$1");
-
-    var body = "";
-    var i = 0;
-    while (i < u.length) {
-      var ch = u.charAt(i);
-      if ((ch === "^" || ch === "_") && i + 1 < u.length) {
-        var tag = ch === "^" ? "sup" : "sub";
-        i += 1;
-        var grp = "";
-        if (u.charAt(i) === "{") {
-          i += 1;
-          while (i < u.length && u.charAt(i) !== "}") {
-            grp += esc(u.charAt(i));
-            i += 1;
-          }
-          if (i < u.length && u.charAt(i) === "}") i += 1;
-        } else {
-          while (i < u.length && /[a-zA-Z0-9+\-\/]/.test(u.charAt(i))) {
-            grp += esc(u.charAt(i));
-            i += 1;
-          }
-        }
-        body += "<" + tag + ">" + grp + "</" + tag + ">";
-        continue;
-      }
-      if (ch === "{" || ch === "}") {
-        i += 1;
-        continue;
-      }
-      body += esc(ch);
-      i += 1;
-    }
-
-    return isDisplay
-      ? '<math display="block" class="m m-block"><mrow>' + body + "</mrow></math>"
-      : '<math display="inline" class="m"><mrow>' + body + "</mrow></math>";
   }
 
   function tr() {
