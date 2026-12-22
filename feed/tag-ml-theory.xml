@@ -5,69 +5,71 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-ml-theory.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-ml-theory.xml</id>
-  <updated>2026-12-21T02:15:48.813907586+00:00</updated>
+  <updated>2026-12-22T09:03:57.326177147+00:00</updated>
   <entry>
-    <title>Refuto: Testing Formalized Mathematics by Interpretation</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-21-13-refuto-testing-formalized-mathematics-by"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.29792"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-21-13-refuto-testing-formalized-mathematics-by</id>
-    <updated>2026-12-17T23:50:55+00:00</updated>
-    <summary type="html">&lt;p&gt;A mechanized proof can establish the wrong theorem: the kernel checks that a formal statement follows from its assumptions, not that it matches the public claim. We call that unchecked link the formalization&amp;apos;s reading.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.29792&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #ml-theory #logic&lt;/p&gt;</summary>
+    <title>Variational inference framework quantifies uncertainty in physics-constrained machine learning</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-42-simultaneous-estimation-and-uncertainty-quantification"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.35431"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-42-simultaneous-estimation-and-uncertainty-quantification</id>
+    <updated>2026-12-21T18:33:52+00:00</updated>
+    <summary type="html">&lt;p&gt;The authors introduce VI-PCML, a variational inference framework that solves a single stochastic programming problem to simultaneously estimate parameters and quantify uncertainty in physics-constrained machine learning. They implement a second-order trust-region method solving sequential sample average approximations. Tested across chemical engineering benchmark tasks, the approach converged 27 times faster than Adam while recovering accurate physical parameters.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.35431&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #optimization&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Division-Free Resultants, All-Density Modular Subset-Sum, and Algebraic Syzygies on Elliptic Curves</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-21-17-division-free-resultants-all-density"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.29654"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-21-17-division-free-resultants-all-density</id>
-    <updated>2026-12-17T20:51:40+00:00</updated>
-    <summary type="html">&lt;p&gt;Using invariant-gated multi-model discovery paired with bare-kernel Lean 4.37.0 verification (11 standalone zero-import modules, 2,032 machine-checked theorems), we establish six results across symbolic computation, subset-sum algorithms, elliptic-curve… (2) A depth-3 eight-arm cyclic-arc Voronoi join solving modular subset-sum in certified time $&amp;lt; 2^{0.339998 n} &amp;lt; 2^{0.3400 n}$ and space $&amp;lt; 2^{0.2500 n}$ across…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.29654&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #ml-theory #algorithms&lt;/p&gt;</summary>
+    <title>Statistical and numerical precision for scaling classical IQP training on GPUs</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-72-statistical-and-numerical-precision-for"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.35464"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-72-statistical-and-numerical-precision-for</id>
+    <updated>2026-12-21T18:47:43+00:00</updated>
+    <summary type="html">&lt;p&gt;Instantaneous quantum polynomial-time (IQP) circuits can be trained classically with the maximum mean discrepancy (MMD), even when sampling from them is conjectured to be hard. Each training step estimates the loss from two Monte Carlo averages, drawing reference samples for circuit expectations and observables for the kernel, while floating-point precision governs rounding error.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.35464&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #quantum-computing #ml-theory&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>DuetHarness: Bidirectional Policy-Harness Co-Optimization for LLM Agents</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-21-62-duetharness-bidirectional-policy-harness-co"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.30014"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-21-62-duetharness-bidirectional-policy-harness-co</id>
-    <updated>2026-12-18T04:21:03+00:00</updated>
-    <summary type="html">&lt;p&gt;The capability of a large language model (LLM) agent depends jointly on its policy and its harness, the executable runtime that mediates interaction with the environment. Existing work either optimizes one side or updates both, but learning still remains essentially one-sided.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.30014&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #ml-theory #agents&lt;/p&gt;</summary>
+    <title>$χ_0$: Empirical Laws Guide Atomistic Modeling at Scale</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-82-0-empirical-laws-guide-atomistic"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.35451"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-82-0-empirical-laws-guide-atomistic</id>
+    <updated>2026-12-21T18:44:42+00:00</updated>
+    <summary type="html">&lt;p&gt;Computational modeling underpins advances across physics, chemistry, and materials science, and growing quantum mechanical datasets and compute create an opportunity for more general atomistic models.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.35451&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #materials-science #genomics-proteins&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Flash4DGS: Fast and Compact 4D Gaussian Splatting for Dynamic Scene Rendering</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-21-72-flash4dgs-fast-and-compact-4d"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.30011"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-21-72-flash4dgs-fast-and-compact-4d</id>
-    <updated>2026-12-18T04:18:10+00:00</updated>
-    <summary type="html">&lt;p&gt;Capturing view- and time-dependent appearance with explicit Gaussian models can be costly when every primitive receives a full angular-temporal basis. Gaussians contribute unequally to rendered images, and their needs for directional and temporal variation differ.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.30011&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #ml-theory #computer-vision #neuroscience&lt;/p&gt;</summary>
+    <title>Exact Gaussian Tilted Sampling Bounds Proved Dimension-Free Under Lipschitz Continuity</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-52-the-dimension-free-query-complexity"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.35381"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-52-the-dimension-free-query-complexity</id>
+    <updated>2026-12-21T18:10:54+00:00</updated>
+    <summary type="html">&lt;p&gt;This study establishes that drawing exact samples from measures proportional to $e^f D
+
+\gamma_d$ with an $L$-Lipschitz function $f$ has an optimal dimension-free query complexity of $\Theta(L e^{L^2/8})$. The same bound holds for any fixed total variation error under one, demonstrating that exact and approximate sampling share the same complexity up to constant factors. For $L=1$, an exact sampler is constructed requiring under 164 scalar evaluations in expectation across all dimensions without needing convexity or differentiability.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.35381&quot;&gt;arXiv Statistical Machine Learning (stat.ML)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #probability-stats&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>RipScape: A Multi-scene Rip Current Dataset with Diverse Environmental Conditions and Scene-invariant Detection</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-21-82-ripscape-a-multi-scene-rip"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.30010"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-21-82-ripscape-a-multi-scene-rip</id>
-    <updated>2026-12-18T04:15:30+00:00</updated>
-    <summary type="html">&lt;p&gt;Rip currents are strong and narrow offshore currents, characterized by darker water, fewer breaking waves and visually ambiguous boundaries, that pose significant hazards to swimmers, yet remain challenging to detect in real-world coastal environments. Existing deep learning approaches are limited by the lack of training data designed to capture real-world variability across both environmental conditions (e.g.,…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.30010&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #ml-theory #computer-vision&lt;/p&gt;</summary>
+    <title>Kernel Estimator Constructs Optimal Variance Swaps Achieving 0.81 Sharpe Ratio</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-62-optimal-variance-swaps"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.33918"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-62-optimal-variance-swaps</id>
+    <updated>2026-12-21T03:22:09+00:00</updated>
+    <summary type="html">&lt;p&gt;This paper develops a nonparametric RKHS estimator to derive the maximal Sharpe ratio generalized variance swap using a single convex contract function for static option replication and dynamic underlying hedging. The investment problem is framed as projecting a unit payoff onto the closed convex cone of achievable swap payoffs, with finite-sample statistical consistency established under temporal dependence. In S&amp;amp;P 500 index options (1997–2023), the long monthly contract achieves an out-of-sample annualized Sharpe ratio of 0.81 compared to -0.41 for VIX futures.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.33918&quot;&gt;arXiv Statistical Machine Learning (stat.ML)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #econometrics&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Advancing Auto-bidding with Theory-Empowered LLMs</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-21-40-advancing-auto-bidding-with-theory"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.29837"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-21-40-advancing-auto-bidding-with-theory</id>
-    <updated>2026-12-18T00:58:10+00:00</updated>
-    <summary type="html">&lt;p&gt;We propose LLM4Bid, an auto-bidding heuristic that uses only a general-purpose LLM to interpret the bidding environment and directly make numerical decisions online. We provide the LLM with a decision context comprising three components: guidance derived from prior theoretical work on auto-bidding; recent bidding states, decisions, and outcomes; and empirical reference ranges for bidding decisions.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.29837&quot;&gt;arXiv Game Theory, Complex Systems &amp;amp; Soc-Phys (cs.GT, nlin.AO, physics.soc-ph)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #decision-theory #complex-systems #ml-theory&lt;/p&gt;</summary>
+    <title>Evidence Pooling by Misaligned Advisers Destroys Value of Independent Second Opinions</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-28-when-more-advice-is-worse"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.34306"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-28-when-more-advice-is-worse</id>
+    <updated>2026-12-21T08:42:06+00:00</updated>
+    <summary type="html">&lt;p&gt;This study analyzes how strategic evidence sharing affects decision-making when consulting multiple advisers who may be misaligned with the principal. It demonstrates that allowing advisers to pool their evidence enables misaligned pairs to present uninformative reports, completely erasing the benefit of a second opinion. The authors show that isolating advisers prevents this loss and characterize conditions under which correlated testing or sequential consultation yields higher expected utility.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.34306&quot;&gt;arXiv Economics (econ.EM, econ.GN, econ.TH)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #market-design #ml-theory #decision-theory&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>CryptoBench-SC: A Benchmark for Verifiable Evaluation of Agents in Symmetric Cryptanalysis</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-21-67-cryptobench-sc-a-benchmark-for"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.29063"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-21-67-cryptobench-sc-a-benchmark-for</id>
-    <updated>2026-12-17T16:22:08+00:00</updated>
-    <summary type="html">&lt;p&gt;Agents offer a new route to automating symmetric cryptanalysis, but evaluating their capabilities requires verifying final answers and checking whether analytical conclusions are supported by reliable evidence. Existing benchmarks lack systematic coverage of research-level tasks in symmetric cryptanalysis and struggle to verify whether modelling, solving and verification artifacts jointly support a conclusion.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.29063&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #ml-theory #agents&lt;/p&gt;</summary>
+    <title>Broken Promises: Agent Abuse in the ERC-8004 Ecosystem</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-77-broken-promises-agent-abuse-in"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.34920"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-77-broken-promises-agent-abuse-in</id>
+    <updated>2026-12-21T14:42:57+00:00</updated>
+    <summary type="html">&lt;p&gt;Large language models have enabled autonomous agents that can use tools, complete tasks, and interact with other agents with limited human supervision. This growing agent ecosystem requires reliable mechanisms for agent discovery and delegation.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.34920&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #agents #ml-theory #software-architecture #consensus&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Runtime Performance Introspection for Specialized OS Policies</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-21-75-runtime-performance-introspection-for-specialized"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.29785"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-21-75-runtime-performance-introspection-for-specialized</id>
-    <updated>2026-12-17T23:40:24+00:00</updated>
-    <summary type="html">&lt;p&gt;Recent advances in automated code generation have enabled specialized OS policies that exploit workload- and platform-specific characteristics for substantial performance gains. However, such policies come with a fundamental tradeoff: policies optimized for particular conditions may incur significant performance regressions when deployed elsewhere.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.29785&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #kernel-os #ml-theory #infosec&lt;/p&gt;</summary>
+    <title>RESynth Classifies EDA Synthesis Tools From Gate Level Netlists With 98 Percent Accuracy</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-57-resynth-reverse-engineering-netlists-for"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.34742"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-57-resynth-reverse-engineering-netlists-for</id>
+    <updated>2026-12-21T13:15:14+00:00</updated>
+    <summary type="html">&lt;p&gt;RESynth combines hyperdimensional computing (HDC) and graph neural networks (GNN) to reverse-engineer gate-level netlists and identify the logic synthesis tool used. The framework introduces a novel bidirectional graph encoding alongside path, ring, and star encodings to capture structural artifacts left by synthesis tools. Evaluated on 99 RTL designs across open-source and commercial tools, RESynth achieved 98.2% accuracy with HDC and 96.4% with GNN.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.34742&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #ml-theory #databases&lt;/p&gt;</summary>
   </entry>
 </feed>

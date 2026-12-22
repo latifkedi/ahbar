@@ -5,5 +5,29 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-networking.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-networking.xml</id>
-  <updated>2026-12-21T02:15:48.813907586+00:00</updated>
+  <updated>2026-12-22T09:03:57.326177147+00:00</updated>
+  <entry>
+    <title>DNS Benchmarks Reveal Varying Phishing Block Speeds Across Providers</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-25-how-fast-do-dns-filters"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.34034"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-25-how-fast-do-dns-filters</id>
+    <updated>2026-12-21T05:06:28+00:00</updated>
+    <summary type="html">&lt;p&gt;A 168-hour experiment measured Quad9, Cloudflare 1.1.1.2, and local blocklists against live phishing URLs across three geographical locations. Quad9 led initial detection at 6 hours on pooled data, whereas Cloudflare achieved higher protection rates at 168 hours.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.34034&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #networking #software-architecture #infosec&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Runtime monitor prevents erroneous security verdicts under action-dependent telemetry loss</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-15-runtime-monitoring-of-automated-cyber"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.34521"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-15-runtime-monitoring-of-automated-cyber</id>
+    <updated>2026-12-21T11:01:57+00:00</updated>
+    <summary type="html">&lt;p&gt;Automated security response actions like host isolation often destroy telemetry needed for subsequent automated safety validation. The authors prove mathematically that single-action validators and two-verdict monitors cannot maintain both soundness and completeness under action-dependent evidence loss. They introduce a three-verdict monitor evaluated on confirmed and dispatched action paths, proving its soundness and validating it on real SIEM/XDR platforms.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.34521&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #networking #infosec&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>OpenWrt 25.12.7 patches unauthenticated root execution flaw in uHTTPd</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-45-openwrt-25-12-7-fixes"/>
+    <link rel="related" href="https://lwn.net/Articles/1115634/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-45-openwrt-25-12-7-fixes</id>
+    <updated>2026-12-21T19:48:17+00:00</updated>
+    <summary type="html">&lt;p&gt;OpenWrt has released version 25.12.7 to address a critical security vulnerability in the uHTTPd web server that enabled unauthenticated remote command execution as root. While default firewall rules block WAN access, local attackers on the LAN could exploit the flaw. Immediate upgrades are recommended across affected devices.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1115634/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #infosec #networking&lt;/p&gt;</summary>
+  </entry>
 </feed>

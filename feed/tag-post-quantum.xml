@@ -5,29 +5,29 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-post-quantum.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-post-quantum.xml</id>
-  <updated>2026-12-21T02:15:48.813907586+00:00</updated>
+  <updated>2026-12-22T09:03:57.326177147+00:00</updated>
   <entry>
-    <title>yubikey-agent, Now with Post-Quantum SSH Keys</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-21-14-yubikey-agent-now-with-post"/>
-    <link rel="related" href="https://words.filippo.io/yubikey-agent-pqc/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-21-14-yubikey-agent-now-with-post</id>
-    <updated>2026-12-21T01:56:05+00:00</updated>
-    <summary type="html">&lt;p&gt;yubikey-agent, Now with Post-Quantum SSH Keys&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://words.filippo.io/yubikey-agent-pqc/&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #rust #compilers #infosec #post-quantum&lt;/p&gt;</summary>
+    <title>Post Quantum Upgrade Proposed for Ethereum Shielded Privacy Pools</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-07-post-quantum-privacy-pool-on"/>
+    <link rel="related" href="https://ethresear.ch/t/post-quantum-privacy-pool-on-ethereum/26467"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-07-post-quantum-privacy-pool-on</id>
+    <updated>2026-12-18T03:19:28+00:00</updated>
+    <summary type="html">&lt;p&gt;This proposal outlines a post-quantum upgrade specification for Ethereum shielded privacy pools. It replaces classic discrete-logarithm primitives with Cairo Poseidon hash-based keys, STARK proofs via EIP-8288 leanPCS, Poseidon note commitments, and ML-KEM-768 lattice-based key encapsulation. Outer transaction authentication relies on leanSPHINCS signatures.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/post-quantum-privacy-pool-on-ethereum/26467&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #post-quantum #cryptography #zkp&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Shelob: Optimized Semantically Correct Lattice Surgery Compilation with ZX</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-21-44-shelob-optimized-semantically-correct-lattice"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.29725"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-21-44-shelob-optimized-semantically-correct-lattice</id>
-    <updated>2026-12-17T22:03:52+00:00</updated>
-    <summary type="html">&lt;p&gt;Quantum computing is entering a regime of fault-tolerant quantum computing (FTQC), characterized by performing reliable computation on inherently noisy quantum hardware by utilizing error-correction schemes such as the surface code. The leading protocol for computation on surface codes is lattice surgery, which involves &amp;quot;merges&amp;quot; and &amp;quot;splits&amp;quot; of surface code blocks resulting in stochastic corrections that later…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.29725&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #distributed-systems #quantum-computing #post-quantum&lt;/p&gt;</summary>
+    <title>3T-DSS Enables Efficient Lattice Homomorphic Signatures for Arithmetic Circuits</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-27-3t-dss-enabling-lattice-based"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/3357"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-27-3t-dss-enabling-lattice-based</id>
+    <updated>2026-12-14T09:54:02+00:00</updated>
+    <summary type="html">&lt;p&gt;This paper presents two lattice-based homomorphic signature schemes for arithmetic circuits under standard lattice assumptions. By restricting sampling to three preimages per message, the constructions drastically reduce signature generation overhead.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3357&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #post-quantum&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>QRMVL: Bounded-State Hash-Based Signatures for Bitcoin with a Stateless Fallback</title>
-    <link href="https://latifkedi.github.io/ahbar/?item=2026-12-21-27-qrmvl-bounded-state-hash-based"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/3380"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-21-27-qrmvl-bounded-state-hash-based</id>
-    <updated>2026-12-15T05:16:50+00:00</updated>
-    <summary type="html">&lt;p&gt;Hash-based signatures rest on fewer assumptions than any other post-quantum signature family, which makes them a natural replacement for Bitcoin&amp;apos;s Schnorr signatures, but the standardized stateless scheme SLH-DSA produces signatures of 7,856 bytes or more. Stateful LMS signatures with small trees are 3–10× smaller, at the price that a one-time key used twice is compromised.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3380&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #post-quantum&lt;/p&gt;</summary>
+    <title>New algorithms directly enumerate lattice boxes eliminating exponential overhead</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-37-chord-reduction-efficient-enumeration-in"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/3087"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-37-chord-reduction-efficient-enumeration-in</id>
+    <updated>2026-11-27T20:03:44+00:00</updated>
+    <summary type="html">&lt;p&gt;This work introduces chord reduction and chord sieve algorithms for direct enumeration of axis-parallel boxes in lattice-based cryptography. The authors demonstrate that traditional enclosing Euclidean ball approximations incur a multiplicative overhead of at least $(\pi e/2)^{d/2}/(6\sqrt{d})$. They also prove that determining whether an enumeration tree node is live is NP-hard.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3087&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #post-quantum #algorithms&lt;/p&gt;</summary>
   </entry>
 </feed>
