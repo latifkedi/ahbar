@@ -216,13 +216,19 @@ fn restore_mistranslated_acronyms(original_en: &str, translated_tr: &str) -> Str
             let left = original_en[..idx].chars().next_back();
             let right = original_en[idx + acronym.len()..].chars().next();
             left.is_none_or(|c| !c.is_alphanumeric())
-                && right.is_none_or(|c| !c.is_alphanumeric())
+                && right.is_none_or(|c| !c.is_alphanumeric() || c == 's')
         });
         if present {
             for wrong in *wrong_forms {
                 out = out.replace(wrong, acronym);
             }
         }
+    }
+    // Diffusion (models, equations) came back as "dağıtım", i.e. distribution or deployment.
+    let source = original_en.to_lowercase();
+    let says = |word: &str| source.contains(word);
+    if says("diffusion") && !says("distribut") && !says("deploy") && !says("release") {
+        out = out.replace("dağıtım ", "difüzyon ").replace("Dağıtım ", "Difüzyon ");
     }
     out
 }
@@ -378,6 +384,18 @@ mod tests {
             "Rust API Bindings for On-Device LLM Inference on CPU",
             &["API", "LLM", "CPU"],
         );
+    }
+
+    #[test]
+    fn known_mistranslations_are_repaired_only_when_the_source_says_so() {
+        for (en, tr, repaired) in [
+            ("Joint Discrete Diffusion Models", "Ortak Ayrık Dağıtım Modelleri", "Ortak Ayrık Difüzyon Modelleri"),
+            ("Diffusion for distribution shift", "dağıtım kayması için difüzyon", "dağıtım kayması için difüzyon"),
+            ("A Linux distribution", "Bir Linux dağıtım paketi", "Bir Linux dağıtım paketi"),
+            ("Why LLMs forget", "Yüksek Lisans neden unutur", "LLM neden unutur"),
+        ] {
+            assert_eq!(restore_mistranslated_acronyms(en, tr), repaired);
+        }
     }
 
     #[test]

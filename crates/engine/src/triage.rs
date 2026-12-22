@@ -523,6 +523,11 @@ pub async fn stage2_evaluate_and_summarize(
         .collect()
 }
 
+/// Longest extractive summary. Only a single sentence longer than this is ever cut.
+const MAX_EXTRACT_CHARS: usize = 420;
+/// Longest text handed to the translation fallback, which takes it in the request address.
+const MAX_TRANSLATED_CHARS: usize = 1200;
+
 /// Clean extractive fallback used only when every LLM provider fails or is unconfigured.
 /// Extracts the first 1–2 meaningful sentences with HTML/boilerplate removed and
 /// NEVER emits canned mechanical template filler.
@@ -530,17 +535,14 @@ fn extractive_summary(cluster: &ClusteredCandidate) -> LlmEvalOutput {
     let raw_title = clean_extractive_text(&cluster.primary.title);
     let cleaned_summary = clean_extractive_text(&cluster.primary.summary);
 
-    let lead_sentences = extract_clean_sentences(&cleaned_summary, 2);
-
     let headline = raw_title.clone();
 
-    let summary = if !lead_sentences.is_empty() {
-        truncate_at_word(&lead_sentences.join(" "), 420)
-    } else if !cleaned_summary.is_empty() {
-        truncate_at_word(&cleaned_summary, 320)
-    } else {
-        raw_title.clone()
-    };
+    // Whole sentences only: the second one is left out rather than cut in the middle.
+    let mut sentences = extract_clean_sentences(&cleaned_summary, 2);
+    if sentences.iter().map(|s| s.chars().count() + 1).sum::<usize>() > MAX_EXTRACT_CHARS {
+        sentences.truncate(1);
+    }
+    let summary = if sentences.is_empty() { raw_title.clone() } else { sentences.join(" ") };
 
     // The source's sentences are not a problem/method/findings analysis and nobody rated the
     // record, so those fields stay empty instead of being filled with look-alikes.
@@ -574,6 +576,18 @@ fn apply_sample_turkish(eval: &mut LlmEvalOutput, title: &str) {
     }
 }
 
+/// Splits "Show HN: title" into its label (with separator) and the title.
+fn split_hn_label(headline: &str) -> (String, &str) {
+    for name in ["Show HN", "Ask HN", "Tell HN", "Launch HN"] {
+        let rest = headline.strip_prefix(name).map(str::trim_start);
+        let title = rest.and_then(|r| r.strip_prefix([':', '–', '-'])).map(str::trim);
+        if let Some(title) = title.filter(|t| !t.is_empty()) {
+            return (format!("{name}: "), title);
+        }
+    }
+    (String::new(), headline)
+}
+
 /// Turkish headline and summary for a record without them, or `None` when there is no honest one.
 async fn synthesize_turkish_companion(
     translator: Option<(&Client, &GtxTranslator)>,
@@ -588,24 +602,16 @@ async fn synthesize_turkish_companion(
     // 2. Zero-key machine translation (GTX endpoint) with math formula preservation.
     let (client, gtx) = translator?;
     let headline = headline_en.replace('\n', " ");
-    let summary = truncate_chars(&summary_en.replace('\n', " "), 420);
+    // "Show HN" is a name: translated, it became "HN'yi göster" or was torn apart.
+    let (label, headline) = split_hn_label(&headline);
+    let summary = truncate_at_word(&summary_en.replace('\n', " "), MAX_TRANSLATED_CHARS);
     tokio::time::sleep(Duration::from_millis(55)).await;
     let translated = gtx.translate(client, &format!("{headline}\n{summary}")).await?;
     let mut lines = translated.lines().map(str::trim).filter(|s| !s.is_empty());
     // Anything but exactly two lines means the texts can no longer be told apart.
     match (lines.next(), lines.next(), lines.next()) {
-        (Some(h), Some(s), None) => Some((h.to_string(), s.to_string())),
+        (Some(h), Some(s), None) => Some((format!("{label}{h}"), s.to_string())),
         _ => None,
-    }
-}
-
-fn truncate_chars(s: &str, max_chars: usize) -> String {
-    if s.chars().count() <= max_chars {
-        s.to_string()
-    } else {
-        let mut out: String = s.chars().take(max_chars).collect();
-        out.push('…');
-        out
     }
 }
 
@@ -621,6 +627,15 @@ pub fn clean_extractive_text(raw: &str) -> String {
     if let Some(re) = ARXIV_PREFIX_RE.get_or_init(|| {
         Regex::new(r"(?i)^arXiv:[A-Za-z0-9./_-]+\s+(?:Announce\s+Type:\s*\S+\s+)?(?:Abstract:\s*)?")
             .ok()
+    }) {
+        text = re.replace(&text, "").into_owned();
+    }
+
+    // Nature journals: "Nature Physics, Published online: 08 December 2026; doi:10.1038/s415..."
+    // before the text, or before a mere copy of the title.
+    static CITATION_RE: OnceLock<Option<Regex>> = OnceLock::new();
+    if let Some(re) = CITATION_RE.get_or_init(|| {
+        Regex::new(r"(?i)^\s*[^,;.]{2,80}, Published online: \d{1,2} \p{L}+ \d{4}; ?doi:10\.\S+\s*").ok()
     }) {
         text = re.replace(&text, "").into_owned();
     }
@@ -668,7 +683,7 @@ pub fn clean_extractive_text(raw: &str) -> String {
     }
     static SECTION_LABEL_RE: OnceLock<Option<Regex>> = OnceLock::new();
     if let Some(re) = SECTION_LABEL_RE.get_or_init(|| {
-        Regex::new(r"^\s*(?:Focus|Overview|Key takeaways)\s+(\p{Lu})").ok()
+        Regex::new(r"^\s*(?:Focus|Overview|Summary|Key takeaways)\s+(\p{Lu})").ok()
     }) {
         text = re.replace(&text, "$1").into_owned();
     }
@@ -760,43 +775,38 @@ pub fn extract_clean_sentences(cleaned: &str, max_sentences: usize) -> Vec<Strin
         raw_sentences.push(current.trim().to_string());
     }
 
+    // Many feeds cut their text anywhere; the torn last sentence is dropped if there is another.
+    let is_torn = |s: &String| {
+        s.ends_with("...") || !s.ends_with(|c: char| ".!?:)\"”’»。！？".contains(c))
+    };
+    if raw_sentences.len() > 1 && raw_sentences.last().is_some_and(is_torn) {
+        raw_sentences.pop();
+    }
+
     let mut meaningful: Vec<String> = raw_sentences
         .iter()
         .filter(|s| is_meaningful_sentence(s))
         .take(max_sentences)
-        .map(|s| truncate_at_word(s, 260))
+        .map(|s| truncate_at_word(s, MAX_EXTRACT_CHARS))
         .collect();
 
     if meaningful.is_empty() {
         if let Some(first) = raw_sentences.into_iter().find(|s| !s.trim().is_empty()) {
-            meaningful.push(truncate_at_word(&first, 260));
+            meaningful.push(truncate_at_word(&first, MAX_EXTRACT_CHARS));
         }
     }
 
     meaningful
 }
 
-pub fn truncate_at_word(s: &str, max_len: usize) -> String {
-    if s.len() <= max_len {
+/// Cuts at a word boundary to at most `max_chars` characters, marking the cut with "…".
+pub fn truncate_at_word(s: &str, max_chars: usize) -> String {
+    let Some((end, _)) = s.char_indices().nth(max_chars) else {
         return s.to_string();
-    }
-    let slice = truncate_utf8_safe(s, max_len);
-    if let Some(pos) = slice.rfind(' ') {
-        format!("{}…", &slice[..pos])
-    } else {
-        format!("{}…", slice)
-    }
-}
-
-fn truncate_utf8_safe(s: &str, max_bytes: usize) -> &str {
-    if s.len() <= max_bytes {
-        return s;
-    }
-    let mut end = max_bytes;
-    while end > 0 && !s.is_char_boundary(end) {
-        end -= 1;
-    }
-    &s[..end]
+    };
+    let slice = &s[..end];
+    let cut = slice.rfind(' ').unwrap_or(end);
+    format!("{}…", slice[..cut].trim_end_matches([' ', ',', ';', ':']))
 }
 
 fn normalize_url(u: &str) -> String {
@@ -1244,6 +1254,55 @@ mod tests {
             "Public perceptions of monetary policy matter."
         );
         assert_eq!(clean_extractive_text("<a href=\"https://news.ycombinator.com/item?id=1\">Comments</a>"), "");
+        for (raw, clean) in [
+            // Nature Physics 11.12.2026, Nature Biotechnology 12.12.2026, SIPRI 12.12.2026.
+            ("Nature Physics, Published online: 08 December 2026; doi:10.1038/s41567-026-03545-4 Electronic states have been probed.", "Electronic states have been probed."),
+            ("Nature Biotechnology, Published online: 09 December 2026; doi:10.1038/s41587-026-03413-9", ""),
+            ("Summary As pressure on land grows, tensions escalate.", "As pressure on land grows, tensions escalate."),
+            ("Published online: a history of preprints, in ten parts.", "Published online: a history of preprints, in ten parts."),
+            ("Summary judgments are rare.", "Summary judgments are rare."),
+        ] {
+            assert_eq!(clean_extractive_text(raw), clean);
+        }
         assert_eq!(clean_extractive_text("Focused ion beams cut silicon."), "Focused ion beams cut silicon.");
+    }
+
+    #[test]
+    fn extracts_are_whole_sentences() {
+        let long = format!("The first sentence is {} long.", "quite ".repeat(45).trim());
+        assert!(long.chars().count() > 260);
+        let summary_of = |text: &str| {
+            let cand = make_candidate(Area::Cs, "A new method for measuring the effect", text, "https://example.org/a");
+            extractive_summary(&stage1_cluster_and_rank(vec![cand])[0]).summary
+        };
+        assert_eq!(summary_of(&long), long, "a long sentence is not cut at 260");
+        assert_eq!(summary_of(&format!("{long} {long}")), long, "the second does not fit");
+        assert_eq!(
+            summary_of("The team measured the effect twice. A second run confirmed it. A third"),
+            "The team measured the effect twice. A second run confirmed it."
+        );
+        assert_eq!(
+            summary_of("The team measured the effect twice. After that, the authors of the..."),
+            "The team measured the effect twice."
+        );
+        let endless = "word ".repeat(200);
+        let cut = summary_of(&endless);
+        assert!(cut.ends_with("word…") && cut.chars().count() <= MAX_EXTRACT_CHARS + 1, "{cut}");
+        // Characters, not bytes: Turkish and Chinese text is not cut earlier than English.
+        assert_eq!(truncate_at_word("ğüşiöç ğüşiöç", 13), "ğüşiöç ğüşiöç");
+        assert_eq!(truncate_at_word("ğüşiöç, ğüşiöç", 10), "ğüşiöç…");
+    }
+
+    #[test]
+    fn hn_labels_are_kept_out_of_the_translation() {
+        for (headline, label, title) in [
+            ("Show HN: No Slop UI", "Show HN: ", "No Slop UI"),
+            ("Show HN:GVX - Containers", "Show HN: ", "GVX - Containers"),
+            ("Ask HN – Which laptop?", "Ask HN: ", "Which laptop?"),
+            ("Show HN:", "", "Show HN:"),
+            ("Show HNers the door", "", "Show HNers the door"),
+        ] {
+            assert_eq!(split_hn_label(headline), (label.to_string(), title), "{headline}");
+        }
     }
 }
