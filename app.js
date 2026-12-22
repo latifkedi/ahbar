@@ -265,8 +265,27 @@
       crossLbl: "Kaynak kümesi",
       subInvalid: "Geçerli bir e-posta adresi yaz.",
       subSent: "Neredeyse tamam: onay bağlantısı için gelen kutunu kontrol et.",
-      subLocal: "Tercihler bu cihazda kaydedildi. Abonelik servisi şu an kapalı; açıldığında buradan tek tıkla gönderebilirsin.",
-      subFail: "Abonelik şu an gönderilemedi. Biraz sonra yeniden dene.",
+      subFail: "İstek gönderilemedi, abonelik oluşmadı. Biraz sonra yeniden dene.",
+      subSaved: "Tercihlerin kaydedildi.",
+      subKnown: "Bu adres zaten abone. Tercihleri değiştirmek için bültendeki bağlantıyı kullan.",
+      subPending: "İsteğin kaydedildi ama onay e-postası henüz gönderilemedi.",
+      subForwarded: "İstek forma iletildi. Sonucu bu sayfadan göremiyoruz.",
+      subTitle: "Günlük e-posta bülteni",
+      subOffTitle: "Yeni sayıları izle",
+      subOff: "E-posta aboneliği şu an kapalı. Her yeni sayı bu RSS/Atom adresinde yayımlanır; adresi okuyucu uygulamana ekle.",
+      subOffAreas: "Yalnız bir alanı izlemek istersen:",
+      copyFeed: "Adresi kopyala",
+      close: "Kapat",
+      unsubTitle: "Abonelikten çık",
+      unsubGo: "Abonelikten çık",
+      unsub: {
+        off: function (em) { return "Bu sayfa aboneliği sonlandıramıyor, hiçbir şey değişmedi. " + (em ? em + " adresini" : "Adresini") + " listeden çıkarmak için bülten e-postasını “abonelikten çık” yazarak yanıtla."; },
+        ask: function (em) { return em + " adresi günlük bülten listesinden çıkarılacak."; },
+        wait: function () { return "İstek gönderiliyor…"; },
+        done: function (em) { return em + " listeden çıkarıldı. Artık bülten gelmeyecek."; },
+        invalid: function () { return "Bağlantı geçersiz ya da eksik, hiçbir şey değişmedi. Son bülten e-postasındaki çıkış bağlantısını aç."; },
+        fail: function () { return "Sunucudan onay alınamadı, aboneliğin sürüyor olabilir. Yeniden dene."; }
+      },
       themeToDark: "Koyu temaya geç",
       themeToLight: "Açık temaya geç",
       kbHint: "<kbd>j</kbd><kbd>k</kbd> gez · <kbd>/</kbd> ara · <kbd>?</kbd> yardım",
@@ -429,8 +448,27 @@
       crossLbl: "Source cluster",
       subInvalid: "Please enter a valid email address.",
       subSent: "Almost done: check your inbox for the confirmation link.",
-      subLocal: "Preferences saved on this device. The subscription service is offline right now.",
-      subFail: "Could not submit right now. Please try again shortly.",
+      subFail: "The request did not go through and no subscription was created. Try again shortly.",
+      subSaved: "Your preferences are saved.",
+      subKnown: "This address is already subscribed. Use the link in the newsletter to change preferences.",
+      subPending: "Your request is recorded, but the confirmation e-mail could not be sent yet.",
+      subForwarded: "The request was passed to the form. This page cannot see the result.",
+      subTitle: "Daily e-mail newsletter",
+      subOffTitle: "Follow new issues",
+      subOff: "E-mail subscription is closed right now. Every new issue appears at this RSS/Atom address; add it to your reader app.",
+      subOffAreas: "To follow a single field:",
+      copyFeed: "Copy address",
+      close: "Close",
+      unsubTitle: "Unsubscribe",
+      unsubGo: "Unsubscribe",
+      unsub: {
+        off: function (em) { return "This page cannot end the subscription, and nothing has changed. To remove " + (em || "your address") + " from the list, reply to a newsletter e-mail with “unsubscribe”."; },
+        ask: function (em) { return em + " will be removed from the daily newsletter."; },
+        wait: function () { return "Sending the request…"; },
+        done: function (em) { return em + " has been removed. No more newsletters will be sent."; },
+        invalid: function () { return "The link is invalid or incomplete, and nothing has changed. Open the unsubscribe link in your latest newsletter."; },
+        fail: function () { return "The server did not confirm, so you may still be subscribed. Try again."; }
+      },
       themeToDark: "Switch to dark theme",
       themeToLight: "Switch to light theme",
       kbHint: "<kbd>j</kbd><kbd>k</kbd> move · <kbd>/</kbd> search · <kbd>?</kbd> help",
@@ -490,13 +528,37 @@
            /^show hn/i.test(it.source_name || "");
   }
 
+  // The subscription service is a separate Worker. Only an https: address (or this very origin,
+  // for local testing) counts as configured.
+  function apiBaseFrom(raw, origin) {
+    try {
+      var u = new URL(String(raw || "").trim());
+      if (u.protocol === "https:" || u.origin === origin) return (u.origin + u.pathname).replace(/\/+$/, "");
+    } catch (_) {}
+    return "";
+  }
+
+  var EMAIL_RE = /^[^\s@<>()"',;:\\]+@[^\s@<>()"',;:\\]+\.[^\s@<>()"',;:\\]{2,}$/;
+  function isEmail(raw) {
+    return EMAIL_RE.test(raw) && !/[\u0000-\u001f\u007f]/.test(raw);
+  }
+
+  // What the page may claim about an unsubscribe attempt, before any request is made.
+  function unsubState(apiBase, email, token) {
+    if (!apiBase) return "off";
+    return isEmail(email) && /^[0-9a-f]{32}$/i.test(token) ? "ask" : "invalid";
+  }
+
   // Node (tests/ui.test.mjs) loads this file for the helpers above and stops here.
   if (typeof module === "object" && module.exports) {
     module.exports = {
       T: T,
       validIssueDate: validIssueDate,
       issueDateOfItem: issueDateOfItem,
-      requestedIssue: requestedIssue
+      requestedIssue: requestedIssue,
+      apiBaseFrom: apiBaseFrom,
+      isEmail: isEmail,
+      unsubState: unsubState
     };
     return;
   }
@@ -504,8 +566,10 @@
   // Runtime configuration from <script src="app.js" data-…> (no inline script under CSP).
   var CONFIG = (function (s) {
     function g(k) { return (s && s.getAttribute("data-" + k)) || ""; }
-    return { apiUrl: g("api-url"), gformUrl: g("gform-url"), gformEmail: g("gform-email"), gformLang: g("gform-lang") };
+    return { apiUrl: apiBaseFrom(g("api-url"), window.location.origin), gformUrl: g("gform-url"), gformEmail: g("gform-email"), gformLang: g("gform-lang") };
   })(document.currentScript);
+
+  var SUB_ENABLED = !!(CONFIG.apiUrl || CONFIG.gformUrl);
 
   var STORAGE_KEYS = {
     theme: "ahbar.theme.v2",
@@ -544,6 +608,7 @@
     visibleItems: [],
     savedMap: loadJson(STORAGE_KEYS.saved, {}),
     seenMap: loadJson(STORAGE_KEYS.seen, {}),
+    subToken: "",
     subPrefs: loadJson(STORAGE_KEYS.prefs, {
       email: "",
       mode: "standard",
@@ -873,25 +938,19 @@
     var qInput = document.getElementById("q");
     if (qInput) qInput.value = state.query;
 
-    var tok = p.get("token");
-    if (tok) state.subPrefs.token = tok;
-
+    // Signed links from the e-mails. The token stays in memory: never stored, never left in the
+    // address bar (pushUrl rewrites it).
+    var email = p.get("email") || "";
+    state.subToken = p.get("token") || state.subToken;
+    var want = requestedIssue(p);
     if (p.get("prefs") === "1") {
-      var em = p.get("email");
-      if (em) state.subPrefs.email = em;
-      saveJson(STORAGE_KEYS.prefs, state.subPrefs);
+      if (email) state.subPrefs.email = email;
       pushUrl(true);
       setTimeout(openSubDialog, 120);
-    }
-    var want = requestedIssue(p);
-    if (p.get("unsub") === "1") {
-      var uem = p.get("email") || state.subPrefs.email || "";
+    } else if (p.get("unsub") === "1") {
+      var token = p.get("token") || "";
       pushUrl(true);
-      setTimeout(function () {
-        alert(state.lang === "tr"
-          ? uem + " adresi günlük e-posta listesinden çıkarıldı."
-          : "One-click unsubscribe completed for " + uem + ".");
-      }, 120);
+      setTimeout(function () { openUnsubDialog(email, token); }, 120);
     }
     return want;
   }
@@ -2474,9 +2533,87 @@
     openDialog(dlg);
   }
 
+  // Resolves { ok, status, body }; a hung request counts as failed after 15 s.
+  function postApi(path, headers, body) {
+    var ctl = typeof AbortController === "function" ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
+    return fetch(CONFIG.apiUrl + path, {
+      method: "POST",
+      headers: Object.assign({ Accept: "application/json" }, headers),
+      body: body,
+      signal: ctl ? ctl.signal : undefined
+    })
+      .then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (j) {
+          return { ok: r.ok, status: r.status, body: j && typeof j === "object" ? j : {} };
+        });
+      })
+      .catch(function () { return { ok: false, status: 0, body: {} }; })
+      .finally(function () { clearTimeout(timer); });
+  }
+
+  // Nothing here says "unsubscribed" unless the service answered that it was.
+  function openUnsubDialog(email, token) {
+    var dlg = document.getElementById("unsub");
+    if (!dlg) return;
+    var t = tr();
+    var text = document.getElementById("u-text");
+    var go = document.getElementById("u-go");
+    var close = document.getElementById("u-close");
+    var status = unsubState(CONFIG.apiUrl, email.trim(), token.trim());
+    document.getElementById("u-title").textContent = t.unsubTitle;
+    close.textContent = t.close;
+    go.textContent = t.unsubGo;
+    go.disabled = false;
+    go.hidden = status !== "ask";
+    text.textContent = t.unsub[status](email.trim());
+    close.onclick = function () { dlg.close(); };
+    go.onclick = function () {
+      go.disabled = true;
+      text.textContent = t.unsub.wait();
+      postApi(
+        "/api/unsubscribe",
+        { "Content-Type": "application/x-www-form-urlencoded" },
+        new URLSearchParams({ email: email.trim(), token: token.trim() }).toString()
+      ).then(function (r) {
+        var done = r.ok && r.body.unsubscribed === true;
+        var refused = r.status === 400 || r.status === 403;
+        text.textContent = t.unsub[done ? "done" : refused ? "invalid" : "fail"](email.trim());
+        go.hidden = done || refused;
+        go.disabled = false;
+        if (go.hidden) close.focus();
+      });
+    };
+    openDialog(dlg, status === "ask" ? go : close);
+  }
+
   function openSubDialog() {
     var dlg = document.getElementById("sub");
     if (!dlg) return;
+    var t = tr();
+    var form = document.getElementById("sub-form");
+    var off = document.getElementById("sub-off");
+    var title = document.getElementById("s-title");
+    form.hidden = !SUB_ENABLED;
+    off.hidden = SUB_ENABLED;
+    title.textContent = SUB_ENABLED ? t.subTitle : t.subOffTitle;
+    if (!SUB_ENABLED) {
+      var feedUrl = new URL("feed.xml", window.location.href).href;
+      off.innerHTML =
+        "<p>" + esc(t.subOff) + "</p>" +
+        '<div class="feedcopy"><code>' + esc(feedUrl) + '</code><button type="button" class="btn primary" id="copy-feed">' + esc(t.copyFeed) + "</button></div>" +
+        "<p>" + esc(t.subOffAreas) + '</p><ul class="feeds">' +
+          AREAS.map(function (a) {
+            return '<li><a href="feed/area-' + esc(a.slug) + '.xml">' + esc(areaTitle(a)) + "</a></li>";
+          }).join("") +
+        "</ul>";
+      var copyBtn = document.getElementById("copy-feed");
+      copyBtn.onclick = function () {
+        copyText(feedUrl).then(function () { copyBtn.textContent = t.copied; });
+      };
+      openDialog(dlg, copyBtn);
+      return;
+    }
     var emailIn = document.getElementById("sub-email");
     var denSel = document.getElementById("sub-density");
     var modeSel = document.getElementById("sub-mode");
@@ -3049,8 +3186,8 @@
       };
     }
 
-    // Subscription form. Honest status: without a configured API the preferences are only
-    // stored on this device; with an API the worker sends a confirmation link (double opt-in).
+    // Subscription form, shown only when a service is configured (see openSubDialog). The worker
+    // answers what it did: confirmation mail sent, already subscribed, or preferences saved.
     var subForm = document.getElementById("sub-form");
     if (subForm) {
       var isSubmitting = false;
@@ -3062,7 +3199,7 @@
         var emailEl = document.getElementById("sub-email");
         var emailRaw = (emailEl.value || "").trim().toLowerCase();
         var hp = document.getElementById("sub-website");
-        if (!/^[^\s@<>()"',;:\\]+@[^\s@<>()"',;:\\]+\.[^\s@<>()"',;:\\]{2,}$/.test(emailRaw) || /[\u0000-\u001f\u007f]/.test(emailRaw)) {
+        if (!isEmail(emailRaw)) {
           if (msgEl) msgEl.textContent = t.subInvalid;
           emailEl.setAttribute("aria-invalid", "true");
           emailEl.focus();
@@ -3077,16 +3214,16 @@
         state.subPrefs.frequency = document.getElementById("sub-freq").value;
         state.subPrefs.lang = document.getElementById("sub-lang").value;
         state.subPrefs.content_filter = document.getElementById("sub-cfilter").value;
+        delete state.subPrefs.token; // older versions stored it
         saveJson(STORAGE_KEYS.prefs, state.subPrefs);
 
         var submitBtn = subForm.querySelector('button[type="submit"]');
         if (submitBtn) submitBtn.disabled = true;
         isSubmitting = true;
 
-        var apiUrl = window.AHBAR_API_URL || CONFIG.apiUrl || "";
-        var gFormUrl = window.AHBAR_GOOGLE_FORM_URL || CONFIG.gformUrl || "";
-        var gEmailField = window.AHBAR_GOOGLE_FORM_EMAIL_FIELD || CONFIG.gformEmail || "entry.email";
-        var gLangField = window.AHBAR_GOOGLE_FORM_LANG_FIELD || CONFIG.gformLang || "entry.lang";
+        var gFormUrl = CONFIG.gformUrl;
+        var gEmailField = CONFIG.gformEmail || "entry.email";
+        var gLangField = CONFIG.gformLang || "entry.lang";
 
         if (gFormUrl) {
           try {
@@ -3121,20 +3258,21 @@
           } catch (err) {}
         }
 
-        var payload = {};
-        Object.keys(state.subPrefs).forEach(function (k) { if (k !== "token") payload[k] = state.subPrefs[k]; });
-        payload.website = hp ? hp.value : "";
+        var payload = Object.assign({}, state.subPrefs, { website: hp ? hp.value : "" });
+        if (state.subToken) payload.token = state.subToken; // signed link: update without re-confirming
 
-        var req = apiUrl && typeof fetch === "function"
-          ? fetch(apiUrl.replace(/\/+$/, "") + "/api/subscribe", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify(payload)
-            }).then(function (r) { return r.ok ? "sent" : "fail"; }, function () { return "fail"; })
-          : Promise.resolve(gFormUrl ? "sent" : "local");
+        // The form sink cannot be read back, so that path never claims success.
+        var req = CONFIG.apiUrl
+          ? postApi("/api/subscribe", { "Content-Type": "application/json" }, JSON.stringify(payload)).then(function (r) {
+              if (!r.ok) return "subFail";
+              if (r.body.verified) return "subSaved";
+              if (r.body.requires_magic_link) return "subKnown";
+              return r.body.confirmation_sent === false ? "subPending" : "subSent";
+            })
+          : Promise.resolve("subForwarded");
 
         req.then(function (status) {
-          if (msgEl) msgEl.textContent = status === "sent" ? t.subSent : status === "local" ? t.subLocal : t.subFail;
+          if (msgEl) msgEl.textContent = t[status];
         }).finally(function () {
           setTimeout(function () {
             isSubmitting = false;

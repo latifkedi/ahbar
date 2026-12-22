@@ -16,8 +16,8 @@
 <link rel="alternate" type="application/atom+xml" title="Ahbar — Tüm Kayıtlar (Atom)" href="feed.xml">
 <link rel="preload" href="fonts/serif-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/serif-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=0863fde092e9">
-<script src="boot.js?v=0863fde092e9" data-tr="data/latest.tr.lite.json" data-en="data/latest.en.lite.json"></script>
+<link rel="stylesheet" href="style.css?v=7ec0ac2a971c">
+<script src="boot.js?v=7ec0ac2a971c" data-tr="data/latest.tr.lite.json" data-en="data/latest.en.lite.json"></script>
 </head>
 <body class="calm at-home">
 <a class="skip" id="skip" href="#list">İçeriğe geç</a>
@@ -113,6 +113,7 @@
     <h2 id="s-title">Günlük e-posta bülteni</h2>
     <button class="lnk xbtn" id="s-close" type="button" aria-label="Kapat">✕</button>
   </div>
+  <div class="sub-off" id="sub-off" hidden></div>
   <form id="sub-form" novalidate>
     <div class="sub-body">
       <p class="sub-note" id="s-note">Her gün yeni sayıyla birlikte günün manşetleri ve seçtiğin alanlardan öne çıkan kayıtlar. Şifre ya da hesap yok; yönetim ve abonelikten çıkma imzalı bağlantılarla tek tıkla.</p>
@@ -182,6 +183,17 @@
   </form>
 </dialog>
 
+<dialog id="unsub" aria-labelledby="u-title" aria-describedby="u-text">
+  <div class="sub-off">
+    <h2 id="u-title">Abonelikten çık</h2>
+    <p id="u-text" role="status" aria-live="polite"></p>
+    <div class="acts2">
+      <button type="button" class="btn primary" id="u-go">Abonelikten çık</button>
+      <button type="button" class="btn" id="u-close">Kapat</button>
+    </div>
+  </div>
+</dialog>
+
 <dialog id="pal" aria-labelledby="pal-t">
   <h2 id="pal-t" class="vh">Komut paleti</h2>
   <input id="pal-q" type="text" role="combobox" aria-expanded="true" aria-controls="pal-list"
@@ -200,6 +212,6 @@
 <p class="kbhint" id="kbhint" aria-hidden="true"><kbd>j</kbd><kbd>k</kbd> gez · <kbd>/</kbd> ara · <kbd>?</kbd> yardım</p>
 <button class="btn" id="top" type="button" aria-label="Başa dön">↑</button>
 
-<script src="app.js?v=0863fde092e9" data-api-url="" data-gform-url="" data-gform-email="entry.email" data-gform-lang="entry.lang"></script>
+<script src="app.js?v=7ec0ac2a971c" data-api-url="" data-gform-url="" data-gform-email="entry.email" data-gform-lang="entry.lang"></script>
 </body>
 </html>

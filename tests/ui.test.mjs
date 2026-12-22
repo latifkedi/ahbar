@@ -39,3 +39,23 @@ test("both languages define the same interface strings", () => {
       : typeof v;
   assert.deepEqual(shape(ui.T.tr), shape(ui.T.en));
 });
+
+test("unsubscribing is only offered with a configured service and a well-formed signed link", () => {
+  const token = "0123456789abcdef0123456789abcdef";
+  assert.equal(ui.unsubState("", "a@example.org", token), "off");
+  assert.equal(ui.unsubState("https://api.example.org", "a@example.org", token), "ask");
+  assert.equal(ui.unsubState("https://api.example.org", "a@example.org", "x"), "invalid");
+  assert.equal(ui.unsubState("https://api.example.org", "", token), "invalid");
+  assert.match(ui.T.tr.unsub.off("a@example.org"), /hiçbir şey değişmedi/);
+  assert.doesNotMatch(ui.T.tr.unsub.off("a@example.org"), /çıkarıldı/);
+});
+
+test("apiBaseFrom accepts https or the page's own origin only", () => {
+  const origin = "http://127.0.0.1:8080";
+  assert.equal(ui.apiBaseFrom("https://api.example.org/", origin), "https://api.example.org");
+  assert.equal(ui.apiBaseFrom("https://api.example.org/v1/?x=1#y", origin), "https://api.example.org/v1");
+  assert.equal(ui.apiBaseFrom("http://127.0.0.1:8080", origin), origin);
+  for (const bad of ["", null, "http://api.example.org", "javascript:alert(1)", "api.example.org"]) {
+    assert.equal(ui.apiBaseFrom(bad, origin), "", String(bad));
+  }
+});
