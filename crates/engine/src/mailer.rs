@@ -371,16 +371,8 @@ fn render_digest_html_with_profile(
 ) -> String {
     let is_tr = lang.eq_ignore_ascii_case("tr");
     let base = sanitize_base_url(site_base_url);
-    let full_site_url = if is_tr {
-        format!("{}/?lang=tr&all=1", base)
-    } else {
-        format!("{}/?all=1", base)
-    };
-    let web_url = if is_tr {
-        format!("{}/?lang=tr", base)
-    } else {
-        format!("{}/", base)
-    };
+    let full_site_url = issue_page_url(&base, &issue.date, "&all=1", is_tr);
+    let web_url = issue_page_url(&base, &issue.date, "", is_tr);
 
     let leads = select_lead_headlines(items, profile.lead_cap);
     let lead_ids: HashSet<&str> = leads.iter().map(|i| i.id.as_str()).collect();
@@ -551,7 +543,7 @@ fn render_digest_html_with_profile(
         ));
 
         for (idx, item) in leads.iter().enumerate() {
-            let detail_url = build_item_detail_url(&base, &item.id, is_tr);
+            let detail_url = build_item_detail_url(&base, item, is_tr);
             let headline = clean_display_headline(item, is_tr, profile.headline_max);
             let summary = clean_display_summary(item, lang, profile.lead_summary_max);
             let source = truncate_chars_clean(&item.source_name, 48);
@@ -680,7 +672,7 @@ fn render_digest_html_with_profile(
 
         // Selected 1–3 items in this area
         for item in &area_items {
-            let detail_url = build_item_detail_url(&base, &item.id, is_tr);
+            let detail_url = build_item_detail_url(&base, item, is_tr);
             let safe_source_url =
                 sanitize_http_url(&item.url).unwrap_or_else(|| detail_url.clone());
             let headline = clean_display_headline(item, is_tr, profile.headline_max);
@@ -798,11 +790,11 @@ fn render_digest_html_with_profile(
 
         // "Sitede devamı" link when more items exist in this area
         if remaining > 0 {
-            let area_site_url = if is_tr {
-                format!("{}/?lang=tr#area-{}", base, area.slug())
-            } else {
-                format!("{}/#area-{}", base, area.slug())
-            };
+            let area_site_url = format!(
+                "{}#area-{}",
+                issue_page_url(&base, &issue.date, "", is_tr),
+                area.slug()
+            );
             let more_text = if is_tr {
                 format!("Sitede devamı (+{} kayıt) →", remaining)
             } else {
@@ -889,11 +881,7 @@ pub fn render_digest_email_text_with_lang(
 ) -> String {
     let is_tr = lang.eq_ignore_ascii_case("tr");
     let base = sanitize_base_url(site_base_url);
-    let full_site_url = if is_tr {
-        format!("{}/?lang=tr&all=1", base)
-    } else {
-        format!("{}/?all=1", base)
-    };
+    let full_site_url = issue_page_url(&base, &issue.date, "&all=1", is_tr);
 
     let active_areas = count_active_areas(items);
     let per_area_cap = if active_areas <= 5 { 3 } else { 2 };
@@ -928,7 +916,7 @@ pub fn render_digest_email_text_with_lang(
             "TODAY'S HEADLINES\n-----------------\n"
         });
         for (idx, item) in leads.iter().enumerate() {
-            let detail_url = build_item_detail_url(&base, &item.id, is_tr);
+            let detail_url = build_item_detail_url(&base, item, is_tr);
             let headline = clean_display_headline(item, is_tr, 150);
             let summary = clean_display_summary(item, lang, 210);
             out.push_str(&format!(
@@ -976,7 +964,7 @@ pub fn render_digest_email_text_with_lang(
             area_total
         ));
         for item in &area_items {
-            let detail_url = build_item_detail_url(&base, &item.id, is_tr);
+            let detail_url = build_item_detail_url(&base, item, is_tr);
             let headline = clean_display_headline(item, is_tr, 150);
             let summary = clean_display_summary(item, lang, 190);
             out.push_str(&format!(
@@ -990,11 +978,11 @@ pub fn render_digest_email_text_with_lang(
             out.push_str(&format!("  {}\n\n", detail_url));
         }
         if remaining > 0 {
-            let area_url = if is_tr {
-                format!("{}/?lang=tr#area-{}", base, area.slug())
-            } else {
-                format!("{}/#area-{}", base, area.slug())
-            };
+            let area_url = format!(
+                "{}#area-{}",
+                issue_page_url(&base, &issue.date, "", is_tr),
+                area.slug()
+            );
             if is_tr {
                 out.push_str(&format!(
                     "  Sitede devamı (+{} kayıt): {}\n\n",
@@ -1134,13 +1122,16 @@ fn build_preheader(leads: &[&NewsItem], edition_label: &str, is_tr: bool) -> Str
     truncate_chars_clean(&format!("{} — {}", edition_label, titles.join(" · ")), 140)
 }
 
-fn build_item_detail_url(base: &str, item_id: &str, is_tr: bool) -> String {
-    let encoded_id = urlencoding_simple(item_id);
-    if is_tr {
-        format!("{}/?lang=tr&item={}", base, encoded_id)
-    } else {
-        format!("{}/?item={}", base, encoded_id)
-    }
+/// Address of one issue on the site. The bare site shows the newest issue, so a link without
+/// `issue` stopped working the next morning; the language is named for the same reason.
+fn issue_page_url(base: &str, date: &str, query: &str, is_tr: bool) -> String {
+    let lang = if is_tr { "tr" } else { "en" };
+    format!("{}/?issue={}{}&lang={}", base, urlencoding_simple(date), query, lang)
+}
+
+fn build_item_detail_url(base: &str, item: &NewsItem, is_tr: bool) -> String {
+    let query = format!("&item={}", urlencoding_simple(&item.id));
+    issue_page_url(base, &item.issue_date, &query, is_tr)
 }
 
 fn sanitize_base_url(raw: &str) -> String {
@@ -1712,7 +1703,7 @@ pub fn build_telegram_digest_text(issue: &DailyIssue, site_base_url: &str) -> St
     );
     let footer = format!(
         "🌐 <a href=\"{}\">Tüm bülteni web üzerinde oku ({}) →</a>",
-        escape_xml(&base),
+        escape_xml(&issue_page_url(&base, &issue.date, "", true)),
         issue.items.len()
     );
 
@@ -1736,7 +1727,7 @@ pub fn build_telegram_digest_text(issue: &DailyIssue, site_base_url: &str) -> St
         let title = clean_display_headline(item, true, 120);
         let summary = clean_display_summary(item, "tr", 220);
         let safe_url = sanitize_http_url(&item.url).unwrap_or_else(|| base.clone());
-        let item_link = build_item_detail_url(&base, &item.id, true);
+        let item_link = build_item_detail_url(&base, item, true);
 
         let block = format!(
             "<b>{} {}</b> · <a href=\"{}\">{}</a>\n{}\n<a href=\"{}\">Detay &amp; Analiz →</a> · <a href=\"{}\">Kaynak ↗</a>\n\n",
@@ -2296,6 +2287,24 @@ mod tests {
                 assert!(!body.contains("unsub=1"));
             }
         }
+    }
+
+    #[test]
+    fn links_in_a_mail_still_work_when_the_next_issue_is_out() {
+        let issue = make_90_item_issue(1, 1);
+        let refs: Vec<&NewsItem> = issue.items.iter().collect();
+        for lang in ["tr", "en"] {
+            let mail = render_digest_email_bundle(&issue, &refs, &api_links(), DEFAULT_SITE_BASE, lang);
+            let item = format!("/?issue=2026-11-28&item=2026-11-28-01-item-cs&lang={lang}");
+            assert!(mail.text.contains(&item), "{lang}");
+            assert!(mail.html.contains(&item.replace('&', "&amp;")), "{lang}");
+            for body in [&mail.html, &mail.text] {
+                assert!(!body.contains("?item=") && !body.contains("/?lang="), "{lang}");
+                assert!(!body.contains("/?all=1") && !body.contains("/#area-"), "{lang}");
+            }
+        }
+        let telegram = build_telegram_digest_text(&issue, DEFAULT_SITE_BASE);
+        assert!(telegram.contains("/?issue=2026-11-28&amp;item=2026-11-28-01-item-cs&amp;lang=tr"));
     }
 
     #[test]
