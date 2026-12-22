@@ -79,6 +79,8 @@ fn offline_run_writes_a_complete_issue() {
     assert_eq!(root.json("data/latest.en.json")["date"], DATE);
     assert_eq!(root.json("data/archive.json")[0]["date"], DATE);
     assert!(fs::read_to_string(root.0.join("feed.xml")).unwrap().contains("<feed"));
+    // A podcast feed without any audio in it was published until December 2026.
+    assert!(!root.0.join("feed/podcast.xml").exists());
     // The real shell still has the places the engine writes the day into.
     let index = fs::read_to_string(root.0.join("index.html")).unwrap();
     assert!(index.contains("<b>22 Aralık 2026</b> · Salı"));
