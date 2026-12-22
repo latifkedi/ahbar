@@ -206,24 +206,17 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             verified: true,
         };
         let selected_for_preview = mailer::select_items_for_subscriber(&issue, &default_prefs);
-        let preview_en = mailer::render_digest_email_bundle(
-            &issue,
-            &selected_for_preview,
-            &default_prefs.email,
-            &site_base_url,
-            &hmac_secret,
-            "en",
-        );
-        let preview_tr = mailer::render_digest_email_bundle(
-            &issue,
-            &selected_for_preview,
-            &default_prefs.email,
-            &site_base_url,
-            &hmac_secret,
-            "tr",
-        );
-        fs::write(root_dir.join("data").join("sample-email-en.html"), &preview_en.html)?;
-        fs::write(root_dir.join("data").join("sample-email-tr.html"), &preview_tr.html)?;
+        for lang in ["en", "tr"] {
+            let preview = mailer::render_digest_email_bundle(
+                &issue,
+                &selected_for_preview,
+                &sample_mail_links(&site_base_url, &default_prefs.email, lang),
+                &site_base_url,
+                lang,
+            );
+            let file = format!("sample-email-{lang}.html");
+            fs::write(root_dir.join("data").join(file), &preview.html)?;
+        }
             let n = selected_for_preview.len();
             (issue, Some(n))
         }
@@ -260,6 +253,11 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             println!("::warning::Defter anahtarı değişmiş (parmak izi uyuşmuyor); {} günü için kimlere gönderildiği bilinmiyor, çift gönderimi önlemek için bugünkü gönderim atlandı.", issue.date);
         }
         let mut dispatched_count = 0;
+        let api_base = env_nonempty("AHBAR_API_URL");
+        let sender_mailbox = mailer::sender_mailbox_with(env_nonempty);
+        if api_base.is_none() && sender_mailbox.is_none() {
+            println!("::warning::E-postalara abonelikten çıkma yolu konamıyor: AHBAR_API_URL ya da AHBAR_FROM_EMAIL tanımlayın.");
+        }
 
         println!(
             "[Ahbar Engine] Starting automated daily dispatch to {} unique subscriber(s)...",
@@ -286,12 +284,20 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             if selected.is_empty() {
                 continue;
             }
+            let unsubscribe = mailer::Unsubscribe::new(
+                api_base.as_deref(),
+                sender_mailbox.as_deref(),
+                &norm_email,
+                &hmac_secret,
+                &sub.lang,
+            );
+            let links =
+                mailer::MailLinks::new(&site_base_url, &norm_email, &hmac_secret, unsubscribe);
             let bundle = mailer::render_digest_email_bundle(
                 &issue,
                 &selected,
-                &norm_email,
+                &links,
                 &site_base_url,
-                &hmac_secret,
                 &sub.lang,
             );
             let subject = if sub.lang == "tr" {
@@ -306,7 +312,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 &subject,
                 &bundle.text,
                 &bundle.html,
-                Some(&bundle.unsubscribe_url),
+                &links.unsubscribe,
             )
             .await
             {
@@ -378,6 +384,14 @@ async fn finalize_run(
     Ok(())
 }
 
+
+/// Footer links of the published sample mails. Those files are public, so they carry neither the
+/// real sender address nor a token made with the real secret.
+fn sample_mail_links(site_base_url: &str, email: &str, lang: &str) -> mailer::MailLinks {
+    let unsubscribe =
+        mailer::Unsubscribe::new(None, Some("sender@example.org"), email, "sample", lang);
+    mailer::MailLinks::new(site_base_url, email, "sample", unsubscribe)
+}
 
 /// The records an issue is built from: the invented samples offline, only collected ones live.
 /// A live area with little news is reported and stays short; it is never padded.

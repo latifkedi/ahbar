@@ -32,13 +32,131 @@ const COLOR_DARK_VERMILION: &str = "#e0755f";
 const COLOR_DARK_MUTED: &str = "#b5ae9e";
 const COLOR_DARK_RULE: &str = "#2e2c25";
 
-/// Rendered HTML + plain-text email bundle along with the subscriber's RFC 8058 unsubscribe URL.
-#[allow(dead_code)]
+/// Rendered HTML and plain-text versions of one digest.
 #[derive(Debug, Clone)]
 pub struct RenderedEmail {
     pub html: String,
     pub text: String,
-    pub unsubscribe_url: String,
+}
+
+/// How a reader gets off the list. Only ways that really work are offered: the static site
+/// cannot remove anybody, so without the API the way out is a mail to the sender.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Unsubscribe {
+    /// The API's unsubscribe address; it answers RFC 8058 one-click POSTs.
+    Api(String),
+    /// `mailto:` link to the configured sender, who removes the address by hand.
+    Mail(String),
+    /// Neither an API nor a readable sender mailbox is configured.
+    Unavailable,
+}
+
+impl Unsubscribe {
+    /// `sender` is the configured sender mailbox (see `sender_mailbox_with`), never a default.
+    pub fn new(
+        api_base_url: Option<&str>,
+        sender: Option<&str>,
+        subscriber_email: &str,
+        hmac_secret: &str,
+        lang: &str,
+    ) -> Self {
+        if let Some(api) = api_base_url.and_then(sanitize_http_url) {
+            return Unsubscribe::Api(format!(
+                "{}/api/unsubscribe?email={}&token={}",
+                api.trim_end_matches('/'),
+                urlencoding_simple(subscriber_email.trim()),
+                sign_subscriber_token(subscriber_email, hmac_secret)
+            ));
+        }
+        let Some(mailbox) = sender.and_then(|s| validate_recipient_email(s).ok()) else {
+            return Unsubscribe::Unavailable;
+        };
+        let subject = if lang.eq_ignore_ascii_case("tr") {
+            "Ahbar aboneliğinden çık"
+        } else {
+            "Unsubscribe from Ahbar"
+        };
+        Unsubscribe::Mail(format!(
+            "mailto:{}?subject={}",
+            urlencoding_simple(&mailbox).replace("%40", "@"),
+            urlencoding_simple(subject)
+        ))
+    }
+
+    /// Link and its label for the message body.
+    fn link(&self, is_tr: bool) -> Option<(&str, &'static str)> {
+        match self {
+            Unsubscribe::Api(url) if is_tr => Some((url, "Tek Tıkla Abonelikten Çık")),
+            Unsubscribe::Api(url) => Some((url, "One-Click Unsubscribe")),
+            Unsubscribe::Mail(url) if is_tr => Some((url, "Abonelikten çık (e-posta gönder)")),
+            Unsubscribe::Mail(url) => Some((url, "Unsubscribe (sends an e-mail)")),
+            Unsubscribe::Unavailable => None,
+        }
+    }
+
+    /// `List-Unsubscribe` headers. The one-click header is a promise that a POST to the address
+    /// unsubscribes (RFC 8058: HTTPS only), so it goes out with an HTTPS API address and nothing else.
+    fn headers(&self) -> Vec<(&'static str, String)> {
+        let (url, one_click) = match self {
+            Unsubscribe::Api(url) => match validate_unsubscribe_url(url) {
+                Some(url) => {
+                    let https = url.starts_with("https://");
+                    (url, https)
+                }
+                None => return Vec::new(),
+            },
+            Unsubscribe::Mail(url) if !url.contains(|c: char| c.is_control() || c == '>') => {
+                (url.clone(), false)
+            }
+            _ => return Vec::new(),
+        };
+        let mut headers = vec![("List-Unsubscribe", format!("<{url}>"))];
+        if one_click {
+            headers.push(("List-Unsubscribe-Post", "List-Unsubscribe=One-Click".to_string()));
+        }
+        headers
+    }
+
+    fn headers_json(&self) -> Option<serde_json::Value> {
+        let headers = self.headers();
+        (!headers.is_empty())
+            .then(|| headers.into_iter().map(|(k, v)| (k.to_string(), serde_json::Value::from(v))).collect())
+    }
+}
+
+/// Mailbox behind the configured sender address, where an unsubscribe mail would be read.
+/// The built-in default senders are nobody's mailbox, so they do not count.
+pub fn sender_mailbox_with(lookup: impl Fn(&str) -> Option<String>) -> Option<String> {
+    ["AHBAR_FROM_EMAIL", "AHBAR_FROM_ADDRESS", "SMTP_USER"]
+        .iter()
+        .filter_map(|key| lookup(key))
+        .find_map(|raw| validate_recipient_email(&parse_sender_info(&raw, "").1).ok())
+}
+
+/// Personal links in a digest's footer.
+#[derive(Debug, Clone)]
+pub struct MailLinks {
+    pub prefs_url: String,
+    pub unsubscribe: Unsubscribe,
+}
+
+impl MailLinks {
+    pub fn new(
+        site_base_url: &str,
+        subscriber_email: &str,
+        hmac_secret: &str,
+        unsubscribe: Unsubscribe,
+    ) -> Self {
+        MailLinks {
+            prefs_url: format!(
+                "{}/?prefs=1&email={}&token={}",
+                sanitize_base_url(site_base_url),
+                urlencoding_simple(subscriber_email.trim()),
+                sign_subscriber_token(subscriber_email, hmac_secret)
+            ),
+            unsubscribe,
+        }
+    }
 }
 
 #[derive(Debug, Clone, Copy)]
@@ -123,92 +241,18 @@ pub fn select_items_for_subscriber<'a>(
     selected
 }
 
-/// Renders the editorial HTML email in English (legacy wrapper).
-#[allow(dead_code)]
-pub fn render_digest_email_html(
-    issue: &DailyIssue,
-    items: &[&NewsItem],
-    subscriber_email: &str,
-    site_base_url: &str,
-    hmac_secret: &str,
-) -> String {
-    render_digest_email_html_with_lang(
-        issue,
-        items,
-        subscriber_email,
-        site_base_url,
-        hmac_secret,
-        "en",
-    )
-}
-
-/// Renders both HTML (< 90 KB) and plain-text versions together with the unsubscribe URL.
-#[allow(dead_code)]
+/// Renders both HTML (< 90 KB) and plain-text versions.
 pub fn render_digest_email_bundle(
     issue: &DailyIssue,
     items: &[&NewsItem],
-    subscriber_email: &str,
+    links: &MailLinks,
     site_base_url: &str,
-    hmac_secret: &str,
     lang: &str,
 ) -> RenderedEmail {
-    let api_base = env_nonempty("AHBAR_API_URL");
-    let unsubscribe_url = build_unsubscribe_url_with_api(
-        site_base_url,
-        api_base.as_deref(),
-        subscriber_email,
-        hmac_secret,
-    );
-    let html = render_digest_email_html_with_lang(
-        issue,
-        items,
-        subscriber_email,
-        site_base_url,
-        hmac_secret,
-        lang,
-    );
-    let text = render_digest_email_text_with_lang(
-        issue,
-        items,
-        subscriber_email,
-        site_base_url,
-        hmac_secret,
-        lang,
-    );
     RenderedEmail {
-        html,
-        text,
-        unsubscribe_url,
+        html: render_digest_email_html_with_lang(issue, items, links, site_base_url, lang),
+        text: render_digest_email_text_with_lang(issue, items, links, site_base_url, lang),
     }
-}
-
-/// Builds the subscriber's unsubscribe URL.
-/// Uses `{api_base}/api/unsubscribe?email=...&token=...` when a valid HTTP(S) `api_base` is provided
-/// (for RFC 8058 One-Click POST endpoints), otherwise falls back to `{site_base}/?unsub=1&email=...&token=...`.
-pub fn build_unsubscribe_url_with_api(
-    site_base_url: &str,
-    api_base_url: Option<&str>,
-    subscriber_email: &str,
-    hmac_secret: &str,
-) -> String {
-    let base = sanitize_base_url(site_base_url);
-    let token = sign_subscriber_token(subscriber_email, hmac_secret);
-    let encoded_email = urlencoding_simple(subscriber_email.trim());
-
-    if let Some(api_raw) = api_base_url {
-        if let Some(clean_api) = sanitize_http_url(api_raw) {
-            let api_base = clean_api.trim_end_matches('/');
-            return format!(
-                "{}/api/unsubscribe?email={}&token={}",
-                api_base, encoded_email, token
-            );
-        }
-    }
-
-    format!(
-        "{}/?unsub=1&email={}&token={}",
-        base, encoded_email, token
-    )
 }
 
 /// Renders the redesigned academic broadsheet HTML email guaranteed to stay under 90 KB
@@ -216,9 +260,8 @@ pub fn build_unsubscribe_url_with_api(
 pub fn render_digest_email_html_with_lang(
     issue: &DailyIssue,
     items: &[&NewsItem],
-    subscriber_email: &str,
+    links: &MailLinks,
     site_base_url: &str,
-    hmac_secret: &str,
     lang: &str,
 ) -> String {
     let active_areas = count_active_areas(items);
@@ -261,9 +304,8 @@ pub fn render_digest_email_html_with_lang(
         let html = render_digest_html_with_profile(
             issue,
             items,
-            subscriber_email,
+            links,
             site_base_url,
-            hmac_secret,
             lang,
             profile,
         );
@@ -289,9 +331,8 @@ pub fn render_digest_email_html_with_lang(
         let html = render_digest_html_with_profile(
             issue,
             items,
-            subscriber_email,
+            links,
             site_base_url,
-            hmac_secret,
             lang,
             profile,
         );
@@ -304,9 +345,8 @@ pub fn render_digest_email_html_with_lang(
     render_digest_html_with_profile(
         issue,
         &[],
-        subscriber_email,
+        links,
         site_base_url,
-        hmac_secret,
         lang,
         RenderProfile {
             lead_cap: 0,
@@ -324,18 +364,13 @@ pub fn render_digest_email_html_with_lang(
 fn render_digest_html_with_profile(
     issue: &DailyIssue,
     items: &[&NewsItem],
-    subscriber_email: &str,
+    links: &MailLinks,
     site_base_url: &str,
-    hmac_secret: &str,
     lang: &str,
     profile: RenderProfile,
 ) -> String {
     let is_tr = lang.eq_ignore_ascii_case("tr");
     let base = sanitize_base_url(site_base_url);
-    let token = sign_subscriber_token(subscriber_email, hmac_secret);
-    let encoded_email = urlencoding_simple(subscriber_email.trim());
-    let prefs_url = format!("{}/?prefs=1&email={}&token={}", base, encoded_email, token);
-    let unsub_url = format!("{}/?unsub=1&email={}&token={}", base, encoded_email, token);
     let full_site_url = if is_tr {
         format!("{}/?lang=tr&all=1", base)
     } else {
@@ -812,14 +847,9 @@ fn render_digest_html_with_profile(
             muted = COLOR_MUTED
         ));
         html.push_str(&format!(
-            "<a href=\"{prefs}\" class=\"accent\" style=\"color:{vermilion};font-weight:600;text-decoration:underline;\">Etiket &amp; Tercih Yönetimi (Şifresiz)</a> <span aria-hidden=\"true\">·</span> ",
-            prefs = escape_xml(&prefs_url),
+            "<a href=\"{prefs}\" class=\"accent\" style=\"color:{vermilion};font-weight:600;text-decoration:underline;\">Etiket &amp; Tercih Yönetimi (Şifresiz)</a>",
+            prefs = escape_xml(&links.prefs_url),
             vermilion = COLOR_VERMILION
-        ));
-        html.push_str(&format!(
-            "<a href=\"{unsub}\" class=\"muted\" style=\"color:{muted};text-decoration:underline;\">Tek Tıkla Abonelikten Çık</a>\n",
-            unsub = escape_xml(&unsub_url),
-            muted = COLOR_MUTED
         ));
     } else {
         html.push_str(&format!(
@@ -828,13 +858,15 @@ fn render_digest_html_with_profile(
             muted = COLOR_MUTED
         ));
         html.push_str(&format!(
-            "<a href=\"{prefs}\" class=\"accent\" style=\"color:{vermilion};font-weight:600;text-decoration:underline;\">Manage Tags &amp; Preferences (No Login)</a> <span aria-hidden=\"true\">·</span> ",
-            prefs = escape_xml(&prefs_url),
+            "<a href=\"{prefs}\" class=\"accent\" style=\"color:{vermilion};font-weight:600;text-decoration:underline;\">Manage Tags &amp; Preferences (No Login)</a>",
+            prefs = escape_xml(&links.prefs_url),
             vermilion = COLOR_VERMILION
         ));
+    }
+    if let Some((url, label)) = links.unsubscribe.link(is_tr) {
         html.push_str(&format!(
-            "<a href=\"{unsub}\" class=\"muted\" style=\"color:{muted};text-decoration:underline;\">One-Click Unsubscribe</a>\n",
-            unsub = escape_xml(&unsub_url),
+            " <span aria-hidden=\"true\">·</span> <a href=\"{url}\" class=\"muted\" style=\"color:{muted};text-decoration:underline;\">{label}</a>\n",
+            url = escape_xml(url),
             muted = COLOR_MUTED
         ));
     }
@@ -851,17 +883,12 @@ fn render_digest_html_with_profile(
 pub fn render_digest_email_text_with_lang(
     issue: &DailyIssue,
     items: &[&NewsItem],
-    subscriber_email: &str,
+    links: &MailLinks,
     site_base_url: &str,
-    hmac_secret: &str,
     lang: &str,
 ) -> String {
     let is_tr = lang.eq_ignore_ascii_case("tr");
     let base = sanitize_base_url(site_base_url);
-    let token = sign_subscriber_token(subscriber_email, hmac_secret);
-    let encoded_email = urlencoding_simple(subscriber_email.trim());
-    let prefs_url = format!("{}/?prefs=1&email={}&token={}", base, encoded_email, token);
-    let unsub_url = format!("{}/?unsub=1&email={}&token={}", base, encoded_email, token);
     let full_site_url = if is_tr {
         format!("{}/?lang=tr&all=1", base)
     } else {
@@ -989,16 +1016,17 @@ pub fn render_digest_email_text_with_lang(
             total_issue_items, full_site_url
         ));
         out.push_str(&format!("Düz metin dizini: {}/k/\n", base));
-        out.push_str(&format!("Tercihler (Şifresiz): {}\n", prefs_url));
-        out.push_str(&format!("Tek Tıkla Abonelikten Çık: {}\n", unsub_url));
+        out.push_str(&format!("Tercihler (Şifresiz): {}\n", links.prefs_url));
     } else {
         out.push_str(&format!(
             "Read all {} dispatches on site: {}\n",
             total_issue_items, full_site_url
         ));
         out.push_str(&format!("Plain-text index: {}/k/en/\n", base));
-        out.push_str(&format!("Manage Preferences (No Login): {}\n", prefs_url));
-        out.push_str(&format!("One-Click Unsubscribe: {}\n", unsub_url));
+        out.push_str(&format!("Manage Preferences (No Login): {}\n", links.prefs_url));
+    }
+    if let Some((url, label)) = links.unsubscribe.link(is_tr) {
+        out.push_str(&format!("{label}: {url}\n"));
     }
     out
 }
@@ -1285,7 +1313,7 @@ pub fn extract_unsubscribe_url(html: &str) -> Option<String> {
             break;
         };
         let candidate = &html[start..start + rel_end];
-        if candidate.contains("unsub=1") || candidate.contains("/api/unsubscribe") {
+        if candidate.contains("/api/unsubscribe") {
             let unescaped = candidate
                 .replace("&amp;", "&")
                 .replace("&quot;", "\"")
@@ -1375,8 +1403,7 @@ fn strip_tag_block(input: &str, tag: &str) -> String {
     result
 }
 
-/// Builds an RFC 5322 + RFC 2046 (`multipart/alternative`) + RFC 8058 (`List-Unsubscribe` +
-/// `List-Unsubscribe-Post`) SMTP `Message` ready for transport.
+/// Builds an RFC 5322 + RFC 2046 (`multipart/alternative`) SMTP `Message` with `List-Unsubscribe`, ready for transport.
 pub fn build_smtp_message(
     from_header: &str,
     smtp_user: &str,
@@ -1384,7 +1411,7 @@ pub fn build_smtp_message(
     subject: &str,
     text_body: &str,
     html_body: &str,
-    unsubscribe_url: Option<&str>,
+    unsubscribe: &Unsubscribe,
 ) -> Result<Message, String> {
     let safe_to = validate_recipient_email(to_email)?;
     let safe_subject = sanitize_header_value(subject);
@@ -1406,16 +1433,8 @@ pub fn build_smtp_message(
         .to(to_mailbox)
         .subject(safe_subject);
 
-    if let Some(unsub) = unsubscribe_url.and_then(validate_unsubscribe_url) {
-        builder = builder
-            .raw_header(HeaderValue::new(
-                HeaderName::new_from_ascii_str("List-Unsubscribe"),
-                format!("<{}>", unsub),
-            ))
-            .raw_header(HeaderValue::new(
-                HeaderName::new_from_ascii_str("List-Unsubscribe-Post"),
-                "List-Unsubscribe=One-Click".to_string(),
-            ));
+    for (name, value) in unsubscribe.headers() {
+        builder = builder.raw_header(HeaderValue::new(HeaderName::new_from_ascii_str(name), value));
     }
 
     let plain = if text_body.trim().is_empty() {
@@ -1432,7 +1451,7 @@ pub fn build_smtp_message(
         .map_err(|e| format!("Failed to build SMTP multipart message: {}", e))
 }
 
-/// Builds the Brevo REST API payload with both `htmlContent` and `textContent` plus RFC 8058 headers.
+/// Builds the Brevo REST API payload with both `htmlContent` and `textContent` plus unsubscribe headers.
 pub fn build_brevo_payload(
     sender_name: &str,
     sender_email: &str,
@@ -1440,7 +1459,7 @@ pub fn build_brevo_payload(
     subject: &str,
     text_body: &str,
     html_body: &str,
-    unsubscribe_url: Option<&str>,
+    unsubscribe: &Unsubscribe,
 ) -> serde_json::Value {
     let mut payload = serde_json::json!({
         "sender": {
@@ -1452,23 +1471,20 @@ pub fn build_brevo_payload(
         "htmlContent": html_body,
         "textContent": text_body
     });
-    if let Some(unsub) = unsubscribe_url.and_then(validate_unsubscribe_url) {
-        payload["headers"] = serde_json::json!({
-            "List-Unsubscribe": format!("<{}>", unsub),
-            "List-Unsubscribe-Post": "List-Unsubscribe=One-Click"
-        });
+    if let Some(headers) = unsubscribe.headers_json() {
+        payload["headers"] = headers;
     }
     payload
 }
 
-/// Builds the Resend REST API payload with both `html` and `text` plus RFC 8058 headers.
+/// Builds the Resend REST API payload with both `html` and `text` plus unsubscribe headers.
 pub fn build_resend_payload(
     from_addr: &str,
     to_email: &str,
     subject: &str,
     text_body: &str,
     html_body: &str,
-    unsubscribe_url: Option<&str>,
+    unsubscribe: &Unsubscribe,
 ) -> serde_json::Value {
     let mut payload = serde_json::json!({
         "from": sanitize_header_value(from_addr),
@@ -1477,16 +1493,12 @@ pub fn build_resend_payload(
         "html": html_body,
         "text": text_body
     });
-    if let Some(unsub) = unsubscribe_url.and_then(validate_unsubscribe_url) {
-        payload["headers"] = serde_json::json!({
-            "List-Unsubscribe": format!("<{}>", unsub),
-            "List-Unsubscribe-Post": "List-Unsubscribe=One-Click"
-        });
+    if let Some(headers) = unsubscribe.headers_json() {
+        payload["headers"] = headers;
     }
     payload
 }
 
-/// Dispatches a `multipart/alternative` (plain text + HTML) email with RFC 8058
 fn resolve_smtp_host_with<F>(smtp_user: &str, lookup: F) -> String
 where
     F: Fn(&str) -> Option<String>,
@@ -1527,14 +1539,14 @@ where
         .unwrap_or_else(|| "Ahbar Digest <onboarding@resend.dev>".to_string())
 }
 
-/// `List-Unsubscribe` and `List-Unsubscribe-Post` headers via SMTP, Brevo, or Resend.
+/// Dispatches a `multipart/alternative` (plain text + HTML) email via SMTP, Brevo, or Resend.
 pub async fn dispatch_email_multipart(
     client: &Client,
     to_email: &str,
     subject: &str,
     text_body: &str,
     html_body: &str,
-    unsubscribe_url: Option<&str>,
+    unsubscribe: &Unsubscribe,
 ) -> Result<String, String> {
     let safe_to = validate_recipient_email(to_email)?;
     let safe_subject = sanitize_header_value(subject);
@@ -1569,7 +1581,7 @@ pub async fn dispatch_email_multipart(
                 &safe_subject,
                 text_body,
                 html_body,
-                unsubscribe_url,
+                unsubscribe,
             )?;
 
             let creds = Credentials::new(smtp_user.clone(), smtp_pass.replace(' ', ""));
@@ -1612,7 +1624,7 @@ pub async fn dispatch_email_multipart(
                 &safe_subject,
                 text_body,
                 html_body,
-                unsubscribe_url,
+                unsubscribe,
             );
             let resp = client
                 .post("https://api.brevo.com/v3/smtp/email")
@@ -1641,7 +1653,7 @@ pub async fn dispatch_email_multipart(
                 &safe_subject,
                 text_body,
                 html_body,
-                unsubscribe_url,
+                unsubscribe,
             );
             let resp = client
                 .post("https://api.resend.com/emails")
@@ -1769,7 +1781,8 @@ pub async fn dispatch_telegram_digest(
         .json(&payload)
         .send()
         .await
-        .map_err(|e| e.to_string())?;
+        // The request URL holds the bot token.
+        .map_err(|e| e.without_url().to_string())?;
 
     if !resp.status().is_success() {
         let err_body = resp.text().await.unwrap_or_default();
@@ -1784,6 +1797,19 @@ mod tests {
     use super::*;
     use ahbar_shared::{DigestDensity, IssueStats, ItemLinks, ItemMetrics, TechnicalDetail};
     use std::path::PathBuf;
+
+    const API_UNSUB: &str = "https://api.example.org/api/unsubscribe?email=a%40b.org&token=abc";
+
+    fn api_links() -> MailLinks {
+        let unsubscribe = Unsubscribe::new(
+            Some("https://api.example.org/"),
+            Some("sender@example.org"),
+            "reader@example.org",
+            "secret",
+            "tr",
+        );
+        MailLinks::new(DEFAULT_SITE_BASE, "reader@example.org", "secret", unsubscribe)
+    }
 
     fn make_item(idx: usize, area: Area, is_top_pick: bool, headline: &str, summary: &str) -> NewsItem {
         NewsItem {
@@ -1907,12 +1933,12 @@ mod tests {
             stats: IssueStats::default(),
             items: Vec::new(),
         };
-        let html = render_digest_email_html(
+        let html = render_digest_email_html_with_lang(
             &issue,
             &[],
-            "reader@example.com",
+            &api_links(),
             "https://latifkedi.github.io/ahbar",
-            "secret",
+            "en",
         );
         assert!(html.contains("Ahbar"));
         assert!(html.contains("Manage Tags &amp; Preferences (No Login)"));
@@ -1947,9 +1973,8 @@ mod tests {
             let html = render_digest_email_html_with_lang(
                 &issue,
                 &all_refs,
-                "reader@example.org",
+                &api_links(),
                 "https://latifkedi.github.io/ahbar",
-                "test-secret",
                 lang,
             );
             assert!(
@@ -1958,7 +1983,8 @@ mod tests {
                 lang,
                 html.len()
             );
-            assert!(html.contains("?unsub=1"));
+            assert!(html.contains("https://api.example.org/api/unsubscribe?email="));
+            assert!(!html.contains("?unsub=1"), "the static site cannot unsubscribe anybody");
             assert!(html.contains("?prefs=1"));
         }
     }
@@ -1979,9 +2005,8 @@ mod tests {
         let html = render_digest_email_html_with_lang(
             &issue,
             &all_refs,
-            "reader@example.org",
+            &api_links(),
             "https://latifkedi.github.io/ahbar",
-            "test-secret",
             "tr",
         );
         assert!(
@@ -2001,9 +2026,8 @@ mod tests {
         let html_tr = render_digest_email_html_with_lang(
             &issue,
             &all_refs,
-            "reader@example.org",
+            &api_links(),
             "https://latifkedi.github.io/ahbar",
-            "secret",
             "tr",
         );
         let pos_masthead = html_tr.find("SAYI #41 · 2026-11-28").unwrap();
@@ -2019,9 +2043,8 @@ mod tests {
         let html_en = render_digest_email_html_with_lang(
             &issue,
             &all_refs,
-            "reader@example.org",
+            &api_links(),
             "https://latifkedi.github.io/ahbar",
-            "secret",
             "en",
         );
         assert!(html_en.contains("TODAY&apos;S HEADLINES"));
@@ -2041,9 +2064,8 @@ mod tests {
         let html = render_digest_email_html_with_lang(
             &issue,
             &all_refs,
-            "reader@example.org",
+            &api_links(),
             "https://latifkedi.github.io/ahbar",
-            "secret",
             "tr",
         );
 
@@ -2139,9 +2161,8 @@ mod tests {
         let html = render_digest_email_html_with_lang(
             &issue,
             &refs,
-            "reader@example.org",
+            &api_links(),
             "javascript:alert(2)",
-            "secret",
             "en",
         );
 
@@ -2162,9 +2183,8 @@ mod tests {
         let bundle = render_digest_email_bundle(
             &issue,
             &refs,
-            "reader@example.org",
+            &api_links(),
             "https://latifkedi.github.io/ahbar",
-            "secret",
             "tr",
         );
         assert!(bundle.html.len() < MAX_EMAIL_HTML_BYTES);
@@ -2172,7 +2192,7 @@ mod tests {
         assert!(bundle.text.contains("GÜNÜN MANŞETLERİ"));
         assert!(bundle.text.contains("Sitede devamı (+"));
         assert!(bundle.text.contains("Tek Tıkla Abonelikten Çık:"));
-        assert!(bundle.unsubscribe_url.starts_with("https://"));
+        assert!(bundle.text.contains("https://api.example.org/api/unsubscribe?email="));
     }
 
     #[test]
@@ -2185,7 +2205,7 @@ mod tests {
             "Ahbar Sayı #41",
             "Plain text body",
             "<html><body><p>HTML body</p></body></html>",
-            Some(unsub),
+            &Unsubscribe::Api(unsub.to_string()),
         )
         .expect("SMTP message must build");
 
@@ -2206,7 +2226,7 @@ mod tests {
 
     #[test]
     fn test_brevo_and_resend_payloads_include_text_and_rfc8058_headers() {
-        let unsub = "https://latifkedi.github.io/ahbar/?unsub=1&email=a%40b.org&token=abc";
+        let unsub = API_UNSUB;
         let brevo = build_brevo_payload(
             "Ahbar",
             "digest@example.org",
@@ -2214,7 +2234,7 @@ mod tests {
             "Subject\r\nBcc: evil@attacker.com",
             "Plain body",
             "<p>HTML</p>",
-            Some(unsub),
+            &Unsubscribe::Api(unsub.to_string()),
         );
         assert_eq!(brevo["textContent"], "Plain body");
         assert_eq!(brevo["htmlContent"], "<p>HTML</p>");
@@ -2234,7 +2254,7 @@ mod tests {
             "Subject",
             "Plain body",
             "<p>HTML</p>",
-            Some(unsub),
+            &Unsubscribe::Api(unsub.to_string()),
         );
         assert_eq!(resend["text"], "Plain body");
         assert_eq!(resend["html"], "<p>HTML</p>");
@@ -2246,6 +2266,59 @@ mod tests {
             resend["headers"]["List-Unsubscribe-Post"],
             "List-Unsubscribe=One-Click"
         );
+    }
+
+    /// Without the API the mails promised one-click unsubscription and linked to a page that could
+    /// only pretend to do it.
+    #[test]
+    fn without_an_api_the_way_out_is_a_mail_to_the_sender() {
+        let unsub = |lang| Unsubscribe::new(None, Some("sender+list@example.org"), "r@example.org", "s", lang);
+        let address = "mailto:sender%2Blist@example.org?subject=Unsubscribe%20from%20Ahbar";
+        assert_eq!(unsub("en"), Unsubscribe::Mail(address.to_string()));
+        assert_eq!(unsub("en").headers(), [("List-Unsubscribe", format!("<{address}>"))]);
+        for payload in [
+            build_brevo_payload("A", "s@example.org", "r@example.org", "S", "t", "h", &unsub("en")),
+            build_resend_payload("s@example.org", "r@example.org", "S", "t", "h", &unsub("en")),
+        ] {
+            assert!(payload["headers"].get("List-Unsubscribe-Post").is_none());
+            assert_eq!(payload["headers"]["List-Unsubscribe"], format!("<{address}>"));
+        }
+
+        let issue = make_90_item_issue(1, 1);
+        let refs: Vec<&NewsItem> = issue.items.iter().collect();
+        for (lang, label) in [("tr", "Abonelikten çık (e-posta gönder)"), ("en", "Unsubscribe (sends an e-mail)")] {
+            let links = MailLinks::new(DEFAULT_SITE_BASE, "r@example.org", "s", unsub(lang));
+            let mail = render_digest_email_bundle(&issue, &refs, &links, DEFAULT_SITE_BASE, lang);
+            for body in [&mail.html, &mail.text] {
+                assert!(body.contains("mailto:sender%2Blist@example.org?subject="), "{lang}");
+                assert!(body.contains(label), "{lang}");
+                assert!(!body.contains("One-Click") && !body.contains("Tek Tıkla"));
+                assert!(!body.contains("unsub=1"));
+            }
+        }
+    }
+
+    #[test]
+    fn unsubscribe_way_is_never_guessed() {
+        let mailbox = |vars: &[(&str, &str)]| {
+            sender_mailbox_with(|k| vars.iter().find(|(n, _)| *n == k).map(|(_, v)| v.to_string()))
+        };
+        assert_eq!(mailbox(&[]), None, "default senders are nobody's mailbox");
+        assert_eq!(mailbox(&[("SMTP_USER", "me@example.org")]).as_deref(), Some("me@example.org"));
+        assert_eq!(
+            mailbox(&[("AHBAR_FROM_EMAIL", "Ahbar <a@example.org>"), ("SMTP_USER", "me@example.org")])
+                .as_deref(),
+            Some("a@example.org")
+        );
+        assert_eq!(mailbox(&[("SMTP_USER", "apikey")]), None);
+
+        let none = Unsubscribe::new(Some("ftp://x"), None, "r@example.org", "s", "tr");
+        assert_eq!(none, Unsubscribe::Unavailable);
+        assert!(none.headers().is_empty() && none.link(true).is_none());
+        // One-click needs HTTPS; a plain-HTTP API still gets the ordinary header.
+        let http = Unsubscribe::new(Some("http://api.example.org"), None, "r@example.org", "s", "tr");
+        assert_eq!(http.headers().len(), 1);
+        assert!(Unsubscribe::Mail("mailto:a@b.org\r\nX: 1".into()).headers().is_empty());
     }
 
     #[test]
@@ -2271,7 +2344,7 @@ mod tests {
             "Hi",
             "Plain",
             "<p>Hi</p>",
-            None
+            &Unsubscribe::Unavailable
         )
         .is_err());
     }
@@ -2283,14 +2356,13 @@ mod tests {
         let html = render_digest_email_html_with_lang(
             &issue,
             &refs,
-            "reader@example.org",
+            &api_links(),
             "https://latifkedi.github.io/ahbar",
-            "secret",
             "tr",
         );
 
         let extracted = extract_unsubscribe_url(&html).expect("must extract unsubscribe URL");
-        assert!(extracted.starts_with("https://latifkedi.github.io/ahbar/?unsub=1&email="));
+        assert!(extracted.starts_with("https://api.example.org/api/unsubscribe?email="));
         assert!(extracted.contains("&token="));
         assert!(!extracted.contains("&amp;"));
 
@@ -2365,9 +2437,8 @@ mod tests {
             let html_all = render_digest_email_html_with_lang(
                 &issue,
                 &all_refs,
-                "reader@example.org",
+                &api_links(),
                 "https://latifkedi.github.io/ahbar",
-                "sample-preview-secret",
                 lang,
             );
             assert!(
@@ -2381,9 +2452,8 @@ mod tests {
             let html_30 = render_digest_email_html_with_lang(
                 &issue,
                 &selected_30,
-                "reader@example.org",
+                &api_links(),
                 "https://latifkedi.github.io/ahbar",
-                "sample-preview-secret",
                 lang,
             );
             assert!(html_30.len() < MAX_EMAIL_HTML_BYTES);
