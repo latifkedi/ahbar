@@ -585,6 +585,15 @@ fn interleave_by_area_rank(clusters: Vec<ClusteredCandidate>) -> Vec<ClusteredCa
     keyed.into_iter().map(|(_, _, c)| c).collect()
 }
 
+/// Ranking score. With a model's opinion: 55% base score, 25% novelty, 20% rigor. Without one,
+/// nothing is invented: the opinion's 45% share falls back to the record's own base score, held
+/// to the same 10-point ceiling a rating has, so both kinds of record stay comparable.
+fn final_score(base: f64, novelty: Option<f64>, rigor: Option<f64>) -> f64 {
+    let own = base.min(10.0);
+    let score = base * 0.55 + novelty.unwrap_or(own) * 0.25 + rigor.unwrap_or(own) * 0.20;
+    (score * 100.0).round() / 100.0
+}
+
 /// Stage 2: Selects top candidates per Area across all 10 areas (`I` – `X`),
 /// runs bilingual LLM technical evaluation & synthesis via `FreeLlmRouter` with clean
 /// extractive fallback (zero template filler), validates canonical tags & LaTeX,
@@ -655,10 +664,7 @@ pub async fn stage2_evaluate_with_quality(
         merged_raw_tags.extend(llm_eval.tags);
         let tags = normalize_tags(&merged_raw_tags, cluster.primary.area.slug());
 
-        let final_score =
-            ((cluster.base_score * 0.55 + llm_eval.novelty * 0.25 + llm_eval.rigor * 0.20) * 100.0)
-                .round()
-                / 100.0;
+        let final_score = final_score(cluster.base_score, llm_eval.novelty, llm_eval.rigor);
 
         let bibtex = if cluster.primary.is_paper {
             Some(generate_bibtex(
@@ -760,6 +766,7 @@ pub async fn stage2_evaluate_with_quality(
             },
             published_at: cluster.primary.published_at,
             summary_quality,
+            content_lang: None,
         };
 
         evaluated.push(EvaluatedItem {
@@ -832,8 +839,10 @@ struct LlmEvalOutput {
     method_architecture_tr: Option<String>,
     #[serde(default)]
     findings_tradeoffs_tr: Option<String>,
-    novelty: f64,
-    rigor: f64,
+    #[serde(default)]
+    novelty: Option<f64>,
+    #[serde(default)]
+    rigor: Option<f64>,
     #[serde(default)]
     tags: Vec<String>,
     #[serde(skip)]
@@ -1123,8 +1132,7 @@ async fn extractive_summary_synthesis(
     let raw_title = clean_extractive_text(&cluster.primary.title);
     let cleaned_summary = clean_extractive_text(&cluster.primary.summary);
 
-    let all_sentences = extract_clean_sentences(&cleaned_summary, 4);
-    let lead_sentences: Vec<String> = all_sentences.iter().take(2).cloned().collect();
+    let lead_sentences = extract_clean_sentences(&cleaned_summary, 2);
 
     let headline = raw_title.clone();
 
@@ -1136,164 +1144,67 @@ async fn extractive_summary_synthesis(
         raw_title.clone()
     };
 
-    let summary_simple = lead_sentences
-        .first()
-        .cloned()
-        .unwrap_or_else(|| summary.clone());
-    let summary_technical = lead_sentences.get(1).cloned();
+    let (headline_tr, summary_tr) =
+        match synthesize_turkish_companion(client, &headline, &summary).await {
+            Some((h_tr, s_tr)) => (Some(h_tr), Some(s_tr)),
+            None => (None, None),
+        };
 
-    let problem_context = all_sentences.first().cloned().unwrap_or_default();
-    let method_architecture = all_sentences.get(1).cloned().unwrap_or_default();
-    let findings_tradeoffs = all_sentences.get(2).cloned().unwrap_or_default();
-
-    let tr_bundle = synthesize_turkish_companion(
-        client,
-        &headline,
-        &summary,
-        &problem_context,
-        &method_architecture,
-        &findings_tradeoffs,
-    )
-    .await;
-
-    let (
-        headline_tr,
-        summary_tr,
-        summary_simple_tr,
-        summary_technical_tr,
-        problem_context_tr,
-        method_architecture_tr,
-        findings_tradeoffs_tr,
-    ) = match tr_bundle {
-        Some((h_tr, s_tr, p_tr, m_tr, f_tr)) => (
-            Some(h_tr),
-            Some(s_tr.clone()),
-            Some(s_tr),
-            if m_tr.is_empty() { None } else { Some(m_tr.clone()) },
-            if p_tr.is_empty() { None } else { Some(p_tr) },
-            if m_tr.is_empty() { None } else { Some(m_tr) },
-            if f_tr.is_empty() { None } else { Some(f_tr) },
-        ),
-        None => (None, None, None, None, None, None, None),
-    };
-
-    let novelty = (7.4 + (cluster.cross_source_count as f64 * 0.4)).min(9.8);
-    let rigor = if cluster.primary.is_paper { 8.8 } else { 8.2 };
-
+    // The source's sentences are not a problem/method/findings analysis and nobody rated the
+    // record, so those fields stay empty instead of being filled with look-alikes.
     LlmEvalOutput {
         headline,
         summary,
         headline_tr,
         summary_tr,
-        summary_simple: Some(summary_simple),
-        summary_simple_tr,
-        summary_technical,
-        summary_technical_tr,
-        problem_context,
-        method_architecture,
-        findings_tradeoffs,
-        problem_context_tr,
-        method_architecture_tr,
-        findings_tradeoffs_tr,
-        novelty,
-        rigor,
-        tags: cluster.primary.raw_tags.clone(),
+        summary_simple: None,
+        summary_simple_tr: None,
+        summary_technical: None,
+        summary_technical_tr: None,
+        problem_context: String::new(),
+        method_architecture: String::new(),
+        findings_tradeoffs: String::new(),
+        problem_context_tr: None,
+        method_architecture_tr: None,
+        findings_tradeoffs_tr: None,
+        novelty: None,
+        rigor: None,
+        tags: Vec::new(),
         quality: SummaryQuality::Extractive,
     }
 }
 
 /// Fills in the hand-written Turkish of an offline sample record (`seed::baseline_candidates`).
 fn apply_sample_turkish(eval: &mut LlmEvalOutput, title: &str) {
-    if let Some((headline, summary, problem, method, findings)) = crate::seed::sample_turkish(title) {
+    if let Some((headline, summary)) = crate::seed::sample_turkish(title) {
         eval.headline_tr = Some(headline);
-        eval.summary_simple_tr = Some(summary.clone());
         eval.summary_tr = Some(summary);
-        eval.summary_technical_tr = Some(method.clone());
-        eval.problem_context_tr = Some(problem);
-        eval.method_architecture_tr = Some(method);
-        eval.findings_tradeoffs_tr = Some(findings);
     }
 }
 
+/// Turkish headline and summary for an extractive record, or `None` when there is no honest one.
 async fn synthesize_turkish_companion(
     client: Option<&Client>,
     headline_en: &str,
     summary_en: &str,
-    problem_en: &str,
-    method_en: &str,
-    findings_en: &str,
-) -> Option<(String, String, String, String, String)> {
-    // 1. If source text is already Turkish (e.g. TCMB, TEPAV, EDAM, Sarkaç), keep native Turkish
+) -> Option<(String, String)> {
+    // 1. Text that is already Turkish (e.g. TCMB, TEPAV, EDAM, Sarkaç) is kept as it is.
     if is_likely_turkish(headline_en) || is_likely_turkish(summary_en) {
-        return Some((
-            headline_en.to_string(),
-            summary_en.to_string(),
-            problem_en.to_string(),
-            method_en.to_string(),
-            findings_en.to_string(),
-        ));
+        return Some((headline_en.to_string(), summary_en.to_string()));
     }
 
-    // 2. Zero-key Free Neural Translation (GTX endpoint) with math formula preservation
-    if let Some(c) = client {
-        let h_clean = headline_en.replace('\n', " ");
-        let s_clean = truncate_chars(&summary_en.replace('\n', " "), 360);
-        let p_clean = truncate_chars(&problem_en.replace('\n', " "), 220);
-        let m_clean = truncate_chars(&method_en.replace('\n', " "), 220);
-        let f_clean = truncate_chars(&findings_en.replace('\n', " "), 200);
-
-        let mut fields = vec![h_clean.as_str(), s_clean.as_str()];
-        let has_p = !p_clean.is_empty();
-        let has_m = !m_clean.is_empty();
-        let has_f = !f_clean.is_empty();
-        if has_p {
-            fields.push(p_clean.as_str());
-        }
-        if has_m {
-            fields.push(m_clean.as_str());
-        }
-        if has_f {
-            fields.push(f_clean.as_str());
-        }
-        let combined = fields.join("\n");
-
-        tokio::time::sleep(Duration::from_millis(55)).await;
-        if let Some(translated) = translate_en_to_tr_gtx(c, &combined).await {
-            let lines: Vec<&str> = translated
-                .lines()
-                .map(|s| s.trim())
-                .filter(|s| !s.is_empty())
-                .collect();
-            if lines.len() >= 2 {
-                let head_tr = lines[0].to_string();
-                let sum_tr = lines[1].to_string();
-                let mut cursor = 2usize;
-                let prob_tr = if has_p {
-                    let v = lines.get(cursor).copied().unwrap_or("").to_string();
-                    cursor += 1;
-                    v
-                } else {
-                    String::new()
-                };
-                let meth_tr = if has_m {
-                    let v = lines.get(cursor).copied().unwrap_or("").to_string();
-                    cursor += 1;
-                    v
-                } else {
-                    String::new()
-                };
-                let find_tr = if has_f {
-                    lines.get(cursor).copied().unwrap_or("").to_string()
-                } else {
-                    String::new()
-                };
-                return Some((head_tr, sum_tr, prob_tr, meth_tr, find_tr));
-            }
-        }
+    // 2. Zero-key machine translation (GTX endpoint) with math formula preservation.
+    let client = client?;
+    let headline = headline_en.replace('\n', " ");
+    let summary = truncate_chars(&summary_en.replace('\n', " "), 420);
+    tokio::time::sleep(Duration::from_millis(55)).await;
+    let translated = translate_en_to_tr_gtx(client, &format!("{headline}\n{summary}")).await?;
+    let mut lines = translated.lines().map(str::trim).filter(|s| !s.is_empty());
+    // Anything but exactly two lines means the texts can no longer be told apart.
+    match (lines.next(), lines.next(), lines.next()) {
+        (Some(h), Some(s), None) => Some((h.to_string(), s.to_string())),
+        _ => None,
     }
-
-    // 3. Offline / translation unavailable: NEVER emit mechanical template filler.
-    None
 }
 
 fn truncate_chars(s: &str, max_chars: usize) -> String {
@@ -2492,6 +2403,35 @@ mod tests {
             json["summary_quality"].as_str(),
             Some("llm") | Some("extractive")
         ));
+    }
+
+    #[test]
+    fn ranking_uses_only_real_signals_when_no_model_rated_the_record() {
+        assert_eq!(final_score(8.0, Some(9.0), Some(7.0)), 8.05);
+        assert_eq!(final_score(8.0, None, None), 8.0);
+        // More authority, sources or points always ranks higher; paper or not plays no part.
+        assert!(final_score(16.0, None, None) > final_score(9.0, None, None));
+        assert_eq!(final_score(16.0, None, None), 13.3, "the missing 45% is capped like a rating");
+    }
+
+    #[tokio::test]
+    async fn extractive_record_has_no_ratings_and_no_made_up_sections() {
+        let cluster = stage1_cluster_and_rank(vec![make_candidate(
+            Area::Ai,
+            "Sparse Attention Benchmarks on ARM64",
+            "We benchmark sparse attention kernels on three chips. Bandwidth drops by 42 percent. \
+             The kernels use a blocked layout. Accuracy does not change at all.",
+            "https://example.org/sparse",
+        )]);
+        let out = stage2_evaluate_with_quality(cluster, "2026-12-22", 1, true).await;
+        let v = out[0].to_json_with_quality().unwrap();
+        assert_eq!(v["summary_quality"], "extractive");
+        assert!(v["metrics"].get("llm_novelty").is_none(), "{v}");
+        assert!(v["metrics"].get("llm_rigor").is_none(), "{v}");
+        for section in ["problem_context", "method_architecture", "findings_tradeoffs"] {
+            assert_eq!(v["detail"][section], "", "{section}");
+        }
+        assert!(v["detail"]["abstract_excerpt"].as_str().unwrap().contains("blocked layout"));
     }
 
     #[test]

@@ -141,64 +141,41 @@ pub fn emit_all(
 }
 
 /// Single-language payload: `headline`, `summary`, `detail` already localized, `_tr`
-/// duplicates stripped. Struct-update syntax keeps any field added to `NewsItem` later
-/// (e.g. `summary_quality`) flowing through untouched.
+/// duplicates stripped, and `content_lang` naming the language the text is really in. A record
+/// is shown either wholly in Turkish or wholly in English, never half and half.
 fn build_localized_issue(issue: &DailyIssue, is_tr: bool) -> DailyIssue {
     let items = issue
         .items
         .iter()
         .map(|item| {
-            if !is_tr {
-                return NewsItem {
-                    headline_tr: None,
-                    summary_tr: None,
-                    summary_simple_tr: None,
-                    summary_technical_tr: None,
-                    detail: TechnicalDetail {
-                        problem_context_tr: None,
-                        method_architecture_tr: None,
-                        findings_tradeoffs_tr: None,
-                        ..item.detail.clone()
-                    },
-                    ..item.clone()
-                };
-            }
             let d = &item.detail;
-            NewsItem {
-                headline: item.headline_tr.clone().unwrap_or_else(|| item.headline.clone()),
-                summary: item.summary_tr.clone().unwrap_or_else(|| item.summary.clone()),
-                summary_simple: item
-                    .summary_simple_tr
-                    .clone()
-                    .or_else(|| item.summary_simple.clone()),
-                summary_technical: item
-                    .summary_technical_tr
-                    .clone()
-                    .or_else(|| item.summary_technical.clone()),
+            let mut out = NewsItem {
                 headline_tr: None,
                 summary_tr: None,
                 summary_simple_tr: None,
                 summary_technical_tr: None,
                 detail: TechnicalDetail {
-                    problem_context: d
-                        .problem_context_tr
-                        .clone()
-                        .unwrap_or_else(|| d.problem_context.clone()),
-                    method_architecture: d
-                        .method_architecture_tr
-                        .clone()
-                        .unwrap_or_else(|| d.method_architecture.clone()),
-                    findings_tradeoffs: d
-                        .findings_tradeoffs_tr
-                        .clone()
-                        .unwrap_or_else(|| d.findings_tradeoffs.clone()),
                     problem_context_tr: None,
                     method_architecture_tr: None,
                     findings_tradeoffs_tr: None,
                     ..d.clone()
                 },
+                content_lang: Some("en".to_string()),
                 ..item.clone()
+            };
+            if is_tr && item.has_turkish() {
+                out.content_lang = Some("tr".to_string());
+                out.headline = item.headline_tr.clone().unwrap_or_default();
+                out.summary = item.summary_tr.clone().unwrap_or_default();
+                out.summary_simple = item.summary_simple_tr.clone();
+                out.summary_technical = item.summary_technical_tr.clone();
+                out.detail.problem_context = d.problem_context_tr.clone().unwrap_or_default();
+                out.detail.method_architecture =
+                    d.method_architecture_tr.clone().unwrap_or_default();
+                out.detail.findings_tradeoffs =
+                    d.findings_tradeoffs_tr.clone().unwrap_or_default();
             }
+            out
         })
         .collect();
 
@@ -1263,6 +1240,42 @@ mod tests {
         assert!(is_extractive_flag(&issue.items[0], false));
         assert!(!is_extractive_flag(&issue.items[1], false));
         assert!(is_extractive_flag(&issue.items[1], true), "boilerplate-stripped legacy text is still flagged");
+    }
+
+    #[test]
+    fn every_localized_record_names_the_language_it_is_really_in() {
+        let mut issue = sample_issue();
+        issue.items[1].headline_tr = None; // summary_tr alone would print a half-translated record
+        issue.items[2].summary_tr = Some("  ".into());
+
+        let tr = build_localized_issue(&issue, true);
+        let langs: Vec<_> = tr.items.iter().map(|i| i.content_lang.as_deref()).collect();
+        assert_eq!(langs, [Some("tr"), Some("en"), Some("en")]);
+        assert!(tr.items[0].headline.starts_with("TR "));
+        assert_eq!(tr.items[1].headline, issue.items[1].headline);
+        assert_eq!(tr.items[1].summary, issue.items[1].summary, "record stays wholly English");
+
+        let en = build_localized_issue(&issue, false);
+        assert!(en.items.iter().all(|i| i.content_lang.as_deref() == Some("en")));
+        let lite = build_lite_value(&tr).unwrap();
+        assert_eq!(lite["items"][0]["content_lang"], "tr");
+    }
+
+    #[test]
+    fn issues_published_before_the_new_fields_still_load() {
+        let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data/issues");
+        let mut loaded = 0;
+        for entry in fs::read_dir(dir).unwrap().flatten() {
+            let text = fs::read_to_string(entry.path()).unwrap();
+            if text.contains("\"lite\":true") {
+                continue; // lite payloads carry no detail and are never read back as an issue
+            }
+            let issue: DailyIssue = serde_json::from_str(&text)
+                .unwrap_or_else(|e| panic!("{}: {e}", entry.path().display()));
+            assert!(!issue.items.is_empty());
+            loaded += 1;
+        }
+        assert!(loaded > 0);
     }
 
     #[test]

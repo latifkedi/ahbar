@@ -65,7 +65,16 @@ fn offline_run_writes_a_complete_issue() {
     assert!(out.status.success(), "{}", stdout(&out));
 
     let issue = root.json(&format!("data/issues/{DATE}.json"));
-    assert_eq!(issue["items"].as_array().unwrap().len(), 30);
+    let items = issue["items"].as_array().unwrap();
+    assert_eq!(items.len(), 30);
+    // Contract with the page: counts in stats, no ratings nobody gave, a language on every record.
+    assert_eq!(issue["stats"]["llm_count"], 0);
+    assert_eq!(issue["stats"]["tr_count"], 30);
+    assert!(items.iter().all(|i| i["metrics"].get("llm_novelty").is_none()));
+    for (file, lang) in [("data/latest.tr.json", "tr"), ("data/latest.en.lite.json", "en")] {
+        let edition = root.json(file);
+        assert!(edition["items"].as_array().unwrap().iter().all(|i| i["content_lang"] == lang));
+    }
     assert_eq!(root.json("data/latest.tr.json")["date"], DATE);
     assert_eq!(root.json("data/latest.en.json")["date"], DATE);
     assert_eq!(root.json("data/archive.json")[0]["date"], DATE);

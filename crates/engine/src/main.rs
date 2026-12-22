@@ -9,7 +9,7 @@ mod workflow_tests;
 
 use ahbar_shared::{
     env_nonempty, Area, ContentFilter, DailyIssue, DigestDensity, DigestFrequency, DigestMode,
-    EditionType, IssueStats, SourceHealthRecord, SubscriptionPreferences, SOURCES,
+    EditionType, IssueStats, SourceHealthRecord, SubscriptionPreferences, SummaryQuality, SOURCES,
 };
 use chrono::{DateTime, Datelike, NaiveDate, Utc, Weekday};
 use chrono_tz::Europe::Istanbul;
@@ -147,7 +147,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         if has_llm_key() && !offline_mode {
             let extractive = items
                 .iter()
-                .filter(|i| i.summary_quality != ahbar_shared::SummaryQuality::Llm)
+                .filter(|i| i.summary_quality != SummaryQuality::Llm)
                 .count();
             if !items.is_empty() && extractive == items.len() {
                 println!("::warning::Tüm LLM çağrıları başarısız oldu: {}/{} madde çıkarımsal (extractive) kaldı; sağlayıcı hata satırlarına bakın.", extractive, items.len());
@@ -173,6 +173,11 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 clusters_formed,
                 qualified_items: items.len(),
                 top_picks_count,
+                llm_count: items
+                    .iter()
+                    .filter(|i| i.summary_quality == SummaryQuality::Llm)
+                    .count(),
+                tr_count: items.iter().filter(|i| i.has_turkish()).count(),
             },
             items,
         };

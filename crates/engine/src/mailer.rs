@@ -1825,8 +1825,8 @@ mod tests {
             tags: vec!["systems".to_string(), "formal-methods".to_string(), "rust".to_string()],
             metrics: ItemMetrics {
                 base_score: 10.0 + (idx as f64) * 0.1,
-                llm_novelty: 8.5,
-                llm_rigor: 8.5,
+                llm_novelty: Some(8.5),
+                llm_rigor: Some(8.5),
                 final_score: 20.0 - (idx % 9) as f64,
                 community_points: 100,
                 cross_source_count: 2,
@@ -1835,6 +1835,7 @@ mod tests {
             },
             published_at: "2026-11-28T05:00:00Z".to_string(),
             summary_quality: Default::default(),
+            content_lang: None,
         }
     }
 
@@ -1868,6 +1869,7 @@ mod tests {
                 clusters_formed: 1500,
                 qualified_items: 90,
                 top_picks_count: 30,
+                ..Default::default()
             },
             items,
         }
