@@ -2,6 +2,7 @@
 //! with formulas and technical terms protected. It is an unofficial service that may refuse a
 //! runner at any time, so every failure is counted and reported, and a refusal stops it for the run.
 
+use ahbar_shared::{split_math, Segment};
 use regex::Regex;
 use reqwest::{Client, StatusCode};
 use std::collections::BTreeMap;
@@ -236,43 +237,15 @@ fn restore_mistranslated_acronyms(original_en: &str, translated_tr: &str) -> Str
 fn mask_latex_spans(text: &str) -> (String, Vec<String>) {
     let mut spans = Vec::new();
     let mut out = String::with_capacity(text.len());
-    let chars: Vec<char> = text.chars().collect();
-    let mut i = 0;
-
-    while i < chars.len() {
-        if chars[i] == '$' {
-            let is_display = i + 1 < chars.len() && chars[i + 1] == '$';
-            let delim_len = if is_display { 2 } else { 1 };
-            let mut j = i + delim_len;
-            let mut end = None;
-            while j < chars.len() {
-                if is_display {
-                    if j + 1 < chars.len() && chars[j] == '$' && chars[j + 1] == '$' {
-                        end = Some(j + 2);
-                        break;
-                    }
-                } else if chars[j] == '$' {
-                    end = Some(j + 1);
-                    break;
-                }
-                j += 1;
-            }
-            if let Some(end_idx) = end {
-                let inner: String = chars[i + delim_len..end_idx - delim_len].iter().collect();
-                if is_display || ahbar_shared::is_likely_latex_math(&inner) {
-                    let raw_math: String = chars[i..end_idx].iter().collect();
-                    let idx = spans.len();
-                    spans.push(raw_math);
-                    out.push_str(&format!("[[M{}]]", idx));
-                    i = end_idx;
-                    continue;
-                }
+    for segment in split_math(text) {
+        match segment {
+            Segment::Text(t) => out.push_str(&t),
+            Segment::Math { raw, .. } => {
+                out.push_str(&format!("[[M{}]]", spans.len()));
+                spans.push(raw.to_string());
             }
         }
-        out.push(chars[i]);
-        i += 1;
     }
-
     (out, spans)
 }
 
