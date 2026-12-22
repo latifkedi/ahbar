@@ -266,6 +266,18 @@ fn unmask_latex_spans(text: &str, spans: &[String]) -> String {
 /// Tells Turkish from English by the small words every sentence has. The letters ğ, ş, ı and İ decide
 /// only when there are none: "Erdoğan" and "Işık" also occur in English text.
 pub fn is_likely_turkish(s: &str) -> bool {
+    let (turkish, english) = count_small_words(s);
+    let has_turkish_letters = s.contains(['ğ', 'Ğ', 'ş', 'Ş', 'ı', 'İ']);
+    turkish > english || (turkish == english && has_turkish_letters)
+}
+
+/// Unlike the opposite of `is_likely_turkish`, false for a text that could be either.
+pub fn is_likely_english(s: &str) -> bool {
+    let (turkish, english) = count_small_words(s);
+    english > turkish
+}
+
+fn count_small_words(s: &str) -> (usize, usize) {
     const TURKISH: &[&str] = &[
         "ve", "bir", "bu", "için", "ile", "olarak", "daha", "olan", "göre", "gibi",
         "çok", "kadar", "sonra", "ancak", "veya", "her", "ise", "ama", "değil", "yeni", "arasında",
@@ -282,8 +294,7 @@ pub fn is_likely_turkish(s: &str) -> bool {
         turkish += usize::from(TURKISH.contains(&word));
         english += usize::from(ENGLISH.contains(&word));
     }
-    let has_turkish_letters = s.contains(['ğ', 'Ğ', 'ş', 'Ş', 'ı', 'İ']);
-    turkish > english || (turkish == english && has_turkish_letters)
+    (turkish, english)
 }
 
 #[cfg(test)]

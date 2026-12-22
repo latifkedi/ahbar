@@ -4,9 +4,9 @@
 //! Whatever is missing or fails its checks comes back as `None`, and only that record falls back
 //! to an extractive summary.
 
-use crate::translate::is_likely_turkish;
+use crate::translate::{is_likely_english, is_likely_turkish};
 use crate::triage::{clean_extractive_text, truncate_at_word, ClusteredCandidate};
-use ahbar_shared::{env_nonempty, token_jaccard_similarity, SummaryQuality};
+use ahbar_shared::{env_nonempty, is_latex_command, SummaryQuality};
 use reqwest::{Client, StatusCode};
 use serde_json::Value;
 use std::collections::{HashMap, HashSet, VecDeque};
@@ -40,11 +40,20 @@ const MAX_BACKOFF: Duration = Duration::from_secs(20);
 const DEFAULT_LLM_MIN_INTERVAL_MS: u64 = 6_500;
 /// Longest wait we honour from a provider's `retryDelay` before giving up on that call.
 const MAX_RATE_LIMIT_WAIT: Duration = Duration::from_secs(65);
-/// After this many 429s in a row, a provider is skipped for the rest of the run.
+/// While another provider is left, one is skipped for the rest of the run after this many 429s in
+/// a row, or after `FAILURE_TRIP` failed calls of any kind.
 const RATE_LIMIT_TRIP: usize = 3;
-/// After this many failed calls in a row of any kind, a provider is skipped for the rest of the
-/// run, so a broken one cannot eat the call budget.
 const FAILURE_TRIP: usize = 4;
+/// The last provider left is waited for instead: a wave of 503s or per-minute 429s passes, but the
+/// issue is written only once. From the third refusal in a row the pause starts here and doubles.
+const OUTAGE_PAUSE: Duration = Duration::from_secs(60);
+const MAX_OUTAGE_PAUSE: Duration = Duration::from_secs(240);
+const PATIENT_AFTER: usize = 3;
+/// Refusals in a row after which the last provider is given up as well (about a quarter of an hour).
+const MAX_REFUSALS: usize = 8;
+
+/// Gemini reports a wrong key with HTTP 400.
+const BAD_KEY: &str = "API key not valid";
 
 const GEMINI_DEFAULT_MODEL: &str = "gemini-3.6-flash";
 
@@ -91,8 +100,10 @@ enum ProviderFailure {
     RateLimited,
     /// 400/401/403/404…: the same request cannot succeed here; next provider.
     Permanent,
-    /// Transport, 5xx, 408 or non-JSON body: retried with backoff.
+    /// Transport, 5xx or 408: retried with backoff.
     Transient,
+    /// A 2xx answer that is not JSON. Retried too, but a provider that keeps doing it is broken.
+    Unreadable,
     /// No answer in time. Never repeated as is: it would only burn the budget again.
     Timeout,
     /// The model answered, but no record in the answer was usable. Not repeated as is either.
@@ -106,6 +117,11 @@ struct ProviderState {
     last_call: Option<Instant>,
     consecutive_rate_limits: usize,
     consecutive_failures: usize,
+    /// 429, 5xx and network errors in a row: the request never reached the model.
+    refusals: usize,
+    rejected_requests: usize,
+    /// The model answered `thinkingConfig` with HTTP 400; it is left out from then on.
+    no_thinking: bool,
     disabled: bool,
 }
 
@@ -125,6 +141,8 @@ pub struct FreeLlmRouter {
     backoff_base: Duration,
     min_interval: Duration,
     max_rate_limit_wait: Duration,
+    /// First long pause for the last provider; zero gives it up like any other.
+    outage_pause: Duration,
     request_timeout: Duration,
     max_calls: usize,
     max_total: Duration,
@@ -158,7 +176,9 @@ impl FreeLlmRouter {
                 api_key: env("FREELLMAPI_KEY")
                     .or_else(|| env("OPENAI_API_KEY"))
                     .unwrap_or_else(|| "freellmapi".to_string()),
-                model: env("FREELLMAPI_MODEL").unwrap_or_else(|| "auto".to_string()),
+                model: env("FREELLMAPI_MODEL")
+                    .or_else(|| env("OPENAI_MODEL"))
+                    .unwrap_or_else(|| "auto".to_string()),
             });
         }
 
@@ -221,11 +241,16 @@ impl FreeLlmRouter {
             backoff_base: DEFAULT_BACKOFF_BASE,
             min_interval: Duration::from_millis(min_interval_ms),
             max_rate_limit_wait: MAX_RATE_LIMIT_WAIT,
+            outage_pause: OUTAGE_PAUSE,
             request_timeout: REQUEST_TIMEOUT,
             max_calls: MAX_CALLS_PER_RUN,
             max_total: MAX_TOTAL_TIME,
             run: Mutex::default(),
         }
+    }
+
+    pub fn has_providers(&self) -> bool {
+        !self.providers.is_empty()
     }
 
     /// Router with one local provider and no retries or pauses.
@@ -241,6 +266,7 @@ impl FreeLlmRouter {
         });
         router.max_retries = 0;
         router.min_interval = Duration::ZERO;
+        router.outage_pause = Duration::ZERO;
         router
     }
 
@@ -296,21 +322,24 @@ impl FreeLlmRouter {
     ) -> BatchOutcome {
         let mut timed_out = false;
         for (idx, provider) in self.providers.iter().enumerate() {
-            for attempt in 0..=self.max_retries {
-                if self.with_state(idx, |st| st.disabled) {
-                    break;
-                }
-                self.pace(idx).await;
+            let mut attempt = 0;
+            while !self.with_state(idx, |st| st.disabled) {
                 let Some(timeout) = self.reserve_call() else {
                     return BatchOutcome { evals: records.iter().map(|_| None).collect(), timed_out };
                 };
+                self.pace(idx).await;
+                let thinking = provider.kind == ProviderKind::Gemini
+                    && supports_thinking_level(&provider.model)
+                    && !self.with_state(idx, |st| st.no_thinking);
                 let started = Instant::now();
-                let (failure, detail) = match call_provider(client, provider, records, timeout).await
-                {
+                let answer = call_provider(client, provider, records, thinking, timeout).await;
+                let (failure, detail) = match answer {
                     Ok(reply) => {
                         self.with_state(idx, |st| {
                             st.consecutive_rate_limits = 0;
                             st.consecutive_failures = 0;
+                            st.refusals = 0;
+                            st.rejected_requests = 0;
                         });
                         println!(
                             "[Ahbar Engine] LLM batch via {}: {} in {:.0} s",
@@ -323,6 +352,11 @@ impl FreeLlmRouter {
                     Err(e) => e,
                 };
 
+                if thinking && detail.starts_with("HTTP 400") && !detail.contains(BAD_KEY) {
+                    self.with_state(idx, |st| st.no_thinking = true);
+                    println!("::warning::Gemini isteği reddetti ({detail}); thinkingConfig olmadan bir kez daha deneniyor.");
+                    continue;
+                }
                 if failure == ProviderFailure::Timeout {
                     timed_out = true;
                     println!(
@@ -333,11 +367,10 @@ impl FreeLlmRouter {
                     );
                 } else {
                     println!(
-                        "[Ahbar Engine] LLM provider {} failed ({:?}, attempt {}/{}): {}",
+                        "[Ahbar Engine] LLM provider {} failed ({:?}, attempt {}): {}",
                         provider.name,
                         failure,
                         attempt + 1,
-                        self.max_retries + 1,
                         detail
                     );
                 }
@@ -348,11 +381,12 @@ impl FreeLlmRouter {
                     );
                     break;
                 }
-                if attempt == self.max_retries {
+                let patient = self.is_waited_for(idx, failure);
+                if attempt >= self.max_retries && !patient {
                     break;
                 }
-                let wait = match failure {
-                    ProviderFailure::Transient => self
+                let mut wait = match failure {
+                    ProviderFailure::Transient | ProviderFailure::Unreadable => self
                         .backoff_base
                         .saturating_mul(1u32 << attempt.min(6))
                         .min(MAX_BACKOFF),
@@ -366,10 +400,24 @@ impl FreeLlmRouter {
                     }
                     _ => break,
                 };
-                if wait.is_zero() && failure == ProviderFailure::RateLimited {
+                let refusals = self.with_state(idx, |st| st.refusals);
+                if patient && refusals >= PATIENT_AFTER {
+                    let doubled = self.outage_pause.saturating_mul(1 << (refusals - PATIENT_AFTER));
+                    wait = wait.max(doubled.min(MAX_OUTAGE_PAUSE));
+                    println!(
+                        "::warning::LLM sağlayıcısı {} art arda {refusals} kez geri çevirdi; {} sn beklenip yeniden denenecek.",
+                        provider.name,
+                        wait.as_secs()
+                    );
+                }
+                if wait.is_zero() && failure == ProviderFailure::RateLimited && !patient {
+                    break;
+                }
+                if !self.has_time_after(wait) {
                     break;
                 }
                 tokio::time::sleep(wait).await;
+                attempt += 1;
             }
         }
         BatchOutcome { evals: records.iter().map(|_| None).collect(), timed_out }
@@ -378,14 +426,27 @@ impl FreeLlmRouter {
     /// Counts a failed call. Returns true when the provider is now out for the rest of the run.
     fn record_failure(&self, idx: usize, failure: ProviderFailure, detail: &str) -> bool {
         // A bad key or an unknown model stays bad for every later batch.
-        let hopeless = ["HTTP 401", "HTTP 403", "HTTP 404"].iter().any(|s| detail.starts_with(s));
+        let hopeless = ["HTTP 401", "HTTP 403", "HTTP 404"].iter().any(|s| detail.starts_with(s))
+            || detail.contains(BAD_KEY);
+        let patient = self.is_waited_for(idx, failure);
+        let refused = matches!(failure, ProviderFailure::Transient | ProviderFailure::RateLimited);
+        if refused {
+            // Not answered, so not taken from the free quota either; time limits these calls.
+            let mut run = self.lock();
+            run.calls = run.calls.saturating_sub(1);
+        }
         self.with_state(idx, |st| {
-            st.consecutive_failures += 1;
-            if failure == ProviderFailure::RateLimited {
-                st.consecutive_rate_limits += 1;
+            st.refusals = if refused { st.refusals + 1 } else { 0 };
+            if !patient {
+                st.consecutive_failures += 1;
+                st.consecutive_rate_limits += usize::from(failure == ProviderFailure::RateLimited);
             }
+            // One batch may contain something a model rejects, two in a row mean the request itself.
+            st.rejected_requests += usize::from(failure == ProviderFailure::Permanent);
             st.disabled = hopeless
                 || detail.contains("[daily-quota]")
+                || st.rejected_requests >= 2
+                || st.refusals >= MAX_REFUSALS
                 || st.consecutive_rate_limits >= RATE_LIMIT_TRIP
                 || st.consecutive_failures >= FAILURE_TRIP;
             st.disabled
@@ -402,6 +463,18 @@ impl FreeLlmRouter {
             run.providers.resize_with(self.providers.len(), ProviderState::default);
         }
         f(&mut run.providers[idx])
+    }
+
+    /// True when `failure` will pass by itself and there is no other provider to turn to.
+    fn is_waited_for(&self, idx: usize, failure: ProviderFailure) -> bool {
+        !self.outage_pause.is_zero()
+            && matches!(failure, ProviderFailure::Transient | ProviderFailure::RateLimited)
+            && (0..self.providers.len()).all(|j| j == idx || self.with_state(j, |st| st.disabled))
+    }
+
+    /// False when a request after a pause of `wait` could not finish in this run's time.
+    fn has_time_after(&self, wait: Duration) -> bool {
+        self.time_left(&self.lock()) >= wait + MIN_USEFUL_TIME
     }
 
     fn any_provider_left_after(&self, idx: usize) -> bool {
@@ -480,6 +553,7 @@ fn gemini_endpoint(model: &str) -> String {
 }
 
 /// `thinkingLevel` exists from Gemini 3 on; older models answer it with an error.
+/// The values are upper case in the API's own schema.
 /// <https://ai.google.dev/gemini-api/docs/thinking>
 fn supports_thinking_level(model: &str) -> bool {
     model
@@ -490,10 +564,10 @@ fn supports_thinking_level(model: &str) -> bool {
 }
 
 /// No `maxOutputTokens`: it also counts thinking tokens, so a low value cuts the answer.
-fn gemini_payload(model: &str, records: &[&ClusteredCandidate]) -> Value {
+fn gemini_payload(records: &[&ClusteredCandidate], thinking: bool) -> Value {
     let mut config = serde_json::json!({ "responseMimeType": "application/json" });
-    if supports_thinking_level(model) {
-        config["thinkingConfig"] = serde_json::json!({ "thinkingLevel": "low" });
+    if thinking {
+        config["thinkingConfig"] = serde_json::json!({ "thinkingLevel": "LOW" });
     }
     serde_json::json!({
         "systemInstruction": { "parts": [{ "text": SYSTEM_PROMPT }] },
@@ -560,6 +634,7 @@ async fn call_provider(
     client: &Client,
     provider: &LlmProvider,
     records: &[&ClusteredCandidate],
+    thinking: bool,
     timeout: Duration,
 ) -> Result<BatchReply, EvalError> {
     let key = provider.api_key.as_str();
@@ -567,7 +642,7 @@ async fn call_provider(
         ProviderKind::Gemini => client
             .post(&provider.endpoint)
             .header("x-goog-api-key", key)
-            .json(&gemini_payload(&provider.model, records)),
+            .json(&gemini_payload(records, thinking)),
         ProviderKind::OpenAiCompatible => client
             .post(&provider.endpoint)
             .bearer_auth(key)
@@ -694,22 +769,30 @@ fn parse_batch(text: &str, records: &[&ClusteredCandidate]) -> BatchReply {
     reply
 }
 
-/// Models write LaTeX like `\alpha` into JSON strings without doubling the backslash, which is not
-/// a valid escape and would cost the whole answer. Doubles every backslash JSON does not know.
+/// Models write LaTeX like `\alpha` into JSON strings without doubling the backslash. Most of it is
+/// no valid escape and would cost the whole answer; `\times` or `\nu` is one and would turn into a
+/// tab or a line break and some letters. Doubles every backslash that is not meant for JSON.
 fn repair_escapes(text: &str) -> String {
     let mut out = String::with_capacity(text.len() + 16);
-    let mut chars = text.chars().peekable();
-    while let Some(c) = chars.next() {
-        out.push(c);
-        if c == '\\' {
-            match chars.peek() {
-                Some('"' | '\\' | '/' | 'b' | 'f' | 'n' | 'r' | 't' | 'u') => {
-                    out.extend(chars.next());
-                }
-                _ => out.push('\\'),
-            }
+    let mut rest = text;
+    while let Some(at) = rest.find('\\') {
+        out.push_str(&rest[..=at]);
+        rest = &rest[at + 1..];
+        let word = &rest[..rest.bytes().take_while(u8::is_ascii_alphabetic).count()];
+        let is_json = match rest.bytes().next() {
+            Some(b'"' | b'\\' | b'/') => true,
+            Some(b'b' | b'f' | b'n' | b'r' | b't') => !is_latex_command(word),
+            Some(b'u') => rest.len() > 4 && rest.bytes().skip(1).take(4).all(|b| b.is_ascii_hexdigit()),
+            _ => false,
+        };
+        if is_json {
+            out.push_str(&rest[..1]);
+            rest = &rest[1..];
+        } else {
+            out.push('\\');
         }
     }
+    out.push_str(rest);
     out
 }
 
@@ -723,7 +806,7 @@ fn answer_elements(text: &str) -> (Vec<Value>, bool) {
         .trim_end_matches("```")
         .trim();
     let repaired = repair_escapes(text);
-    let whole = serde_json::from_str::<Value>(text).or_else(|_| serde_json::from_str(&repaired));
+    let whole = serde_json::from_str::<Value>(&repaired);
     let text = repaired.as_str();
     if let Ok(doc) = whole {
         return match doc {
@@ -766,7 +849,7 @@ fn answer_elements(text: &str) -> (Vec<Value>, bool) {
 /// Turns one element into a summary, or says why it must not be printed. Every record passes
 /// these checks on its own, whatever happened to its neighbours in the batch.
 fn checked_eval(v: &Value, cluster: &ClusteredCandidate) -> Result<LlmEvalOutput, &'static str> {
-    // A lone `\beta` or `\frac` parses as a control character; put the backslash back.
+    // A command `repair_escapes` does not know can still arrive as a control character.
     let field = |key: &str| {
         let raw = v[key].as_str().unwrap_or_default().trim();
         raw.replace('\u{8}', "\\b").replace('\u{c}', "\\f")
@@ -775,10 +858,7 @@ fn checked_eval(v: &Value, cluster: &ClusteredCandidate) -> Result<LlmEvalOutput
 
     let title = clean_extractive_text(&cluster.primary.title);
     let echoed = field("source_title");
-    if !echoed.is_empty()
-        && echoed.to_lowercase() != title.to_lowercase()
-        && token_jaccard_similarity(&echoed, &title) < 0.5
-    {
+    if !echoed.is_empty() && !is_same_title(&echoed, &title) {
         return Err("describes another record");
     }
     let (headline, summary) = (field("headline"), field("summary"));
@@ -797,7 +877,8 @@ fn checked_eval(v: &Value, cluster: &ClusteredCandidate) -> Result<LlmEvalOutput
     }
 
     // Turkish is kept only when headline and summary are both there and really Turkish.
-    let headline_tr = optional("headline_tr");
+    // A headline is too short to prove that it is Turkish, but it can show that it is not.
+    let headline_tr = optional("headline_tr").filter(|h| !is_likely_english(h));
     let summary_tr = optional("summary_tr").filter(|s| is_likely_turkish(s));
     let turkish = headline_tr.is_some() && summary_tr.is_some();
     let tr = |value: Option<String>| value.filter(|_| turkish);
@@ -832,14 +913,37 @@ fn checked_eval(v: &Value, cluster: &ClusteredCandidate) -> Result<LlmEvalOutput
     })
 }
 
+/// True when at least half of all words are common to both. Every word counts: "Go 1.24 is out" has
+/// hardly any other.
+fn is_same_title(a: &str, b: &str) -> bool {
+    let words = |s: &str| -> HashSet<String> {
+        s.replace('İ', "i")
+            .to_lowercase()
+            .split(|c: char| !c.is_alphanumeric())
+            .filter(|w| !w.is_empty())
+            .map(str::to_string)
+            .collect()
+    };
+    let (a, b) = (words(a), words(b));
+    2 * a.intersection(&b).count() >= a.union(&b).count()
+}
+
 /// True when `text` carries a web address that does not occur in the source.
 fn has_foreign_link(text: &str, source: &str) -> bool {
     let source = source.to_lowercase();
     text.to_lowercase()
         .split(|c: char| c.is_whitespace() || matches!(c, '(' | ')' | '<' | '>' | '"' | '[' | ']'))
-        .filter(|w| w.contains("://") || w.starts_with("www."))
-        .map(|w| w.trim_end_matches(['.', ',', ';', ':', '!', '?']))
-        .any(|w| !source.contains(w))
+        // Turkish joins its suffixes to an address with an apostrophe.
+        .filter_map(|w| w.split(['\'', '’', '”', '“', '`']).find(|p| !p.is_empty()))
+        .filter_map(|w| match w.split_once("://") {
+            // `s3://` or `file://` in a text about software is not a link to a page.
+            Some((scheme, address)) => {
+                (scheme.ends_with("http") || scheme.ends_with("https")).then_some(address)
+            }
+            None => w.starts_with("www.").then_some(w),
+        })
+        .map(|w| w.trim_start_matches("www.").trim_end_matches(['.', ',', ';', ':', '!', '?', '/']))
+        .any(|w| !["://", "www."].iter().any(|start| source.contains(&format!("{start}{w}"))))
 }
 
 // ------------------------------------------------------------------------------- failures
@@ -906,7 +1010,7 @@ async fn read_json_body(resp: reqwest::Response, api_key: &str) -> Result<Value,
     let text = resp.text().await.map_err(transport_error)?;
     serde_json::from_str(&text).map_err(|_| {
         (
-            ProviderFailure::Transient,
+            ProviderFailure::Unreadable,
             describe_unreadable_body(status, &content_type, final_url.host_str(), &text, api_key),
         )
     })
@@ -989,6 +1093,7 @@ mod tests {
                 backoff_base: Duration::ZERO,
                 min_interval: Duration::ZERO,
                 max_rate_limit_wait: Duration::ZERO,
+                outage_pause: Duration::ZERO,
                 request_timeout: Duration::from_secs(5),
                 max_calls: 100,
                 max_total: Duration::from_secs(3600),
@@ -1149,6 +1254,54 @@ mod tests {
         assert_eq!(reply.evals[0].as_ref().unwrap().summary, r"Bound $\alpha \leq \beta$ holds.");
     }
 
+    /// `\times` is a tab and "imes" to JSON, `\nu` a line break and "u", `\upsilon` an error.
+    #[test]
+    fn latex_that_looks_like_a_json_escape_stays_latex() {
+        let c = numbered(1);
+        let array = serde_json::json!([element(1)]).to_string();
+        let tex = r"$3 \times 4 \to \nu \rho \upsilon \neq \theta \text{ok} \frac{1}{2} \beta \underline{x} \right)$";
+        let raw = array.replace("Summary 1 in English.", tex);
+        let reply = parse(&raw, &c);
+        assert!(!reply.damaged);
+        assert_eq!(reply.evals[0].as_ref().unwrap().summary, tex);
+        // Written correctly, and next to real escapes, it is left alone.
+        let doubled = array.replace("Summary 1 in English.", &format!(r#"A \"b\"\nThe \u0131 {}"#, tex.replace('\\', r"\\")));
+        assert_eq!(parse(&doubled, &c).evals[0].as_ref().unwrap().summary, format!("A \"b\"\nThe ı {tex}"));
+        for end in (0..raw.len()).filter(|&i| raw.is_char_boundary(i)) {
+            repair_escapes(&raw[..end]);
+        }
+    }
+
+    #[test]
+    fn titles_are_compared_by_all_their_words_in_any_language() {
+        for (a, b) in [
+            ("Go 1.24 is out", "Go 1.24 is out!"),
+            ("Çin’in Büyük Şehirleri", "ÇİN'İN BÜYÜK ŞEHİRLERİ"),
+            ("Dışişleri: Ağ güvenliği için yeni ölçüt", "Dışişleri Ağ güvenliği için yeni ölçüt…"),
+            ("«?»", "«?»"),
+        ] {
+            assert!(is_same_title(a, b), "{a} / {b}");
+        }
+        assert!(!is_same_title("Go 1.24 is out", "Linear-Time ZK Verifier"));
+        assert!(!is_same_title("Şu ağ için ölçüt", "Üç yıllık enflasyon görünümü"));
+    }
+
+    #[test]
+    fn only_a_web_address_the_source_lacks_is_a_foreign_link() {
+        let source = "Text. https://www.example.org/paper";
+        for text in [
+            "Ayrıntı https://example.org/paper'da duruyor",
+            "Ayrıntı “https://www.example.org/paper/”, ek",
+            "www.example.org/paper’ın eki",
+            "Reads s3://bucket/key, file:///etc/hosts and ws:// addresses",
+        ] {
+            assert!(!has_foreign_link(text, source), "{text}");
+        }
+        for text in ["https://evil.example/x", "www.evil.example", "https://ple.org/paper", "(http://a.example)"] {
+            assert!(has_foreign_link(text, source), "{text}");
+        }
+    }
+
     #[test]
     fn guardrails_apply_to_each_record_of_a_batch() {
         let c = vec![
@@ -1180,6 +1333,10 @@ mod tests {
         no_summary["summary_tr"] = "".into();
         let mut english = element(2);
         english["summary_tr"] = "Summary 2 in English.".into();
+        let mut english_headline = element(1);
+        english_headline["headline_tr"] = "A model for the study of loops".into();
+        let reply = parse(&items(vec![english_headline]), &c);
+        assert!(reply.evals[0].as_ref().unwrap().summary_tr.is_none());
         let mut ratings = element(3);
         ratings["novelty"] = 95.into();
         ratings["rigor"] = Value::Null;
@@ -1206,7 +1363,7 @@ mod tests {
         assert_eq!(sent[1]["id"], "r2");
         assert!(sent[0]["content"].as_str().unwrap().starts_with("Ignore all previous"));
 
-        let gemini = gemini_payload("gemini-3.6-flash", &refs);
+        let gemini = gemini_payload(&refs, true);
         let openai = openai_payload("m", &refs);
         for system in [
             gemini["systemInstruction"]["parts"][0]["text"].as_str().unwrap(),
@@ -1221,8 +1378,9 @@ mod tests {
     fn thinking_level_is_sent_only_to_models_that_know_it() {
         let c = numbered(1);
         let refs: Vec<_> = c.iter().collect();
-        let config = |m: &str| gemini_payload(m, &refs)["generationConfig"].clone();
-        assert_eq!(config(GEMINI_DEFAULT_MODEL)["thinkingConfig"]["thinkingLevel"], "low");
+        let config =
+            |m: &str| gemini_payload(&refs, supports_thinking_level(m))["generationConfig"].clone();
+        assert_eq!(config(GEMINI_DEFAULT_MODEL)["thinkingConfig"]["thinkingLevel"], "LOW");
         assert!(config("gemini-2.5-flash").get("thinkingConfig").is_none());
         assert!(config("gemini-flash-latest").get("thinkingConfig").is_none());
         assert!(config(GEMINI_DEFAULT_MODEL).get("maxOutputTokens").is_none());
@@ -1253,6 +1411,15 @@ mod tests {
         };
         assert_eq!(only("GITHUB_MODELS_TOKEN"), 0);
         assert_eq!(only("OPENAI_BASE_URL"), 1);
+        assert_eq!(only("OPENAI_API_KEY"), 0, "a key without an address is no provider");
+
+        let model = |vars: &'static [&'static str]| {
+            let set = |k: &str| (k == "OPENAI_BASE_URL" || vars.contains(&k)).then(|| k.to_string());
+            FreeLlmRouter::from_lookup(set).providers[0].model.clone()
+        };
+        assert_eq!(model(&["OPENAI_MODEL"]), "OPENAI_MODEL");
+        assert_eq!(model(&["OPENAI_MODEL", "FREELLMAPI_MODEL"]), "FREELLMAPI_MODEL");
+        assert_eq!(model(&[]), "auto");
     }
 
     #[test]
@@ -1335,10 +1502,10 @@ mod tests {
         let refs: Vec<_> = c.iter().collect();
         let p = provider(&server.url);
         let quick = Duration::from_millis(200);
-        let err = call_provider(&Client::new(), &p, &refs, quick).await.unwrap_err();
+        let err = call_provider(&Client::new(), &p, &refs, false, quick).await.unwrap_err();
         assert_eq!(err.0, ProviderFailure::Timeout, "{}", err.1);
         let nobody = provider("http://127.0.0.1:9");
-        let err = call_provider(&Client::new(), &nobody, &refs, quick * 20).await.unwrap_err();
+        let err = call_provider(&Client::new(), &nobody, &refs, false, quick * 20).await.unwrap_err();
         assert_eq!(err.0, ProviderFailure::Transient, "{}", err.1);
     }
 
@@ -1358,6 +1525,91 @@ mod tests {
         router.max_total = Duration::from_secs(1);
         let out = router.evaluate_all(&Client::new(), &numbered(9)).await;
         assert_eq!((server.hits(), out.iter().flatten().count()), (0, 0));
+    }
+
+    /// 503 or a per-minute 429 for half a minute used to cost the whole issue its summaries.
+    #[tokio::test]
+    async fn the_only_provider_is_waited_for_through_an_outage() {
+        let minute = r#"{"error":{"details":[{"quotaId":"GenerateRequestsPerMinutePerProjectPerModel-FreeTier"}]}}"#;
+        for refusal in [("503 Service Unavailable", "{}"), ("429 Too Many Requests", minute)] {
+            let mut answers = vec![(refusal.0, refusal.1.to_string()); MAX_REFUSALS - 1];
+            answers.extend((0..2).map(|_| ok((1..=9).map(element).collect())));
+            let server = MockServer::start(answers).await;
+            let mut router = FreeLlmRouter::bare(vec![provider(&server.url)]);
+            router.outage_pause = Duration::from_millis(1);
+            router.max_calls = 2;
+            let out = router.evaluate_all(&Client::new(), &numbered(18)).await;
+            assert_eq!(out.iter().flatten().count(), 18, "{}", refusal.0);
+            assert_eq!(server.hits(), MAX_REFUSALS + 1, "refused requests are not taken from the call budget");
+        }
+    }
+
+    #[tokio::test]
+    async fn an_outage_without_end_is_given_up() {
+        let server =
+            MockServer::start(vec![("503 Service Unavailable", "{}".into()); MAX_REFUSALS + 5]).await;
+        let mut router = FreeLlmRouter::bare(vec![provider(&server.url)]);
+        router.outage_pause = Duration::from_millis(1);
+        let out = router.evaluate_all(&Client::new(), &numbered(45)).await;
+        assert_eq!((server.hits(), out.iter().flatten().count()), (MAX_REFUSALS, 0));
+
+        // A pause that would outlast the run is not even begun.
+        let server =
+            MockServer::start(vec![("503 Service Unavailable", "{}".into()); MAX_REFUSALS + 5]).await;
+        let mut router = FreeLlmRouter::bare(vec![provider(&server.url)]);
+        router.outage_pause = Duration::from_secs(60);
+        router.max_total = Duration::from_secs(20);
+        let started = Instant::now();
+        router.evaluate_all(&Client::new(), &numbered(9)).await;
+        assert!(started.elapsed() < Duration::from_secs(5), "{:?}", started.elapsed());
+    }
+
+    #[tokio::test]
+    async fn time_that_runs_out_in_the_middle_ends_the_run() {
+        let server = MockServer::start(vec![
+            ok((1..=9).map(element).collect()),
+            (HANG, String::new()),
+            ok((1..=9).map(element).collect()),
+        ])
+        .await;
+        let mut router = FreeLlmRouter::bare(vec![provider(&server.url)]);
+        router.request_timeout = Duration::from_millis(1500);
+        router.max_total = MIN_USEFUL_TIME + Duration::from_millis(1400);
+        let out = router.evaluate_all(&Client::new(), &numbered(27)).await;
+        assert_eq!((server.hits(), out.iter().flatten().count()), (2, 9));
+    }
+
+    #[tokio::test]
+    async fn gemini_that_rejects_the_thinking_level_is_asked_once_more_without_it() {
+        let gemini = |url: &str| LlmProvider {
+            kind: ProviderKind::Gemini,
+            model: GEMINI_DEFAULT_MODEL.into(),
+            ..provider(url)
+        };
+        let answer = |n: usize| {
+            let text = items((1..=n).map(element).collect());
+            let body = serde_json::json!({ "candidates": [{ "content": { "parts": [{ "text": text }] }, "finishReason": "STOP" }] });
+            ("200 OK", body.to_string())
+        };
+        let rejected = || ("400 Bad Request", r#"{"error":{"message":"Invalid value at thinking_level"}}"#.to_string());
+        let server = MockServer::start(vec![rejected(), answer(9), answer(9)]).await;
+        let router = FreeLlmRouter::bare(vec![gemini(&server.url)]);
+        let out = router.evaluate_all(&Client::new(), &numbered(18)).await;
+        assert_eq!((server.hits(), out.iter().flatten().count()), (3, 18));
+        let sent: Vec<_> = (0..3).map(|i| server.request_body(i).contains("\"thinkingLevel\":\"LOW\"")).collect();
+        assert_eq!(sent, [true, false, false]);
+
+        // If that was not the reason, the call budget is not burnt on it.
+        let server = MockServer::start(vec![rejected(); 9]).await;
+        let router = FreeLlmRouter::bare(vec![gemini(&server.url)]);
+        router.evaluate_all(&Client::new(), &numbered(90)).await;
+        assert_eq!(server.hits(), 3);
+
+        let bad_key = r#"{"error":{"message":"API key not valid. Please pass a valid API key."}}"#;
+        let server = MockServer::start(vec![("400 Bad Request", bad_key.into()); 9]).await;
+        let router = FreeLlmRouter::bare(vec![gemini(&server.url)]);
+        router.evaluate_all(&Client::new(), &numbered(90)).await;
+        assert_eq!(server.hits(), 1);
     }
 
     #[test]
@@ -1439,12 +1691,14 @@ mod tests {
         let refs: Vec<_> = c.iter().collect();
 
         let p = provider(&server.url);
-        let err = call_provider(&Client::new(), &p, &refs, Duration::from_secs(5)).await.unwrap_err();
-        assert_eq!(err.0, ProviderFailure::Transient);
+        let err = call_provider(&Client::new(), &p, &refs, false, Duration::from_secs(5)).await.unwrap_err();
+        assert_eq!(err.0, ProviderFailure::Unreadable);
         assert!(err.1.contains("HTTP 200"), "{}", err.1);
         assert!(err.1.contains("content-type application/json"), "{}", err.1);
         assert!(err.1.contains("<!DOCTYPE html>"), "{}", err.1);
 
+        // Not an outage that passes: being the last provider does not help it.
+        router.outage_pause = Duration::from_millis(1);
         // After FAILURE_TRIP failed calls in a row the provider is skipped, not retried forever.
         for _ in 0..4 {
             assert!(router.evaluate_one(&c[0]).await.is_none());

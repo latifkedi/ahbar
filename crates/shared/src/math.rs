@@ -5,6 +5,8 @@ use crate::guardrails::is_likely_latex_math;
 
 /// Nesting beyond this is not drawn; it only occurs in broken or hostile input.
 const MAX_DEPTH: usize = 24;
+/// Longer than this (in UTF-16 units, as app.js counts), it is a paragraph between two stray delimiters, not a formula.
+const MAX_LEN: usize = 1_000;
 
 /// A piece of prose, or a formula found in it.
 #[derive(Debug, PartialEq, Eq)]
@@ -38,7 +40,7 @@ pub fn split_math(input: &str) -> Vec<Segment<'_>> {
                 let amount = expr.starts_with(|c: char| c.is_ascii_digit())
                     && rest[raw.len()..].starts_with(|c: char| c.is_ascii_digit());
                 let is_math = open != "$" || (is_likely_latex_math(expr) && !amount);
-                (is_math && !expr.trim().is_empty()).then_some((raw, expr, display))
+                (is_math && expr.encode_utf16().count() <= MAX_LEN && !expr.trim().is_empty()).then_some((raw, expr, display))
             });
         if let Some((raw, expr, display)) = found {
             if !text.is_empty() {
@@ -209,6 +211,21 @@ fn symbol(name: &str) -> Option<&'static str> {
     })
 }
 
+/// True for `\name` when it is a command people write in formulas, drawn here or not.
+pub fn is_latex_command(name: &str) -> bool {
+    symbol(name).is_some()
+        || accent(name).is_some()
+        || matches!(
+            name,
+            "frac" | "dfrac" | "tfrac" | "binom" | "sqrt" | "text" | "textbf" | "textit" | "textrm"
+                | "texttt" | "bf" | "bm" | "boldsymbol" | "big" | "bigl" | "bigr" | "Big" | "bigg"
+                | "bigcup" | "bigcap" | "bigoplus" | "bot" | "bullet" | "boxed" | "begin" | "forall"
+                | "flat" | "frown" | "neg" | "ni" | "nmid" | "nexists" | "nonumber" | "not" | "right"
+                | "rm" | "rvert" | "rVert" | "top" | "triangle" | "trianglelefteq" | "tanh" | "tan"
+                | "underline" | "underbrace" | "underset" | "uparrow" | "uplus" | "unlhd"
+        )
+}
+
 /// Capitals of a letter style: Unicode has gaps in each alphabet, filled by older characters.
 fn styled(text: &str, base: u32, gaps: &[(char, char)]) -> String {
     text.chars()
@@ -301,7 +318,10 @@ impl<'a> Parser<'a> {
     fn arg(&mut self) -> Node {
         self.skip_blanks();
         match self.peek() {
-            Some(token) if token != "}" => self.atom(),
+            Some(token) if token != "}" => match self.atom() {
+                Node::Space | Node::Nothing => Node::Row(Vec::new()),
+                node => node,
+            },
             _ => Node::Row(Vec::new()),
         }
     }
@@ -559,6 +579,31 @@ fn to_plain(node: &Node, out: &mut String) {
 mod tests {
     use super::*;
 
+    /// All that begin like a JSON escape (`\\b`, `\\f`, `\\n`, `\\r`, `\\t`) and are common in abstracts.
+    #[test]
+    fn commands_that_begin_like_a_json_escape_are_known() {
+        for name in "beta bar binom bf big bigl bigr bm boldsymbol bullet bot frac forall flat nabla ne neq \
+                     neg ni not notin nu rho rangle rceil rfloor right rightarrow rm rVert tau tan tanh text \
+                     textbf textit textrm tfrac theta tilde times to top triangle"
+            .split_whitespace()
+        {
+            assert!(is_latex_command(name), "{name}");
+        }
+        // Words after a line break or a tab in ordinary text.
+        for word in ["new", "the", "result", "but", "for", "nThe", "note", "bir", "ne\u{301}"] {
+            assert!(!is_latex_command(word), "{word}");
+        }
+    }
+
+    #[test]
+    fn an_argument_is_never_missing() {
+        assert_eq!(mathml("\\sqrt\\left"), "<mrow><msqrt><mrow></mrow></msqrt></mrow>");
+        assert_eq!(
+            mathml("\\frac{a}\\,"),
+            "<mrow><mfrac><mrow><mi>a</mi></mrow><mrow></mrow></mfrac></mrow>"
+        );
+    }
+
     fn mathml(expr: &str) -> String {
         let mut out = String::new();
         to_mathml(&parse(expr), &mut out);
@@ -601,6 +646,7 @@ mod tests {
             "Open \\(x and no end",
             "$$",
             "$$$$",
+            &format!("$${}$$", "{".repeat(5_000)),
         ] {
             assert_eq!(split_math(text), [Segment::Text(text.to_string())], "{text}");
             assert_eq!(latex_to_html_math(text), text);
