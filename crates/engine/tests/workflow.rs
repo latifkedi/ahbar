@@ -318,6 +318,7 @@ fn a_page_change_pushed_while_the_issue_is_built_survives_with_the_right_stamp()
     }
     git(&sb.first, &["add", "."]);
     git(&sb.first, &["commit", "-q", "-m", "shell"]);
+    commit_file(&sb.first, "feed.xml", "old feed\n", "feed");
     git(&sb.first, &["push", "-q", "origin", "main"]);
     git(&sb.second, &["pull", "-q"]);
 
@@ -335,6 +336,8 @@ fn a_page_change_pushed_while_the_issue_is_built_survives_with_the_right_stamp()
         t.replace(&old, "aaaaaaaaaaaa").replace("<!-- AHBAR:DATE -->", "<i>new page</i><!-- AHBAR:DATE -->")
     });
     edit("sw.js", &|t| t.replace(&old, "aaaaaaaaaaaa"));
+    // Deleted there, written here: a conflict that `-X theirs` leaves to the script.
+    git(&sb.second, &["rm", "-q", "feed.xml"]);
     git(&sb.second, &["commit", "-q", "-am", "new page"]);
     git(&sb.second, &["push", "-q", "origin", "main"]);
 
@@ -344,6 +347,8 @@ fn a_page_change_pushed_while_the_issue_is_built_survives_with_the_right_stamp()
     git(&sb.second, &["pull", "-q"]);
     let read = |name: &str| fs::read_to_string(sb.second.join(name)).unwrap();
     let page = read("index.html");
+    assert!(String::from_utf8_lossy(&out.stdout).contains("Resolved generated artifact conflict"));
+    assert!(read("feed.xml").contains("<feed"));
     assert!(read("app.js").contains("// new code"));
     assert!(page.contains("<i>new page</i><!-- AHBAR:DATE --><b>22 Aralık 2026</b>"), "{page}");
     assert!(page.contains("data-pre=\"1\""), "today's issue is on the page");
@@ -371,7 +376,11 @@ fn failed_push_fails_the_step() {
 #[test]
 fn low_quality_issue_ends_in_a_red_run() {
     let sb = Sandbox::new("quality");
-    let script = step_script(&workflow_source(), "Flag a low-quality issue");
+    let wf = workflow_source();
+    let flag = &wf[wf.find("- name: Flag a low-quality issue\n").unwrap()..];
+    assert!(flag.contains("if: always() && steps.build.outputs.degraded != ''\n"));
+    assert!(flag.contains("PROBLEM: ${{ steps.build.outputs.degraded }}\n"));
+    let script = step_script(&wf, "Flag a low-quality issue");
     let out = run_script(&script, &sb.first, &[("PROBLEM", "Sayı düşük kaliteyle çıktı")]);
     assert!(!out.status.success());
     assert!(String::from_utf8_lossy(&out.stdout).contains("::error::Sayı düşük"));

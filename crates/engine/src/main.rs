@@ -267,7 +267,10 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         let mut blocked = None;
         if send_mail {
             match mailer::mail_provider(&env_nonempty) {
-                Ok(None) => println!("::warning::E-posta sağlayıcısı tanımlı değil; e-posta gönderilmedi."),
+                Ok(None) if subscribers::is_configured(&env_nonempty) => {
+                    blocked = Some("Alıcı tanımlı ama e-posta sağlayıcısı tanımlı değil (RESEND_API_KEY, BREVO_API_KEY ya da SMTP_USER + SMTP_PASS)".to_string());
+                }
+                Ok(None) => println!("[Ahbar Engine] Mailing is not set up."),
                 Ok(Some(_)) if should_skip_send(in_ci, secret_weak) => {
                     blocked = Some("AHBAR_HMAC_SECRET tanımsız; e-posta gönderimi atlandı (abonelikten çıkma bağlantıları sahtelenebilirdi)".to_string());
                 }
@@ -277,13 +280,15 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 }
                 Err(e) => blocked = Some(e),
             }
+            if let Some(why) = &blocked {
+                println!("::error::{why}");
+            }
             // Without the mails (a manual run can leave them out) the day is not dealt with.
             if send_telegram {
                 delivery.finish(complete && blocked.is_none())?;
             }
         }
         if let Some(why) = blocked {
-            println!("::error::{why}");
             return Err(why.into());
         }
     }
@@ -341,7 +346,8 @@ impl Delivery<'_> {
         })
     }
 
-    /// Closes a pass over all channels: notes that the day is delivered, or counts the attempt.
+    /// Closes a pass over all channels: notes that the day is delivered, or counts the attempt and
+    /// fails, so that the run turns red. The ledger is pushed and the next run tries again anyway.
     fn finish(&mut self, complete: bool) -> Result<(), String> {
         let done = format!("{DELIVERED}{}", self.issue.date);
         if self.has(&done) {
@@ -354,11 +360,13 @@ impl Delivery<'_> {
         let tried = day.iter().find_map(|e| e.strip_prefix(TRIED)?.parse().ok()).unwrap_or(0) + 1;
         day.retain(|e| !e.starts_with(TRIED));
         if tried < MAX_PASSES {
-            println!("::warning::Gönderim eksik kaldı ({tried}. deneme); sonraki koşu yeniden deneyecek.");
-            return self.record([format!("{TRIED}{tried}")]);
+            self.record([format!("{TRIED}{tried}")])?;
+            println!("::error::Gönderim eksik kaldı ({tried}. deneme); sonraki koşu yeniden deneyecek.");
+        } else {
+            self.record([format!("{TRIED}{tried}"), done])?;
+            println!("::error::Gönderim {tried} denemede tamamlanamadı; bu gün için artık denenmeyecek.");
         }
-        println!("::error::Gönderim {tried} denemede tamamlanamadı; bu gün için artık denenmeyecek.");
-        self.record([format!("{TRIED}{tried}"), done])
+        Err("delivery incomplete".into())
     }
 
     /// Sends the digest once a day; a failed attempt is repeated by the next pass. True once sent.
@@ -400,7 +408,7 @@ impl Delivery<'_> {
     ) -> Result<bool, String> {
         let lookup = self.lookup;
         let default_lang = lookup("AHBAR_EMAIL_LANG").unwrap_or_else(|| "tr".to_string());
-        let subscribers::SubscriberList { subscribers, failed, .. } = subscribers::collect(
+        let subscribers::SubscriberList { subscribers, failed, has_list, .. } = subscribers::collect(
             self.client,
             root_dir,
             &default_lang,
@@ -411,17 +419,19 @@ impl Delivery<'_> {
         .await;
         let mut complete = failed.is_empty();
         if subscribers.is_empty() {
-            if complete && lookup("AHBAR_TO_EMAIL").is_none() {
-                println!("::warning::Abone kaynağı yok — AHBAR_TO_EMAIL secret'ı tanımlayın");
+            // A subscriber list may be empty. An address that is missing or misspelt is a mistake.
+            if !has_list || lookup("AHBAR_TO_EMAIL").is_some() {
+                println!("::error::Hiç alıcı yok: AHBAR_TO_EMAIL ya da bir abone kaynağı tanımlı ve geçerli olmalı.");
+                complete = false;
             }
-            println!("[Ahbar Engine] Notice: --send-emails specified but no active subscribers found (check AHBAR_SUBSCRIBERS_URL, RESEND_AUDIENCE_ID, AHBAR_SHEET_CSV_URL, or AHBAR_TO_EMAIL)");
+            println!("[Ahbar Engine] No active subscribers.");
             return Ok(complete);
         }
         let issue = self.issue;
         let fp = ledger_fingerprint(hmac_secret);
         if !force_resend && fingerprint_conflict(self.ledger, &issue.date, &fp) {
             println!("::warning::Defter anahtarı değişmiş (parmak izi uyuşmuyor); {} günü için kimlere gönderildiği bilinmiyor, çift gönderimi önlemek için bugünkü gönderim atlandı.", issue.date);
-            return Ok(complete);
+            return Ok(false);
         }
         let api_base = lookup("AHBAR_API_URL");
         let sender_mailbox = mailer::sender_mailbox_with(lookup);
@@ -617,12 +627,7 @@ fn should_skip_send(in_ci: bool, secret_weak: bool) -> bool {
 }
 
 fn has_llm_key() -> bool {
-    [
-        "FREELLMAPI_KEY", "OPENAI_API_KEY", "GEMINI_API_KEY", "GROQ_API_KEY", "CEREBRAS_API_KEY",
-        "OPENROUTER_API_KEY", "MISTRAL_API_KEY",
-    ]
-    .iter()
-    .any(|k| env_nonempty(k).is_some())
+    llm::FreeLlmRouter::from_env().has_providers()
 }
 
 /// Short key fingerprint (first 8 hex of an HMAC), stored in each day's ledger set as `fp:<hex>`.
@@ -837,11 +842,11 @@ mod tests {
         let mut complete = true;
         if telegram {
             complete &= delivery.telegram("1:t", "42").await.unwrap();
-        } else {
-            let provider = mailer::mail_provider(&lookup).unwrap().unwrap();
+        }
+        if let Some(provider) = mailer::mail_provider(&lookup).unwrap() {
             complete &= delivery.mail(provider, dir, "k", false).await.unwrap();
         }
-        delivery.finish(complete).unwrap();
+        assert_eq!(delivery.finish(complete).is_ok(), complete, "an incomplete pass is a red run");
         complete
     }
 
@@ -910,6 +915,38 @@ mod tests {
         assert_eq!(key(3), key(5));
         assert_ne!(key(1), key(3));
         assert!(!key(3).contains("example"));
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    /// One channel that fails neither stops the other nor lets the day pass for delivered.
+    #[tokio::test]
+    async fn both_channels_must_succeed_and_none_is_repeated_for_the_other() {
+        let dir = tmp_dir("both");
+        let _ = fs::remove_file(dir.join("dispatch-log.json"));
+        let server = test_http::MockServer::start(vec![
+            ("500 Internal Server Error", "{\"ok\":false}".to_string()), // pass 1: Telegram
+            ("200 OK", "{}".to_string()),                               //         mail
+            ("200 OK", "{\"ok\":true}".to_string()),                    // pass 2: Telegram only
+        ])
+        .await;
+        let vars = [("RESEND_API_KEY", "re"), ("AHBAR_TO_EMAIL", "a@example.org")];
+        assert!(!pass(&dir, &server, true, &vars).await);
+        assert_eq!(server.hits(), 2);
+        assert!(pass(&dir, &server, true, &vars).await);
+        assert_eq!(server.hits(), 3);
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    /// With another key nobody can tell who has the mail already: none is sent, and that is no
+    /// delivered day.
+    #[tokio::test]
+    async fn a_ledger_of_another_key_leaves_the_day_open() {
+        let dir = tmp_dir("rekeyed");
+        fs::write(dir.join("dispatch-log.json"), r#"{"2026-12-22":["fp:00000000"]}"#).unwrap();
+        let server = test_http::MockServer::start(Vec::new()).await;
+        let vars = [("RESEND_API_KEY", "re"), ("AHBAR_TO_EMAIL", "a@example.org")];
+        assert!(!pass(&dir, &server, false, &vars).await);
+        assert_eq!((server.hits(), day_entries(&dir)), (0, vec!["fp:00000000".into(), "try:1".into()]));
         let _ = fs::remove_dir_all(&dir);
     }
 

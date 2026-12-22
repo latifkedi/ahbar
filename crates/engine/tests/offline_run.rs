@@ -136,19 +136,22 @@ fn delivery_that_is_not_possible_fails_the_run_and_leaves_the_day_open() {
     let root = Root::new("blocked");
     assert!(root.run(&[], &[]).status.success());
     let deliver = ["--deliver-only", "--send-emails", "--send-telegram"];
-    for (vars, why) in [
-        ([("CI", "true"), ("RESEND_API_KEY", "re_test")], "AHBAR_HMAC_SECRET tanımsız"),
-        ([("EMAIL_PROVIDER", "brevo"), ("RESEND_API_KEY", "re_test")], "EMAIL_PROVIDER Brevo seçiyor"),
-    ] {
-        let out = root.engine(&deliver, &vars);
+    let cases: [(&[(&str, &str)], &str); 4] = [
+        (&[("CI", "true"), ("RESEND_API_KEY", "re_test")], "AHBAR_HMAC_SECRET tanımsız"),
+        (&[("EMAIL_PROVIDER", "brevo"), ("RESEND_API_KEY", "re_test")], "EMAIL_PROVIDER Brevo seçiyor"),
+        (&[("AHBAR_TO_EMAIL", "reader@example.org")], "Alıcı tanımlı ama"),
+        (&[("RESEND_API_KEY", "re_test")], "Hiç alıcı yok"),
+    ];
+    for (vars, why) in cases {
+        let out = root.engine(&deliver, vars);
         assert!(!out.status.success(), "{}", stdout(&out));
         assert!(stdout(&out).contains(&format!("::error::{why}")), "{}", stdout(&out));
     }
-    assert_eq!(root.json("data/dispatch-log.json")[DATE], serde_json::json!(["try:2"]));
+    assert_eq!(root.json("data/dispatch-log.json")[DATE], serde_json::json!(["try:4"]));
 
     // A manual run without the mails says nothing about them.
     assert!(root.engine(&["--deliver-only", "--send-telegram"], &[]).status.success());
-    assert_eq!(root.json("data/dispatch-log.json")[DATE], serde_json::json!(["try:2"]));
+    assert_eq!(root.json("data/dispatch-log.json")[DATE], serde_json::json!(["try:4"]));
 }
 
 /// Sample records are invented, so an offline run must not deliver them even when asked to.

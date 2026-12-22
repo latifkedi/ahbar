@@ -790,11 +790,8 @@ fn render_digest_html_with_profile(
 
         // "Sitede devamı" link when more items exist in this area
         if remaining > 0 {
-            let area_site_url = format!(
-                "{}#area-{}",
-                issue_page_url(&base, &issue.date, "", is_tr),
-                area.slug()
-            );
+            let area_site_url =
+                issue_page_url(&base, &issue.date, &format!("&area={}", area.slug()), is_tr);
             let more_text = if is_tr {
                 format!("Sitede devamı (+{} kayıt) →", remaining)
             } else {
@@ -978,11 +975,8 @@ pub fn render_digest_email_text_with_lang(
             out.push_str(&format!("  {}\n\n", detail_url));
         }
         if remaining > 0 {
-            let area_url = format!(
-                "{}#area-{}",
-                issue_page_url(&base, &issue.date, "", is_tr),
-                area.slug()
-            );
+            let area_url =
+                issue_page_url(&base, &issue.date, &format!("&area={}", area.slug()), is_tr);
             if is_tr {
                 out.push_str(&format!(
                     "  Sitede devamı (+{} kayıt): {}\n\n",
@@ -1655,6 +1649,7 @@ impl MailRoute<'_> {
             .map_err(|e| format!("Failed to configure SMTP transport for {host}: {e}"))?
             .credentials(creds)
             .port(port)
+            .timeout(Some(crate::DELIVERY_TIMEOUT))
             .build();
         let sent = transport.send(mail).await;
         sent.map(|_| ()).map_err(|e| format!("SMTP delivery error via {host}: {e}"))
@@ -2293,9 +2288,19 @@ mod tests {
             assert!(mail.html.contains(&item.replace('&', "&amp;")), "{lang}");
             for body in [&mail.html, &mail.text] {
                 assert!(!body.contains("?item=") && !body.contains("/?lang="), "{lang}");
-                assert!(!body.contains("/?all=1") && !body.contains("/#area-"), "{lang}");
+                assert!(!body.contains("/?all=1") && !body.contains("lang=tr#area-"), "{lang}");
+                assert!(!body.contains("/#area-") && !body.contains("lang=en#area-"), "{lang}");
             }
         }
+        // "More on site" opens the area in that issue; the front page has no such section.
+        let mut more = issue.clone();
+        for item in &mut more.items {
+            item.area = Area::Cs;
+        }
+        let refs: Vec<&NewsItem> = more.items.iter().collect();
+        let mail = render_digest_email_bundle(&more, &refs, &api_links(), DEFAULT_SITE_BASE, "en");
+        assert!(mail.text.contains("/?issue=2026-11-28&area=cs&lang=en"), "{}", mail.text);
+        assert!(mail.html.contains("/?issue=2026-11-28&amp;area=cs&amp;lang=en"));
         let telegram = build_telegram_digest_text(&issue, DEFAULT_SITE_BASE);
         assert!(telegram.contains("/?issue=2026-11-28&amp;item=2026-11-28-01-item-cs&amp;lang=tr"));
     }

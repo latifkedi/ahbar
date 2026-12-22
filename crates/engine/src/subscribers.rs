@@ -6,6 +6,7 @@ use ahbar_shared::{
     Area, ContentFilter, DigestDensity, DigestFrequency, DigestMode, SubscriptionPreferences,
 };
 use reqwest::{Client, RequestBuilder};
+use serde::de::DeserializeOwned;
 use serde_json::Value;
 use std::collections::HashSet;
 use std::fs;
@@ -22,6 +23,8 @@ pub struct SubscriberList {
     pub subscribers: Vec<SubscriptionPreferences>,
     /// Sources that could not be read to their end: somebody may be missing from the list.
     pub failed: Vec<String>,
+    /// A list that may well be empty was read; a fixed address is not one.
+    pub has_list: bool,
     seen: HashSet<String>,
 }
 
@@ -50,11 +53,19 @@ impl SubscriberList {
 
     /// `why` must not contain the address of the source, which is a secret.
     fn check(&mut self, source: &str, result: Result<(), String>) {
+        self.has_list = true;
         if let Err(why) = result {
             println!("::warning::Abone kaynağı okunamadı ({source}): {}", why.replace(char::is_control, " "));
             self.failed.push(source.to_string());
         }
     }
+}
+
+/// True when some setting says who should get mail.
+pub fn is_configured(lookup: Lookup<'_>) -> bool {
+    ["AHBAR_TO_EMAIL", "AHBAR_SHEET_CSV_URL", "AHBAR_SUBSCRIBERS_URL"]
+        .iter()
+        .any(|key| lookup(key).is_some())
 }
 
 /// Reads every configured source. One that fails is reported and named in `failed`.
@@ -68,8 +79,11 @@ pub async fn collect(
 ) -> SubscriberList {
     let mut list = SubscriberList::default();
 
-    let result = add_local_file(&mut list, &root_dir.join("data").join("subscribers.json"));
-    list.check("subscribers.json", result);
+    let file = root_dir.join("data").join("subscribers.json");
+    if file.exists() {
+        let result = add_local_file(&mut list, &file);
+        list.check("subscribers.json", result);
+    }
 
     if let Some(url) = lookup("AHBAR_SHEET_CSV_URL") {
         let result = match text(client.get(&url)).await {
@@ -133,11 +147,7 @@ fn records<'a>(answer: &'a Value, key: &str) -> Result<&'a Vec<Value>, String> {
 }
 
 fn add_local_file(list: &mut SubscriberList, path: &Path) -> Result<(), String> {
-    let raw = match fs::read_to_string(path) {
-        Ok(raw) => raw,
-        Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(()),
-        Err(e) => return Err(e.to_string()),
-    };
+    let raw = fs::read_to_string(path).map_err(|e| e.to_string())?;
     // serde's message can quote the file, which holds addresses.
     let subs: Vec<SubscriptionPreferences> =
         serde_json::from_str(&raw).map_err(|e| format!("bozuk JSON, satır {}", e.line()))?;
@@ -158,10 +168,34 @@ fn add_worker_answer(
             continue;
         }
         let lang = item["lang"].as_str().map(|s| s.trim().to_ascii_lowercase());
-        let lang = lang.filter(|s| s == "tr" || s == "en");
-        list.add(item["email"].as_str().unwrap_or_default(), lang.as_deref().unwrap_or(default_lang));
+        let areas: Vec<Area> = choices(&item["areas_json"]);
+        list.add_with_preferences(SubscriptionPreferences {
+            email: item["email"].as_str().unwrap_or_default().to_string(),
+            mode: choice(&item["mode"]).unwrap_or(DigestMode::Standard),
+            density: choice(&item["density"]).unwrap_or(DigestDensity::ThreePerArea),
+            frequency: choice(&item["frequency"]).unwrap_or(DigestFrequency::Daily),
+            content_filter: choice(&item["content_filter"]).unwrap_or(ContentFilter::All),
+            areas: if areas.is_empty() { Area::ALL.to_vec() } else { areas },
+            tags: choices(&item["tags_json"]),
+            lang: lang
+                .filter(|s| s == "tr" || s == "en")
+                .unwrap_or_else(|| default_lang.to_string()),
+            verified: true,
+        });
     }
     Ok(())
+}
+
+/// A preference as the worker stores it; `None` for a value this version does not know.
+fn choice<T: DeserializeOwned>(value: &Value) -> Option<T> {
+    serde_json::from_value(value.clone()).ok()
+}
+
+/// The known ones of a list the worker stores as JSON text.
+fn choices<T: DeserializeOwned>(value: &Value) -> Vec<T> {
+    let list: Vec<Value> =
+        value.as_str().and_then(|text| serde_json::from_str(text).ok()).unwrap_or_default();
+    list.iter().filter_map(choice).collect()
 }
 
 async fn add_resend(
@@ -309,6 +343,32 @@ mod tests {
             ]
         );
         assert!(add_worker_answer(&mut list, &serde_json::json!({ "ok": false }), "tr").is_err());
+    }
+
+    /// Everybody got the standard digest every day, whatever they had chosen.
+    #[test]
+    fn worker_preferences_are_kept_and_unknown_ones_fall_back() {
+        let answer = serde_json::json!({ "subscribers": [
+            {
+                "email": "a@example.org", "verified": 1, "mode": "personalized",
+                "density": "compact", "frequency": "weekend-only", "content_filter": "papers-only",
+                "areas_json": "[\"ai\",\"no-such-area\",\"math\"]", "tags_json": "[\"llm\"]"
+            },
+            {
+                "email": "b@example.org", "verified": 1, "mode": "?", "density": null,
+                "areas_json": "not json", "tags_json": "[]"
+            }
+        ]});
+        let mut list = SubscriberList::default();
+        add_worker_answer(&mut list, &answer, "tr").unwrap();
+        let (a, b) = (&list.subscribers[0], &list.subscribers[1]);
+        assert_eq!((a.mode, a.density), (DigestMode::Personalized, DigestDensity::Compact));
+        assert_eq!(a.frequency, DigestFrequency::WeekendOnly);
+        assert_eq!(a.content_filter, ContentFilter::PapersOnly);
+        assert_eq!(a.areas, [Area::Ai, Area::Math]);
+        assert_eq!(a.tags, ["llm"]);
+        assert_eq!((b.mode, b.density), (DigestMode::Standard, DigestDensity::ThreePerArea));
+        assert_eq!((b.areas.len(), b.tags.len()), (Area::ALL.len(), 0));
     }
 
     #[test]
