@@ -374,18 +374,10 @@ pub async fn stage2_evaluate_with_quality(
 
         let final_score = final_score(cluster.base_score, llm_eval.novelty, llm_eval.rigor);
 
-        let bibtex = if cluster.primary.is_paper {
-            Some(generate_bibtex(
-                &item_id,
-                &cluster.primary.title,
-                &cluster.primary.authors,
-                &cluster.primary.url,
-                &cluster.primary.source_name,
-                issue_date,
-            ))
-        } else {
-            None
-        };
+        let bibtex = cluster
+            .primary
+            .is_paper
+            .then(|| generate_bibtex(&item_id, &cluster.primary, issue_date));
 
         let abstract_excerpt = if !cluster.primary.summary.is_empty() {
             Some(sanitize_and_validate_latex(&cluster.primary.summary))
@@ -898,25 +890,52 @@ pub async fn fetch_academic_graph_metadata(
     })
 }
 
-fn generate_bibtex(
-    id: &str,
-    title: &str,
-    authors: &[String],
-    url: &str,
-    source_name: &str,
-    issue_date: &str,
-) -> String {
-    let year = issue_date.split('-').next().unwrap_or("2026");
-    let author_str = if authors.is_empty() {
-        source_name.to_string()
-    } else {
-        authors.join(" and ")
-    };
-    let cite_key: String = id.replace('-', "_");
-    format!(
-        "@article{{{},\n  title = {{{}}},\n  author = {{{}}},\n  year = {{{}}},\n  journal = {{{}}},\n  url = {{{}}}\n}}",
-        cite_key, title, author_str, year, source_name, url
-    )
+/// Name of the journal a source is, for the few sources that are one. Everything else (preprint
+/// servers, institutes, sites that collect links) must not be cited as a journal.
+fn journal_name(source_id: &str) -> Option<&'static str> {
+    Some(match source_id {
+        "nature-physics" => "Nature Physics",
+        "nature-biotech" => "Nature Biotechnology",
+        "nature-bt-comp" => "Nature Computational Science",
+        "nature-mach-intell" => "Nature Machine Intelligence",
+        "quantum-journal" => "Quantum",
+        "jmlr-papers" => "Journal of Machine Learning Research",
+        "elife-recent" => "eLife",
+        _ => return None,
+    })
+}
+
+/// Citation with only what is known: no journal unless the source is one, no author unless the
+/// source names the author.
+fn generate_bibtex(id: &str, cand: &RawCandidate, issue_date: &str) -> String {
+    let year = [cand.published_at.as_str(), issue_date]
+        .into_iter()
+        .find_map(|d| d.get(..4).filter(|y| y.bytes().all(|b| b.is_ascii_digit())));
+    // Link sites give the person who posted the link; some feeds give the word "author".
+    let names_authors = !matches!(cand.source_id.as_str(), "hacker-news-top" | "hn-show" | "lobsters");
+    let authors: Vec<&str> = cand
+        .authors
+        .iter()
+        .map(|a| a.trim())
+        .filter(|a| names_authors && !a.is_empty() && !a.eq_ignore_ascii_case("author"))
+        .collect();
+    let arxiv_id = extract_arxiv_id(&cand.url);
+    let journal = journal_name(&cand.source_id).filter(|_| arxiv_id.is_none());
+
+    let mut fields = vec![("title", format!("{{{}}}", cand.title))];
+    if !authors.is_empty() {
+        fields.push(("author", authors.join(" and ")));
+    }
+    fields.extend(year.map(|y| ("year", y.to_string())));
+    fields.extend(journal.map(|j| ("journal", j.to_string())));
+    if let Some(arxiv_id) = arxiv_id {
+        fields.push(("eprint", arxiv_id));
+        fields.push(("archivePrefix", "arXiv".to_string()));
+    }
+    fields.push(("url", cand.url.clone()));
+    let body: Vec<String> = fields.iter().map(|(k, v)| format!("  {k} = {{{v}}}")).collect();
+    let kind = if journal.is_some() { "article" } else { "misc" };
+    format!("@{kind}{{{},\n{}\n}}", id.replace('-', "_"), body.join(",\n"))
 }
 
 #[cfg(test)]
@@ -1304,5 +1323,44 @@ mod tests {
         ] {
             assert_eq!(split_hn_label(headline), (label.to_string(), title), "{headline}");
         }
+    }
+
+    /// Hugging Face Daily Papers was cited as the journal of 114 arXiv papers in December 2026.
+    #[test]
+    fn a_citation_names_a_journal_only_when_there_is_one() {
+        let paper = |source_id: &str, url: &str, authors: &[&str]| {
+            let mut cand = make_candidate(Area::Ai, "Mixture-of-Loops Transformer", "", url);
+            cand.source_id = source_id.to_string();
+            cand.authors = authors.iter().map(|a| a.to_string()).collect();
+            cand.published_at = "2025-12-30T00:00:00Z".to_string();
+            generate_bibtex("2026-01-02-01-x", &cand, "2026-01-02")
+        };
+        assert_eq!(
+            paper("hf-daily-papers", "https://arxiv.org/abs/2512.34923", &["Ada Lovelace", "Alan Turing"]),
+            "@misc{2026_01_02_01_x,\n  title = {{Mixture-of-Loops Transformer}},\n  author = {Ada Lovelace and Alan Turing},\n  year = {2025},\n  eprint = {2512.34923},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2512.34923}\n}"
+        );
+        let posted = paper("hacker-news-top", "https://arxiv.org/abs/2512.34923", &["frozenseven"]);
+        assert!(!posted.contains("author") && posted.contains("eprint = {2512.34923}"), "{posted}");
+        let nature = paper("nature-physics", "https://www.nature.com/articles/s1", &["Ada Lovelace"]);
+        assert!(nature.starts_with("@article{") && nature.contains("journal = {Nature Physics}"));
+        let report = paper("bis-research", "https://www.bis.org/publications/x", &["author"]);
+        assert!(report.starts_with("@misc{"), "{report}");
+        assert!(!report.contains("journal") && !report.contains("author"), "{report}");
+    }
+
+    #[tokio::test]
+    async fn a_record_without_a_model_summary_keeps_its_citation() {
+        let mut cand = make_candidate(
+            Area::Ai,
+            "Mixture-of-Loops Transformer",
+            "The team trained a model with loops and measured it.",
+            "https://arxiv.org/abs/2512.34923",
+        );
+        cand.is_paper = true;
+        let clusters = stage1_cluster_and_rank(vec![cand]);
+        let items = stage2_evaluate_and_summarize(clusters, "2026-01-02", 1, &Services::offline()).await;
+        assert_eq!(items[0].summary_quality, SummaryQuality::Extractive);
+        assert!(items[0].detail.method_architecture.is_empty());
+        assert!(items[0].detail.bibtex.as_deref().unwrap().starts_with("@misc{"));
     }
 }
