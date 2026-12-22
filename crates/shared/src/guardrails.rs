@@ -60,11 +60,7 @@ pub fn is_sponsored_or_clickbait(title: &str, summary: &str, url: &str) -> bool 
         "in partnership with",
         "use coupon code",
     ];
-    if bad_summary_markers.iter().any(|m| s_low.contains(m)) {
-        return true;
-    }
-
-    false
+    bad_summary_markers.iter().any(|m| s_low.contains(m))
 }
 
 /// Returns `true` if `expr` (the content between single `$ ... $` delimiters)
