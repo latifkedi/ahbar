@@ -11,7 +11,7 @@ use regex::Regex;
 use reqwest::Client;
 use std::collections::{HashMap, HashSet};
 use std::sync::OnceLock;
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 /// Calibrated title Jaccard threshold (0.60–0.70 range): merges genuine phrasing/prefix
 /// duplicates within the same area while keeping distinct sub-topic papers separate.
@@ -281,6 +281,47 @@ pub struct Services {
     http: Option<Client>,
     translator: GtxTranslator,
     sample_texts: bool,
+    /// Longest total wait for the translator and for citation counts. Both answer one record at a
+    /// time and could otherwise outlast the time the workflow gives the build.
+    translation_time: Duration,
+    citation_time: Duration,
+}
+
+const TRANSLATION_TIME: Duration = Duration::from_secs(6 * 60);
+const CITATION_TIME: Duration = Duration::from_secs(2 * 60);
+
+/// Time a run may still spend waiting for one service.
+struct TimeBudget {
+    left: Duration,
+    skipped: usize,
+}
+
+impl TimeBudget {
+    fn new(left: Duration) -> Self {
+        TimeBudget { left, skipped: 0 }
+    }
+
+    /// Waits for `work` as long as the budget lasts; `None` once it is used up.
+    async fn spend<T>(&mut self, work: impl std::future::Future<Output = Option<T>>) -> Option<T> {
+        if self.left.is_zero() {
+            self.skipped += 1;
+            return None;
+        }
+        let started = Instant::now();
+        let result = tokio::time::timeout(self.left, work).await;
+        self.left = self.left.saturating_sub(started.elapsed());
+        if result.is_err() {
+            self.left = Duration::ZERO;
+            self.skipped += 1;
+        }
+        result.ok().flatten()
+    }
+
+    fn report(&self, service: &str) {
+        if self.skipped > 0 {
+            println!("::warning::{service} için ayrılan süre doldu; {} kayıt onsuz yayımlanıyor.", self.skipped);
+        }
+    }
 }
 
 impl Services {
@@ -294,6 +335,8 @@ impl Services {
                 .ok(),
             translator: GtxTranslator::default(),
             sample_texts: false,
+            translation_time: TRANSLATION_TIME,
+            citation_time: CITATION_TIME,
         }
     }
 
@@ -304,6 +347,8 @@ impl Services {
             http: None,
             translator: GtxTranslator::default(),
             sample_texts: true,
+            translation_time: TRANSLATION_TIME,
+            citation_time: CITATION_TIME,
         }
     }
 }
@@ -348,6 +393,8 @@ pub async fn stage2_evaluate_with_quality(
         None => selected_clusters.iter().map(|_| None).collect(),
     };
 
+    let mut translation = TimeBudget::new(services.translation_time);
+    let mut citations = TimeBudget::new(services.citation_time);
     let mut evaluated = Vec::new();
     for (idx, (cluster, llm_eval)) in selected_clusters.into_iter().zip(llm_evals).enumerate() {
         let item_id = make_item_id(issue_date, idx + 1, &cluster.primary.title);
@@ -357,12 +404,15 @@ pub async fn stage2_evaluate_with_quality(
             apply_sample_turkish(&mut llm_eval, &cluster.primary.title);
         }
         if llm_eval.headline_tr.is_none() || llm_eval.summary_tr.is_none() {
-            let turkish = synthesize_turkish_companion(
-                http_client.map(|c| (c, &services.translator)),
-                &llm_eval.headline,
-                &llm_eval.summary,
-            )
-            .await;
+            // Both or neither, as in the model's answers: half a translation is not printed.
+            let turkish = if reads_turkish(&llm_eval.headline, &llm_eval.summary) {
+                Some((llm_eval.headline.clone(), llm_eval.summary.clone()))
+            } else if let Some(client) = http_client {
+                let (headline, summary) = (&llm_eval.headline, &llm_eval.summary);
+                translation.spend(translate_record(client, &services.translator, headline, summary)).await
+            } else {
+                None
+            };
             (llm_eval.headline_tr, llm_eval.summary_tr) = turkish.unzip();
         }
 
@@ -388,7 +438,7 @@ pub async fn stage2_evaluate_with_quality(
         let mut academic_meta = AcademicGraphData::default();
         if let Some(client) = http_client {
             if let Some(arx_id) = extract_arxiv_id(&cluster.primary.url) {
-                if let Some(meta) = fetch_academic_graph_metadata(client, &arx_id).await {
+                if let Some(meta) = citations.spend(fetch_academic_graph_metadata(client, &arx_id)).await {
                     academic_meta = meta;
                 }
             }
@@ -478,6 +528,8 @@ pub async fn stage2_evaluate_with_quality(
     if let Some(report) = services.translator.failure_report() {
         println!("::warning::{report}");
     }
+    translation.report("Çeviri yedeği");
+    citations.report("Atıf sayıları");
 
     // Sort all items descending by final_score
     evaluated.sort_by(|a, b| {
@@ -580,19 +632,19 @@ fn split_hn_label(headline: &str) -> (String, &str) {
     (String::new(), headline)
 }
 
-/// Turkish headline and summary for a record without them, or `None` when there is no honest one.
-async fn synthesize_turkish_companion(
-    translator: Option<(&Client, &GtxTranslator)>,
+/// Text that is already Turkish (TCMB, TEPAV, EDAM, Sarkaç) is kept as it is. Judged as a whole: a
+/// Turkish name in the headline does not make an English summary Turkish.
+fn reads_turkish(headline: &str, summary: &str) -> bool {
+    is_likely_turkish(&format!("{headline}\n{summary}"))
+}
+
+/// Machine translation of headline and summary, or `None` when there is no reliable one.
+async fn translate_record(
+    client: &Client,
+    gtx: &GtxTranslator,
     headline_en: &str,
     summary_en: &str,
 ) -> Option<(String, String)> {
-    // 1. Text that is already Turkish (e.g. TCMB, TEPAV, EDAM, Sarkaç) is kept as it is.
-    if is_likely_turkish(headline_en) || is_likely_turkish(summary_en) {
-        return Some((headline_en.to_string(), summary_en.to_string()));
-    }
-
-    // 2. Zero-key machine translation (GTX endpoint) with math formula preservation.
-    let (client, gtx) = translator?;
     let headline = headline_en.replace('\n', " ");
     // "Show HN" is a name: translated, it became "HN'yi göster" or was torn apart.
     let (label, headline) = split_hn_label(&headline);
@@ -1215,6 +1267,8 @@ mod tests {
             http: Some(Client::new()),
             translator: GtxTranslator::with_endpoint(&gtx.url),
             sample_texts: false,
+            translation_time: TRANSLATION_TIME,
+            citation_time: CITATION_TIME,
         };
         let mut first = make_candidate(Area::Ai, "First story here", "First text.", "https://example.org/1");
         first.community_points = 500;
@@ -1238,6 +1292,33 @@ mod tests {
         assert_eq!(b.summary_tr.as_deref(), Some("Çevrilmiş özet cümlesi."));
         assert_eq!(b.metrics.llm_novelty, None);
         assert_eq!(gtx.hits(), 1, "the summarized record needs no translation");
+    }
+
+    /// Up to 90 records wait for the translator one after another: with 18 s each, 27 minutes.
+    #[tokio::test]
+    async fn a_slow_translator_costs_its_time_budget_and_no_more() {
+        let gtx = MockServer::start(vec![(crate::test_http::HANG, String::new()); 3]).await;
+        let services = Services {
+            llm: None,
+            http: Some(Client::new()),
+            translator: GtxTranslator::with_endpoint(&gtx.url),
+            sample_texts: false,
+            translation_time: Duration::from_millis(400),
+            citation_time: Duration::ZERO,
+        };
+        let story = |n: usize, title: &str| {
+            make_candidate(Area::Ai, title, "One source sentence.", &format!("https://example.org/{n}"))
+        };
+        let clusters = stage1_cluster_and_rank(vec![
+            story(1, "First story here"),
+            story(2, "Unrelated kernel benchmark"),
+            story(3, "Quantum sensors in hospitals"),
+        ]);
+        let started = Instant::now();
+        let out = stage2_evaluate_with_quality(clusters, "2026-12-22", 1, &services).await;
+        assert!(started.elapsed() < Duration::from_secs(5), "{:?}", started.elapsed());
+        assert_eq!((out.len(), gtx.hits()), (3, 1), "every record is published, one request was made");
+        assert!(out.iter().all(|e| !e.item.has_turkish()));
     }
 
     #[tokio::test]

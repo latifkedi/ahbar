@@ -263,18 +263,56 @@ fn unmask_latex_spans(text: &str, spans: &[String]) -> String {
     out
 }
 
+/// Tells Turkish from English by the small words every sentence has. The letters ğ, ş, ı and İ decide
+/// only when there are none: "Erdoğan" and "Işık" also occur in English text.
 pub fn is_likely_turkish(s: &str) -> bool {
-    let has_tr_chars = s
-        .chars()
-        .any(|c| matches!(c, 'ğ' | 'Ğ' | 'ş' | 'Ş' | 'ı' | 'İ'));
-    let low = s.to_ascii_lowercase();
-    has_tr_chars || low.contains(" için ") || low.contains(" olarak ") || low.contains(" ve ")
+    const TURKISH: &[&str] = &[
+        "ve", "bir", "bu", "için", "ile", "olarak", "daha", "olan", "göre", "gibi",
+        "çok", "kadar", "sonra", "ancak", "veya", "her", "ise", "ama", "değil", "yeni", "arasında",
+    ];
+    const ENGLISH: &[&str] = &[
+        "the", "of", "and", "to", "in", "is", "for", "with", "that", "are", "from", "by", "a",
+        "this", "we", "its", "at", "was", "were", "be", "it", "has", "have", "how", "their",
+    ];
+    // An apostrophe joins a Turkish suffix to a name: "NATO'da" is one word.
+    let text = s.replace('İ', "i").to_lowercase();
+    let words = text.split(|c: char| !(c.is_alphanumeric() || matches!(c, '\'' | '’')));
+    let (mut turkish, mut english) = (0, 0);
+    for word in words {
+        turkish += usize::from(TURKISH.contains(&word));
+        english += usize::from(ENGLISH.contains(&word));
+    }
+    let has_turkish_letters = s.contains(['ğ', 'Ğ', 'ş', 'Ş', 'ı', 'İ']);
+    turkish > english || (turkish == english && has_turkish_letters)
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
     use crate::test_http::MockServer;
+
+    #[test]
+    fn a_turkish_name_does_not_make_an_english_text_turkish() {
+        for text in [
+            "Erdoğan meets the Greek prime minister in Ankara",
+            "Işık and Dağdelen show how loops cut the cost of training.",
+            "A study from İstanbul Technical University",
+            "Summary 2 in English.",
+            "Model beats de facto standard",
+            "",
+        ] {
+            assert!(!is_likely_turkish(text), "{text}");
+        }
+        for text in [
+            "Merkez Bankası Enflasyon Raporu ve Para Politikası Analizi",
+            "Sıkı para politikası talep dengelenmesini destekliyor.",
+            "Model daha iyi sonuç verdi.",
+            "NATO'da \"The Art of War\" için yeni bir okuma ve tartışma",
+            "İstanbul'da deprem riski",
+        ] {
+            assert!(is_likely_turkish(text), "{text}");
+        }
+    }
 
     /// Asserts that technical acronyms in a headline survive the extractive EN->TR
     /// translation layer bit-exact (masked, round-tripped, and repaired if MT expands them).
