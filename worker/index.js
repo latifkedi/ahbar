@@ -25,9 +25,11 @@ const ALLOWED_AREAS = [
 ];
 const ALLOWED_AREA_SET = new Set(ALLOWED_AREAS);
 const ALLOWED_MODES = new Set(["standard", "personalized", "hybrid"]);
-const ALLOWED_DENSITIES = new Set(["three-per-area", "three_per_area", "compact", "comprehensive"]);
-const ALLOWED_FREQUENCIES = new Set(["daily", "weekdays_only", "weekend_only"]);
-const ALLOWED_CONTENT_FILTERS = new Set(["all", "papers_only", "code_only"]);
+// Canonical spelling is kebab-case: it is what the form (index.html) sends and what the engine's
+// serde enums serialize. Older rows and clients used snake_case; `sanitizeChoice` accepts both.
+const ALLOWED_DENSITIES = new Set(["three-per-area", "compact", "comprehensive"]);
+const ALLOWED_FREQUENCIES = new Set(["daily", "weekdays-only", "weekend-only"]);
+const ALLOWED_CONTENT_FILTERS = new Set(["all", "papers-only", "code-only"]);
 const ALLOWED_LANGS = new Set(["tr", "en"]);
 
 const HONEYPOT_FIELDS = ["website", "company", "hp", "_gotcha"];
@@ -249,6 +251,21 @@ export function sanitizeTags(raw) {
     }
   }
   return out;
+}
+
+function sanitizeChoice(raw, allowed, fallback) {
+  if (typeof raw !== "string") return fallback;
+  const normalized = raw.trim().toLowerCase().replace(/_/g, "-");
+  return allowed.has(normalized) ? normalized : fallback;
+}
+
+export function sanitizePreferences(body) {
+  return {
+    mode: sanitizeChoice(body?.mode, ALLOWED_MODES, "standard"),
+    density: sanitizeChoice(body?.density, ALLOWED_DENSITIES, "three-per-area"),
+    frequency: sanitizeChoice(body?.frequency, ALLOWED_FREQUENCIES, "daily"),
+    contentFilter: sanitizeChoice(body?.content_filter, ALLOWED_CONTENT_FILTERS, "all")
+  };
 }
 
 export function sanitizeLang(raw) {
@@ -640,10 +657,7 @@ export function createWorkerHandler({ limiter = defaultMemoryLimiter, nowFn = ()
           !hasControlChars(body.token) &&
           constantTimeEqual(body.token.trim().toLowerCase(), expectedToken);
 
-        const mode = ALLOWED_MODES.has(body.mode) ? body.mode : "standard";
-        const density = ALLOWED_DENSITIES.has(body.density) ? body.density : "three-per-area";
-        const frequency = ALLOWED_FREQUENCIES.has(body.frequency) ? body.frequency : "daily";
-        const contentFilter = ALLOWED_CONTENT_FILTERS.has(body.content_filter) ? body.content_filter : "all";
+        const { mode, density, frequency, contentFilter } = sanitizePreferences(body);
         const safeAreas = sanitizeAreas(body.areas);
         const safeTags = sanitizeTags(body.tags);
         const areasJson = JSON.stringify(safeAreas);

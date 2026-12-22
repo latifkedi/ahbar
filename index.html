@@ -16,8 +16,8 @@
 <link rel="alternate" type="application/atom+xml" title="Ahbar — Tüm Kayıtlar (Atom)" href="feed.xml">
 <link rel="preload" href="fonts/serif-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/serif-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=533cc7266f7f">
-<script src="boot.js?v=533cc7266f7f" data-tr="data/latest.tr.lite.json" data-en="data/latest.en.lite.json"></script>
+<link rel="stylesheet" href="style.css?v=121be10cf263">
+<script src="boot.js?v=121be10cf263" data-tr="data/latest.tr.lite.json" data-en="data/latest.en.lite.json"></script>
 </head>
 <body class="calm at-home">
 <a class="skip" id="skip" href="#list">İçeriğe geç</a>
@@ -25,36 +25,36 @@
 
 <header class="mast" id="mast">
   <div class="mast-top">
-    <p class="ear ear-l" id="ear-l"><b>Sayı 41</b> · Hafta sonu baskısı</p>
-    <a class="plate" id="logo" href="./" data-home="1" aria-label="Ahbar — ön sayfa">
+    <p class="ear ear-l" id="ear-l"><!-- AHBAR:ISSUE -->Günlük bülten<!-- /AHBAR:ISSUE --></p>
+    <a class="plate" id="logo" href="./" data-latest="1" aria-label="Ahbar — ön sayfa">
       <svg class="enso" viewBox="0 0 60 60" aria-hidden="true"><path d="M43 12A22 22 0 1 0 51 30"/></svg><span id="t-title">Ahbar</span>
     </a>
-    <p class="ear ear-r" id="ear-r"><b>28 Kasım 2026</b> · Cumartesi</p>
+    <p class="ear ear-r" id="ear-r"><!-- AHBAR:DATE -->Her sabah yeni sayı<!-- /AHBAR:DATE --></p>
   </div>
   <div class="rule2" aria-hidden="true"></div>
-  <p class="motto" id="motto"><b>Bilim, mühendislik, ekonomi ve strateji</b> — her sabah, iki dilde, reklamsız ve izleyicisiz.</p>
-  <h1 class="hero" id="hero">Sayı 41: bugün <em>90</em> kayıt. Her biri neyin kanıtlandığını, inşa edildiğini ya da ölçüldüğünü söyler.</h1>
+  <h1 class="hero" id="hero">Bilim, mühendislik, ekonomi ve stratejide günün öne çıkanları</h1>
   <div class="mast-bar">
     <div class="search" role="search">
       <svg class="lens" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
       <label class="vh" for="q" id="q-l">Bülten kayıtlarında ara</label>
-      <input id="q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Ara: makale, teorem, #etiket, yazar:…">
+      <input id="q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Bültende ara">
       <kbd aria-hidden="true">/</kbd>
     </div>
     <nav class="acts" id="acts" aria-label="Araçlar">
-      <button class="lnk" id="savedb" type="button" aria-pressed="false">Kaydedilenler</button>
-      <button class="lnk" id="subbtn" type="button">Abone ol</button>
-      <button class="lnk" id="audiobtn" type="button">▶ Sesli bülten</button>
-      <button class="lnk" id="rand" type="button">Rastgele</button>
-      <span class="sep" aria-hidden="true"></span>
+      <button class="lnk" id="morebtn" type="button" aria-expanded="false" aria-controls="more">Menü</button>
+      <div class="more" id="more">
+        <button class="lnk" id="savedb" type="button" aria-pressed="false">Kaydedilenler</button>
+        <button class="lnk" id="subbtn" type="button">Takip et</button>
+        <button class="lnk" id="audiobtn" type="button">Sesli bülten</button>
+        <button class="lnk" id="rand" type="button">Rastgele kayıt</button>
+        <button class="lnk" id="kbbtn" type="button">Kısayollar</button>
+      </div>
       <button class="lnk" id="langbtn" type="button" lang="en" title="Switch to English">EN</button>
       <button class="lnk" id="theme" type="button" aria-label="Koyu tema" aria-pressed="false"><span class="ic" aria-hidden="true"></span></button>
-      <button class="lnk" id="kbbtn" type="button" aria-label="Klavye kısayolları" title="Klavye kısayolları (?)">?</button>
     </nav>
   </div>
   <div id="audio-dock" class="audio-dock" hidden aria-live="polite">
     <div class="ad-info">
-      <span class="ad-badge">SES</span>
       <span class="ad-title" id="ad-title">Günün sesli seçkisi</span>
       <span class="ad-meta" id="ad-meta">1 / 10</span>
     </div>
@@ -79,7 +79,7 @@
 </div>
 
 <footer id="foot">
-  <p id="foot-t">Ahbar, her gün birincil kaynakları tarayıp seçtiği kayıtları iki katmanlı özetle yayımlayan otonom bir bülten.</p>
+  <p id="foot-t">Ahbar her sabah birincil kaynakları tarar ve seçtiği kayıtları kısa özetleriyle yayımlar.</p>
   <p class="foot-x">
     <span id="l-exp">Kaydedilenleri dışa aktar</span>
     <button class="lnk" type="button" id="exp-md">Markdown (.md)</button>
@@ -113,6 +113,7 @@
     <h2 id="s-title">Günlük e-posta bülteni</h2>
     <button class="lnk xbtn" id="s-close" type="button" aria-label="Kapat">✕</button>
   </div>
+  <div class="sub-off" id="sub-off" hidden></div>
   <form id="sub-form" novalidate>
     <div class="sub-body">
       <p class="sub-note" id="s-note">Her gün yeni sayıyla birlikte günün manşetleri ve seçtiğin alanlardan öne çıkan kayıtlar. Şifre ya da hesap yok; yönetim ve abonelikten çıkma imzalı bağlantılarla tek tıkla.</p>
@@ -182,6 +183,17 @@
   </form>
 </dialog>
 
+<dialog id="unsub" aria-labelledby="u-title" aria-describedby="u-text">
+  <div class="sub-off">
+    <h2 id="u-title">Abonelikten çık</h2>
+    <p id="u-text" role="status" aria-live="polite"></p>
+    <div class="acts2">
+      <button type="button" class="btn primary" id="u-go">Abonelikten çık</button>
+      <button type="button" class="btn" id="u-close">Kapat</button>
+    </div>
+  </div>
+</dialog>
+
 <dialog id="pal" aria-labelledby="pal-t">
   <h2 id="pal-t" class="vh">Komut paleti</h2>
   <input id="pal-q" type="text" role="combobox" aria-expanded="true" aria-controls="pal-list"
@@ -197,9 +209,8 @@
   <dl id="kbh-list"></dl>
 </dialog>
 
-<p class="kbhint" id="kbhint" aria-hidden="true"><kbd>j</kbd><kbd>k</kbd> gez · <kbd>/</kbd> ara · <kbd>?</kbd> yardım</p>
-<button class="btn" id="top" type="button" aria-label="Başa dön">↑</button>
+<button class="btn" id="top" type="button"><span aria-hidden="true">↑</span> <span class="top-t" id="top-t">Başa dön</span></button>
 
-<script src="app.js?v=533cc7266f7f" data-api-url="" data-gform-url="" data-gform-email="entry.email" data-gform-lang="entry.lang"></script>
+<script src="app.js?v=121be10cf263" data-api-url="" data-gform-url="" data-gform-email="entry.email" data-gform-lang="entry.lang"></script>
 </body>
 </html>
