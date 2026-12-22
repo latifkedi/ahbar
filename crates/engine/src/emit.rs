@@ -429,28 +429,45 @@ pub fn dek_adds_nothing(dek: &str, headline: &str) -> bool {
     d.chars().count() < 12 || d == norm(headline)
 }
 
-fn dek_html(sum: &str, head: &str, clamp: &str) -> String {
+fn dek_html(sum: &str, head: &str, clamp: &str, lang: &str) -> String {
     if dek_adds_nothing(sum, head) {
         return String::new();
     }
-    format!("<p class=\"dek {clamp}\">{}</p>", latex_to_html_math(sum))
+    format!("<p class=\"dek {clamp}\"{lang}>{}</p>", latex_to_html_math(sum))
+}
+
+/// For a record of a Turkish page whose text is English: the `lang` attribute of its texts and
+/// the note in its dateline. Both empty otherwise.
+fn foreign_text(item: &NewsItem, is_tr: bool) -> (&'static str, &'static str) {
+    if is_tr && item.content_lang.as_deref() == Some("en") {
+        (" lang=\"en\"", "<span class=\"lang-en\">İngilizce özgün metin</span>")
+    } else {
+        ("", "")
+    }
+}
+
+/// Source names are proper names: without `lang` a Turkish page upper-cases and reads them wrongly.
+fn source_html(name: &str) -> String {
+    let lang = if name.contains(['ğ', 'Ğ', 'ş', 'Ş', 'ı', 'İ']) { "tr" } else { "en" };
+    format!("<span class=\"src\" lang=\"{lang}\">{}</span>", escape_xml(name))
 }
 
 fn story_html(item: &NewsItem, cls: &str, clamp_head: &str, clamp_dek: &str) -> String {
     let area = item.area;
     let (sum, stripped) = card_summary(item);
     let head = clean_headline(&item.headline, &item.source_name);
+    let (lang, lang_note) = foreign_text(item, true);
     format!(
-        "<article class=\"{cls}\"><p class=\"dl\"><a class=\"rn\" href=\"?area={slug}\" data-area=\"{slug}\">{num} · {short}</a><span class=\"src\">{src}</span>{paper}{xq}</p><h3 class=\"hl {clamp_head}\"><a href=\"?item={id_enc}\" data-item=\"{id}\">{head}</a></h3>{dek}</article>",
+        "<article class=\"{cls}\"><p class=\"dl\"><a class=\"rn\" href=\"?area={slug}\" data-area=\"{slug}\">{num} · {short}</a>{src}{paper}{xq}{lang_note}</p><h3{lang} class=\"hl {clamp_head}\"><a href=\"?item={id_enc}\" data-item=\"{id}\">{head}</a></h3>{dek}</article>",
         slug = area.slug(),
         num = area.numeral(),
         short = escape_xml(area.short_label(true)),
-        src = escape_xml(&item.source_name),
+        src = source_html(&item.source_name),
         paper = if item.is_paper { "<span class=\"badge\">Makale</span>" } else { "" },
         xq = if is_extractive_flag(item, stripped) { XQ_TR } else { "" },
         id_enc = encode_uri_component(&item.id),
         id = escape_xml(&item.id),
-        dek = dek_html(&sum, &head, clamp_dek),
+        dek = dek_html(&sum, &head, clamp_dek, lang),
         head = latex_to_html_math(&head),
     )
 }
@@ -471,6 +488,8 @@ fn rec_card_html(item: &NewsItem, seq: usize) -> String {
     if is_extractive_flag(item, stripped) {
         badges.push_str(XQ_TR);
     }
+    let (lang, lang_note) = foreign_text(item, true);
+    badges.push_str(lang_note);
     let source_link = sanitize_http_url(&item.url)
         .map(|u| {
             format!(
@@ -480,11 +499,11 @@ fn rec_card_html(item: &NewsItem, seq: usize) -> String {
         })
         .unwrap_or_default();
     format!(
-        "<article class=\"rec\" data-item-id=\"{id}\"><p class=\"dl\"><span class=\"rn\">{seq:02}</span><span class=\"src\">{src}</span>{badges}</p><h3 class=\"hl clamp4\"><a class=\"name\" href=\"?item={id_enc}\" data-item=\"{id}\">{head}</a></h3>{dek}<div class=\"rec-f\"><a href=\"?item={id_enc}\" class=\"act go\" data-item=\"{id}\">Analiz</a>{source_link}<button type=\"button\" class=\"act\" data-cmp=\"{id}\" aria-pressed=\"false\">karşılaştır</button><button type=\"button\" class=\"act save\" data-save=\"{id}\" aria-pressed=\"false\" aria-label=\"Okuma listesine kaydet (s)\" title=\"Okuma listesine kaydet (s)\">☆</button></div></article>",
+        "<article class=\"rec\" data-item-id=\"{id}\"><p class=\"dl\"><span class=\"rn\">{seq:02}</span>{src}{badges}</p><h3{lang} class=\"hl clamp4\"><a class=\"name\" href=\"?item={id_enc}\" data-item=\"{id}\">{head}</a></h3>{dek}<div class=\"rec-f\"><a href=\"?item={id_enc}\" class=\"act go\" data-item=\"{id}\">Ayrıntı</a>{source_link}<button type=\"button\" class=\"act save\" data-save=\"{id}\" aria-pressed=\"false\" aria-label=\"Okuma listesine kaydet (s)\" title=\"Okuma listesine kaydet (s)\">☆</button></div></article>",
         id = escape_xml(&item.id),
         id_enc = encode_uri_component(&item.id),
-        src = escape_xml(&item.source_name),
-        dek = dek_html(&sum, &head, "clamp4"),
+        src = source_html(&item.source_name),
+        dek = dek_html(&sum, &head, "clamp4", lang),
         head = latex_to_html_math(&head),
     )
 }
@@ -507,12 +526,21 @@ pub fn render_prerendered_home_html(issue: &DailyIssue) -> String {
     let localized = build_localized_issue(issue, true);
     let issue = &localized;
     let mut out = String::with_capacity(65536);
-    out.push_str("<div class=\"home\" data-pre=\"1\">");
+    out.push_str(&format!(
+        "<div class=\"home\" data-pre=\"1\"><p class=\"quality\"><span>Yapay zekâ özeti: <b>{}/{total}</b></span><span>Türkçe metin: <b>{}/{total}</b></span></p>",
+        issue.stats.llm_count,
+        issue.stats.tr_count,
+        total = issue.items.len(),
+    ));
 
     let picks = front_page_picks(issue);
     let on_front: Vec<&str> = picks.iter().take(FRONT_PAGE_SLOTS).map(|i| i.id.as_str()).collect();
     if let Some(lead) = picks.first() {
-        out.push_str("<section class=\"front\" aria-labelledby=\"h-front\"><h2 class=\"kicker\" id=\"h-front\">Manşet<span>her alanın en güçlü kaydı, puana göre</span></h2><div class=\"front-grid\">");
+        out.push_str(&format!(
+            "<section class=\"front\" aria-labelledby=\"h-front\"><h2 class=\"kicker\" id=\"h-front\">Bugün 5 dakikada<span>{} kayıt, her alandan en çok bir tane</span></h2><div class=\"front-grid{}\">",
+            on_front.len(),
+            if picks.len() > 1 { "" } else { " solo" }
+        ));
         out.push_str(&story_html(lead, "lead", "clamp5", "clamp5"));
         out.push_str("<div class=\"seconds\">");
         for it in picks.iter().skip(1).take(2) {
@@ -601,6 +629,8 @@ pub fn render_prerendered_home_html(issue: &DailyIssue) -> String {
 
 /// Plain-text edition (`k/index.html` TR, `k/en/index.html` EN): no JavaScript at all.
 fn build_static_directory_html(issue: &DailyIssue, is_tr: bool, version: &str) -> String {
+    let localized = build_localized_issue(issue, is_tr);
+    let issue = &localized;
     let css_href = if is_tr { "../style.css" } else { "../../style.css" };
     let icon_href = if is_tr { "../icons/icon-192.svg" } else { "../../icons/icon-192.svg" };
     let home_href = if is_tr { "../?lang=tr" } else { "../../?lang=en" };
@@ -689,26 +719,17 @@ fn build_static_directory_html(issue: &DailyIssue, is_tr: bool, version: &str) -
         ));
 
         for item in area_items {
-            let raw_head = if is_tr {
-                item.headline_tr.as_deref().unwrap_or(&item.headline)
-            } else {
-                &item.headline
-            };
-            let raw_sum = if is_tr {
-                item.summary_tr.as_deref().unwrap_or(&item.summary)
-            } else {
-                &item.summary
-            };
-            let head = clean_headline(raw_head, &item.source_name);
-            let (sum, stripped) = strip_boilerplate(raw_sum);
+            let head = clean_headline(&item.headline, &item.source_name);
+            let (sum, stripped) = strip_boilerplate(&item.summary);
+            let (lang, lang_note) = foreign_text(item, is_tr);
             let safe_item_url = sanitize_http_url(&item.url);
             html.push_str(&format!(
                 "<article class=\"rec\"><div class=\"fol\" aria-hidden=\"true\">{seq:02}</div><div class=\"rb\">"
             ));
             seq += 1;
             html.push_str(&format!(
-                "<p class=\"dl\"><span class=\"src\">{}</span>{}</p>",
-                escape_xml(&item.source_name),
+                "<p class=\"dl\">{}{}{lang_note}</p>",
+                source_html(&item.source_name),
                 if is_extractive_flag(item, stripped) {
                     if is_tr {
                         "<span class=\"xq\">otomatik çıkarım</span>"
@@ -721,14 +742,14 @@ fn build_static_directory_html(issue: &DailyIssue, is_tr: bool, version: &str) -
             ));
             match &safe_item_url {
                 Some(u) => html.push_str(&format!(
-                    "<h3 class=\"hl\"><a href=\"{}\" rel=\"noopener\">{}</a></h3>",
+                    "<h3{lang} class=\"hl\"><a href=\"{}\" rel=\"noopener\">{}</a></h3>",
                     escape_xml(u),
                     latex_to_html_math(&head)
                 )),
-                None => html.push_str(&format!("<h3 class=\"hl\">{}</h3>", latex_to_html_math(&head))),
+                None => html.push_str(&format!("<h3{lang} class=\"hl\">{}</h3>", latex_to_html_math(&head))),
             }
             if !dek_adds_nothing(&sum, &head) {
-                html.push_str(&format!("<p class=\"dek\">{}</p>", latex_to_html_math(&sum)));
+                html.push_str(&format!("<p class=\"dek\"{lang}>{}</p>", latex_to_html_math(&sum)));
             }
             if !item.tags.is_empty() {
                 html.push_str("<p class=\"tags\">");
@@ -900,52 +921,26 @@ fn inject_prerender_into_index_html(
     Ok(())
 }
 
-/// Writes the issue number, edition, date and record count into the static masthead, which is
-/// what search engines and readers without JavaScript see. The headline sentence belongs to the
-/// page: only its two numbers are replaced. A missing place is reported and skipped.
+/// Writes the issue number, edition and date into the static masthead, which is what search
+/// engines and readers without JavaScript see. The page marks the two places with comments; a
+/// missing place is reported and skipped.
 fn stamp_masthead(html: &mut String, issue: &DailyIssue) {
     let (day, weekday) = long_date(&issue.date, true);
     let edition = match issue.edition_type {
         EditionType::Weekend => "Hafta sonu baskısı",
         EditionType::Daily => "Günlük baskı",
     };
-    let missing = |what: &str| println!("::warning::index.html içinde {what} bulunamadı; eski metin kaldı.");
-
-    for (id, text) in [
-        ("ear-l", format!("<b>Sayı {}</b> · {edition}", issue.issue_number)),
-        ("ear-r", format!("<b>{}</b> · {}", escape_xml(&day), escape_xml(&weekday))),
+    for (name, text) in [
+        ("AHBAR:ISSUE", format!("<b>Sayı {}</b> · {edition}", issue.issue_number)),
+        ("AHBAR:DATE", format!("<b>{}</b> · {}", escape_xml(&day), escape_xml(&weekday))),
     ] {
-        match element_text_range(html, id) {
-            Some(range) => html.replace_range(range, &text),
-            None => missing(&format!("id=\"{id}\"")),
+        let (open, close) = (format!("<!-- {name} -->"), format!("<!-- /{name} -->"));
+        let start = html.find(&open).map(|at| at + open.len());
+        match start.and_then(|s| Some((s, s + html[s..].find(&close)?))) {
+            Some((start, end)) => html.replace_range(start..end, &text),
+            None => println!("::warning::index.html içinde {name} işareti yok; sayı bilgisi yazılamadı."),
         }
     }
-
-    static NUMBERS: OnceLock<[Regex; 2]> = OnceLock::new();
-    let [number, count] = NUMBERS.get_or_init(|| {
-        [r"Sayı \d+", r"<em>\d+</em>"].map(|p| Regex::new(p).expect("valid masthead pattern"))
-    });
-    let Some(range) = element_text_range(html, "hero") else {
-        return missing("id=\"hero\"");
-    };
-    let hero = html[range.clone()].to_string();
-    if !number.is_match(&hero) || !count.is_match(&hero) {
-        return missing("başlıktaki sayı ve kayıt adedi");
-    }
-    let hero = number.replace(&hero, format!("Sayı {}", issue.issue_number));
-    let hero = count.replace(&hero, format!("<em>{}</em>", issue.items.len()));
-    html.replace_range(range, &hero);
-}
-
-/// Byte range of the content of the element with this id. Enough for the masthead, whose
-/// elements never contain another element of their own kind.
-fn element_text_range(html: &str, id: &str) -> Option<std::ops::Range<usize>> {
-    let at = html.find(&format!(" id=\"{id}\""))?;
-    let open = html[..at].rfind('<')?;
-    let tag: String = html[open + 1..].chars().take_while(char::is_ascii_alphanumeric).collect();
-    let start = at + html[at..].find('>')? + 1;
-    let end = start + html[start..].find(&format!("</{tag}>"))?;
-    Some(start..end)
 }
 
 /// The list of published issues; empty only when there is no `data/archive.json` yet. A damaged
@@ -1457,22 +1452,42 @@ mod tests {
     #[test]
     fn masthead_follows_the_issue_and_survives_a_changed_page() {
         let issue = sample_issue();
-        let mut html = "<p class=\"ear\" id=\"ear-l\"><b>Sayı 1</b> · eski</p>\n<p id=\"ear-r\">eski</p>\n<h1 class=\"hero\" id=\"hero\">Sayı 1: <em>90</em> kayıt, 3 dilde.</h1><p>kalan</p>".to_string();
-        stamp_masthead(&mut html, &issue);
-        let (no, n) = (issue.issue_number, issue.items.len());
-        assert_eq!(
-            html,
-            format!("<p class=\"ear\" id=\"ear-l\"><b>Sayı {no}</b> · Hafta sonu baskısı</p>\n<p id=\"ear-r\"><b>28 Kasım 2026</b> · Cumartesi</p>\n<h1 class=\"hero\" id=\"hero\">Sayı {no}: <em>{n}</em> kayıt, 3 dilde.</h1><p>kalan</p>")
+        let page = |left: &str, right: &str| {
+            format!("<p id=\"ear-l\"><!-- AHBAR:ISSUE -->{left}<!-- /AHBAR:ISSUE --></p><p id=\"ear-r\"><!-- AHBAR:DATE -->{right}<!-- /AHBAR:DATE --></p><h1>Sayı 1</h1>")
+        };
+        let mut html = page("Günlük bülten", "Her sabah yeni sayı");
+        let want = page(
+            &format!("<b>Sayı {}</b> · Hafta sonu baskısı", issue.issue_number),
+            "<b>28 Kasım 2026</b> · Cumartesi",
         );
-        let once = html.clone();
-        stamp_masthead(&mut html, &issue);
-        assert_eq!(html, once, "idempotent");
-
-        for odd in ["", "<main></main>", "<h1 id=\"hero\">Başka bir cümle</h1>", "<p id=\"ear-l\">", "<p id=\"ear-l\""] {
+        for _ in 0..2 {
+            stamp_masthead(&mut html, &issue);
+            assert_eq!(html, want);
+        }
+        for odd in ["", "<main></main>", "<!-- AHBAR:ISSUE -->", "<!-- /AHBAR:DATE --> <!-- AHBAR:DATE -->"] {
             let mut html = odd.to_string();
             stamp_masthead(&mut html, &issue);
             assert_eq!(html, odd);
         }
+    }
+
+    #[test]
+    fn front_page_names_the_language_and_the_quality_of_what_it_shows() {
+        let mut issue = sample_issue();
+        issue.stats.llm_count = 1;
+        issue.stats.tr_count = 2;
+        issue.items[0].headline_tr = None;
+        issue.items[0].source_name = "Sarkaç (Türkiye Bilim Arşivi)".into();
+        let (total, html) = (issue.items.len(), render_prerendered_home_html(&issue));
+        assert!(html.starts_with(&format!("<div class=\"home\" data-pre=\"1\"><p class=\"quality\"><span>Yapay zekâ özeti: <b>1/{total}</b></span><span>Türkçe metin: <b>2/{total}</b></span></p>")), "{html}");
+        assert!(html.contains("Bugün 5 dakikada<span>"));
+        assert!(html.contains("<span class=\"src\" lang=\"tr\">Sarkaç"));
+        assert_eq!(html.matches("<span class=\"lang-en\">İngilizce özgün metin</span>").count(), 1);
+        assert_eq!(html.matches("<h3 lang=\"en\" class=\"hl ").count(), 1);
+        assert!(!html.contains("data-cmp") && !html.contains(">Analiz<"));
+        let plain = build_static_directory_html(&issue, true, "v");
+        assert_eq!(plain.matches("İngilizce özgün metin").count(), 1);
+        assert!(!build_static_directory_html(&issue, false, "v").contains("İngilizce özgün metin"));
     }
 
     #[test]

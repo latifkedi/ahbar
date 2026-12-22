@@ -87,8 +87,9 @@ fn offline_run_writes_a_complete_issue() {
     assert!(!root.0.join("feed/podcast.xml").exists());
     // The real shell still has the places the engine writes the day into.
     let index = fs::read_to_string(root.0.join("index.html")).unwrap();
-    assert!(index.contains("<b>22 Aralık 2026</b> · Salı"));
-    assert!(!stdout(&out).contains("index.html içinde"), "{}", stdout(&out));
+    assert!(index.contains("<!-- AHBAR:DATE --><b>22 Aralık 2026</b> · Salı<!-- /AHBAR:DATE -->"));
+    assert!(index.contains("<!-- AHBAR:ISSUE --><b>Sayı 1</b> · Günlük baskı<!-- /AHBAR:ISSUE -->"));
+    assert!(!stdout(&out).contains("işareti yok"), "{}", stdout(&out));
 }
 
 #[test]

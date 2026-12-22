@@ -284,7 +284,7 @@
       unsubTitle: "Abonelikten çık",
       unsubGo: "Abonelikten çık",
       unsub: {
-        off: function (em) { return "Bu sayfa aboneliği sonlandıramıyor, hiçbir şey değişmedi. " + (em ? em + " adresini" : "Adresini") + " listeden çıkarmak için bülten e-postasını “abonelikten çık” yazarak yanıtla. Yanıtın iletilemezse e-postayı istenmeyen posta olarak işaretle."; },
+        off: function (em) { return "Bu sayfa aboneliği sonlandıramıyor, hiçbir şey değişmedi. " + (em ? em + " adresini" : "Adresini") + " listeden çıkarmak için bülten e-postasının altındaki abonelikten çıkma bağlantısını kullan. E-postada böyle bir bağlantı yoksa onu istenmeyen posta olarak işaretle."; },
         ask: function (em) { return em + " adresi günlük bülten listesinden çıkarılacak."; },
         wait: function () { return "İstek gönderiliyor…"; },
         done: function (em) { return em + " listeden çıkarıldı. Artık bülten gelmeyecek."; },
@@ -471,7 +471,7 @@
       unsubTitle: "Unsubscribe",
       unsubGo: "Unsubscribe",
       unsub: {
-        off: function (em) { return "This page cannot end the subscription, and nothing has changed. To remove " + (em || "your address") + " from the list, reply to a newsletter e-mail with “unsubscribe”. If the reply bounces, mark the e-mail as spam."; },
+        off: function (em) { return "This page cannot end the subscription, and nothing has changed. To remove " + (em || "your address") + " from the list, use the unsubscribe link at the bottom of a newsletter e-mail. If the e-mail has no such link, mark it as spam."; },
         ask: function (em) { return em + " will be removed from the daily newsletter."; },
         wait: function () { return "Sending the request…"; },
         done: function (em) { return em + " has been removed. No more newsletters will be sent."; },
@@ -595,6 +595,7 @@
     Sigma: "Σ", Phi: "Φ", Psi: "Ψ", Omega: "Ω", ell: "ℓ", hbar: "ℏ", Re: "ℜ", Im: "ℑ", aleph: "ℵ"
   };
   var MATH_ACCENT = { tilde: "~", widetilde: "~", bar: "¯", overline: "¯", hat: "^", widehat: "^", dot: "˙", ddot: "¨", vec: "→" };
+  var MATH_DELIMITERS = [["\\(", "\\)", false], ["\\[", "\\]", true], ["$$", "$$", true], ["$", "$", false]];
   var MATH_BB = { C: "ℂ", H: "ℍ", N: "ℕ", P: "ℙ", Q: "ℚ", R: "ℝ", Z: "ℤ" };
   var MATH_CAL = { B: "ℬ", E: "ℰ", F: "ℱ", H: "ℋ", I: "ℐ", L: "ℒ", M: "ℳ", R: "ℛ" };
 
@@ -628,6 +629,7 @@
       requestedIssue: requestedIssue,
       stripBoilerplate: stripBoilerplate,
       latexToMathml: latexToMathml,
+      formatMathHtml: formatMathHtml,
       isExtractive: isExtractive,
       shownScores: shownScores,
       foreignLang: foreignLang,
@@ -856,30 +858,37 @@
       latexToMathml(expr) + "</math>";
   }
 
+  // Position of the closing delimiter, skipping "\\x" pairs that are not the delimiter itself.
+  function findUnescaped(s, close, from) {
+    for (var i = from; i < s.length; i += s.charAt(i) === "\\" ? 2 : 1) {
+      if (s.startsWith(close, i)) return i;
+    }
+    return -1;
+  }
+
+  // Same rules as split_math in crates/shared/src/math.rs: amounts of money, "\\$" and delimiters
+  // without a partner stay text.
   function formatMathHtml(input) {
     var s = String(input == null ? "" : input);
-    if (s.indexOf("$") === -1) return esc(s);
-
     var out = "";
     var i = 0;
     while (i < s.length) {
-      if (s.charAt(i) === "\\" && i + 1 < s.length && s.charAt(i + 1) === "$") {
+      if (s.startsWith("\\$", i)) {
         out += "$";
         i += 2;
         continue;
       }
-      if (s.charAt(i) === "$") {
-        var isDisplay = i + 1 < s.length && s.charAt(i + 1) === "$";
-        var dLen = isDisplay ? 2 : 1;
-        var start = i + dLen;
-        var end = isDisplay ? s.indexOf("$$", start) : s.indexOf("$", start);
-        if (end !== -1) {
-          var expr = s.slice(start, end);
-          if (isDisplay || isLikelyLatexMath(expr)) {
-            out += renderMathExpr(expr, isDisplay);
-            i = end + dLen;
-            continue;
-          }
+      var d = MATH_DELIMITERS.find(function (pair) { return s.startsWith(pair[0], i); });
+      var end = d ? findUnescaped(s, d[1], i + d[0].length) : -1;
+      if (end !== -1) {
+        var expr = s.slice(i + d[0].length, end);
+        var after = end + d[1].length;
+        // "$5M-$10M": the second sign starts another amount.
+        var amount = /^[0-9]/.test(expr) && /^[0-9]/.test(s.slice(after, after + 1));
+        if (expr.trim() && (d[0] !== "$" || (isLikelyLatexMath(expr) && !amount))) {
+          out += renderMathExpr(expr, d[2]);
+          i = after;
+          continue;
         }
       }
       out += esc(s.charAt(i));

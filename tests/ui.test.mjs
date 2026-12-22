@@ -49,6 +49,8 @@ test("unsubscribing is only offered with a configured service and a well-formed 
   assert.equal(ui.unsubState("https://api.example.org", "", token), "invalid");
   assert.match(ui.T.tr.unsub.off("a@example.org"), /hiçbir şey değişmedi/);
   assert.doesNotMatch(ui.T.tr.unsub.off("a@example.org"), /çıkarıldı/);
+  // The engine sets no Reply-To, so a reply is not a way out it can promise.
+  assert.doesNotMatch(ui.T.tr.unsub.off("") + ui.T.en.unsub.off(""), /yanıtla|reply/);
 });
 
 test("apiBaseFrom accepts https or the page's own origin only", () => {
@@ -129,4 +131,13 @@ test("malformed and deeply nested formulas do not throw", () => {
   for (const s of ["", "{", "}", "^", "_", "x^", "\\frac", "\\", "\\frac{a", "a}}b", "{".repeat(150), "^".repeat(150), "\\sqrt".repeat(30)]) {
     assert.equal(typeof ui.latexToMathml(s), "string");
   }
+});
+
+test("formulas are found by all four delimiters; money and lone signs stay text", () => {
+  const f = ui.formatMathHtml;
+  for (const s of ["at $x$ b", "at \\(x\\) b", "at $$x$$ b", "at \\[x\\] b"]) assert.match(f(s), /^at <math .*<mi>x<\/mi><\/mrow><\/math> b$/, s);
+  for (const s of ["Costs $5 million this year.", "A $5-$10 fee, or $5M-$10M in total.", "A lone $ sign", "Torn $x_1 + …", "Open \\(x", "$$", "$$$$"]) {
+    assert.equal(f(s), s);
+  }
+  assert.equal(f("\\$5 <b>"), "$5 &lt;b&gt;");
 });

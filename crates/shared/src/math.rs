@@ -153,12 +153,15 @@ fn push_escaped(out: &mut String, text: &str) {
 enum Node {
     /// Blank in the source: nothing in MathML, a blank in plain text.
     Space,
+    /// A command that only concerns print layout: `\left`.
+    Nothing,
     Ident(String),
     Number(String),
     Operator(String),
     Text(String),
-    /// Name of a function or of a command this subset does not know: `\log`.
-    Word(String),
+    /// Name of a function or of a command this subset does not know: `\log`. The flags say on
+    /// which sides a thin space separates it from its neighbours.
+    Word(String, bool, bool),
     Row(Vec<Node>),
     Fraction { over: Box<Node>, under: Box<Node>, line: bool },
     Root(Box<Node>),
@@ -381,7 +384,7 @@ impl<'a> Parser<'a> {
         match name {
             "left" | "right" | "bf" | "it" | "rm" | "cal" | "displaystyle" | "limits" | "," | ";" | "!"
             | ":" | "big" | "Big" | "bigg" | "Bigg" | "bigl" | "bigr" | "Bigl" | "Bigr" | "biggl"
-            | "biggr" | "Biggl" | "Biggr" | "bigm" | "Bigm" => Node::Row(Vec::new()),
+            | "biggr" | "Biggl" | "Biggr" | "bigm" | "Bigm" => Node::Nothing,
             "quad" | "qquad" => Node::Text("\u{a0}".into()),
             _ if name.trim().is_empty() => Node::Text("\u{a0}".into()),
             "frac" | "dfrac" | "tfrac" | "binom" => {
@@ -404,7 +407,9 @@ impl<'a> Parser<'a> {
                     }
                     Some(s) => Node::Operator(s.into()),
                     None if name.starts_with(|c: char| c.is_ascii_alphabetic()) => {
-                        Node::Word(name.into())
+                        let before = self.at.checked_sub(2).map(|i| self.tokens[i]);
+                        let left = before.is_some_and(|t| !matches!(t, "(" | "[" | "{" | "|" | "^" | "_"));
+                        Node::Word(name.into(), left, !matches!(self.peek(), Some("(" | "^" | "_")))
                     }
                     None => Node::Operator(name.into()), // \%, \{, \|
                 }
@@ -425,18 +430,29 @@ fn to_mathml(node: &Node, out: &mut String) {
         nodes.iter().for_each(|n| to_mathml(n, out));
         out.push_str("</mrow>");
     };
+    // An element with a fixed number of children needs something even for a blank one.
+    let child = |out: &mut String, node: &Node| {
+        let before = out.len();
+        to_mathml(node, out);
+        if out.len() == before {
+            out.push_str("<mrow></mrow>");
+        }
+    };
     match node {
-        Node::Space => {}
+        Node::Space | Node::Nothing => {}
         Node::Ident(s) => token(out, "mi", s),
         Node::Number(s) => token(out, "mn", s),
         Node::Operator(s) => token(out, "mo", if s == "-" { "−" } else { s }),
-        Node::Text(s) | Node::Word(s) => token(out, "mtext", s),
+        Node::Text(s) => token(out, "mtext", s),
+        Node::Word(s, left, right) => {
+            let space = |on: &bool| if *on { "\u{2009}" } else { "" };
+            token(out, "mtext", &format!("{}{s}{}", space(left), space(right)));
+        }
         Node::Row(nodes) => group(out, nodes),
         Node::Fraction { over, under, line } => {
             out.push_str(if *line { "<mfrac>" } else { "<mrow><mo>(</mo><mfrac linethickness=\"0\">" });
-            // A blank argument draws nothing, but <mfrac> needs exactly two children.
-            group(out, std::slice::from_ref(over));
-            group(out, std::slice::from_ref(under));
+            child(out, over);
+            child(out, under);
             out.push_str(if *line { "</mfrac>" } else { "</mfrac><mo>)</mo></mrow>" });
         }
         Node::Root(inner) => {
@@ -446,7 +462,7 @@ fn to_mathml(node: &Node, out: &mut String) {
         }
         Node::Accent(base, (mark, _)) => {
             out.push_str("<mover>");
-            group(out, std::slice::from_ref(base));
+            child(out, base);
             token(out, "mo", mark);
             out.push_str("</mover>");
         }
@@ -457,10 +473,7 @@ fn to_mathml(node: &Node, out: &mut String) {
                 _ => "msup",
             };
             out.push_str(&format!("<{tag}>"));
-            match **base {
-                Node::Space => out.push_str("<mrow></mrow>"),
-                _ => to_mathml(base, out),
-            }
+            child(out, base);
             for script in [sub, sup] {
                 if !script.is_empty() {
                     group(out, script);
@@ -482,9 +495,10 @@ fn to_plain(node: &Node, out: &mut String) {
     let bracketed = |s: String| if s.chars().count() > 1 { format!("({s})") } else { s };
     match node {
         Node::Space => out.push(' '),
+        Node::Nothing => {}
         Node::Ident(s) | Node::Number(s) | Node::Operator(s) => out.push_str(s),
         Node::Text(s) => out.push_str(&s.replace('\u{a0}', " ")),
-        Node::Word(s) => {
+        Node::Word(s, ..) => {
             if out.ends_with(char::is_alphanumeric) {
                 out.push(' ');
             }
@@ -493,7 +507,7 @@ fn to_plain(node: &Node, out: &mut String) {
         Node::Row(nodes) => {
             for (i, n) in nodes.iter().enumerate() {
                 to_plain(n, out);
-                let word_before_letter = matches!(n, Node::Word(_))
+                let word_before_letter = matches!(n, Node::Word(..))
                     && matches!(nodes.get(i + 1), Some(Node::Ident(_) | Node::Number(_)));
                 if word_before_letter {
                     out.push(' ');
@@ -569,7 +583,7 @@ mod tests {
         );
         assert_eq!(mathml("x_i^2"), "<mrow><msubsup><mi>x</mi><mrow><mi>i</mi></mrow><mrow><mn>2</mn></mrow></msubsup></mrow>");
         assert_eq!(painted(&mathml("\\frac{n}{4}")), "n4");
-        assert_eq!(painted(&mathml("O(\\log n) \\le \\mathbb{R}")), "O(logn)≤ℝ");
+        assert_eq!(painted(&mathml("O(\\log n) \\le \\mathbb{R}")), "O(log\u{2009}n)≤ℝ");
         assert_eq!(painted(&mathml("\\text{<img src=x>}")), "&lt;img src=x&gt;");
         assert_eq!(painted(&mathml("a-b")), "a−b");
     }
