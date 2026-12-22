@@ -88,6 +88,12 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             (issue, None)
         }
         None => {
+        // First of all, so that a damaged archive stops the run before anything is written.
+        let archive = emit::load_archive(&root_dir.join("data")).map_err(|e| {
+            println!("::error::{e}; sayı yayımlanmadı.");
+            e
+        })?;
+        let next_issue_number = issue_number_in(&archive, &date_str);
         let now_iso = now.to_rfc3339();
         let mut raw_candidates = Vec::new();
         let mut health_records = Vec::new();
@@ -143,7 +149,6 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         } else {
             triage::Services::live()
         };
-        let next_issue_number = compute_issue_number(&root_dir, &date_str);
         let items =
             triage::stage2_evaluate_and_summarize(clusters, &date_str, next_issue_number, &services)
                 .await;
@@ -745,17 +750,12 @@ async fn collect_active_subscribers(
     subscribers
 }
 
-fn compute_issue_number(root_dir: &Path, date_str: &str) -> u32 {
-    let archive_path = root_dir.join("data").join("archive.json");
-    if let Ok(raw) = fs::read_to_string(archive_path) {
-        if let Ok(entries) = serde_json::from_str::<Vec<ahbar_shared::ArchiveEntry>>(&raw) {
-            if let Some(existing) = entries.iter().find(|e| e.date == date_str) {
-                return existing.issue_number;
-            }
-            return entries.iter().map(|e| e.issue_number).max().unwrap_or(0) + 1;
-        }
+/// Number of the issue of `date_str`: its old number when it is rebuilt, else the next one.
+fn issue_number_in(archive: &[ahbar_shared::ArchiveEntry], date_str: &str) -> u32 {
+    match archive.iter().find(|e| e.date == date_str) {
+        Some(existing) => existing.issue_number,
+        None => archive.iter().map(|e| e.issue_number).max().unwrap_or(0) + 1,
     }
-    1
 }
 
 fn parse_subscribers_from_csv(

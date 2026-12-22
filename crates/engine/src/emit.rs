@@ -948,14 +948,19 @@ fn element_text_range(html: &str, id: &str) -> Option<std::ops::Range<usize>> {
     Some(start..end)
 }
 
-fn update_archive_index(data_dir: &Path, issue: &DailyIssue) -> Result<(), String> {
-    let archive_path = data_dir.join("archive.json");
-    let mut entries: Vec<ArchiveEntry> = if archive_path.exists() {
-        let raw = fs::read_to_string(&archive_path).unwrap_or_default();
-        serde_json::from_str(&raw).unwrap_or_default()
-    } else {
-        Vec::new()
+/// The list of published issues; empty only when there is no `data/archive.json` yet. A damaged
+/// file is an error: treating it as empty would replace the whole archive with today's entry.
+pub fn load_archive(data_dir: &Path) -> Result<Vec<ArchiveEntry>, String> {
+    let raw = match fs::read_to_string(data_dir.join("archive.json")) {
+        Ok(raw) => raw,
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(Vec::new()),
+        Err(e) => return Err(format!("data/archive.json okunamadı: {e}")),
     };
+    serde_json::from_str(&raw).map_err(|e| format!("data/archive.json bozuk: {e}"))
+}
+
+fn update_archive_index(data_dir: &Path, issue: &DailyIssue) -> Result<(), String> {
+    let mut entries = load_archive(data_dir)?;
 
     entries.retain(|e| e.date != issue.date);
 
@@ -984,7 +989,7 @@ fn update_archive_index(data_dir: &Path, issue: &DailyIssue) -> Result<(), Strin
     }
 
     let json = serde_json::to_string_pretty(&entries).map_err(|e| e.to_string())?;
-    fs::write(archive_path, json).map_err(|e| e.to_string())?;
+    fs::write(data_dir.join("archive.json"), json).map_err(|e| e.to_string())?;
     Ok(())
 }
 

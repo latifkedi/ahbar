@@ -87,6 +87,18 @@ fn offline_run_writes_a_complete_issue() {
     assert!(!stdout(&out).contains("index.html içinde"), "{}", stdout(&out));
 }
 
+#[test]
+fn damaged_archive_stops_the_run_and_stays_as_it_is() {
+    let root = Root::new("archive");
+    let archive = root.0.join("data/archive.json");
+    fs::write(&archive, "[{\"issue_number\": 63,").unwrap();
+    let out = root.run(&[], &[]);
+    assert!(!out.status.success());
+    assert!(stdout(&out).contains("::error::data/archive.json bozuk"), "{}", stdout(&out));
+    assert_eq!(fs::read_to_string(&archive).unwrap(), "[{\"issue_number\": 63,");
+    assert!(!root.0.join("data/latest.json").exists(), "nothing else is written either");
+}
+
 /// Sample records are invented, so an offline run must not deliver them even when asked to.
 #[test]
 fn offline_run_never_delivers() {
