@@ -104,7 +104,7 @@ test("formulas put every character in a MathML token element", () => {
   assert.equal(m("x_i^2"), "<mrow><msubsup><mi>x</mi><mrow><mi>i</mi></mrow><mrow><mn>2</mn></mrow></msubsup></mrow>");
   assert.equal(m("\\frac{n}{4}"), "<mrow><mfrac><mrow><mi>n</mi></mrow><mrow><mn>4</mn></mrow></mfrac></mrow>");
   assert.match(m("\\mathbb{R}"), /<mi>ℝ<\/mi>/);
-  assert.match(m("O(\\log n)"), /<mtext>log<\/mtext><mi>n<\/mi>/);
+  assert.match(m("O(\\log n)"), /<mtext>log\u2009<\/mtext><mi>n<\/mi>/);
   assert.match(m("<img src=x>"), /^<mrow><mo>&lt;<\/mo>/);
   assert.doesNotMatch(m("\\text{<img src=x>}\\constructor"), /<img|function/);
 

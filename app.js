@@ -4,8 +4,8 @@
      (detail page, compare, export, first search keystroke).
    - Zero frameworks, zero CDNs, CSP script-src/style-src 'self' (no inline script or style
      attributes; runtime config comes from data-* attributes on the app.js <script> tag).
-   - Native MathML (<math class="m">) for inline $...$ and $$...$$.
-   - Front page: manşet (lead + 2 seconds + 4 briefs), tally strip, Fihrist (I – X), then the
+   - Native MathML (latexToMathml) for inline $...$ and $$...$$.
+   - Front page: "Bugün 5 dakikada" (lead + 2 seconds + 4 briefs), tally strip, Fihrist (I – X), then the
      top 3 dispatches of each field in newspaper columns; ?all=1 lists everything.
    - Keyboard: / search · ? help · Ctrl/⌘K palette · j/k · Enter · o · s · c · r · Esc.
    - Dialogs trap focus and return it to the opener. Compare tray (?cmp=), shareable shelf
@@ -120,13 +120,11 @@
       noticeAll: function (day) { return day + " sayısının tüm kayıtları"; },
       oldIssue: function (day) { return day + " tarihli eski bir sayıyı okuyorsun."; },
       langFail: "Diğer dildeki baskı şu an yüklenemedi.",
-      hero: function (n, issueNo) {
-        return "Sayı " + issueNo + ": bugün <em>" + n + "</em> kayıt. Her biri neyin kanıtlandığını, inşa edildiğini ya da ölçüldüğünü söyler.";
-      },
+      hero: "Bilim, mühendislik, ekonomi ve stratejide günün öne çıkanları",
       tryLbl: "Dene:",
       tryQs: ["llm", "rust", "zkp", "quantum", "lean 4", "monetary-policy", "geopolitics", "epistemology"],
       fxHead: "Fihrist",
-      fxNote: function (a, t) { return a + " alan · " + t + " kanonik etiket"; },
+      fxNote: function (a, t) { return a + " alan, " + t + " etiket"; },
       seeAreaAll: function (cnt) { return "Alanın tüm " + cnt + " kaydı →"; },
       seeFullList: function (cnt) { return "Tüm " + cnt + " kaydı tek listede gör →"; },
       allDispatchesTitle: "Tüm kayıtlar",
@@ -137,18 +135,21 @@
       emailHref: "data/sample-email-tr.html",
       staticHref: "k/",
       staticLbl: "Düz metin baskı (k/)",
+      follow: "Takip et",
+      menu: "Menü",
+      toTop: "Başa dön",
       subscribe: "Abone ol",
-      rand: "Rastgele",
+      rand: "Rastgele kayıt",
       langBtn: "EN",
       langTitle: "Switch to English",
-      ph: "Ara: makale, teorem, #etiket, yazar:…",
+      ph: "Bültende ara",
       filterBtn: function (n) { return "Süz" + (n ? " (" + n + ")" : ""); },
-      hasCode: "Açık Kodlu",
-      papersOnly: "Sadece Makale",
+      hasCode: "Açık kodlu",
+      papersOnly: "Yalnız makale",
       discussed: "Tartışılanlar",
       sortLbl: "Sırala:",
       sorts: {
-        score: "Önem puanına göre",
+        score: "Öneme göre",
         community: "Topluluk ilgisine göre",
         source: "Kaynağa göre"
       },
@@ -158,54 +159,54 @@
       topPickBadge: "Seçki",
       paperBadge: "Makale",
       codeBadge: "Kod",
-      analysis: "Analiz",
+      analysis: "Ayrıntı",
       sourceExt: "Kaynak ↗",
-      archiveLbl: "arşiv",
-      cmpBtn: "karşılaştır",
-      cmpOn: "✓ karşılaştır",
+      archiveLbl: "Arşiv",
+      cmpBtn: "Karşılaştır",
+      cmpOn: "✓ Karşılaştırmada",
       cmpGo: function (n) { return "Karşılaştır (" + n + ")"; },
       cmpClear: "Temizle",
-      cmpTitle: "Yan Yana Karşılaştırma",
+      cmpTitle: "Yan yana karşılaştırma",
       cmpRemove: "Kaldır",
       cmpRows: {
         area: "Alan",
         summary: "Özet",
-        problem: "I. Problem & Bağlam",
-        method: "II. Yöntem & Mimari",
-        findings: "III. Bulgular & Ödünleşimler",
-        source: "Kaynak & Yazarlar",
-        links: "Birincil Bağlantılar",
-        tags: "Kanonik Etiketler"
+        problem: "Problem",
+        method: "Yöntem",
+        findings: "Bulgular",
+        source: "Kaynak ve yazarlar",
+        links: "Bağlantılar",
+        tags: "Etiketler"
       },
       shareShelfBtn: "Paylaşılabilir bağlantı kopyala (?s=…)",
       shareShelfCopied: "✓ Paylaşım bağlantısı kopyalandı",
+      saveShort: "Kaydet",
+      savedShort: "Kaydedildi",
       saveTip: "Okuma listesine kaydet (s)",
       savedEmpty: "Henüz kaydedilmiş bir haber yok. Herhangi bir kayıttaki ☆ düğmesiyle veya s tuşuyla buraya ekleyip Markdown (.md), BibTeX (.bib) ya da paylaşılabilir bağlantı (?s=…) olarak dışa aktarabilirsin.",
       backArea: "← Bu alandaki tüm kayıtlar",
-      origTitle: "Orijinal Başlık",
+      origTitle: "Özgün başlık",
       authorsLbl: "Yazarlar",
-      openSource: "Birincil Kaynağı Aç ↗",
-      readPdf: "PDF Oku ↗",
-      readHtml: "HTML Oku (ar5iv) ↗",
-      openCode: "Kod Deposu ↗",
-      openArchive: "Wayback Arşivi ↗",
-      copyBib: "BibTeX Kopyala",
-      copyMd: "Markdown Kopyala",
+      openSource: "Birincil kaynağı aç",
+      openCode: "Kod deposu",
+      openArchive: "Wayback arşivi",
+      copyBib: "BibTeX kopyala",
+      copyMd: "Markdown kopyala",
       copied: "✓ Kopyalandı",
-      audioBriefBtn: "▶ Sesli bülten",
+      audioBriefBtn: "Sesli bülten",
       audioPlaying: "Okunuyor",
       audioPaused: "Duraklatıldı",
       citationsLbl: "Atıf",
       influentialLbl: "etkili",
       institutionsLbl: "Kurumlar",
-      sec1: "I. Problem & Teknik Bağlam",
-      sec2: "II. Yöntem, Mimari & Biçimsel Yapı",
-      sec3: "III. Deneysel Bulgular, Kıyaslamalar & Ödünleşimler",
-      absHead: "Orijinal Makale Özeti (Abstract)",
-      clusteredHead: "Kümelenmiş Kaynaklar & Tartışmalar",
-      relatedHead: "Bu Sayıdaki İlgili Diğer Kayıtlar",
+      sec1: "Problem ve bağlam",
+      sec2: "Yöntem",
+      sec3: "Bulgular ve ödünleşimler",
+      absHead: "Özgün özet (abstract)",
+      clusteredHead: "Diğer kaynaklar ve tartışmalar",
+      relatedHead: "Bu sayıdaki ilgili kayıtlar",
       footText: function (date, sources) {
-        return "Otonom günlük bilim ve teknoloji bülteni. Son derleme <b>" + date + "</b>; <b>" + sources + "</b> birincil kaynak tarandı. Pazarlama dili yok: her kayıt neyin kanıtlandığını, inşa edildiğini ya da ölçüldüğünü söyler. <a href=\"data/health.json\">Kaynak sağlığı ↗</a>";
+        return "Otonom günlük bilim ve teknoloji bülteni. Son derleme <b>" + date + "</b>; <b>" + sources + "</b> birincil kaynak tarandı. Yapay zekâ ile özetlenemeyen kayıtlar “otomatik çıkarım” diye işaretlenir. <a href=\"data/health.json\">Kaynak sağlığı ↗</a>";
       },
       expLbl: "Kaydedilenleri dışa aktar",
       kbFoot: "<kbd>/</kbd> ara · <kbd>Ctrl K</kbd> komutlar · <kbd>j</kbd>/<kbd>k</kbd> gez · <kbd>Enter</kbd> aç · <kbd>s</kbd> kaydet · <kbd>c</kbd> karşılaştır · <kbd>?</kbd> tüm kısayollar",
@@ -213,12 +214,13 @@
       palNone: "Eşleşen sonuç yok",
       gArea: "Alanlar (I – X)",
       gRec: "Kayıtlar",
+      kbShort: "Kısayollar",
       kbTitle: "Klavye kısayolları",
       keys: [
         ["/", "Arama kutusuna odaklan"],
         ["Ctrl K · ⌘ K", "Komut paletini aç"],
         ["j · k", "Sonraki · önceki kayıt"],
-        ["Enter", "Seçili kaydın analiz sayfasını aç"],
+        ["Enter", "Seçili kaydın ayrıntısını aç"],
         ["o", "Birincil kaynağı yeni sekmede aç"],
         ["s", "Seçili kaydı kaydet / çıkar"],
         ["c", "Seçili kaydı karşılaştırmaya ekle / çıkar"],
@@ -226,7 +228,6 @@
         ["?", "Bu yardımı aç"],
         ["Esc", "Aramayı temizle, ön sayfaya dön ya da pencereyi kapat"]
       ],
-      motto: "<b>Bilim, mühendislik, ekonomi ve strateji</b> — her sabah, iki dilde, reklamsız ve izleyicisiz.",
       logoLbl: "Ahbar — ön sayfa",
       actsLbl: "Araçlar",
       skip: "İçeriğe geç",
@@ -234,8 +235,8 @@
       issueLbl: function (n) { return "Sayı " + n; },
       edition: function (type) { return type === "weekend" ? "Hafta sonu baskısı" : "Günlük baskı"; },
       weekendShort: "hafta sonu",
-      frontHead: "Manşet",
-      frontNote: "her alanın en güçlü kaydı, puana göre",
+      frontHead: "Bugün 5 dakikada",
+      frontNote: function (n) { return n + " kayıt, her alandan en çok bir tane"; },
       tally: function (scanned, sources, n, picks) {
         return "<span><b>" + scanned.toLocaleString("tr-TR") + "</b> kayıt tarandı</span><span><b>" + sources + "</b> birincil kaynak</span><span><b>" + n + "</b> kayıt seçildi</span><span><b>" + picks + "</b> seçki</span><span>her gün yenilenir</span>";
       },
@@ -251,11 +252,11 @@
       savedAnn: "Okuma listesine eklendi",
       unsavedAnn: "Okuma listesinden çıkarıldı",
       techLbl: "Teknik mekanizma",
-      loadingDetail: "Teknik analiz yükleniyor…",
+      loadingDetail: "Ayrıntı yükleniyor…",
       removeTag: function (tg) { return "#" + tg + " süzgecini kaldır"; },
       issuePick: "Sayı seç",
       filterTitle: "Kayıtları süz",
-      tagsHead: "Kanonik etiketler",
+      tagsHead: "Etiketler",
       emptyTitle: "Bu sayıda eşleşme yok",
       searching: "Tam metinde aranıyor…",
       emptyQuery: function (qHtml) { return "“" + qHtml + "” için bu sayıda kayıt bulunamadı. Yazımı değiştirmeyi, tek bir terim denemeyi ya da süzgeçleri kaldırmayı dene."; },
@@ -283,7 +284,7 @@
       unsubTitle: "Abonelikten çık",
       unsubGo: "Abonelikten çık",
       unsub: {
-        off: function (em) { return "Bu sayfa aboneliği sonlandıramıyor, hiçbir şey değişmedi. " + (em ? em + " adresini" : "Adresini") + " listeden çıkarmak için bülten e-postasını “abonelikten çık” yazarak yanıtla."; },
+        off: function (em) { return "Bu sayfa aboneliği sonlandıramıyor, hiçbir şey değişmedi. " + (em ? em + " adresini" : "Adresini") + " listeden çıkarmak için bülten e-postasını “abonelikten çık” yazarak yanıtla. Yanıtın iletilemezse e-postayı istenmeyen posta olarak işaretle."; },
         ask: function (em) { return em + " adresi günlük bülten listesinden çıkarılacak."; },
         wait: function () { return "İstek gönderiliyor…"; },
         done: function (em) { return em + " listeden çıkarıldı. Artık bülten gelmeyecek."; },
@@ -292,7 +293,6 @@
       },
       themeToDark: "Koyu temaya geç",
       themeToLight: "Açık temaya geç",
-      kbHint: "<kbd>j</kbd><kbd>k</kbd> gez · <kbd>/</kbd> ara · <kbd>?</kbd> yardım",
       colophon: "Ahbar · sıfır çerez · sıfır izleyici · sıfır harici kaynak · içerik yapay zekâ destekli otomatik seçki"
     },
     en: {
@@ -307,13 +307,11 @@
       noticeAll: function (day) { return "All dispatches of " + day; },
       oldIssue: function (day) { return "You are reading an older issue, from " + day + "."; },
       langFail: "The other language edition could not be loaded.",
-      hero: function (n, issueNo) {
-        return "Issue " + issueNo + ": <em>" + n + "</em> dispatches today. Each one states what was proved, built or measured.";
-      },
+      hero: "The day’s highlights in science, engineering, economics and strategy",
       tryLbl: "Try:",
       tryQs: ["llm", "rust", "zkp", "quantum", "lean 4", "monetary-policy", "geopolitics", "epistemology"],
       fxHead: "Index",
-      fxNote: function (a, t) { return a + " fields · " + t + " canonical tags"; },
+      fxNote: function (a, t) { return a + " fields, " + t + " tags"; },
       seeAreaAll: function (cnt) { return "All " + cnt + " in this field →"; },
       seeFullList: function (cnt) { return "See all " + cnt + " dispatches in one list →"; },
       allDispatchesTitle: "All dispatches",
@@ -324,14 +322,17 @@
       emailHref: "data/sample-email-en.html",
       staticHref: "k/en/",
       staticLbl: "Plain-text edition (k/)",
+      follow: "Follow",
+      menu: "Menu",
+      toTop: "Back to top",
       subscribe: "Subscribe",
-      rand: "Random",
+      rand: "Random dispatch",
       langBtn: "TR",
       langTitle: "Türkçeye geç",
-      ph: "Search: paper, theorem, #tag, author:…",
+      ph: "Search dispatches",
       filterBtn: function (n) { return "Filter" + (n ? " (" + n + ")" : ""); },
-      hasCode: "Has Code",
-      papersOnly: "Papers Only",
+      hasCode: "Has code",
+      papersOnly: "Papers only",
       discussed: "Discussed",
       sortLbl: "Sort:",
       sorts: {
@@ -342,57 +343,57 @@
       count: function (n, t) { return n + " / " + t + " dispatches"; },
       empty: "No dispatches match the active filters.",
       clear: "Clear filters",
-      topPickBadge: "Top Pick",
+      topPickBadge: "Top pick",
       paperBadge: "Paper",
       codeBadge: "Code",
-      analysis: "Analysis",
+      analysis: "Details",
       sourceExt: "Source ↗",
-      archiveLbl: "archive",
-      cmpBtn: "compare",
-      cmpOn: "✓ compare",
+      archiveLbl: "Archive",
+      cmpBtn: "Compare",
+      cmpOn: "✓ In comparison",
       cmpGo: function (n) { return "Compare (" + n + ")"; },
       cmpClear: "Clear",
-      cmpTitle: "Side-by-Side Comparison",
+      cmpTitle: "Side by side",
       cmpRemove: "Remove",
       cmpRows: {
-        area: "Area",
+        area: "Field",
         summary: "Summary",
-        problem: "I. Problem & Context",
-        method: "II. Method & Architecture",
-        findings: "III. Findings & Trade-offs",
-        source: "Source & Authors",
-        links: "Primary Links",
-        tags: "Canonical Tags"
+        problem: "Problem",
+        method: "Method",
+        findings: "Findings",
+        source: "Source and authors",
+        links: "Links",
+        tags: "Tags"
       },
       shareShelfBtn: "Copy shareable link (?s=…)",
       shareShelfCopied: "✓ Shareable URL copied",
+      saveShort: "Save",
+      savedShort: "Saved",
       saveTip: "Save to reading list (s)",
       savedEmpty: "Nothing saved yet. Click ☆ or press s on any dispatch to keep it here for Markdown (.md), BibTeX (.bib), or shareable URL (?s=…) export.",
       backArea: "← All dispatches in this area",
-      origTitle: "Original Title",
+      origTitle: "Original title",
       authorsLbl: "Authors",
-      openSource: "Open Primary Source ↗",
-      readPdf: "Read PDF ↗",
-      readHtml: "Read HTML (ar5iv) ↗",
-      openCode: "Code Repository ↗",
-      openArchive: "Wayback Archive ↗",
+      openSource: "Open primary source",
+      openCode: "Code repository",
+      openArchive: "Wayback archive",
       copyBib: "Copy BibTeX",
       copyMd: "Copy Markdown",
       copied: "✓ Copied",
-      audioBriefBtn: "▶ Audio brief",
+      audioBriefBtn: "Audio brief",
       audioPlaying: "Playing",
       audioPaused: "Paused",
       citationsLbl: "Citations",
       influentialLbl: "influential",
       institutionsLbl: "Affiliations",
-      sec1: "I. Problem & Technical Context",
-      sec2: "II. Method, Architecture & Formal Construction",
-      sec3: "III. Empirical Findings, Benchmarks & Trade-offs",
-      absHead: "Original Paper Abstract / Excerpt",
-      clusteredHead: "Clustered Sources & Discussions",
-      relatedHead: "Related Dispatches in This Issue",
+      sec1: "Problem and context",
+      sec2: "Method",
+      sec3: "Findings and trade-offs",
+      absHead: "Original abstract",
+      clusteredHead: "Other sources and discussions",
+      relatedHead: "Related in this issue",
       footText: function (date, sources) {
-        return "Autonomous daily science and technology digest. Last built <b>" + date + "</b> across <b>" + sources + "</b> primary sources. No marketing copy: every dispatch states what was proved, built or measured. <a href=\"data/health.json\">Source health ↗</a>";
+        return "Autonomous daily science and technology digest. Last built <b>" + date + "</b> across <b>" + sources + "</b> primary sources. Dispatches that could not be summarized by AI are marked “extractive”. <a href=\"data/health.json\">Source health ↗</a>";
       },
       expLbl: "Export saved",
       kbFoot: "<kbd>/</kbd> search · <kbd>Ctrl K</kbd> commands · <kbd>j</kbd>/<kbd>k</kbd> move · <kbd>Enter</kbd> open · <kbd>s</kbd> save · <kbd>c</kbd> compare · <kbd>?</kbd> all shortcuts",
@@ -400,6 +401,7 @@
       palNone: "Nothing matches",
       gArea: "Areas (I – X)",
       gRec: "Dispatches",
+      kbShort: "Shortcuts",
       kbTitle: "Keyboard shortcuts",
       keys: [
         ["/", "Focus the search box"],
@@ -413,7 +415,6 @@
         ["?", "Open this help"],
         ["Esc", "Clear search, return to the front page or close a dialog"]
       ],
-      motto: "<b>Science, engineering, economics and strategy</b> — every morning, in two languages, with no ads and no trackers.",
       logoLbl: "Ahbar — front page",
       actsLbl: "Tools",
       skip: "Skip to content",
@@ -421,8 +422,8 @@
       issueLbl: function (n) { return "Issue " + n; },
       edition: function (type) { return type === "weekend" ? "Weekend edition" : "Daily edition"; },
       weekendShort: "weekend",
-      frontHead: "Front page",
-      frontNote: "the strongest dispatch of each field, by score",
+      frontHead: "Today in 5 minutes",
+      frontNote: function (n) { return n + (n === 1 ? " dispatch" : " dispatches") + ", at most one per field"; },
       tally: function (scanned, sources, n, picks) {
         return "<span><b>" + scanned.toLocaleString("en-GB") + "</b> items scanned</span><span><b>" + sources + "</b> primary sources</span><span><b>" + n + "</b> selected</span><span><b>" + picks + "</b> top picks</span><span>updated daily</span>";
       },
@@ -438,11 +439,11 @@
       savedAnn: "Added to reading list",
       unsavedAnn: "Removed from reading list",
       techLbl: "Technical mechanism",
-      loadingDetail: "Loading technical analysis…",
+      loadingDetail: "Loading details…",
       removeTag: function (tg) { return "Remove #" + tg + " filter"; },
       issuePick: "Choose issue",
       filterTitle: "Filter dispatches",
-      tagsHead: "Canonical tags",
+      tagsHead: "Tags",
       emptyTitle: "No matches in this issue",
       searching: "Searching the full text…",
       emptyQuery: function (qHtml) { return "Nothing in this issue matches “" + qHtml + "”. Try another spelling, a single term, or remove filters."; },
@@ -470,7 +471,7 @@
       unsubTitle: "Unsubscribe",
       unsubGo: "Unsubscribe",
       unsub: {
-        off: function (em) { return "This page cannot end the subscription, and nothing has changed. To remove " + (em || "your address") + " from the list, reply to a newsletter e-mail with “unsubscribe”."; },
+        off: function (em) { return "This page cannot end the subscription, and nothing has changed. To remove " + (em || "your address") + " from the list, reply to a newsletter e-mail with “unsubscribe”. If the reply bounces, mark the e-mail as spam."; },
         ask: function (em) { return em + " will be removed from the daily newsletter."; },
         wait: function () { return "Sending the request…"; },
         done: function (em) { return em + " has been removed. No more newsletters will be sent."; },
@@ -479,7 +480,6 @@
       },
       themeToDark: "Switch to dark theme",
       themeToLight: "Switch to light theme",
-      kbHint: "<kbd>j</kbd><kbd>k</kbd> move · <kbd>/</kbd> search · <kbd>?</kbd> help",
       colophon: "Ahbar · no cookies · no trackers · no third-party assets · AI-assisted automated selection"
     }
   };
@@ -837,7 +837,9 @@
         if (/^(text|textit|textbf|textrm|mathrm|mathsf|mathtt|mathit|operatorname)$/.test(name)) return tag("mtext", esc(rawArg()));
         if (hasOwn(MATH_ACCENT, name)) return tag("mover", arg() + tag("mo", MATH_ACCENT[name]));
         if (hasOwn(MATH_SYM, name)) return tag(/^[α-ωΑ-Ωℓℏℜℑℵ∞∅]$/.test(MATH_SYM[name]) ? "mi" : "mo", MATH_SYM[name]);
-        return tag(/^[a-zA-Z]/.test(name) ? "mtext" : "mo", esc(name)); // \log, \max, \%, \{ and anything unknown
+        if (!/^[a-zA-Z]/.test(name)) return tag("mo", esc(name)); // \%, \{ and other escapes
+        // \log, \max and anything unknown: upright word with thin spaces around it
+        return tag("mtext", (i > 1 && !/^[(\[{|^_]$/.test(toks[i - 2]) ? "\u2009" : "") + name + (/^[(^_]$/.test(toks[i] || "") ? "" : "\u2009"));
       }
       return tag(/[a-zA-Z\u00C0-\u024F\u0370-\u03FF]/.test(k) || k.length > 1 ? "mi" : "mo", esc(k === "-" ? "−" : k));
     }
@@ -1681,7 +1683,6 @@
     document.body.classList.toggle("calm", atHome);
 
     var iss = state.issue;
-    var totalItems = iss && iss.items ? iss.items.length : 0;
     var issueNo = iss ? iss.issue_number : 1;
     var dates = longDate(iss ? iss.date : "", true);
 
@@ -1689,10 +1690,8 @@
     if (earL) earL.innerHTML = "<b>" + esc(t.issueLbl(issueNo)) + "</b> · " + esc(t.edition(iss && iss.edition_type));
     var earR = document.getElementById("ear-r");
     if (earR) earR.innerHTML = "<b>" + esc(dates.day || "") + "</b>" + (dates.weekday ? " · " + esc(dates.weekday) : "");
-    var motto = document.getElementById("motto");
-    if (motto) motto.innerHTML = t.motto;
     var heroEl = document.getElementById("hero");
-    if (heroEl) heroEl.innerHTML = t.hero(totalItems, issueNo);
+    if (heroEl) heroEl.textContent = t.hero;
     var logo = document.getElementById("logo");
     if (logo) logo.setAttribute("aria-label", t.logoLbl);
     var actsNav = document.getElementById("acts");
@@ -1744,14 +1743,18 @@
       staticFoot.href = t.staticHref;
     }
     var subBtn = document.getElementById("subbtn");
-    if (subBtn) subBtn.textContent = t.subscribe;
+    if (subBtn) subBtn.textContent = SUB_ENABLED ? t.subscribe : t.follow;
     var randBtn = document.getElementById("rand");
     if (randBtn) randBtn.textContent = t.rand;
     var kbBtn = document.getElementById("kbbtn");
     if (kbBtn) {
-      kbBtn.setAttribute("aria-label", t.kbTitle);
+      kbBtn.textContent = t.kbShort;
       kbBtn.title = t.kbTitle + " (?)";
     }
+    var moreBtn = document.getElementById("morebtn");
+    if (moreBtn) moreBtn.textContent = t.menu;
+    var topT = document.getElementById("top-t");
+    if (topT) topT.textContent = t.toTop;
     var langBtn = document.getElementById("langbtn");
     if (langBtn) {
       langBtn.textContent = t.langBtn;
@@ -1759,9 +1762,6 @@
       langBtn.setAttribute("lang", state.lang === "tr" ? "en" : "tr");
     }
     syncThemeButton();
-
-    var hint = document.getElementById("kbhint");
-    if (hint) hint.innerHTML = t.kbHint;
 
     // Compare tray
     var trayEl = document.getElementById("tray");
@@ -1892,11 +1892,12 @@
     return '<p class="dl">' + parts.join("") + "</p>";
   }
 
-  function saveButton(item) {
+  function saveButton(item, withText) {
     var t = tr();
     var isSaved = !!state.savedMap[item.id];
-    return '<button type="button" class="act save" data-save="' + esc(item.id) + '" aria-pressed="' + (isSaved ? "true" : "false") +
-      '" aria-label="' + esc(isSaved ? t.unsaveTip : t.saveTip) + '" title="' + esc(t.saveTip) + '">' + (isSaved ? "★" : "☆") + "</button>";
+    return '<button type="button" class="' + (withText ? "lnk" : "act save") + '" data-save="' + esc(item.id) + '" aria-pressed="' + (isSaved ? "true" : "false") +
+      (withText ? "" : '" aria-label="' + esc(isSaved ? t.unsaveTip : t.saveTip)) + '" title="' + esc(isSaved ? t.unsaveTip : t.saveTip) + '">' +
+      (isSaved ? "★" : "☆") + (withText ? " " + esc(isSaved ? t.savedShort : t.saveShort) : "") + "</button>";
   }
 
   function cmpButton(item) {
@@ -1925,7 +1926,7 @@
       if (links.code_url) acts.push('<a href="' + esc(safeUrl(links.code_url)) + '" target="_blank" rel="noopener" class="act">' + esc(t.codeBadge) + "</a>");
       if (primaryUrl !== "#") acts.push('<a href="' + esc(waybackUrl(item.url)) + '" target="_blank" rel="noopener" class="act">' + esc(t.archiveLbl) + "</a>");
     }
-    acts.push(cmpButton(item));
+    if (list) acts.push(cmpButton(item));
     acts.push(saveButton(item));
 
     var tagsHtml = list && item.tags && item.tags.length
@@ -1992,12 +1993,14 @@
     if (lead) {
       frontHtml =
         '<section class="front" aria-labelledby="h-front">' +
-          '<h2 class="kicker" id="h-front">' + esc(t.frontHead) + "<span>" + esc(t.frontNote) + "</span></h2>" +
-          '<div class="front-grid">' +
+          '<h2 class="kicker" id="h-front">' + esc(t.frontHead) + "<span>" + esc(t.frontNote(Math.min(picks.length, FRONT_PAGE_SLOTS))) + "</span></h2>" +
+          '<div class="front-grid' + (seconds.length ? "" : " solo") + '">' +
             storyHtml(lead, "lead", 3, { clampHead: "clamp5", clampDek: "clamp5" }) +
-            '<div class="seconds">' + seconds.map(function (it) {
-              return storyHtml(it, "second", 3, { clampHead: "clamp4", clampDek: "clamp4" });
-            }).join("") + "</div>" +
+            (seconds.length
+              ? '<div class="seconds">' + seconds.map(function (it) {
+                  return storyHtml(it, "second", 3, { clampHead: "clamp4", clampDek: "clamp4" });
+                }).join("") + "</div>"
+              : "") +
           "</div>" +
           (briefs.length
             ? '<ol class="briefs">' + briefs.map(function (it) {
@@ -2048,12 +2051,12 @@
             '<p class="area-d">' + esc(areaDesc(a)) + "</p>" +
             '<a class="area-more" href="' + hrefFor("area", a.slug) + '" data-area="' + esc(a.slug) + '">' + esc(t.seeAreaAll(areaItems.length)) + "</a>" +
           "</header>" +
-          '<div class="cols3">' +
-            preview.map(function (item) {
-              state.visibleItems.push(item);
-              return buildRecHtml(item, seq++, { level: 3 });
-            }).join("") +
-          "</div>" +
+          (preview.length
+            ? '<div class="cols3">' + preview.map(function (item) {
+                state.visibleItems.push(item);
+                return buildRecHtml(item, seq++, { level: 3 });
+              }).join("") + "</div>"
+            : "") +
         "</section>"
       );
     }).join("");
@@ -2355,16 +2358,26 @@
     var headline = cleanHeadline(item);
     document.title = headline.replace(/\$/g, "") + " — Ahbar";
 
-    var visitBtns = [];
-    if (primaryUrl !== "#") visitBtns.push('<a class="btn primary" href="' + esc(primaryUrl) + '" target="_blank" rel="noopener">' + esc(t.openSource) + "</a>");
-    if (links.pdf_url) visitBtns.push('<a class="btn" href="' + esc(safeUrl(links.pdf_url)) + '" target="_blank" rel="noopener">' + esc(t.readPdf) + "</a>");
-    if (links.html_ar5iv_url) visitBtns.push('<a class="btn" href="' + esc(safeUrl(links.html_ar5iv_url)) + '" target="_blank" rel="noopener">' + esc(t.readHtml) + "</a>");
-    if (links.code_url) visitBtns.push('<a class="btn" href="' + esc(safeUrl(links.code_url)) + '" target="_blank" rel="noopener">' + esc(t.openCode) + "</a>");
-    if (links.discussion_url) visitBtns.push('<a class="btn" href="' + esc(safeUrl(links.discussion_url)) + '" target="_blank" rel="noopener">' + esc(links.discussion_label || t.discussion) + " ↗</a>");
-    if (primaryUrl !== "#") visitBtns.push('<a class="btn" href="' + esc(waybackUrl(item.url)) + '" target="_blank" rel="noopener">' + esc(t.openArchive) + "</a>");
-    if (detail.bibtex) visitBtns.push('<button type="button" class="btn" id="copy-bib-btn">' + esc(t.copyBib) + "</button>");
-    visitBtns.push('<button type="button" class="btn" id="copy-md-btn">' + esc(t.copyMd) + "</button>");
-    visitBtns.push(cmpButton(item).replace('class="act"', 'class="btn"'));
+    function ext(url, label) {
+      var u = safeUrl(url);
+      return url && u !== "#" ? '<a class="lnk" href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(label) + " ↗</a>" : "";
+    }
+    var visitHtml =
+      '<div class="visit">' +
+        (primaryUrl !== "#" ? '<a class="btn primary" href="' + esc(primaryUrl) + '" target="_blank" rel="noopener">' + esc(t.openSource) + " ↗</a>" : "") +
+        ext(links.pdf_url, "PDF") +
+        ext(links.html_ar5iv_url, "HTML (ar5iv)") +
+        ext(links.code_url, t.openCode) +
+        ext(links.discussion_url, links.discussion_label || t.discussion) +
+        (primaryUrl !== "#" ? ext(waybackUrl(item.url), t.openArchive) : "") +
+      "</div>";
+    var toolsHtml =
+      '<div class="tools">' +
+        saveButton(item, true) +
+        cmpButton(item).replace('class="act"', 'class="lnk"') +
+        '<button type="button" class="lnk" id="copy-md-btn">' + esc(t.copyMd) + "</button>" +
+        (detail.bibtex ? '<button type="button" class="lnk" id="copy-bib-btn">' + esc(t.copyBib) + "</button>" : "") +
+      "</div>";
 
     var tagsHtml = (item.tags || []).map(function (tg) {
       return '<button type="button" data-tag="' + esc(tg) + '">#' + esc(tg) + "</button>";
@@ -2383,20 +2396,22 @@
 
     var extractive = isExtractive(item);
     var simple = cardSummary(item);
-    if (dekAddsNothing(simple, headline)) simple = "";
+    // The excerpt is usually the abstract's first sentence; do not print it twice.
+    if (dekAddsNothing(simple, headline) ||
+        (isExtractive(item) && String(detail.abstract_excerpt || "").indexOf(simple.replace(/…$/, "")) === 0)) simple = "";
     var tech = techSummary(item);
 
-    function section(num, title, text) {
+    function section(title, text) {
       text = String(text || "").trim();
       if (!text || text === simple || text === tech) return "";
-      return '<section class="sec"><h2><span class="rn">' + num + "</span>" + esc(title.replace(/^[IVX]+\.\s*/, "")) + "</h2><p>" + formatMathHtml(text) + "</p></section>";
+      return '<section class="sec"><h2>' + esc(title) + "</h2><p>" + formatMathHtml(text) + "</p></section>";
     }
 
     var sectionsHtml = extractive ? "" : waiting
       ? '<p class="sec" role="status">' + esc(t.loadingDetail) + "</p>"
-      : section("I", t.sec1, stripBoilerplate(itemDetailField(item, "problem_context"))) +
-        section("II", t.sec2, stripBoilerplate(itemDetailField(item, "method_architecture"))) +
-        section("III", t.sec3, itemDetailField(item, "findings_tradeoffs"));
+      : section(t.sec1, stripBoilerplate(itemDetailField(item, "problem_context"))) +
+        section(t.sec2, stripBoilerplate(itemDetailField(item, "method_architecture"))) +
+        section(t.sec3, itemDetailField(item, "findings_tradeoffs"));
 
     var clusters = (links.clustered_sources || []).filter(function (cs) { return cs && cs.url && safeUrl(cs.url) !== primaryUrl; });
     var clusteredHtml = clusters.length
@@ -2435,7 +2450,7 @@
       metaRows.push('<div class="row"><span><b>' + esc(t.institutionsLbl) + ":</b> " + esc(detail.author_institutions.join(", ")) + "</span></div>");
     }
     metaRows.push('<div class="row">' + (host ? "<span>" + esc(host) + "</span>" : "") +
-      (item.published_at ? "<span>" + esc(longDate(item.published_at, false)) + "</span>" : "") + saveButton(item) + "</div>");
+      (item.published_at ? "<span>" + esc(longDate(item.published_at, false)) + "</span>" : "") + "</div>");
 
     mainEl.innerHTML =
       '<div class="one">' +
@@ -2454,7 +2469,8 @@
           (extractive ? '<p class="art-note">' + esc(simple || detail.abstract_excerpt ? t.extractiveNote : t.noSummaryNote) + "</p>" : "") +
           (simple ? '<p class="art-dek"' + langAttr(item) + ">" + formatMathHtml(simple) + "</p>" : "") +
           (tech ? '<div class="art-tech"><span class="lbl">' + esc(t.techLbl) + "</span>" + formatMathHtml(tech) + "</div>" : "") +
-          '<div class="visit">' + visitBtns.join("") + "</div>" +
+          visitHtml +
+          toolsHtml +
           (scores ? '<p class="scores">' + scores + "</p>" : "") +
           (tagsHtml ? '<p class="tags">' + tagsHtml + "</p>" : "") +
           sectionsHtml +
@@ -2599,6 +2615,7 @@
     wireDialog(dlg);
     if (dlg.open) return;
     var active = document.activeElement;
+    if (active && active.offsetParent === null) active = document.getElementById("morebtn"); // its menu just closed
     dlg.__returnTo = active && active !== document.body ? active : document.getElementById("q");
     dlg.showModal();
     var target = initial || focusables(dlg)[0];
@@ -3074,7 +3091,7 @@
     }
 
     dock.hidden = false;
-    if (btn) btn.textContent = audioState.paused ? ("▶ " + t.audioPaused) : ("❚❚ " + t.audioPlaying);
+    if (btn) btn.textContent = audioState.paused ? t.audioPaused : t.audioPlaying;
     if (adToggle) adToggle.textContent = audioState.paused ? "▶" : "❚❚";
     if (adRate) adRate.textContent = audioState.rate.toFixed(2).replace(/\.00$/, "") + "×";
 
@@ -3183,6 +3200,27 @@
         pushUrl(false);
         renderAll();
       };
+    }
+
+    // Small screens fold the tools into one menu (style.css shows the button below 720 px).
+    var moreBtn = document.getElementById("morebtn");
+    var more = document.getElementById("more");
+    function setMore(open, refocus) {
+      more.classList.toggle("open", open);
+      moreBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      if (!open && refocus) moreBtn.focus();
+    }
+    if (moreBtn && more) {
+      moreBtn.onclick = function () { setMore(!more.classList.contains("open")); };
+      document.addEventListener("click", function (e) {
+        if (more.classList.contains("open") && !moreBtn.contains(e.target)) setMore(false);
+      });
+      document.getElementById("acts").addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && more.classList.contains("open")) {
+          e.stopPropagation();
+          setMore(false, true);
+        }
+      });
     }
 
     var subBtn = document.getElementById("subbtn");
