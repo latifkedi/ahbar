@@ -108,164 +108,46 @@
   ];
 
   var T = {
-    en: {
-      title: "Ahbar",
-      hero: function (n, issueNo) {
-        return "<em>" + n + "</em> technical, scientific &amp; strategic dispatches in Issue #" + issueNo + ". Each one states what was proved, built, or measured.";
-      },
-      proof: function (n, date, sources, scanned) {
-        return n + " qualified dispatches · Issue " + date + " · " + scanned + " raw papers &amp; feeds triaged from " + sources + " primary sources · updated daily · no trackers";
-      },
-      tryLbl: "Try:",
-      tryQs: ["llm", "rust", "zkp", "quantum", "lean 4", "monetary-policy", "geopolitics", "epistemology"],
-      hStart: "Today's Top Picks",
-      hStartNote: "3 per category · 30 dispatches in daily email",
-      fxHead: "Index",
-      fxNote: function (a, t) { return a + " areas, " + t + " canonical tags"; },
-      homePreviewHead: "Selected Dispatches by Category",
-      homePreviewNote: "top 3 per area · 30 dispatches",
-      seeAreaAll: function (cnt) { return "All " + cnt + " in this area →"; },
-      seeFullList: function (cnt) { return "See all " + cnt + " dispatches in one list →"; },
-      allDispatchesTitle: "All Dispatches",
-      allAreas: "← Full Index (Home)",
-      sideHead: "Index",
-      saved: "Saved",
-      emailPrev: "Email (10×3) ↗",
-      emailHref: "data/sample-email-en.html",
-      staticHref: "k/en/",
-      staticLbl: "Plain-text index (k/)",
-      subscribe: "Subscribe",
-      rand: "Random",
-      langBtn: "TR",
-      langTitle: "Türkçeye geç",
-      ph: "Search dispatches, #tag, author:X, area:Y, min:8, is:paper... (/)",
-      filterBtn: function (n) { return "Filter" + (n ? " (" + n + ")" : ""); },
-      hasCode: "Has Code",
-      papersOnly: "Papers Only",
-      discussed: "Discussed",
-      sortLbl: "Sort:",
-      sorts: { score: "By importance", community: "By community", source: "By source" },
-      count: function (n, t) { return n + " / " + t + " dispatches"; },
-      empty: "No dispatches match the active filters.",
-      clear: "Clear Filters",
-      topPickBadge: "Top Pick",
-      paperBadge: "Paper",
-      codeBadge: "Code",
-      analysis: "Analysis & Cite",
-      sourceExt: "Source ↗",
-      archiveLbl: "archive",
-      cmpBtn: "compare",
-      cmpOn: "✓ compare",
-      cmpGo: function (n) { return "Compare (" + n + ")"; },
-      cmpClear: "Clear",
-      cmpTitle: "Side-by-Side Comparison",
-      cmpRemove: "Remove",
-      cmpRows: {
-        area: "Area",
-        summary: "Summary",
-        problem: "I. Problem & Context",
-        method: "II. Method & Architecture",
-        findings: "III. Findings & Trade-offs",
-        source: "Source & Authors",
-        links: "Primary Links",
-        tags: "Canonical Tags"
-      },
-      shareShelfBtn: "Copy shareable link (?s=…)",
-      shareShelfCopied: "✓ Shareable URL copied",
-      saveTip: "Save to local reading list (s)",
-      savedEmpty: "Nothing saved yet. Click ☆ or press s on any dispatch to keep it here for Markdown (.md), BibTeX (.bib), or shareable URL (?s=…) export.",
-      backArea: "← All dispatches in this area",
-      origTitle: "Original Title",
-      authorsLbl: "Authors",
-      openSource: "Open Primary Source ↗",
-      readPdf: "Read PDF ↗",
-      readHtml: "Read HTML (ar5iv) ↗",
-      openCode: "Code Repository ↗",
-      openArchive: "Wayback Archive ↗",
-      copyBib: "Copy BibTeX",
-      copyMd: "Copy Markdown",
-      copied: "✓ Copied",
-      audioBriefBtn: "▶ Audio Brief",
-      audioPlaying: "Playing",
-      audioPaused: "Paused",
-      audioTitle: "Daily Audio Digest",
-      citationsLbl: "Citations",
-      influentialLbl: "influential",
-      institutionsLbl: "Affiliations",
-      sec1: "I. Problem & Technical Context",
-      sec2: "II. Method, Architecture & Formal Construction",
-      sec3: "III. Empirical Findings, Benchmarks & Trade-offs",
-      absHead: "Original Paper Abstract / Excerpt",
-      clusteredHead: "Clustered Sources & Discussions",
-      relatedHead: "Related Dispatches in This Issue",
-      footText: function (date, sources) {
-        return "Autonomous daily technical, scientific &amp; strategic digest, last built <b>" + date + "</b> across <b>" + sources + "</b> primary feeds. Zero marketing copy; every dispatch states what was proved, built, or measured. <a href=\"data/health.json\" target=\"_blank\" rel=\"noopener\">Source health telemetry ↗</a>";
-      },
-      expLbl: "Export saved:",
-      kbFoot: "<kbd>/</kbd> Search · <kbd>Ctrl K</kbd> Commands · <kbd>j</kbd>/<kbd>k</kbd> Navigate · <kbd>Enter</kbd> Analysis · <kbd>s</kbd> Save · <kbd>r</kbd> Random · <kbd>?</kbd> Shortcuts",
-      palPh: "Jump to a dispatch, area, #tag, or command…",
-      palNone: "Nothing matches",
-      gAct: "Actions",
-      gArea: "Areas (I – X)",
-      gTag: "Canonical Tags",
-      gRec: "Dispatches",
-      kbTitle: "Keyboard Shortcuts",
-      keys: [
-        ["/", "Focus search bar"],
-        ["Ctrl K · ⌘ K", "Open command palette"],
-        ["j · k", "Next · previous dispatch"],
-        ["Enter", "Open Layer-2 technical analysis & BibTeX"],
-        ["o", "Open primary source URL in new tab"],
-        ["s", "Save / unsave focused dispatch"],
-        ["r", "Jump to a random dispatch"],
-        ["?", "Show keyboard shortcuts"],
-        ["Esc", "Clear filters or close dialog"]
-      ]
-    },
     tr: {
-      title: "Ahbar",
       hero: function (n, issueNo) {
-        return "Sayı #" + issueNo + " içinde <em>" + n + "</em> teknik, bilimsel ve stratejik bülten kaydı. Her biri neyin kanıtlandığını, inşa edildiğini veya ölçüldüğünü söyler.";
-      },
-      proof: function (n, date, sources, scanned) {
-        return n + " seçilmiş kayıt · " + date + " · " + sources + " birincil kaynaktan " + scanned + " makale ve besleme tarandı · her gün yenilenir · izleyici yok";
+        return "Sayı " + issueNo + ": bugün <em>" + n + "</em> kayıt. Her biri neyin kanıtlandığını, inşa edildiğini ya da ölçüldüğünü söyler.";
       },
       tryLbl: "Dene:",
       tryQs: ["llm", "rust", "zkp", "quantum", "lean 4", "monetary-policy", "geopolitics", "epistemology"],
-      hStart: "Günün Seçkisi (Top Picks)",
-      hStartNote: "her kategoriden 3 haber · e-postada 30 kayıt",
       fxHead: "Fihrist",
-      fxNote: function (a, t) { return a + " alan, " + t + " kanonik etiket"; },
-      homePreviewHead: "Kategorilere Göre Günün Özeti",
-      homePreviewNote: "her alandan en önemli 3 kayıt · toplam 30 kayıt",
-      seeAreaAll: function (cnt) { return "Bu alandaki tüm " + cnt + " kaydı gör →"; },
-      seeFullList: function (cnt) { return "Tüm kayıtları tek listede gör (" + cnt + ") →"; },
-      allDispatchesTitle: "Tüm Kayıtlar",
-      allAreas: "← Fihrist (Ana Sayfa)",
+      fxNote: function (a, t) { return a + " alan · " + t + " kanonik etiket"; },
+      seeAreaAll: function (cnt) { return "Alanın tüm " + cnt + " kaydı →"; },
+      seeFullList: function (cnt) { return "Tüm " + cnt + " kaydı tek listede gör →"; },
+      allDispatchesTitle: "Tüm kayıtlar",
+      allAreas: "← Ön sayfa",
       sideHead: "Fihrist",
       saved: "Kaydedilenler",
-      emailPrev: "E-Posta (10×3) ↗",
+      emailPrev: "E-posta örneği ↗",
       emailHref: "data/sample-email-tr.html",
       staticHref: "k/",
-      staticLbl: "Düz metin dizini (k/)",
-      subscribe: "Abone Ol",
+      staticLbl: "Düz metin baskı (k/)",
+      subscribe: "Abone ol",
       rand: "Rastgele",
       langBtn: "EN",
       langTitle: "Switch to English",
-      ph: "Bültende ara, #etiket, yazar:X, alan:Y, min:8, is:paper... (/)",
+      ph: "Ara: makale, teorem, #etiket, yazar:…",
       filterBtn: function (n) { return "Süz" + (n ? " (" + n + ")" : ""); },
       hasCode: "Açık Kodlu",
       papersOnly: "Sadece Makale",
       discussed: "Tartışılanlar",
       sortLbl: "Sırala:",
-      sorts: { score: "Önem puanına göre", community: "Topluluk ilgisine göre", source: "Kaynağa göre" },
+      sorts: {
+        score: "Önem puanına göre",
+        community: "Topluluk ilgisine göre",
+        source: "Kaynağa göre"
+      },
       count: function (n, t) { return n + " / " + t + " kayıt"; },
       empty: "Seçili süzgeçlerle eşleşen kayıt bulunamadı.",
-      clear: "Filtreleri Temizle",
+      clear: "Süzgeçleri temizle",
       topPickBadge: "Seçki",
       paperBadge: "Makale",
       codeBadge: "Kod",
-      analysis: "Analiz & Atıf",
+      analysis: "Analiz",
       sourceExt: "Kaynak ↗",
       archiveLbl: "arşiv",
       cmpBtn: "karşılaştır",
@@ -299,10 +181,9 @@
       copyBib: "BibTeX Kopyala",
       copyMd: "Markdown Kopyala",
       copied: "✓ Kopyalandı",
-      audioBriefBtn: "▶ Sesli Bülten",
+      audioBriefBtn: "▶ Sesli bülten",
       audioPlaying: "Okunuyor",
       audioPaused: "Duraklatıldı",
-      audioTitle: "Günün Sesli Seçkisi",
       citationsLbl: "Atıf",
       influentialLbl: "etkili",
       institutionsLbl: "Kurumlar",
@@ -313,208 +194,227 @@
       clusteredHead: "Kümelenmiş Kaynaklar & Tartışmalar",
       relatedHead: "Bu Sayıdaki İlgili Diğer Kayıtlar",
       footText: function (date, sources) {
-        return "Otonom günlük teknik, bilimsel ve stratejik bülten; son derleme <b>" + date + "</b>, <b>" + sources + "</b> birincil kaynak tarandı. Pazarlama dili içermez; her kayıt neyin kanıtlandığını veya inşa edildiğini belirtir. <a href=\"data/health.json\" target=\"_blank\" rel=\"noopener\">Kaynak sağlık telemetrisi ↗</a>";
+        return "Otonom günlük bilim ve teknoloji bülteni. Son derleme <b>" + date + "</b>; <b>" + sources + "</b> birincil kaynak tarandı. Pazarlama dili yok: her kayıt neyin kanıtlandığını, inşa edildiğini ya da ölçüldüğünü söyler. <a href=\"data/health.json\">Kaynak sağlığı ↗</a>";
       },
-      expLbl: "Kaydedilenleri dışa aktar:",
-      kbFoot: "<kbd>/</kbd> Ara · <kbd>Ctrl K</kbd> Komutlar · <kbd>j</kbd>/<kbd>k</kbd> Gezin · <kbd>Enter</kbd> Analiz · <kbd>s</kbd> Kaydet · <kbd>r</kbd> Rastgele · <kbd>?</kbd> Kısayollar",
+      expLbl: "Kaydedilenleri dışa aktar",
+      kbFoot: "<kbd>/</kbd> ara · <kbd>Ctrl K</kbd> komutlar · <kbd>j</kbd>/<kbd>k</kbd> gez · <kbd>Enter</kbd> aç · <kbd>s</kbd> kaydet · <kbd>c</kbd> karşılaştır · <kbd>?</kbd> tüm kısayollar",
       palPh: "Bir kayda, alana, #etikete ya da komuta git…",
       palNone: "Eşleşen sonuç yok",
-      gAct: "Komutlar",
       gArea: "Alanlar (I – X)",
-      gTag: "Kanonik Etiketler",
       gRec: "Kayıtlar",
-      kbTitle: "Klavye Kısayolları",
+      kbTitle: "Klavye kısayolları",
       keys: [
         ["/", "Arama kutusuna odaklan"],
         ["Ctrl K · ⌘ K", "Komut paletini aç"],
         ["j · k", "Sonraki · önceki kayıt"],
-        ["Enter", "Katman-2 teknik analiz ve BibTeX sayfasını aç"],
+        ["Enter", "Seçili kaydın analiz sayfasını aç"],
         ["o", "Birincil kaynağı yeni sekmede aç"],
-        ["s", "Seçili kaydı okuma listesine ekle / çıkar"],
-        ["r", "Rastgele bir teknik kayda git"],
-        ["?", "Klavye kısayolları yardımı"],
-        ["Esc", "Süzgeçleri temizle ya da pencereyi kapat"]
-      ]
+        ["s", "Seçili kaydı kaydet / çıkar"],
+        ["c", "Seçili kaydı karşılaştırmaya ekle / çıkar"],
+        ["r", "Rastgele bir kayda git"],
+        ["?", "Bu yardımı aç"],
+        ["Esc", "Aramayı temizle, ön sayfaya dön ya da pencereyi kapat"]
+      ],
+      motto: "<b>Bilim, mühendislik, ekonomi ve strateji</b> — her sabah, iki dilde, reklamsız ve izleyicisiz.",
+      logoLbl: "Ahbar — ön sayfa",
+      actsLbl: "Araçlar",
+      skip: "İçeriğe geç",
+      searchLbl: "Bülten kayıtlarında ara",
+      issueLbl: function (n) { return "Sayı " + n; },
+      edition: function (type) { return type === "weekend" ? "Hafta sonu baskısı" : "Günlük baskı"; },
+      weekendShort: "hafta sonu",
+      frontHead: "Manşet",
+      frontNote: "her alanın en güçlü kaydı, puana göre",
+      tally: function (scanned, sources, n, picks) {
+        return "<span><b>" + scanned.toLocaleString("tr-TR") + "</b> kayıt tarandı</span><span><b>" + sources + "</b> birincil kaynak</span><span><b>" + n + "</b> kayıt seçildi</span><span><b>" + picks + "</b> seçki</span><span>her gün yenilenir</span>";
+      },
+      recCount: function (n) { return n + " kayıt"; },
+      extractive: "otomatik çıkarım",
+      extractiveTip: "Bu özet yapay zekâ ile yazılmadı; kaynağın ilk cümlelerinden otomatik çıkarıldı.",
+      unsaveTip: "Okuma listesinden çıkar (s)",
+      savedAnn: "Okuma listesine eklendi",
+      unsavedAnn: "Okuma listesinden çıkarıldı",
+      techLbl: "Teknik mekanizma",
+      simpleLbl: "Sade özet",
+      loadingDetail: "Teknik analiz yükleniyor…",
+      removeTag: function (tg) { return "#" + tg + " süzgecini kaldır"; },
+      issuePick: "Sayı seç",
+      filterTitle: "Kayıtları süz",
+      tagsHead: "Kanonik etiketler",
+      emptyTitle: "Bu sayıda eşleşme yok",
+      searching: "Tam metinde aranıyor…",
+      emptyQuery: function (qHtml) { return "“" + qHtml + "” için bu sayıda kayıt bulunamadı. Yazımı değiştirmeyi, tek bir terim denemeyi ya da süzgeçleri kaldırmayı dene."; },
+      clearSearch: "Aramayı temizle",
+      searchHint: "İpucu: #etiket · yazar:ad · alan:ai · min:9 · is:paper · is:code",
+      discussion: "Tartışma",
+      scoreLbl: "Puan",
+      noveltyLbl: "Yenilik",
+      rigorLbl: "Titizlik",
+      pointsLbl: "Topluluk",
+      crossLbl: "Kaynak kümesi",
+      subInvalid: "Geçerli bir e-posta adresi yaz.",
+      subSent: "Neredeyse tamam: onay bağlantısı için gelen kutunu kontrol et.",
+      subLocal: "Tercihler bu cihazda kaydedildi. Abonelik servisi şu an kapalı; açıldığında buradan tek tıkla gönderebilirsin.",
+      subFail: "Abonelik şu an gönderilemedi. Biraz sonra yeniden dene.",
+      themeToDark: "Koyu temaya geç",
+      themeToLight: "Açık temaya geç",
+      kbHint: "<kbd>j</kbd><kbd>k</kbd> gez · <kbd>/</kbd> ara · <kbd>?</kbd> yardım",
+      colophon: "Ahbar · sıfır çerez · sıfır izleyici · sıfır harici kaynak · içerik yapay zekâ destekli otomatik seçki"
+    },
+    en: {
+      hero: function (n, issueNo) {
+        return "Issue " + issueNo + ": <em>" + n + "</em> dispatches today. Each one states what was proved, built or measured.";
+      },
+      tryLbl: "Try:",
+      tryQs: ["llm", "rust", "zkp", "quantum", "lean 4", "monetary-policy", "geopolitics", "epistemology"],
+      fxHead: "Index",
+      fxNote: function (a, t) { return a + " fields · " + t + " canonical tags"; },
+      seeAreaAll: function (cnt) { return "All " + cnt + " in this field →"; },
+      seeFullList: function (cnt) { return "See all " + cnt + " dispatches in one list →"; },
+      allDispatchesTitle: "All dispatches",
+      allAreas: "← Front page",
+      sideHead: "Index",
+      saved: "Saved",
+      emailPrev: "Sample email ↗",
+      emailHref: "data/sample-email-en.html",
+      staticHref: "k/en/",
+      staticLbl: "Plain-text edition (k/)",
+      subscribe: "Subscribe",
+      rand: "Random",
+      langBtn: "TR",
+      langTitle: "Türkçeye geç",
+      ph: "Search: paper, theorem, #tag, author:…",
+      filterBtn: function (n) { return "Filter" + (n ? " (" + n + ")" : ""); },
+      hasCode: "Has Code",
+      papersOnly: "Papers Only",
+      discussed: "Discussed",
+      sortLbl: "Sort:",
+      sorts: {
+        score: "By importance",
+        community: "By community",
+        source: "By source"
+      },
+      count: function (n, t) { return n + " / " + t + " dispatches"; },
+      empty: "No dispatches match the active filters.",
+      clear: "Clear filters",
+      topPickBadge: "Top Pick",
+      paperBadge: "Paper",
+      codeBadge: "Code",
+      analysis: "Analysis",
+      sourceExt: "Source ↗",
+      archiveLbl: "archive",
+      cmpBtn: "compare",
+      cmpOn: "✓ compare",
+      cmpGo: function (n) { return "Compare (" + n + ")"; },
+      cmpClear: "Clear",
+      cmpTitle: "Side-by-Side Comparison",
+      cmpRemove: "Remove",
+      cmpRows: {
+        area: "Area",
+        summary: "Summary",
+        problem: "I. Problem & Context",
+        method: "II. Method & Architecture",
+        findings: "III. Findings & Trade-offs",
+        source: "Source & Authors",
+        links: "Primary Links",
+        tags: "Canonical Tags"
+      },
+      shareShelfBtn: "Copy shareable link (?s=…)",
+      shareShelfCopied: "✓ Shareable URL copied",
+      saveTip: "Save to reading list (s)",
+      savedEmpty: "Nothing saved yet. Click ☆ or press s on any dispatch to keep it here for Markdown (.md), BibTeX (.bib), or shareable URL (?s=…) export.",
+      backArea: "← All dispatches in this area",
+      origTitle: "Original Title",
+      authorsLbl: "Authors",
+      openSource: "Open Primary Source ↗",
+      readPdf: "Read PDF ↗",
+      readHtml: "Read HTML (ar5iv) ↗",
+      openCode: "Code Repository ↗",
+      openArchive: "Wayback Archive ↗",
+      copyBib: "Copy BibTeX",
+      copyMd: "Copy Markdown",
+      copied: "✓ Copied",
+      audioBriefBtn: "▶ Audio brief",
+      audioPlaying: "Playing",
+      audioPaused: "Paused",
+      citationsLbl: "Citations",
+      influentialLbl: "influential",
+      institutionsLbl: "Affiliations",
+      sec1: "I. Problem & Technical Context",
+      sec2: "II. Method, Architecture & Formal Construction",
+      sec3: "III. Empirical Findings, Benchmarks & Trade-offs",
+      absHead: "Original Paper Abstract / Excerpt",
+      clusteredHead: "Clustered Sources & Discussions",
+      relatedHead: "Related Dispatches in This Issue",
+      footText: function (date, sources) {
+        return "Autonomous daily science and technology digest. Last built <b>" + date + "</b> across <b>" + sources + "</b> primary sources. No marketing copy: every dispatch states what was proved, built or measured. <a href=\"data/health.json\">Source health ↗</a>";
+      },
+      expLbl: "Export saved",
+      kbFoot: "<kbd>/</kbd> search · <kbd>Ctrl K</kbd> commands · <kbd>j</kbd>/<kbd>k</kbd> move · <kbd>Enter</kbd> open · <kbd>s</kbd> save · <kbd>c</kbd> compare · <kbd>?</kbd> all shortcuts",
+      palPh: "Jump to a dispatch, area, #tag, or command…",
+      palNone: "Nothing matches",
+      gArea: "Areas (I – X)",
+      gRec: "Dispatches",
+      kbTitle: "Keyboard shortcuts",
+      keys: [
+        ["/", "Focus the search box"],
+        ["Ctrl K · ⌘ K", "Open the command palette"],
+        ["j · k", "Next · previous dispatch"],
+        ["Enter", "Open the selected dispatch"],
+        ["o", "Open the primary source in a new tab"],
+        ["s", "Save / unsave the selected dispatch"],
+        ["c", "Add / remove the selected dispatch from comparison"],
+        ["r", "Jump to a random dispatch"],
+        ["?", "Open this help"],
+        ["Esc", "Clear search, return to the front page or close a dialog"]
+      ],
+      motto: "<b>Science, engineering, economics and strategy</b> — every morning, in two languages, with no ads and no trackers.",
+      logoLbl: "Ahbar — front page",
+      actsLbl: "Tools",
+      skip: "Skip to content",
+      searchLbl: "Search dispatches",
+      issueLbl: function (n) { return "Issue " + n; },
+      edition: function (type) { return type === "weekend" ? "Weekend edition" : "Daily edition"; },
+      weekendShort: "weekend",
+      frontHead: "Front page",
+      frontNote: "the strongest dispatch of each field, by score",
+      tally: function (scanned, sources, n, picks) {
+        return "<span><b>" + scanned.toLocaleString("en-GB") + "</b> items scanned</span><span><b>" + sources + "</b> primary sources</span><span><b>" + n + "</b> selected</span><span><b>" + picks + "</b> top picks</span><span>updated daily</span>";
+      },
+      recCount: function (n) { return n + (n === 1 ? " dispatch" : " dispatches"); },
+      extractive: "extractive",
+      extractiveTip: "This summary was not written by the language model; it was extracted automatically from the source's opening sentences.",
+      unsaveTip: "Remove from reading list (s)",
+      savedAnn: "Added to reading list",
+      unsavedAnn: "Removed from reading list",
+      techLbl: "Technical mechanism",
+      simpleLbl: "Plain summary",
+      loadingDetail: "Loading technical analysis…",
+      removeTag: function (tg) { return "Remove #" + tg + " filter"; },
+      issuePick: "Choose issue",
+      filterTitle: "Filter dispatches",
+      tagsHead: "Canonical tags",
+      emptyTitle: "No matches in this issue",
+      searching: "Searching the full text…",
+      emptyQuery: function (qHtml) { return "Nothing in this issue matches “" + qHtml + "”. Try another spelling, a single term, or remove filters."; },
+      clearSearch: "Clear search",
+      searchHint: "Tip: #tag · author:name · area:ai · min:9 · is:paper · is:code",
+      discussion: "Discussion",
+      scoreLbl: "Score",
+      noveltyLbl: "Novelty",
+      rigorLbl: "Rigor",
+      pointsLbl: "Community",
+      crossLbl: "Source cluster",
+      subInvalid: "Please enter a valid email address.",
+      subSent: "Almost done: check your inbox for the confirmation link.",
+      subLocal: "Preferences saved on this device. The subscription service is offline right now.",
+      subFail: "Could not submit right now. Please try again shortly.",
+      themeToDark: "Switch to dark theme",
+      themeToLight: "Switch to light theme",
+      kbHint: "<kbd>j</kbd><kbd>k</kbd> move · <kbd>/</kbd> search · <kbd>?</kbd> help",
+      colophon: "Ahbar · no cookies · no trackers · no third-party assets · AI-assisted automated selection"
     }
   };
-
-  // Broadsheet copy (2026-11 redesign). Overrides/extends the base dictionaries above.
-  Object.assign(T.tr, {
-    hero: function (n, issueNo) {
-      return "Sayı " + issueNo + ": bugün <em>" + n + "</em> kayıt. Her biri neyin kanıtlandığını, inşa edildiğini ya da ölçüldüğünü söyler.";
-    },
-    motto: "<b>Bilim, mühendislik, ekonomi ve strateji</b> — her sabah, iki dilde, reklamsız ve izleyicisiz.",
-    logoLbl: "Ahbar — ön sayfa",
-    actsLbl: "Araçlar",
-    skip: "İçeriğe geç",
-    searchLbl: "Bülten kayıtlarında ara",
-    ph: "Ara: makale, teorem, #etiket, yazar:…",
-    issueLbl: function (n) { return "Sayı " + n; },
-    edition: function (type) { return type === "weekend" ? "Hafta sonu baskısı" : "Günlük baskı"; },
-    weekendShort: "hafta sonu",
-    frontHead: "Manşet",
-    frontNote: "her alanın en güçlü kaydı, puana göre",
-    tally: function (scanned, sources, n, picks) {
-      return "<span><b>" + scanned.toLocaleString("tr-TR") + "</b> kayıt tarandı</span><span><b>" + sources + "</b> birincil kaynak</span><span><b>" + n + "</b> kayıt seçildi</span><span><b>" + picks + "</b> seçki</span><span>her gün yenilenir</span>";
-    },
-    fxHead: "Fihrist",
-    fxNote: function (a, t) { return a + " alan · " + t + " kanonik etiket"; },
-    recCount: function (n) { return n + " kayıt"; },
-    seeAreaAll: function (cnt) { return "Alanın tüm " + cnt + " kaydı →"; },
-    seeFullList: function (cnt) { return "Tüm " + cnt + " kaydı tek listede gör →"; },
-    allDispatchesTitle: "Tüm kayıtlar",
-    allAreas: "← Ön sayfa",
-    subscribe: "Abone ol",
-    rand: "Rastgele",
-    audioBriefBtn: "▶ Sesli bülten",
-    emailPrev: "E-posta örneği ↗",
-    staticLbl: "Düz metin baskı (k/)",
-    analysis: "Analiz",
-    sourceExt: "Kaynak ↗",
-    topPickBadge: "Seçki",
-    paperBadge: "Makale",
-    codeBadge: "Kod",
-    extractive: "otomatik çıkarım",
-    extractiveTip: "Bu özet yapay zekâ ile yazılmadı; kaynağın ilk cümlelerinden otomatik çıkarıldı.",
-    saveTip: "Okuma listesine kaydet (s)",
-    unsaveTip: "Okuma listesinden çıkar (s)",
-    savedAnn: "Okuma listesine eklendi",
-    unsavedAnn: "Okuma listesinden çıkarıldı",
-    voteTip: "Bu kayıt işe yaradı (yalnız bu cihazda)",
-    techLbl: "Teknik mekanizma",
-    simpleLbl: "Sade özet",
-    loadingDetail: "Teknik analiz yükleniyor…",
-    removeTag: function (tg) { return "#" + tg + " süzgecini kaldır"; },
-    issuePick: "Sayı seç",
-    filterTitle: "Kayıtları süz",
-    tagsHead: "Kanonik etiketler",
-    emptyTitle: "Bu sayıda eşleşme yok",
-    searching: "Tam metinde aranıyor…",
-    emptyQuery: function (qHtml) { return "“" + qHtml + "” için bu sayıda kayıt bulunamadı. Yazımı değiştirmeyi, tek bir terim denemeyi ya da süzgeçleri kaldırmayı dene."; },
-    empty: "Seçili süzgeçlerle eşleşen kayıt bulunamadı.",
-    clearSearch: "Aramayı temizle",
-    clear: "Süzgeçleri temizle",
-    searchHint: "İpucu: #etiket · yazar:ad · alan:ai · min:9 · is:paper · is:code",
-    discussion: "Tartışma",
-    scoreLbl: "Puan",
-    noveltyLbl: "Yenilik",
-    rigorLbl: "Titizlik",
-    pointsLbl: "Topluluk",
-    crossLbl: "Kaynak kümesi",
-    subInvalid: "Geçerli bir e-posta adresi yaz.",
-    subSent: "Neredeyse tamam: onay bağlantısı için gelen kutunu kontrol et.",
-    subLocal: "Tercihler bu cihazda kaydedildi. Abonelik servisi şu an kapalı; açıldığında buradan tek tıkla gönderebilirsin.",
-    subFail: "Abonelik şu an gönderilemedi. Biraz sonra yeniden dene.",
-    themeToDark: "Koyu temaya geç",
-    themeToLight: "Açık temaya geç",
-    kbHint: "<kbd>j</kbd><kbd>k</kbd> gez · <kbd>/</kbd> ara · <kbd>?</kbd> yardım",
-    colophon: "Ahbar · sıfır çerez · sıfır izleyici · sıfır harici kaynak · içerik yapay zekâ destekli otomatik seçki",
-    footText: function (date, sources) {
-      return "Otonom günlük bilim ve teknoloji bülteni. Son derleme <b>" + date + "</b>; <b>" + sources + "</b> birincil kaynak tarandı. Pazarlama dili yok: her kayıt neyin kanıtlandığını, inşa edildiğini ya da ölçüldüğünü söyler. <a href=\"data/health.json\">Kaynak sağlığı ↗</a>";
-    },
-    expLbl: "Kaydedilenleri dışa aktar",
-    kbFoot: "<kbd>/</kbd> ara · <kbd>Ctrl K</kbd> komutlar · <kbd>j</kbd>/<kbd>k</kbd> gez · <kbd>Enter</kbd> aç · <kbd>s</kbd> kaydet · <kbd>c</kbd> karşılaştır · <kbd>?</kbd> tüm kısayollar",
-    kbTitle: "Klavye kısayolları",
-    keys: [
-      ["/", "Arama kutusuna odaklan"],
-      ["Ctrl K · ⌘ K", "Komut paletini aç"],
-      ["j · k", "Sonraki · önceki kayıt"],
-      ["Enter", "Seçili kaydın analiz sayfasını aç"],
-      ["o", "Birincil kaynağı yeni sekmede aç"],
-      ["s", "Seçili kaydı kaydet / çıkar"],
-      ["c", "Seçili kaydı karşılaştırmaya ekle / çıkar"],
-      ["r", "Rastgele bir kayda git"],
-      ["?", "Bu yardımı aç"],
-      ["Esc", "Aramayı temizle, ön sayfaya dön ya da pencereyi kapat"]
-    ]
-  });
-
-  Object.assign(T.en, {
-    hero: function (n, issueNo) {
-      return "Issue " + issueNo + ": <em>" + n + "</em> dispatches today. Each one states what was proved, built or measured.";
-    },
-    motto: "<b>Science, engineering, economics and strategy</b> — every morning, in two languages, with no ads and no trackers.",
-    logoLbl: "Ahbar — front page",
-    actsLbl: "Tools",
-    skip: "Skip to content",
-    searchLbl: "Search dispatches",
-    ph: "Search: paper, theorem, #tag, author:…",
-    issueLbl: function (n) { return "Issue " + n; },
-    edition: function (type) { return type === "weekend" ? "Weekend edition" : "Daily edition"; },
-    weekendShort: "weekend",
-    frontHead: "Front page",
-    frontNote: "the strongest dispatch of each field, by score",
-    tally: function (scanned, sources, n, picks) {
-      return "<span><b>" + scanned.toLocaleString("en-GB") + "</b> items scanned</span><span><b>" + sources + "</b> primary sources</span><span><b>" + n + "</b> selected</span><span><b>" + picks + "</b> top picks</span><span>updated daily</span>";
-    },
-    fxHead: "Index",
-    fxNote: function (a, t) { return a + " fields · " + t + " canonical tags"; },
-    recCount: function (n) { return n + (n === 1 ? " dispatch" : " dispatches"); },
-    seeAreaAll: function (cnt) { return "All " + cnt + " in this field →"; },
-    seeFullList: function (cnt) { return "See all " + cnt + " dispatches in one list →"; },
-    allDispatchesTitle: "All dispatches",
-    allAreas: "← Front page",
-    subscribe: "Subscribe",
-    rand: "Random",
-    audioBriefBtn: "▶ Audio brief",
-    emailPrev: "Sample email ↗",
-    staticLbl: "Plain-text edition (k/)",
-    analysis: "Analysis",
-    sourceExt: "Source ↗",
-    extractive: "extractive",
-    extractiveTip: "This summary was not written by the language model; it was extracted automatically from the source's opening sentences.",
-    saveTip: "Save to reading list (s)",
-    unsaveTip: "Remove from reading list (s)",
-    savedAnn: "Added to reading list",
-    unsavedAnn: "Removed from reading list",
-    voteTip: "This dispatch was useful (stored on this device only)",
-    techLbl: "Technical mechanism",
-    simpleLbl: "Plain summary",
-    loadingDetail: "Loading technical analysis…",
-    removeTag: function (tg) { return "Remove #" + tg + " filter"; },
-    issuePick: "Choose issue",
-    filterTitle: "Filter dispatches",
-    tagsHead: "Canonical tags",
-    emptyTitle: "No matches in this issue",
-    searching: "Searching the full text…",
-    emptyQuery: function (qHtml) { return "Nothing in this issue matches “" + qHtml + "”. Try another spelling, a single term, or remove filters."; },
-    empty: "No dispatches match the active filters.",
-    clearSearch: "Clear search",
-    clear: "Clear filters",
-    searchHint: "Tip: #tag · author:name · area:ai · min:9 · is:paper · is:code",
-    discussion: "Discussion",
-    scoreLbl: "Score",
-    noveltyLbl: "Novelty",
-    rigorLbl: "Rigor",
-    pointsLbl: "Community",
-    crossLbl: "Source cluster",
-    subInvalid: "Please enter a valid email address.",
-    subSent: "Almost done: check your inbox for the confirmation link.",
-    subLocal: "Preferences saved on this device. The subscription service is offline right now.",
-    subFail: "Could not submit right now. Please try again shortly.",
-    themeToDark: "Switch to dark theme",
-    themeToLight: "Switch to light theme",
-    kbHint: "<kbd>j</kbd><kbd>k</kbd> move · <kbd>/</kbd> search · <kbd>?</kbd> help",
-    colophon: "Ahbar · no cookies · no trackers · no third-party assets · AI-assisted automated selection",
-    footText: function (date, sources) {
-      return "Autonomous daily science and technology digest. Last built <b>" + date + "</b> across <b>" + sources + "</b> primary sources. No marketing copy: every dispatch states what was proved, built or measured. <a href=\"data/health.json\">Source health ↗</a>";
-    },
-    expLbl: "Export saved",
-    kbFoot: "<kbd>/</kbd> search · <kbd>Ctrl K</kbd> commands · <kbd>j</kbd>/<kbd>k</kbd> move · <kbd>Enter</kbd> open · <kbd>s</kbd> save · <kbd>c</kbd> compare · <kbd>?</kbd> all shortcuts",
-    kbTitle: "Keyboard shortcuts",
-    keys: [
-      ["/", "Focus the search box"],
-      ["Ctrl K · ⌘ K", "Open the command palette"],
-      ["j · k", "Next · previous dispatch"],
-      ["Enter", "Open the selected dispatch"],
-      ["o", "Open the primary source in a new tab"],
-      ["s", "Save / unsave the selected dispatch"],
-      ["c", "Add / remove the selected dispatch from comparison"],
-      ["r", "Jump to a random dispatch"],
-      ["?", "Open this help"],
-      ["Esc", "Clear search, return to the front page or close a dialog"]
-    ]
-  });
 
   // Short field labels (mirrors ahbar_shared::Area::short_label)
   var SHORT = {
@@ -544,7 +444,6 @@
     lang: "ahbar.lang.v2",
     saved: "ahbar.saved.v2",
     seen: "ahbar.seen.v2",
-    votes: "ahbar.votes.v2",
     prefs: "ahbar.prefs.v2"
   };
 
@@ -575,7 +474,6 @@
     visibleItems: [],
     savedMap: loadJson(STORAGE_KEYS.saved, {}),
     seenMap: loadJson(STORAGE_KEYS.seen, {}),
-    voteMap: loadJson(STORAGE_KEYS.votes, {}),
     subPrefs: loadJson(STORAGE_KEYS.prefs, {
       email: "",
       mode: "standard",
@@ -885,12 +783,6 @@
     state.query = p.get("q") || "";
     state.showAllList = p.get("all") === "1";
 
-    var voteParam = p.get("vote");
-    if ((voteParam === "signal" || voteParam === "noise") && state.activeItemId) {
-      state.voteMap[state.activeItemId] = voteParam;
-      saveJson(STORAGE_KEYS.votes, state.voteMap);
-    }
-
     var sParam = p.get("s");
     if (sParam) {
       state.sharedShelfIds = sParam.split(",").map(function (x) { return x.trim(); }).filter(Boolean);
@@ -1128,6 +1020,7 @@
     if (!str) return "";
     return str
       .toLowerCase()
+      .replace(/\u0307/g, "")
       .replace(/[çÇ]/g, "c")
       .replace(/[ğĞ]/g, "g")
       .replace(/[ıİI]/g, "i")
@@ -1191,7 +1084,7 @@
         if (key === "author" || key === "yazar") {
           filters.author = foldDiacritics(val);
         } else if (key === "area" || key === "alan" || key === "kat") {
-          filters.area = val;
+          filters.area = foldDiacritics(val);
         } else if (key === "tag" || key === "etiket") {
           filters.tag = foldDiacritics(val.replace(/^#/, ""));
         } else if (key === "min" || key === "score" || key === "puan") {
@@ -1216,7 +1109,7 @@
     var f = queryParsed.filters;
     if (f.area && item.area !== f.area) {
       var aMeta = getArea(item.area);
-      if (!aMeta || (aMeta.slug !== f.area && foldDiacritics(aMeta.title_tr).indexOf(f.area) === -1)) {
+      if (!aMeta || (aMeta.slug !== f.area && foldDiacritics(aMeta.tr + " " + aMeta.en).indexOf(f.area) === -1)) {
         return 0;
       }
     }
@@ -1722,7 +1615,6 @@
     var list = !!opts.list;
     var level = opts.level || (list ? 2 : 3);
     var isSeen = !!state.seenMap[item.id];
-    var vote = state.voteMap[item.id] || "";
     var primaryUrl = safeUrl(item.url);
     var links = item.links || {};
     var tech = list ? techSummary(item) : "";
@@ -1737,10 +1629,6 @@
       if (primaryUrl !== "#") acts.push('<a href="' + esc(waybackUrl(item.url)) + '" target="_blank" rel="noopener" class="act">' + esc(t.archiveLbl) + "</a>");
     }
     acts.push(cmpButton(item));
-    if (list) {
-      acts.push('<button type="button" class="act" data-vote="signal" data-item-id="' + esc(item.id) + '" aria-pressed="' + (vote === "signal" ? "true" : "false") +
-        '" title="' + esc(t.voteTip) + '">▲ <span class="sc">' + score(item).toFixed(1) + "</span></button>");
-    }
     acts.push(saveButton(item));
 
     var tagsHtml = list && item.tags && item.tags.length
@@ -3147,21 +3035,6 @@
         return;
       }
 
-      var areaTagLink = e.target.closest("[data-area-tag]");
-      if (areaTagLink && !modified) {
-        e.preventDefault();
-        var parts = areaTagLink.getAttribute("data-area-tag").split(":");
-        state.area = parts[0];
-        state.tag = parts[1];
-        state.activeItemId = null;
-        state.comparing = false;
-        state.showAllList = false;
-        state.savedOnly = false;
-        state.sharedShelfIds = [];
-        navigate(false);
-        return;
-      }
-
       var itemLink = e.target.closest("[data-item]");
       if (itemLink && !modified) {
         e.preventDefault();
@@ -3254,16 +3127,6 @@
         var sid = saveBtnEl.getAttribute("data-save");
         toggleSaved(sid);
         rerenderKeepingFocus('[data-save="' + cssEsc(sid) + '"]');
-        return;
-      }
-
-      var voteBtnEl = e.target.closest("[data-vote]");
-      if (voteBtnEl) {
-        var vid = voteBtnEl.getAttribute("data-item-id");
-        var vtype = voteBtnEl.getAttribute("data-vote");
-        state.voteMap[vid] = state.voteMap[vid] === vtype ? null : vtype;
-        saveJson(STORAGE_KEYS.votes, state.voteMap);
-        rerenderKeepingFocus('[data-vote][data-item-id="' + cssEsc(vid) + '"]');
         return;
       }
 
