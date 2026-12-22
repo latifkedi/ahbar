@@ -296,3 +296,18 @@ fn low_quality_issue_ends_in_a_red_run() {
     assert!(!out.status.success());
     assert!(String::from_utf8_lossy(&out.stdout).contains("::error::Sayı düşük"));
 }
+
+/// A tag can be moved to other code; this job can write to the repository and holds the secrets.
+#[test]
+fn actions_are_pinned_and_every_job_has_a_time_limit() {
+    let dir = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../.github/workflows");
+    for file in ["ci.yml", "daily-issue.yml"] {
+        let wf = fs::read_to_string(dir.join(file)).unwrap();
+        for line in wf.lines().filter_map(|l| l.trim().trim_start_matches("- ").strip_prefix("uses: ")) {
+            let revision = line.split_whitespace().next().unwrap().split_once('@').unwrap().1;
+            let pinned = revision.len() == 40 && revision.chars().all(|c| c.is_ascii_hexdigit());
+            assert!(pinned, "{file}: {line}");
+        }
+        assert!(wf.contains("\n    timeout-minutes: "), "{file}");
+    }
+}

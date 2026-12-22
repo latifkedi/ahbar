@@ -52,7 +52,7 @@ jobs:
       # Without `ref`, checkout takes the SHA of the triggering event, which is stale for a run
       # that waited in the queue. The branch name makes it take the tip instead.
       - name: Checkout branch tip
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.ref_name }}
 
@@ -101,13 +101,15 @@ jobs:
           # One date for the whole job, so a run across midnight delivers the issue it built.
           echo "date=${TODAY}" >> "$GITHUB_OUTPUT"
 
-      - name: Install Rust toolchain
+      # The runner image ships a current stable Rust. Downloading another one only added a way to
+      # fail (20.12.2026: the download broke and the day's run with it).
+      - name: Show the preinstalled Rust toolchain
         if: steps.gate.outputs.skip != 'true'
-        uses: dtolnay/rust-toolchain@stable
+        run: rustc --version && cargo --version
 
       - name: Cache Cargo registry and build artifacts
         if: steps.gate.outputs.skip != 'true'
-        uses: Swatinem/rust-cache@v2
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
 
       - name: Run unit tests & guardrails verification
         if: steps.gate.outputs.skip != 'true'
