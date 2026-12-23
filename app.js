@@ -687,7 +687,8 @@
     notice: null, // { kind, date } when an address points at an issue or item we do not have
     kbIndex: -1,
     visibleItems: [],
-    savedMap: loadJson(STORAGE_KEYS.saved, {}),
+    // The browser keeps whole copies of saved records; withdrawn ones are dropped from it too.
+    savedMap: withoutWithdrawn(loadJson(STORAGE_KEYS.saved, {})),
     seenMap: loadJson(STORAGE_KEYS.seen, {}),
     subToken: "",
     subPrefs: loadJson(STORAGE_KEYS.prefs, {
@@ -723,6 +724,13 @@
     } catch (_) {
       return fallback;
     }
+  }
+
+  function withoutWithdrawn(saved) {
+    Object.keys(saved || {}).forEach(function (id) {
+      if (/^2026-10-(19|20)-/.test(id)) delete saved[id];
+    });
+    return saved;
   }
 
   function saveJson(key, val) {
