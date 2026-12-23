@@ -5,71 +5,61 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-ml-theory.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-ml-theory.xml</id>
-  <updated>2026-12-22T09:03:57.326177147+00:00</updated>
+  <updated>2026-12-23T02:30:30.770502356+00:00</updated>
   <entry>
-    <title>Variational inference framework quantifies uncertainty in physics-constrained machine learning</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-42-simultaneous-estimation-and-uncertainty-quantification"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.35431"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-42-simultaneous-estimation-and-uncertainty-quantification</id>
-    <updated>2026-12-21T18:33:52+00:00</updated>
-    <summary type="html">&lt;p&gt;The authors introduce VI-PCML, a variational inference framework that solves a single stochastic programming problem to simultaneously estimate parameters and quantify uncertainty in physics-constrained machine learning. They implement a second-order trust-region method solving sequential sample average approximations. Tested across chemical engineering benchmark tasks, the approach converged 27 times faster than Adam while recovering accurate physical parameters.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.35431&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #optimization&lt;/p&gt;</summary>
+    <title>Who Is Watching Now, LLM or Human? How People Supervise AI Agents Once Approval Is Automated</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-52-who-is-watching-now-llm"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.36092"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-52-who-is-watching-now-llm</id>
+    <updated>2026-12-22T01:24:27+00:00</updated>
+    <summary type="html">&lt;p&gt;AI coding agents ask people to approve their actions through permission requests, also called approval prompts, and people approve almost all of them. One vendor calls the result approval fatigue.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.36092&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #software-architecture #agents #llm&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Statistical and numerical precision for scaling classical IQP training on GPUs</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-72-statistical-and-numerical-precision-for"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.35464"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-72-statistical-and-numerical-precision-for</id>
-    <updated>2026-12-21T18:47:43+00:00</updated>
-    <summary type="html">&lt;p&gt;Instantaneous quantum polynomial-time (IQP) circuits can be trained classically with the maximum mean discrepancy (MMD), even when sampling from them is conjectured to be hard. Each training step estimates the loss from two Monte Carlo averages, drawing reference samples for circuit expectations and observables for the kernel, while floating-point precision governs rounding error.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.35464&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #quantum-computing #ml-theory&lt;/p&gt;</summary>
+    <title>Duet: Harmonizing Compute and Memory Demands for LLM Decoding</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-62-duet-harmonizing-compute-and-memory"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.35933"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-62-duet-harmonizing-compute-and-memory</id>
+    <updated>2026-12-21T22:13:16+00:00</updated>
+    <summary type="html">&lt;p&gt;The autoregressive decoding phase dominates the cost of serving large language models, and production systems execute it under continuous batching and prefill-decoding disaggregation. In this setting, the operators of a transformer block respond to batching in opposite ways.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.35933&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #distributed-systems #ml-theory #llm&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>$χ_0$: Empirical Laws Guide Atomistic Modeling at Scale</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-82-0-empirical-laws-guide-atomistic"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.35451"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-82-0-empirical-laws-guide-atomistic</id>
-    <updated>2026-12-21T18:44:42+00:00</updated>
-    <summary type="html">&lt;p&gt;Computational modeling underpins advances across physics, chemistry, and materials science, and growing quantum mechanical datasets and compute create an opportunity for more general atomistic models.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.35451&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #materials-science #genomics-proteins&lt;/p&gt;</summary>
+    <title>Unlocking Prefix Sharing in Time Series Foundation Models</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-72-unlocking-prefix-sharing-in-time"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.34053"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-72-unlocking-prefix-sharing-in-time</id>
+    <updated>2026-12-21T05:22:31+00:00</updated>
+    <summary type="html">&lt;p&gt;Time series foundation models (TSFMs) use the same history to draw many sample paths or forecast under different scenarios of future covariates, yet most implementations recompute that history per forecast. Language models avoid this by reusing the key-value (KV) cache of a shared prompt, but such reuse is exact only if the representation of the history does not depend on what differs between forecasts.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.34053&quot;&gt;arXiv Statistical Machine Learning (stat.ML)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Exact Gaussian Tilted Sampling Bounds Proved Dimension-Free Under Lipschitz Continuity</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-52-the-dimension-free-query-complexity"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.35381"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-52-the-dimension-free-query-complexity</id>
-    <updated>2026-12-21T18:10:54+00:00</updated>
-    <summary type="html">&lt;p&gt;This study establishes that drawing exact samples from measures proportional to $e^f D
-
-\gamma_d$ with an $L$-Lipschitz function $f$ has an optimal dimension-free query complexity of $\Theta(L e^{L^2/8})$. The same bound holds for any fixed total variation error under one, demonstrating that exact and approximate sampling share the same complexity up to constant factors. For $L=1$, an exact sampler is constructed requiring under 164 scalar evaluations in expectation across all dimensions without needing convexity or differentiability.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.35381&quot;&gt;arXiv Statistical Machine Learning (stat.ML)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #probability-stats&lt;/p&gt;</summary>
+    <title>Anchor Automatically Generates Formal Software Specifications and Correctness Proofs</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-43-anchor-automated-generation-of-specification"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.35716"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-43-anchor-automated-generation-of-specification</id>
+    <updated>2026-12-21T19:29:54+00:00</updated>
+    <summary type="html">&lt;p&gt;Anchor utilizes large language models to automate the generation of specifications and correctness proofs for internal and external function calls in system software. It introduces a feasibility check to detect impossible specifications for external functions where source code is unavailable. Evaluation across seven system benchmarks identified infeasible external specifications that caused severe bugs and enabled the first full formal verification of the Lean theorem prover&amp;apos;s kernel.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.35716&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #software-architecture #ml-theory #logic #llm&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Kernel Estimator Constructs Optimal Variance Swaps Achieving 0.81 Sharpe Ratio</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-62-optimal-variance-swaps"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.33918"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-62-optimal-variance-swaps</id>
-    <updated>2026-12-21T03:22:09+00:00</updated>
-    <summary type="html">&lt;p&gt;This paper develops a nonparametric RKHS estimator to derive the maximal Sharpe ratio generalized variance swap using a single convex contract function for static option replication and dynamic underlying hedging. The investment problem is framed as projecting a unit payoff onto the closed convex cone of achievable swap payoffs, with finite-sample statistical consistency established under temporal dependence. In S&amp;amp;P 500 index options (1997–2023), the long monthly contract achieves an out-of-sample annualized Sharpe ratio of 0.81 compared to -0.41 for VIX futures.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.33918&quot;&gt;arXiv Statistical Machine Learning (stat.ML)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #econometrics&lt;/p&gt;</summary>
+    <title>Online Queue-Position Estimation from Level-2 Order Books Using Level-3 Supervision</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-58-online-queue-position-estimation-from"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.36065"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-58-online-queue-position-estimation-from</id>
+    <updated>2026-12-22T00:54:34+00:00</updated>
+    <summary type="html">&lt;p&gt;Passive limit-order execution depends on the volume resting ahead in the price-level queue, which is exact in order-by-order (Level-3, L3) feeds but unobservable in aggregated depth-by-price (Level-2, L2) feeds. Existing L2 backtesters and execution engines either assume fixed heuristics based on queue fraction or ignore cancellations altogether.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.36065&quot;&gt;arXiv Quantitative Finance (q-fin.ST, q-fin.MF, q-fin.TR, q-fin.EC)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #quant-finance #ml-theory #formal-proofs&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Evidence Pooling by Misaligned Advisers Destroys Value of Independent Second Opinions</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-28-when-more-advice-is-worse"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.34306"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-28-when-more-advice-is-worse</id>
-    <updated>2026-12-21T08:42:06+00:00</updated>
-    <summary type="html">&lt;p&gt;This study analyzes how strategic evidence sharing affects decision-making when consulting multiple advisers who may be misaligned with the principal. It demonstrates that allowing advisers to pool their evidence enables misaligned pairs to present uninformative reports, completely erasing the benefit of a second opinion. The authors show that isolating advisers prevents this loss and characterize conditions under which correlated testing or sequential consultation yields higher expected utility.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.34306&quot;&gt;arXiv Economics (econ.EM, econ.GN, econ.TH)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #market-design #ml-theory #decision-theory&lt;/p&gt;</summary>
+    <title>When Agent Records Cannot Identify an Origin: Observational Equivalence, Evidence Dependency and Evaluative Reporting in Multi-Agent Incident Forensics</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-57-when-agent-records-cannot-identify"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.35142"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-57-when-agent-records-cannot-identify</id>
+    <updated>2026-12-21T16:29:59+00:00</updated>
+    <summary type="html">&lt;p&gt;Autonomous multi-agent systems built on large language models delegate tasks, spawn subordinate agents, exchange intermediate claims and propagate compromised states. After an incident, the surviving records may be incomplete, mutually dependent, false, or cryptographically intact without preserving the causal origin of the event.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.35142&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #ml-theory #agents #llm&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Broken Promises: Agent Abuse in the ERC-8004 Ecosystem</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-77-broken-promises-agent-abuse-in"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.34920"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-77-broken-promises-agent-abuse-in</id>
-    <updated>2026-12-21T14:42:57+00:00</updated>
-    <summary type="html">&lt;p&gt;Large language models have enabled autonomous agents that can use tools, complete tasks, and interact with other agents with limited human supervision. This growing agent ecosystem requires reliable mechanisms for agent discovery and delegation.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.34920&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #agents #ml-theory #software-architecture #consensus&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>RESynth Classifies EDA Synthesis Tools From Gate Level Netlists With 98 Percent Accuracy</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-57-resynth-reverse-engineering-netlists-for"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.34742"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-57-resynth-reverse-engineering-netlists-for</id>
-    <updated>2026-12-21T13:15:14+00:00</updated>
-    <summary type="html">&lt;p&gt;RESynth combines hyperdimensional computing (HDC) and graph neural networks (GNN) to reverse-engineer gate-level netlists and identify the logic synthesis tool used. The framework introduces a novel bidirectional graph encoding alongside path, ring, and star encodings to capture structural artifacts left by synthesis tools. Evaluated on 99 RTL designs across open-source and commercial tools, RESynth achieved 98.2% accuracy with HDC and 96.4% with GNN.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.34742&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #ml-theory #databases&lt;/p&gt;</summary>
+    <title>ARTISAN: Unlocking LLM Kernel Optimization on Hardware Agents Have Yet to Master</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-85-artisan-unlocking-llm-kernel-optimization"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.36066"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-85-artisan-unlocking-llm-kernel-optimization</id>
+    <updated>2026-12-22T00:56:29+00:00</updated>
+    <summary type="html">&lt;p&gt;As AI accelerators evolve, so must the software that realizes their performance. LLM agents can automate kernel optimization, yet their effectiveness on a particular accelerator depends on hardware-specific knowledge of what to optimize and how to realize it.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.36066&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #computer-architecture #compilers #agents&lt;/p&gt;</summary>
   </entry>
 </feed>

@@ -5,13 +5,21 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-distributed-systems.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-distributed-systems.xml</id>
-  <updated>2026-12-22T09:03:57.326177147+00:00</updated>
+  <updated>2026-12-23T02:30:30.770502356+00:00</updated>
   <entry>
-    <title>Multiplayer Lotteries Without Advanced Cryptography</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-87-multiplayer-lotteries-without-advanced-cryptography"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.32948"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-87-multiplayer-lotteries-without-advanced-cryptography</id>
-    <updated>2026-12-20T07:07:35+00:00</updated>
-    <summary type="html">&lt;p&gt;Tournament lotteries select winners on chain using players&amp;apos; secrets: two players settle a duel by commit-reveal, and winners advance through a bracket with aggregate weight. We study fairness with multiple prizes, weighted stakes, adaptive pairings, and players who join, top up, or exit.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.32948&quot;&gt;arXiv CS (Formal Languages, Logic &amp;amp; Verification)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #distributed-systems #decision-theory #logic&lt;/p&gt;</summary>
+    <title>ORBIT: Exact Symmetry Reduction for Distributed Training Simulation</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-33-orbit-exact-symmetry-reduction-for"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.36121"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-33-orbit-exact-symmetry-reduction-for</id>
+    <updated>2026-12-22T01:59:50+00:00</updated>
+    <summary type="html">&lt;p&gt;Message-level simulators of distributed training replay one trace per rank, so their cost grows with the simulated cluster. Most ranks perform the same operations, but a rank can be omitted only if its messages still arrive at the right times, which depends on the placement of the ranks.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.36121&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #distributed-systems #computer-architecture #formal-proofs&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Duet: Harmonizing Compute and Memory Demands for LLM Decoding</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-62-duet-harmonizing-compute-and-memory"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.35933"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-62-duet-harmonizing-compute-and-memory</id>
+    <updated>2026-12-21T22:13:16+00:00</updated>
+    <summary type="html">&lt;p&gt;The autoregressive decoding phase dominates the cost of serving large language models, and production systems execute it under continuous batching and prefill-decoding disaggregation. In this setting, the operators of a transformer block respond to batching in opposite ways.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.35933&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #distributed-systems #ml-theory #llm&lt;/p&gt;</summary>
   </entry>
 </feed>

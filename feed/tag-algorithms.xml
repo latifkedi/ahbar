@@ -5,37 +5,5 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-algorithms.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-algorithms.xml</id>
-  <updated>2026-12-22T09:03:57.326177147+00:00</updated>
-  <entry>
-    <title>Adaptive Quantum Circuit Approximates QFT with Asymptotically Optimal Linear Gates</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-34-approximate-quantum-fourier-transform-with"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.35432"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-34-approximate-quantum-fourier-transform-with</id>
-    <updated>2026-12-21T18:34:14+00:00</updated>
-    <summary type="html">&lt;p&gt;The authors present an adaptive quantum algorithm that achieves approximate $n$-qubit Quantum Fourier Transform (QFT) with $\Theta(n)$ gate complexity in diamond norm. The construction relies on QFT state teleportation using smaller Choi states on $O(\log n)$ qubits prepared via imperfect state combination, error correction, and recycling. The algorithm runs in near-linear classical time and compiles directly into adaptive Clifford+$T$ gate sets.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.35432&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #quantum-computing #algorithms&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>QuanticsKS Accelerates Density Functional Theory via Quantics Tensor Trains</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-04-quanticsks-a-quantics-tensor-train"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.35517"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-04-quanticsks-a-quantics-tensor-train</id>
-    <updated>2026-12-21T18:59:22+00:00</updated>
-    <summary type="html">&lt;p&gt;QuanticsKS adapts quantics tensor trains and tensor cross interpolation to learn efficient representations of Kohn--Sham orbitals and Hamiltonians in density functional theory (DFT). For a 100-atom hydrogen chain on a grid exceeding four million points, orbital storage is reduced by over $500\times$, reaching self-consistency using under one-third of the execution time and over $90\%$ less peak memory. Linear absorption error remains below $10^{-6}$ compared to benchmark solvers while maintaining total-energy differences under $10^{-5}$~eV per unit cell in monolayer graphene.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.35517&quot;&gt;arXiv Quantum &amp;amp; Condensed Matter (quant-ph, cond-mat)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #materials-science #quantum-computing #algorithms&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>RedKinNet Resolves Unrelated Subsets in Kinship Networks via Dynamic Programming</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-06-redkinnet-exact-selection-of-unrelated"/>
-    <link rel="related" href="https://www.biorxiv.org/content/10.64898/2026.12.18.775252v1?rss=1"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-06-redkinnet-exact-selection-of-unrelated</id>
-    <updated>2026-12-21T00:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;RedKinNet applies dynamic programming to split complex kinship networks into isolated families and solve for maximum independent sets exactly. The algorithm quantifies individual selection probabilities via uniform sampling over identical set options and allows optimizing sample composition over target covariates. In evaluation across 1,927 real isolate samples and 30 synthetic cohorts, it consistently retained more individuals than tools like PLINK 2 and KDPS while identifying data contamination.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.biorxiv.org/content/10.64898/2026.12.18.775252v1?rss=1&quot;&gt;bioRxiv Bioinformatics Preprints&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #bioinformatics #algorithms&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>New algorithms directly enumerate lattice boxes eliminating exponential overhead</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-37-chord-reduction-efficient-enumeration-in"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/3087"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-37-chord-reduction-efficient-enumeration-in</id>
-    <updated>2026-11-27T20:03:44+00:00</updated>
-    <summary type="html">&lt;p&gt;This work introduces chord reduction and chord sieve algorithms for direct enumeration of axis-parallel boxes in lattice-based cryptography. The authors demonstrate that traditional enclosing Euclidean ball approximations incur a multiplicative overhead of at least $(\pi e/2)^{d/2}/(6\sqrt{d})$. They also prove that determining whether an enumeration tree node is live is NP-hard.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3087&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #post-quantum #algorithms&lt;/p&gt;</summary>
-  </entry>
+  <updated>2026-12-23T02:30:30.770502356+00:00</updated>
 </feed>

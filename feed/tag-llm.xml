@@ -5,61 +5,85 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-llm.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-llm.xml</id>
-  <updated>2026-12-22T09:03:57.326177147+00:00</updated>
+  <updated>2026-12-23T02:30:30.770502356+00:00</updated>
   <entry>
-    <title>Plugin Switches AI Models Upon Hitting Safety Refusals Automatically</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-01-show-hn-pi-claude-code"/>
-    <link rel="related" href="https://github.com/day50-dev/unrefuse"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-01-show-hn-pi-claude-code</id>
-    <updated>2026-12-22T03:39:25Z</updated>
-    <summary type="html">&lt;p&gt;The presented tool is a plugin designed for Pi, Claude Code, and OpenCode interface systems. It automatically switches model backends when a user request triggers an unexpected safety refusal.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://github.com/day50-dev/unrefuse&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #trending-repo #llm #open-source&lt;/p&gt;</summary>
+    <title>Unified LLM judging and MegaCode benchmark correct code retrieval evaluation bias</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-02-hidden-positives-why-code-retrieval"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.33656"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-02-hidden-positives-why-code-retrieval</id>
+    <updated>2026-12-19T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;The paper identifies systemic false negative labeling in code retrieval benchmarks, where 58.9% to 92.6% of relevant candidates are unlabelled in original ground truths. To resolve this, the authors propose a unified LLM-judge re-annotation protocol and build MegaCode, a dataset with 193M positive pairs used to train contrastive embedding models scaling from 0.5B to 7B parameters. The fine-tuned 0.5B model outperforms prior open baseline models up to 8B parameters in MRR@10, while the 7B variant beats top baselines by 4.6 points.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.33656&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #rag&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Open Source LLM Project Solicits AI Agent Logs</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-32-upload-your-agent-logs-to"/>
-    <link rel="related" href="https://commontraces.org/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-32-upload-your-agent-logs-to</id>
-    <updated>2026-12-21T19:52:37Z</updated>
-    <summary type="html">&lt;p&gt;This post requests users to submit AI agent execution logs to support open-source large language model research.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://commontraces.org/&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-source&lt;/p&gt;</summary>
+    <title>Handbook synthesizes spatial intelligence foundations across vision multimodal AI and robotics</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-12-spatial-intelligence-foundations-architectures-methodologies"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.31362"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-12-spatial-intelligence-foundations-architectures-methodologies</id>
+    <updated>2026-12-17T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;This comprehensive handbook systematically structures the domain of spatial intelligence into five unified parts. It covers spatially aware cross-modal representations across 2D, 3D, language, and audio, as well as perception, reasoning, and generation pipelines. The work outlines application domains spanning robotics, virtual environments, geospatial systems, and biomedical engineering alongside future research gaps.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.31362&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-vision #robotics #llm&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>CyberPlayground Benchmarks Repository Level AI Agent Vulnerability Discovery</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-02-cyberplayground-a-controllable-benchmark-for"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.18102"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-02-cyberplayground-a-controllable-benchmark-for</id>
-    <updated>2026-12-10T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;CyberPlayground provides 178 audit tasks and 501 synthesized vulnerabilities across 90 real-world open-source repositories to benchmark agentic security auditing. It generates novel repository-wide security flaws and multi-file interaction patterns rather than relying on known CVEs. Evaluation of nine frontier models reveals that the top-performing model achieves a verified recall of only 61.7%.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.18102&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #agents #llm&lt;/p&gt;</summary>
+    <title>SciDet-Bench establishes benchmark for AI-generated academic text detection robustness</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-22-scidet-bench-benchmarking-ai-generated"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.35160"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-22-scidet-bench-benchmarking-ai-generated</id>
+    <updated>2026-12-20T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;The authors introduce SciDet-Bench to systematically evaluate AI text detectors against realistic academic writing workflows and evasion techniques. The benchmark evaluates 8 generators across 4 writing tasks and 6 humanization strategies on 1,000 baseline paragraphs. Results reveal that only 3 out of 27 existing detectors achieve recall above 50% at a 5% false-positive rate.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.35160&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Opus 5.6 Reportedly Blocks Research Queries in Mathematics Fields</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-03-opus-5-6-blocks-any"/>
-    <link rel="related" href="https://twitter.com/littmath/status/2135122318204526837"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-03-opus-5-6-blocks-any</id>
-    <updated>2026-12-21T23:59:00Z</updated>
-    <summary type="html">&lt;p&gt;The post discusses claims that the Opus 5.6 model version blocks research inquiries related to number theory and algebraic geometry. No additional technical details or experimental data are provided in the source.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://twitter.com/littmath/status/2135122318204526837&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #number-theory #llm&lt;/p&gt;</summary>
+    <title>Who Is Watching Now, LLM or Human? How People Supervise AI Agents Once Approval Is Automated</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-52-who-is-watching-now-llm"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.36092"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-52-who-is-watching-now-llm</id>
+    <updated>2026-12-22T01:24:27+00:00</updated>
+    <summary type="html">&lt;p&gt;AI coding agents ask people to approve their actions through permission requests, also called approval prompts, and people approve almost all of them. One vendor calls the result approval fatigue.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.36092&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #software-architecture #agents #llm&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Anthropic releases Claude 5.6 models while restricting model pretraining research</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-11-claude-5-6-sonnet-and"/>
-    <link rel="related" href="https://simonwillison.net/2026/Dec/21/claude-5-6/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-11-claude-5-6-sonnet-and</id>
-    <updated>2026-12-22T00:09:39Z</updated>
-    <summary type="html">&lt;p&gt;Anthropic announced the release of Claude Sonnet 5.6 and Claude Opus 5.6 with capability upgrades at existing price points. Concurrently, the company introduced policy restrictions barring external users from using these models to research LLM pretraining or compute multipliers. Critics note this restricts external recursive self-improvement research while allowing Anthropic internal access for model development.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://simonwillison.net/2026/Dec/21/claude-5-6/&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm&lt;/p&gt;</summary>
+    <title>Duet: Harmonizing Compute and Memory Demands for LLM Decoding</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-62-duet-harmonizing-compute-and-memory"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.35933"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-62-duet-harmonizing-compute-and-memory</id>
+    <updated>2026-12-21T22:13:16+00:00</updated>
+    <summary type="html">&lt;p&gt;The autoregressive decoding phase dominates the cost of serving large language models, and production systems execute it under continuous batching and prefill-decoding disaggregation. In this setting, the operators of a transformer block respond to batching in opposite ways.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.35933&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #distributed-systems #ml-theory #llm&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Unified Integer Framework Replaces IEEE Floating Point Across AI Workloads</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-35-int4-is-all-you-need"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.34098"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-35-int4-is-all-you-need</id>
-    <updated>2026-12-21T06:15:45+00:00</updated>
-    <summary type="html">&lt;p&gt;This monograph introduces a unified computing paradigm centered on a single homogeneous signed 4-bit integer (INT4) atom. By combining bit-plane slicing, exact fixed-point accumulation, and feedback mechanisms, the authors show that INT4 structures can execute operations ranging from low-precision LLM inference to arbitrary-precision super-FP64 scientific computing without floating-point drift. Empirical validations are conducted across NVIDIA, Apple Silicon, and x86 architectures.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.34098&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #inference #llm&lt;/p&gt;</summary>
+    <title>MedPreceptor: Decoupled Process Supervision for Active Clinical Inquiry in Multi-Turn Medical Consultations</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-82-medpreceptor-decoupled-process-supervision-for"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.36143"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-82-medpreceptor-decoupled-process-supervision-for</id>
+    <updated>2026-12-22T02:29:01+00:00</updated>
+    <summary type="html">&lt;p&gt;Effective medical consultation requires clinicians to elicit key information across multiple turns. Both clinicians and medical large language models (LLMs) can repeat questions, overlook relevant evidence, or reach a diagnosis prematurely.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.36143&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Equilibrium Geometry Rationalizes Large Language Model Bargaining Choices</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-20-rationalizing-large-language-model-bargaining"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.35288"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-20-rationalizing-large-language-model-bargaining</id>
-    <updated>2026-12-21T17:27:35+00:00</updated>
-    <summary type="html">&lt;p&gt;Researchers mapped LLM negotiation choices to principal contract valuations compatible with subgame perfect equilibrium across 3,036 bargaining rounds. They identified decision points that violate consistent valuation structures and examined how discount factors alter model behavior.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.35288&quot;&gt;arXiv Game Theory, Complex Systems &amp;amp; Soc-Phys (cs.GT, nlin.AO, physics.soc-ph)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #decision-theory #agents #llm&lt;/p&gt;</summary>
+    <title>Anchor Automatically Generates Formal Software Specifications and Correctness Proofs</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-43-anchor-automated-generation-of-specification"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.35716"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-43-anchor-automated-generation-of-specification</id>
+    <updated>2026-12-21T19:29:54+00:00</updated>
+    <summary type="html">&lt;p&gt;Anchor utilizes large language models to automate the generation of specifications and correctness proofs for internal and external function calls in system software. It introduces a feasibility check to detect impossible specifications for external functions where source code is unavailable. Evaluation across seven system benchmarks identified infeasible external specifications that caused severe bugs and enabled the first full formal verification of the Lean theorem prover&amp;apos;s kernel.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.35716&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #software-architecture #ml-theory #logic #llm&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>[$] Finding human contributors in the age of LLMs</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-35-finding-human-contributors-in-the"/>
+    <link rel="related" href="https://lwn.net/Articles/1114205/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-35-finding-human-contributors-in-the</id>
+    <updated>2026-12-22T14:47:13+00:00</updated>
+    <summary type="html">&lt;p&gt;Yoshifumi Yamaguchi is a contributor to the OpenTelemetry project and a maintainer of the locale team that manages Japanese translations for its documentation. At the 2026 Open Source Summit Japan , he explained that the project has plenty of users, but has struggled to get those users to make the leap to becoming contributors.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1114205/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #llm&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>When Agent Records Cannot Identify an Origin: Observational Equivalence, Evidence Dependency and Evaluative Reporting in Multi-Agent Incident Forensics</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-57-when-agent-records-cannot-identify"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.35142"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-57-when-agent-records-cannot-identify</id>
+    <updated>2026-12-21T16:29:59+00:00</updated>
+    <summary type="html">&lt;p&gt;Autonomous multi-agent systems built on large language models delegate tasks, spawn subordinate agents, exchange intermediate claims and propagate compromised states. After an incident, the surviving records may be incomplete, mutually dependent, false, or cryptographically intact without preserving the causal origin of the event.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.35142&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #ml-theory #agents #llm&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Black-Box SRI Test Shows Limits in Detecting Text Watermarks</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-37-signals-and-limits-of-black"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.35509"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-37-signals-and-limits-of-black</id>
+    <updated>2026-12-21T18:58:36+00:00</updated>
+    <summary type="html">&lt;p&gt;Researchers analyzed the SRI black-box watermark detection method, which evaluates prefix-biased token choices, on open and proprietary large language models. Tests on Qwen3-4B and Gemma 2-2B revealed that the method generated false negatives and false positives due to intrinsic prefix preferences. Evaluations on Gemini 3.1 Flash-Lite and Claude models showed inconsistent results, indicating that prefix preference alone is insufficient to confirm text watermarking.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.35509&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #llm&lt;/p&gt;</summary>
   </entry>
 </feed>

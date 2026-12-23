@@ -5,77 +5,77 @@
   <link href="https://latifkedi.github.io/ahbar/feed/area-systems.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/area-systems.xml</id>
-  <updated>2026-12-22T09:03:57.326177147+00:00</updated>
+  <updated>2026-12-23T02:30:30.770502356+00:00</updated>
   <entry>
-    <title>DNS Benchmarks Reveal Varying Phishing Block Speeds Across Providers</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-25-how-fast-do-dns-filters"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.34034"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-25-how-fast-do-dns-filters</id>
-    <updated>2026-12-21T05:06:28+00:00</updated>
-    <summary type="html">&lt;p&gt;A 168-hour experiment measured Quad9, Cloudflare 1.1.1.2, and local blocklists against live phishing URLs across three geographical locations. Quad9 led initial detection at 6 hours on pooled data, whereas Cloudflare achieved higher protection rates at 168 hours.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.34034&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #networking #software-architecture #infosec&lt;/p&gt;</summary>
+    <title>AI-assisted proof framework enables machine verification of Android pKVM hypervisor</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-05-machine-checked-security-and-correctness"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.35739"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-05-machine-checked-security-and-correctness</id>
+    <updated>2026-12-21T19:46:55+00:00</updated>
+    <summary type="html">&lt;p&gt;Researchers completed the first machine-checked formal verification of Android&amp;apos;s pKVM hypervisor using the Rocq proof assistant. They introduced ownership-conditional rely-guarantee techniques, virtualization-aware Arm machine models, and a multi-agent AI framework to synthesize hundreds of thousands of proof lines. The independent machine check confirmed confidentiality, integrity, and virtualization equivalence while exposing over forty bugs and vulnerabilities.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.35739&quot;&gt;arXiv CS (Formal Languages, Logic &amp;amp; Verification)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #logic #kernel-os #formal-proofs&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Runtime monitor prevents erroneous security verdicts under action-dependent telemetry loss</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-15-runtime-monitoring-of-automated-cyber"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.34521"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-15-runtime-monitoring-of-automated-cyber</id>
-    <updated>2026-12-21T11:01:57+00:00</updated>
-    <summary type="html">&lt;p&gt;Automated security response actions like host isolation often destroy telemetry needed for subsequent automated safety validation. The authors prove mathematically that single-action validators and two-verdict monitors cannot maintain both soundness and completeness under action-dependent evidence loss. They introduce a three-verdict monitor evaluated on confirmed and dispatched action paths, proving its soundness and validating it on real SIEM/XDR platforms.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.34521&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #networking #infosec&lt;/p&gt;</summary>
+    <title>[$] Finding human contributors in the age of LLMs</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-35-finding-human-contributors-in-the"/>
+    <link rel="related" href="https://lwn.net/Articles/1114205/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-35-finding-human-contributors-in-the</id>
+    <updated>2026-12-22T14:47:13+00:00</updated>
+    <summary type="html">&lt;p&gt;Yoshifumi Yamaguchi is a contributor to the OpenTelemetry project and a maintainer of the locale team that manages Japanese translations for its documentation. At the 2026 Open Source Summit Japan , he explained that the project has plenty of users, but has struggled to get those users to make the leap to becoming contributors.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1114205/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #llm&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Unified Integer Framework Replaces IEEE Floating Point Across AI Workloads</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-35-int4-is-all-you-need"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.34098"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-35-int4-is-all-you-need</id>
-    <updated>2026-12-21T06:15:45+00:00</updated>
-    <summary type="html">&lt;p&gt;This monograph introduces a unified computing paradigm centered on a single homogeneous signed 4-bit integer (INT4) atom. By combining bit-plane slicing, exact fixed-point accumulation, and feedback mechanisms, the authors show that INT4 structures can execute operations ranging from low-precision LLM inference to arbitrary-precision super-FP64 scientific computing without floating-point drift. Empirical validations are conducted across NVIDIA, Apple Silicon, and x86 architectures.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.34098&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #inference #llm&lt;/p&gt;</summary>
+    <title>Escaping the Lean web editor&apos;s sandbox</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-45-escaping-the-lean-web-editor"/>
+    <link rel="related" href="https://blog.trailofbits.com/2026/12/22/escaping-the-lean-web-editors-sandbox/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-45-escaping-the-lean-web-editor</id>
+    <updated>2026-12-22T12:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;We found a sandbox escape bug in Lean’s web editor that allows one user’s session to read messages created in another user’s session, breaking the editor’s intended isolation. The issue was caused by a missing flag in the editor’s sandbox configuration, which affected the interprocess communication (IPC) message queue.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://blog.trailofbits.com/2026/12/22/escaping-the-lean-web-editors-sandbox/&quot;&gt;Trail of Bits Security Research&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #formal-proofs&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Git Release 2.98.0 Introduces Subcommands and Interface Updates</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-05-git-2-98-0-released"/>
-    <link rel="related" href="https://lwn.net/Articles/1115628/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-05-git-2-98-0-released</id>
-    <updated>2026-12-21T18:07:43+00:00</updated>
-    <summary type="html">&lt;p&gt;Git 2.98.0 has been released with contributions from 161 developers. Key updates include a squash subcommand for git history, a new tutorial by Julia Evans, and command-line interface standardization. This version bump sets up the project roadmap towards its 3.0 release scheduled for 2027.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1115628/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #software-architecture&lt;/p&gt;</summary>
+    <title>The Download: The year’s worst tech and biology’s AI reckoning</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-55-the-download-the-year-s"/>
+    <link rel="related" href="https://www.technologyreview.com/2026/12/22/1154532/the-download-worst-tech-2026-biology-ai-reckoning/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-55-the-download-the-year-s</id>
+    <updated>2026-12-22T13:10:00+00:00</updated>
+    <summary type="html">&lt;p&gt;This is today’s edition of The Download, our weekday newsletter that provides a daily dose of what’s going on in the world of technology. The six worst technologies of 2026 It’s time for MIT Technology Review’s list of the top technological mistakes, menaces, and misfires of 2026.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.technologyreview.com/2026/12/22/1154532/the-download-worst-tech-2026-biology-ai-reckoning/&quot;&gt;MIT Technology Review&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; &lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Why biologists sense an AI reckoning ahead</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-65-why-biologists-sense-an-ai"/>
-    <link rel="related" href="https://www.technologyreview.com/2026/12/21/1154381/why-biologists-sense-an-ai-reckoning-ahead/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-65-why-biologists-sense-an-ai</id>
-    <updated>2026-12-21T19:26:41+00:00</updated>
-    <summary type="html">&lt;p&gt;This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox first, sign up here.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.technologyreview.com/2026/12/21/1154381/why-biologists-sense-an-ai-reckoning-ahead/&quot;&gt;MIT Technology Review&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #genomics-proteins&lt;/p&gt;</summary>
+    <title>AI in science: 5 existential questions, answered</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-65-ai-in-science-5-existential"/>
+    <link rel="related" href="https://www.technologyreview.com/2026/12/22/1151371/ai-science-5-existential-questions-answered/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-65-ai-in-science-5-existential</id>
+    <updated>2026-12-22T10:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;The first robot designed to perform scientific research all on its own was called Adam. Not exactly an android with a fig leaf, it had three mechanical arms, a centrifuge, and an AI brain loaded with scientific facts.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.technologyreview.com/2026/12/22/1151371/ai-science-5-existential-questions-answered/&quot;&gt;MIT Technology Review&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #robotics&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>The Download: AI’s hidden methane problem and our hunt for young innovators</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-75-the-download-ai-s-hidden"/>
-    <link rel="related" href="https://www.technologyreview.com/2026/12/21/1154297/the-download-ai-methane-problem-innovators-under-35/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-75-the-download-ai-s-hidden</id>
-    <updated>2026-12-21T13:10:00+00:00</updated>
-    <summary type="html">&lt;p&gt;This is today’s edition of The Download, our weekday newsletter that provides a daily dose of what’s going on in the world of technology.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.technologyreview.com/2026/12/21/1154297/the-download-ai-methane-problem-innovators-under-35/&quot;&gt;MIT Technology Review&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; &lt;/p&gt;</summary>
+    <title>MIT Technology Review’s most popular stories of 2026</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-75-mit-technology-review-s-most"/>
+    <link rel="related" href="https://www.technologyreview.com/2026/12/22/1154348/mit-technology-reviews-most-popular-stories-2026/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-75-mit-technology-review-s-most</id>
+    <updated>2026-12-22T10:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;As a newsroom covering emerging technology, we were relentlessly busy in 2026. We published magazine issues on innovation, crime, nature, engineering, kids, and impossible ideas.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.technologyreview.com/2026/12/22/1154348/mit-technology-reviews-most-popular-stories-2026/&quot;&gt;MIT Technology Review&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; &lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>The six worst technologies of 2026</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-85-the-six-worst-technologies-of"/>
-    <link rel="related" href="https://www.technologyreview.com/2026/12/21/1154259/the-six-worst-technologies-of-2026/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-85-the-six-worst-technologies-of</id>
-    <updated>2026-12-21T10:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;Hello, and welcome to MIT Technology Review’s list of the top technological mistakes, menaces, and misfires of 2026.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.technologyreview.com/2026/12/21/1154259/the-six-worst-technologies-of-2026/&quot;&gt;MIT Technology Review&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; &lt;/p&gt;</summary>
+    <title>ARTISAN: Unlocking LLM Kernel Optimization on Hardware Agents Have Yet to Master</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-85-artisan-unlocking-llm-kernel-optimization"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.36066"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-85-artisan-unlocking-llm-kernel-optimization</id>
+    <updated>2026-12-22T00:56:29+00:00</updated>
+    <summary type="html">&lt;p&gt;As AI accelerators evolve, so must the software that realizes their performance. LLM agents can automate kernel optimization, yet their effectiveness on a particular accelerator depends on hardware-specific knowledge of what to optimize and how to realize it.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.36066&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #computer-architecture #compilers #agents&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>OpenWrt 25.12.7 patches unauthenticated root execution flaw in uHTTPd</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-45-openwrt-25-12-7-fixes"/>
-    <link rel="related" href="https://lwn.net/Articles/1115634/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-45-openwrt-25-12-7-fixes</id>
-    <updated>2026-12-21T19:48:17+00:00</updated>
-    <summary type="html">&lt;p&gt;OpenWrt has released version 25.12.7 to address a critical security vulnerability in the uHTTPd web server that enabled unauthenticated remote command execution as root. While default firewall rules block WAN access, local attackers on the LAN could exploit the flaw. Immediate upgrades are recommended across affected devices.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1115634/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #infosec #networking&lt;/p&gt;</summary>
+    <title>Zotero 11 launches with multi-window support and 50% faster library loading</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-25-zotero-11-released"/>
+    <link rel="related" href="https://lwn.net/Articles/1115788/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-25-zotero-11-released</id>
+    <updated>2026-12-22T16:14:34+00:00</updated>
+    <summary type="html">&lt;p&gt;The open-source reference manager Zotero has been updated to version 11. Key feature additions include multi-window support, advanced quick search syntax, and expanded date formatting options. Benchmarks show a 50% reduction in load time for 50,000-item libraries and up to 30% lower startup memory utilization.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1115788/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #software-architecture #open-source&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Linux Kernel 7.4 Release Sets Activity Record With 23,816 Changesets</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-55-some-7-4-kernel-development"/>
-    <link rel="related" href="https://lwn.net/Articles/1114209/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-55-some-7-4-kernel-development</id>
-    <updated>2026-12-21T15:19:30+00:00</updated>
-    <summary type="html">&lt;p&gt;The Linux 7.4 kernel development cycle concluded with 23,816 non-merge changesets pulled into the mainline repository. This development push added a net total of 755,000 lines of code at a rate of nearly 16 patches per hour over 63 days. The statistics highlight code contributions across recent kernel cycles, including updates from the 5.15 and 5.10 stable trees.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1114209/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #software-architecture #open-source&lt;/p&gt;</summary>
+    <title>Unpatched security vulnerability reported in Forgejo Actions continuous integration system</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-15-unpatched-vulnerability-affecting-forgejo-instances"/>
+    <link rel="related" href="https://lwn.net/Articles/1115798/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-15-unpatched-vulnerability-affecting-forgejo-instances</id>
+    <updated>2026-12-22T21:55:36+00:00</updated>
+    <summary type="html">&lt;p&gt;The Forgejo code-collaboration project disclosed an unpatched security vulnerability within its Forgejo Actions continuous-integration subsystem. Authenticated users can exploit this vulnerability, leading maintainers to advise administrators to temporarily disable the feature. Detailed technical information and patch timelines have not yet been released.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1115798/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #infosec #software-architecture&lt;/p&gt;</summary>
   </entry>
 </feed>

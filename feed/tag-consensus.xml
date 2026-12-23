@@ -5,21 +5,37 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-consensus.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-consensus.xml</id>
-  <updated>2026-12-22T09:03:57.326177147+00:00</updated>
+  <updated>2026-12-23T02:30:30.770502356+00:00</updated>
   <entry>
-    <title>Post Quantum Upgrade Proposed for Ethereum Shielded Privacy Pools</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-07-post-quantum-privacy-pool-on"/>
-    <link rel="related" href="https://ethresear.ch/t/post-quantum-privacy-pool-on-ethereum/26467"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-07-post-quantum-privacy-pool-on</id>
-    <updated>2026-12-18T03:19:28+00:00</updated>
-    <summary type="html">&lt;p&gt;This proposal outlines a post-quantum upgrade specification for Ethereum shielded privacy pools. It replaces classic discrete-logarithm primitives with Cairo Poseidon hash-based keys, STARK proofs via EIP-8288 leanPCS, Poseidon note commitments, and ML-KEM-768 lattice-based key encapsulation. Outer transaction authentication relies on leanSPHINCS signatures.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/post-quantum-privacy-pool-on-ethereum/26467&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #post-quantum #cryptography #zkp&lt;/p&gt;</summary>
+    <title>Winter Solstice: A Compact Constant-Sum Winternitz One-Time Signature for Quantum-Secure Blockchains</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-47-winter-solstice-a-compact-constant"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.35465"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-47-winter-solstice-a-compact-constant</id>
+    <updated>2026-12-21T18:47:52+00:00</updated>
+    <summary type="html">&lt;p&gt;We describe Winter Solstice, a quantum-secure signature scheme in the Winternitz One-Time Signature (WOTS) family, whose length and verification costs, when optimized based on the security needs associated with blockchain token transfers, approach those of ECDSA. Winter Solstice is based on a collection of technical constructions that provide enough security.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.35465&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #consensus&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Broken Promises: Agent Abuse in the ERC-8004 Ecosystem</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-77-broken-promises-agent-abuse-in"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.34920"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-77-broken-promises-agent-abuse-in</id>
-    <updated>2026-12-21T14:42:57+00:00</updated>
-    <summary type="html">&lt;p&gt;Large language models have enabled autonomous agents that can use tools, complete tasks, and interact with other agents with limited human supervision. This growing agent ecosystem requires reliable mechanisms for agent discovery and delegation.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.34920&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #agents #ml-theory #software-architecture #consensus&lt;/p&gt;</summary>
+    <title>Balanced-FORS for `leanSPHINCS`: 7.22× to 28.44× more signing capacity with a signer-side bitmap</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-67-balanced-fors-for-leansphincs-7"/>
+    <link rel="related" href="https://ethresear.ch/t/balanced-fors-for-leansphincs-7-22x-to-28-44x-more-signing-capacity-with-a-signer-side-bitmap/26520"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-67-balanced-fors-for-leansphincs-7</id>
+    <updated>2026-12-22T17:36:07+00:00</updated>
+    <summary type="html">&lt;p&gt;At 100 signing requests per second, a leanSPHINCS key reaches its upstream request limit in 21.78 minutes on STANDARD or 3.93 days on AUTOMATED . At that point, at least 87.5% and 96.8% of the respective FORS slots are still empty.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/balanced-fors-for-leansphincs-7-22x-to-28-44x-more-signing-capacity-with-a-signer-side-bitmap/26520&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #cryptography #rust #python&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Private account abstraction</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-77-private-account-abstraction"/>
+    <link rel="related" href="https://ethresear.ch/t/private-account-abstraction/26517"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-77-private-account-abstraction</id>
+    <updated>2026-12-22T14:12:26+00:00</updated>
+    <summary type="html">&lt;p&gt;Private account abstraction is the idea that the policy controlling an account (or a note in a privacy protocol, or…) can live somewhere different from the account itself, in a way where the two are not publicly linked to each other. This serves three primary purposes: It allows you to have the same level of security for all your various segregated-for-privacy accounts and notes that you have for your primary (eg.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/private-account-abstraction/26517&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #zkp #smart-contracts&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Light clients after the sync committee: verifying PQ Orbit core votes directly</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-87-light-clients-after-the-sync"/>
+    <link rel="related" href="https://ethresear.ch/t/light-clients-after-the-sync-committee-verifying-pq-orbit-core-votes-directly/26515"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-87-light-clients-after-the-sync</id>
+    <updated>2026-12-22T13:59:35+00:00</updated>
+    <summary type="html">&lt;p&gt;Simon Jentzsch and Steffen Kux, corpus.core TL;DR PQ Orbit (EIP-8558) removes the sync committee, and with it the basis of today’s light client protocol. No replacement is defined yet.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/light-clients-after-the-sync-committee-verifying-pq-orbit-core-votes-directly/26515&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #post-quantum&lt;/p&gt;</summary>
   </entry>
 </feed>

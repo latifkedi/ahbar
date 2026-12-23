@@ -5,29 +5,21 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-post-quantum.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-post-quantum.xml</id>
-  <updated>2026-12-22T09:03:57.326177147+00:00</updated>
+  <updated>2026-12-23T02:30:30.770502356+00:00</updated>
   <entry>
-    <title>Post Quantum Upgrade Proposed for Ethereum Shielded Privacy Pools</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-07-post-quantum-privacy-pool-on"/>
-    <link rel="related" href="https://ethresear.ch/t/post-quantum-privacy-pool-on-ethereum/26467"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-07-post-quantum-privacy-pool-on</id>
-    <updated>2026-12-18T03:19:28+00:00</updated>
-    <summary type="html">&lt;p&gt;This proposal outlines a post-quantum upgrade specification for Ethereum shielded privacy pools. It replaces classic discrete-logarithm primitives with Cairo Poseidon hash-based keys, STARK proofs via EIP-8288 leanPCS, Poseidon note commitments, and ML-KEM-768 lattice-based key encapsulation. Outer transaction authentication relies on leanSPHINCS signatures.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/post-quantum-privacy-pool-on-ethereum/26467&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #post-quantum #cryptography #zkp&lt;/p&gt;</summary>
+    <title>Nonclassicality in correlations without causal order</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-34-nonclassicality-in-correlations-without-causal"/>
+    <link rel="related" href="https://quantum-journal.org/papers/q-2026-12-22-2316/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-34-nonclassicality-in-correlations-without-causal</id>
+    <updated>2026-12-22T13:57:49+00:00</updated>
+    <summary type="html">&lt;p&gt;In Bell scenarios, signalling between the parties is forbidden. This non-signalling constraint results in a strict hierarchy of classical, quantum, and non-signalling correlations in such scenarios.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://quantum-journal.org/papers/q-2026-12-22-2316/&quot;&gt;Quantum — The Open Journal for Quantum Science&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #quantum-computing #post-quantum&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>3T-DSS Enables Efficient Lattice Homomorphic Signatures for Arithmetic Circuits</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-27-3t-dss-enabling-lattice-based"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/3357"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-27-3t-dss-enabling-lattice-based</id>
-    <updated>2026-12-14T09:54:02+00:00</updated>
-    <summary type="html">&lt;p&gt;This paper presents two lattice-based homomorphic signature schemes for arithmetic circuits under standard lattice assumptions. By restricting sampling to three preimages per message, the constructions drastically reduce signature generation overhead.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3357&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #post-quantum&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>New algorithms directly enumerate lattice boxes eliminating exponential overhead</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-37-chord-reduction-efficient-enumeration-in"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/3087"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-37-chord-reduction-efficient-enumeration-in</id>
-    <updated>2026-11-27T20:03:44+00:00</updated>
-    <summary type="html">&lt;p&gt;This work introduces chord reduction and chord sieve algorithms for direct enumeration of axis-parallel boxes in lattice-based cryptography. The authors demonstrate that traditional enclosing Euclidean ball approximations incur a multiplicative overhead of at least $(\pi e/2)^{d/2}/(6\sqrt{d})$. They also prove that determining whether an enumeration tree node is live is NP-hard.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3087&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #post-quantum #algorithms&lt;/p&gt;</summary>
+    <title>Light clients after the sync committee: verifying PQ Orbit core votes directly</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-87-light-clients-after-the-sync"/>
+    <link rel="related" href="https://ethresear.ch/t/light-clients-after-the-sync-committee-verifying-pq-orbit-core-votes-directly/26515"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-87-light-clients-after-the-sync</id>
+    <updated>2026-12-22T13:59:35+00:00</updated>
+    <summary type="html">&lt;p&gt;Simon Jentzsch and Steffen Kux, corpus.core TL;DR PQ Orbit (EIP-8558) removes the sync committee, and with it the basis of today’s light client protocol. No replacement is defined yet.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/light-clients-after-the-sync-committee-verifying-pq-orbit-core-votes-directly/26515&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #post-quantum&lt;/p&gt;</summary>
   </entry>
 </feed>

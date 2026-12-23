@@ -5,85 +5,69 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-cryptography.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-cryptography.xml</id>
-  <updated>2026-12-22T09:03:57.326177147+00:00</updated>
+  <updated>2026-12-23T02:30:30.770502356+00:00</updated>
   <entry>
-    <title>DNS Benchmarks Reveal Varying Phishing Block Speeds Across Providers</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-25-how-fast-do-dns-filters"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.34034"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-25-how-fast-do-dns-filters</id>
-    <updated>2026-12-21T05:06:28+00:00</updated>
-    <summary type="html">&lt;p&gt;A 168-hour experiment measured Quad9, Cloudflare 1.1.1.2, and local blocklists against live phishing URLs across three geographical locations. Quad9 led initial detection at 6 hours on pooled data, whereas Cloudflare achieved higher protection rates at 168 hours.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.34034&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #networking #software-architecture #infosec&lt;/p&gt;</summary>
+    <title>AI-assisted proof framework enables machine verification of Android pKVM hypervisor</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-05-machine-checked-security-and-correctness"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.35739"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-05-machine-checked-security-and-correctness</id>
+    <updated>2026-12-21T19:46:55+00:00</updated>
+    <summary type="html">&lt;p&gt;Researchers completed the first machine-checked formal verification of Android&amp;apos;s pKVM hypervisor using the Rocq proof assistant. They introduced ownership-conditional rely-guarantee techniques, virtualization-aware Arm machine models, and a multi-agent AI framework to synthesize hundreds of thousands of proof lines. The independent machine check confirmed confidentiality, integrity, and virtualization equivalence while exposing over forty bugs and vulnerabilities.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.35739&quot;&gt;arXiv CS (Formal Languages, Logic &amp;amp; Verification)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #logic #kernel-os #formal-proofs&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Runtime monitor prevents erroneous security verdicts under action-dependent telemetry loss</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-15-runtime-monitoring-of-automated-cyber"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.34521"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-15-runtime-monitoring-of-automated-cyber</id>
-    <updated>2026-12-21T11:01:57+00:00</updated>
-    <summary type="html">&lt;p&gt;Automated security response actions like host isolation often destroy telemetry needed for subsequent automated safety validation. The authors prove mathematically that single-action validators and two-verdict monitors cannot maintain both soundness and completeness under action-dependent evidence loss. They introduce a three-verdict monitor evaluated on confirmed and dispatched action paths, proving its soundness and validating it on real SIEM/XDR platforms.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.34521&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #networking #infosec&lt;/p&gt;</summary>
+    <title>Swap-then-count method machine-checks black-box cryptographic separations in EasyCrypt</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-17-swap-then-count-machine-checking"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/3548"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-17-swap-then-count-machine-checking</id>
+    <updated>2026-12-22T17:52:15+00:00</updated>
+    <summary type="html">&lt;p&gt;The authors introduce the swap-then-count proof technique to establish machine-checked black-box separations in cryptography using EasyCrypt. By swapping a hidden point with a uniform random point and analyzing adversary query distributions, they formalize proofs for one-way permutations and public-versus-secret-coin collision resistance. For Simon&amp;apos;s separation, they tighten the inversion bound to $(1+2q+6q^2)/N$, improving previous bounds while uncovering a information leak in prior public-coin separation finders.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3548&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #formal-proofs&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Post Quantum Upgrade Proposed for Ethereum Shielded Privacy Pools</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-07-post-quantum-privacy-pool-on"/>
-    <link rel="related" href="https://ethresear.ch/t/post-quantum-privacy-pool-on-ethereum/26467"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-07-post-quantum-privacy-pool-on</id>
-    <updated>2026-12-18T03:19:28+00:00</updated>
-    <summary type="html">&lt;p&gt;This proposal outlines a post-quantum upgrade specification for Ethereum shielded privacy pools. It replaces classic discrete-logarithm primitives with Cairo Poseidon hash-based keys, STARK proofs via EIP-8288 leanPCS, Poseidon note commitments, and ML-KEM-768 lattice-based key encapsulation. Outer transaction authentication relies on leanSPHINCS signatures.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/post-quantum-privacy-pool-on-ethereum/26467&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #post-quantum #cryptography #zkp&lt;/p&gt;</summary>
+    <title>Graph model establishes $O(2^{2n/3})$ bound for HAIFA hash preimage resistance</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-27-into-the-graph-verse-2n"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/3553"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-27-into-the-graph-verse-2n</id>
+    <updated>2026-12-22T21:59:53+00:00</updated>
+    <summary type="html">&lt;p&gt;This work proves a $O(2^{2n/3})$ lower bound on the preimage resistance of the XOR combiner of two HAIFA-like hash functions in ideal model settings. The authors formulate a novel layered graph framework to trace adversary query transcripts across state transitions. This result narrows the theoretical security gap and demonstrates that HAIFA provides superior preimage security over Merkle-Damgård under XOR combination.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3553&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>3T-DSS Enables Efficient Lattice Homomorphic Signatures for Arithmetic Circuits</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-27-3t-dss-enabling-lattice-based"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/3357"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-27-3t-dss-enabling-lattice-based</id>
-    <updated>2026-12-14T09:54:02+00:00</updated>
-    <summary type="html">&lt;p&gt;This paper presents two lattice-based homomorphic signature schemes for arithmetic circuits under standard lattice assumptions. By restricting sampling to three preimages per message, the constructions drastically reduce signature generation overhead.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3357&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #post-quantum&lt;/p&gt;</summary>
+    <title>Maximal Homogeneous Layering achieves record depth-9 AES substitution box circuit</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-07-lowering-depth-for-large-substitution"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/3520"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-07-lowering-depth-for-large-substitution</id>
+    <updated>2026-12-21T22:40:55+00:00</updated>
+    <summary type="html">&lt;p&gt;The authors present a four-pass circuit optimization method based on Maximal Homogeneous Layering (MHL) to reduce the depth of 7-bit and 8-bit substitution boxes over pure logic bases. For the standard AES SBox, the method achieves a record-low depth of 9 at AND-depth 3 with 975 gates over 2-input pure gates, beating previous bounds. It also significantly lowers logic depth for SM4 and SNOW 3G SBoxes.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3520&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>New algorithms directly enumerate lattice boxes eliminating exponential overhead</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-37-chord-reduction-efficient-enumeration-in"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/3087"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-37-chord-reduction-efficient-enumeration-in</id>
-    <updated>2026-11-27T20:03:44+00:00</updated>
-    <summary type="html">&lt;p&gt;This work introduces chord reduction and chord sieve algorithms for direct enumeration of axis-parallel boxes in lattice-based cryptography. The authors demonstrate that traditional enclosing Euclidean ball approximations incur a multiplicative overhead of at least $(\pi e/2)^{d/2}/(6\sqrt{d})$. They also prove that determining whether an enumeration tree node is live is NP-hard.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3087&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #post-quantum #algorithms&lt;/p&gt;</summary>
+    <title>Winter Solstice: A Compact Constant-Sum Winternitz One-Time Signature for Quantum-Secure Blockchains</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-47-winter-solstice-a-compact-constant"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.35465"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-47-winter-solstice-a-compact-constant</id>
+    <updated>2026-12-21T18:47:52+00:00</updated>
+    <summary type="html">&lt;p&gt;We describe Winter Solstice, a quantum-secure signature scheme in the Winternitz One-Time Signature (WOTS) family, whose length and verification costs, when optimized based on the security needs associated with blockchain token transfers, approach those of ECDSA. Winter Solstice is based on a collection of technical constructions that provide enough security.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.35465&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #consensus&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>MC2 framework accelerates Shamir-based multi-party machine learning via mixed bitwidths</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-17-mc2-efficient-and-scalable-multi"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/3304"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-17-mc2-efficient-and-scalable-multi</id>
-    <updated>2026-12-11T03:53:38+00:00</updated>
-    <summary type="html">&lt;p&gt;The authors propose MC2, a semi-honest secure multi-party computation framework designed for scalable neural network inference in the honest-majority setting. MC2 reduces overhead by evaluating linear layers over high-bitwidth fields while evaluating nonlinear layers and comparisons over optimized low-bitwidth auxiliary fields. A novel single-round modulus conversion protocol for Shamir secret sharing enables efficient field switching, yielding significant execution speedups.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3304&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography&lt;/p&gt;</summary>
+    <title>When Agent Records Cannot Identify an Origin: Observational Equivalence, Evidence Dependency and Evaluative Reporting in Multi-Agent Incident Forensics</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-57-when-agent-records-cannot-identify"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.35142"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-57-when-agent-records-cannot-identify</id>
+    <updated>2026-12-21T16:29:59+00:00</updated>
+    <summary type="html">&lt;p&gt;Autonomous multi-agent systems built on large language models delegate tasks, spawn subordinate agents, exchange intermediate claims and propagate compromised states. After an incident, the surviving records may be incomplete, mutually dependent, false, or cryptographically intact without preserving the causal origin of the event.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.35142&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #ml-theory #agents #llm&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>CA3: Progressive APT Investigation Using a Forensic Memory Graph</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-67-ca3-progressive-apt-investigation-using"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.34696"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-67-ca3-progressive-apt-investigation-using</id>
-    <updated>2026-12-21T12:50:48+00:00</updated>
-    <summary type="html">&lt;p&gt;Advanced persistent threats (APTs) pose increasing risks to information infrastructure. APT investigation systems typically follow an attack-detection-to-reconstruction pipeline.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.34696&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #topology&lt;/p&gt;</summary>
+    <title>Balanced-FORS for `leanSPHINCS`: 7.22× to 28.44× more signing capacity with a signer-side bitmap</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-67-balanced-fors-for-leansphincs-7"/>
+    <link rel="related" href="https://ethresear.ch/t/balanced-fors-for-leansphincs-7-22x-to-28-44x-more-signing-capacity-with-a-signer-side-bitmap/26520"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-67-balanced-fors-for-leansphincs-7</id>
+    <updated>2026-12-22T17:36:07+00:00</updated>
+    <summary type="html">&lt;p&gt;At 100 signing requests per second, a leanSPHINCS key reaches its upstream request limit in 21.78 minutes on STANDARD or 3.93 days on AUTOMATED . At that point, at least 87.5% and 96.8% of the respective FORS slots are still empty.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/balanced-fors-for-leansphincs-7-22x-to-28-44x-more-signing-capacity-with-a-signer-side-bitmap/26520&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #cryptography #rust #python&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Multiplayer Lotteries Without Advanced Cryptography</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-87-multiplayer-lotteries-without-advanced-cryptography"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.32948"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-87-multiplayer-lotteries-without-advanced-cryptography</id>
-    <updated>2026-12-20T07:07:35+00:00</updated>
-    <summary type="html">&lt;p&gt;Tournament lotteries select winners on chain using players&amp;apos; secrets: two players settle a duel by commit-reveal, and winners advance through a bracket with aggregate weight. We study fairness with multiple prizes, weighted stakes, adaptive pairings, and players who join, top up, or exit.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.32948&quot;&gt;arXiv CS (Formal Languages, Logic &amp;amp; Verification)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #distributed-systems #decision-theory #logic&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>RESynth Classifies EDA Synthesis Tools From Gate Level Netlists With 98 Percent Accuracy</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-57-resynth-reverse-engineering-netlists-for"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.34742"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-57-resynth-reverse-engineering-netlists-for</id>
-    <updated>2026-12-21T13:15:14+00:00</updated>
-    <summary type="html">&lt;p&gt;RESynth combines hyperdimensional computing (HDC) and graph neural networks (GNN) to reverse-engineer gate-level netlists and identify the logic synthesis tool used. The framework introduces a novel bidirectional graph encoding alongside path, ring, and star encodings to capture structural artifacts left by synthesis tools. Evaluated on 99 RTL designs across open-source and commercial tools, RESynth achieved 98.2% accuracy with HDC and 96.4% with GNN.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.34742&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #ml-theory #databases&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>FraudZero Enables Cross-Institution Fraud Reporting via Verifiable Aggregation</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-47-fraudzero-taxonomy-guided-privacy-preserving"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.34805"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-47-fraudzero-taxonomy-guided-privacy-preserving</id>
-    <updated>2026-12-21T13:47:40+00:00</updated>
-    <summary type="html">&lt;p&gt;FraudZero combines standardized fraud taxonomy with verifiable distributed aggregation functions (VDAFs) using Prio3 across three independently operated aggregators. Financial institutions locally encode secret-shared inputs, allowing an authorized collector to reconstruct bounded sums and Boolean counts without exposing individual records. Under a sequential benchmark harness, the prototype achieved end-to-end throughputs of 17.1 inputs/s for sums and 10.0 inputs/s for counts at 10,000 synthetic inputs.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.34805&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography&lt;/p&gt;</summary>
+    <title>Black-Box SRI Test Shows Limits in Detecting Text Watermarks</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-37-signals-and-limits-of-black"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.35509"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-37-signals-and-limits-of-black</id>
+    <updated>2026-12-21T18:58:36+00:00</updated>
+    <summary type="html">&lt;p&gt;Researchers analyzed the SRI black-box watermark detection method, which evaluates prefix-biased token choices, on open and proprietary large language models. Tests on Qwen3-4B and Gemma 2-2B revealed that the method generated false negatives and false positives due to intrinsic prefix preferences. Evaluations on Gemini 3.1 Flash-Lite and Claude models showed inconsistent results, indicating that prefix preference alone is insufficient to confirm text watermarking.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.35509&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #llm&lt;/p&gt;</summary>
   </entry>
 </feed>

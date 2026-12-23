@@ -5,79 +5,77 @@
   <link href="https://latifkedi.github.io/ahbar/feed/area-ai.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/area-ai.xml</id>
-  <updated>2026-12-22T09:03:57.326177147+00:00</updated>
+  <updated>2026-12-23T02:30:30.770502356+00:00</updated>
   <entry>
-    <title>Open Source LLM Project Solicits AI Agent Logs</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-32-upload-your-agent-logs-to"/>
-    <link rel="related" href="https://commontraces.org/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-32-upload-your-agent-logs-to</id>
-    <updated>2026-12-21T19:52:37Z</updated>
-    <summary type="html">&lt;p&gt;This post requests users to submit AI agent execution logs to support open-source large language model research.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://commontraces.org/&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-source&lt;/p&gt;</summary>
+    <title>Unified LLM judging and MegaCode benchmark correct code retrieval evaluation bias</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-02-hidden-positives-why-code-retrieval"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.33656"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-02-hidden-positives-why-code-retrieval</id>
+    <updated>2026-12-19T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;The paper identifies systemic false negative labeling in code retrieval benchmarks, where 58.9% to 92.6% of relevant candidates are unlabelled in original ground truths. To resolve this, the authors propose a unified LLM-judge re-annotation protocol and build MegaCode, a dataset with 193M positive pairs used to train contrastive embedding models scaling from 0.5B to 7B parameters. The fine-tuned 0.5B model outperforms prior open baseline models up to 8B parameters in MRR@10, while the 7B variant beats top baselines by 4.6 points.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.33656&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #rag&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>CyberPlayground Benchmarks Repository Level AI Agent Vulnerability Discovery</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-02-cyberplayground-a-controllable-benchmark-for"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.18102"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-02-cyberplayground-a-controllable-benchmark-for</id>
-    <updated>2026-12-10T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;CyberPlayground provides 178 audit tasks and 501 synthesized vulnerabilities across 90 real-world open-source repositories to benchmark agentic security auditing. It generates novel repository-wide security flaws and multi-file interaction patterns rather than relying on known CVEs. Evaluation of nine frontier models reveals that the top-performing model achieves a verified recall of only 61.7%.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.18102&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #agents #llm&lt;/p&gt;</summary>
+    <title>Handbook synthesizes spatial intelligence foundations across vision multimodal AI and robotics</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-12-spatial-intelligence-foundations-architectures-methodologies"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.31362"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-12-spatial-intelligence-foundations-architectures-methodologies</id>
+    <updated>2026-12-17T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;This comprehensive handbook systematically structures the domain of spatial intelligence into five unified parts. It covers spatially aware cross-modal representations across 2D, 3D, language, and audio, as well as perception, reasoning, and generation pipelines. The work outlines application domains spanning robotics, virtual environments, geospatial systems, and biomedical engineering alongside future research gaps.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.31362&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-vision #robotics #llm&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>SwiftWAM delivers real-time robotic manipulation via rolling multi-horizon flow matching</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-12-swiftwam-rolling-multi-horizon-latent"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.29342"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-12-swiftwam-rolling-multi-horizon-latent</id>
-    <updated>2026-12-16T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;The authors introduce SwiftWAM, a latent flow-matching world-action model trained from scratch on compact frozen visual features for low-latency robotic manipulation. The system updates near-term and far-horizon plans using a single rolling denoising step per frame, passing near-term actions to a language-blind inverse dynamics model. Evaluated across RoboTwin 2.0 and LIBERO benchmarks, it matches or exceeds multi-billion parameter models while running at 15–30 Hz on a single RTX 4090 GPU.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.29342&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #robotics #reinforcement-learning&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>CoSiT Framework Improves Real-Robot Manipulation via Generative Video Simulation</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-22-cosit-construct-simulate-and-transfer"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.34071"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-22-cosit-construct-simulate-and-transfer</id>
+    <title>SciDet-Bench establishes benchmark for AI-generated academic text detection robustness</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-22-scidet-bench-benchmarking-ai-generated"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.35160"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-22-scidet-bench-benchmarking-ai-generated</id>
     <updated>2026-12-20T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;CoSiT constructs 3D scenes from real-world visual inputs, simulates physics interactions, and renders photorealistic proxy videos using an autoregressive video diffusion model. Real-robot experiments demonstrated that policy training with simulation records reduced active execution time by 39.7%.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.34071&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #robotics #reinforcement-learning&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;The authors introduce SciDet-Bench to systematically evaluate AI text detectors against realistic academic writing workflows and evasion techniques. The benchmark evaluates 8 generators across 4 writing tasks and 6 humanization strategies on 1,000 baseline paragraphs. Results reveal that only 3 out of 27 existing detectors achieve recall above 50% at a 5% false-positive rate.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.35160&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Variational inference framework quantifies uncertainty in physics-constrained machine learning</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-42-simultaneous-estimation-and-uncertainty-quantification"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.35431"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-42-simultaneous-estimation-and-uncertainty-quantification</id>
-    <updated>2026-12-21T18:33:52+00:00</updated>
-    <summary type="html">&lt;p&gt;The authors introduce VI-PCML, a variational inference framework that solves a single stochastic programming problem to simultaneously estimate parameters and quantify uncertainty in physics-constrained machine learning. They implement a second-order trust-region method solving sequential sample average approximations. Tested across chemical engineering benchmark tasks, the approach converged 27 times faster than Adam while recovering accurate physical parameters.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.35431&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #optimization&lt;/p&gt;</summary>
+    <title>Active 3D Visuomotor Problem-Solving: Block-Copying Revisited</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-32-active-3d-visuomotor-problem-solving"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.36156"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-32-active-3d-visuomotor-problem-solving</id>
+    <updated>2026-12-22T02:44:18+00:00</updated>
+    <summary type="html">&lt;p&gt;Although humans and now machines (let alone many animals) can perform interesting and useful visual tasks using single images as the only input, the full breadth of human visual intelligence depends on our dynamic connection with the physical world around us. We both visually probe our 3D world and manipulate its spatial geometry depending on how we seek to achieve our goals.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.36156&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #neuroscience #computer-vision #robotics&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Statistical and numerical precision for scaling classical IQP training on GPUs</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-72-statistical-and-numerical-precision-for"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.35464"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-72-statistical-and-numerical-precision-for</id>
-    <updated>2026-12-21T18:47:43+00:00</updated>
-    <summary type="html">&lt;p&gt;Instantaneous quantum polynomial-time (IQP) circuits can be trained classically with the maximum mean discrepancy (MMD), even when sampling from them is conjectured to be hard. Each training step estimates the loss from two Monte Carlo averages, drawing reference samples for circuit expectations and observables for the kernel, while floating-point precision governs rounding error.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.35464&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #quantum-computing #ml-theory&lt;/p&gt;</summary>
+    <title>Who Is Watching Now, LLM or Human? How People Supervise AI Agents Once Approval Is Automated</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-52-who-is-watching-now-llm"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.36092"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-52-who-is-watching-now-llm</id>
+    <updated>2026-12-22T01:24:27+00:00</updated>
+    <summary type="html">&lt;p&gt;AI coding agents ask people to approve their actions through permission requests, also called approval prompts, and people approve almost all of them. One vendor calls the result approval fatigue.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.36092&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #software-architecture #agents #llm&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>$χ_0$: Empirical Laws Guide Atomistic Modeling at Scale</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-82-0-empirical-laws-guide-atomistic"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.35451"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-82-0-empirical-laws-guide-atomistic</id>
-    <updated>2026-12-21T18:44:42+00:00</updated>
-    <summary type="html">&lt;p&gt;Computational modeling underpins advances across physics, chemistry, and materials science, and growing quantum mechanical datasets and compute create an opportunity for more general atomistic models.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.35451&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #materials-science #genomics-proteins&lt;/p&gt;</summary>
+    <title>Duet: Harmonizing Compute and Memory Demands for LLM Decoding</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-62-duet-harmonizing-compute-and-memory"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.35933"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-62-duet-harmonizing-compute-and-memory</id>
+    <updated>2026-12-21T22:13:16+00:00</updated>
+    <summary type="html">&lt;p&gt;The autoregressive decoding phase dominates the cost of serving large language models, and production systems execute it under continuous batching and prefill-decoding disaggregation. In this setting, the operators of a transformer block respond to batching in opposite ways.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.35933&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #distributed-systems #ml-theory #llm&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Exact Gaussian Tilted Sampling Bounds Proved Dimension-Free Under Lipschitz Continuity</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-52-the-dimension-free-query-complexity"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.35381"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-52-the-dimension-free-query-complexity</id>
-    <updated>2026-12-21T18:10:54+00:00</updated>
-    <summary type="html">&lt;p&gt;This study establishes that drawing exact samples from measures proportional to $e^f D
-
-\gamma_d$ with an $L$-Lipschitz function $f$ has an optimal dimension-free query complexity of $\Theta(L e^{L^2/8})$. The same bound holds for any fixed total variation error under one, demonstrating that exact and approximate sampling share the same complexity up to constant factors. For $L=1$, an exact sampler is constructed requiring under 164 scalar evaluations in expectation across all dimensions without needing convexity or differentiability.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.35381&quot;&gt;arXiv Statistical Machine Learning (stat.ML)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #probability-stats&lt;/p&gt;</summary>
+    <title>Unlocking Prefix Sharing in Time Series Foundation Models</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-72-unlocking-prefix-sharing-in-time"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.34053"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-72-unlocking-prefix-sharing-in-time</id>
+    <updated>2026-12-21T05:22:31+00:00</updated>
+    <summary type="html">&lt;p&gt;Time series foundation models (TSFMs) use the same history to draw many sample paths or forecast under different scenarios of future covariates, yet most implementations recompute that history per forecast. Language models avoid this by reusing the key-value (KV) cache of a shared prompt, but such reuse is exact only if the representation of the history does not depend on what differs between forecasts.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.34053&quot;&gt;arXiv Statistical Machine Learning (stat.ML)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Kernel Estimator Constructs Optimal Variance Swaps Achieving 0.81 Sharpe Ratio</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-62-optimal-variance-swaps"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.33918"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-62-optimal-variance-swaps</id>
-    <updated>2026-12-21T03:22:09+00:00</updated>
-    <summary type="html">&lt;p&gt;This paper develops a nonparametric RKHS estimator to derive the maximal Sharpe ratio generalized variance swap using a single convex contract function for static option replication and dynamic underlying hedging. The investment problem is framed as projecting a unit payoff onto the closed convex cone of achievable swap payoffs, with finite-sample statistical consistency established under temporal dependence. In S&amp;amp;P 500 index options (1997–2023), the long monthly contract achieves an out-of-sample annualized Sharpe ratio of 0.81 compared to -0.41 for VIX futures.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.33918&quot;&gt;arXiv Statistical Machine Learning (stat.ML)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #econometrics&lt;/p&gt;</summary>
+    <title>MedPreceptor: Decoupled Process Supervision for Active Clinical Inquiry in Multi-Turn Medical Consultations</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-82-medpreceptor-decoupled-process-supervision-for"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.36143"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-82-medpreceptor-decoupled-process-supervision-for</id>
+    <updated>2026-12-22T02:29:01+00:00</updated>
+    <summary type="html">&lt;p&gt;Effective medical consultation requires clinicians to elicit key information across multiple turns. Both clinicians and medical large language models (LLMs) can repeat questions, overlook relevant evidence, or reach a diagnosis prematurely.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.36143&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Theoretical Model Explains Prediction and Control Dissociation in Neural Models</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-42-when-good-brain-predictors-make"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.36122"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-42-when-good-brain-predictors-make</id>
+    <updated>2026-12-22T01:59:56+00:00</updated>
+    <summary type="html">&lt;p&gt;Researchers analyzed linear teacher-student models to explain why predictive accuracy in neural encoding models fails to guarantee effective stimulus control. Using deterministic equivalents for ridge regression, they established that control optimal and prediction optimal regularization satisfy distinct spectral conditions. A Jacobian-based gradient-geometry diagnostic was constructed to successfully predict in vivo neural control better than held-out predictive accuracy.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.36122&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #neuroscience #computer-vision&lt;/p&gt;</summary>
   </entry>
 </feed>

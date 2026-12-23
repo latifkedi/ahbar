@@ -5,29 +5,37 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-kernel-os.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-kernel-os.xml</id>
-  <updated>2026-12-22T09:03:57.326177147+00:00</updated>
+  <updated>2026-12-23T02:30:30.770502356+00:00</updated>
   <entry>
-    <title>Git Release 2.98.0 Introduces Subcommands and Interface Updates</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-05-git-2-98-0-released"/>
-    <link rel="related" href="https://lwn.net/Articles/1115628/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-05-git-2-98-0-released</id>
-    <updated>2026-12-21T18:07:43+00:00</updated>
-    <summary type="html">&lt;p&gt;Git 2.98.0 has been released with contributions from 161 developers. Key updates include a squash subcommand for git history, a new tutorial by Julia Evans, and command-line interface standardization. This version bump sets up the project roadmap towards its 3.0 release scheduled for 2027.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1115628/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #software-architecture&lt;/p&gt;</summary>
+    <title>AI-assisted proof framework enables machine verification of Android pKVM hypervisor</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-05-machine-checked-security-and-correctness"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.35739"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-05-machine-checked-security-and-correctness</id>
+    <updated>2026-12-21T19:46:55+00:00</updated>
+    <summary type="html">&lt;p&gt;Researchers completed the first machine-checked formal verification of Android&amp;apos;s pKVM hypervisor using the Rocq proof assistant. They introduced ownership-conditional rely-guarantee techniques, virtualization-aware Arm machine models, and a multi-agent AI framework to synthesize hundreds of thousands of proof lines. The independent machine check confirmed confidentiality, integrity, and virtualization equivalence while exposing over forty bugs and vulnerabilities.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.35739&quot;&gt;arXiv CS (Formal Languages, Logic &amp;amp; Verification)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #logic #kernel-os #formal-proofs&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>OpenWrt 25.12.7 patches unauthenticated root execution flaw in uHTTPd</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-45-openwrt-25-12-7-fixes"/>
-    <link rel="related" href="https://lwn.net/Articles/1115634/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-45-openwrt-25-12-7-fixes</id>
-    <updated>2026-12-21T19:48:17+00:00</updated>
-    <summary type="html">&lt;p&gt;OpenWrt has released version 25.12.7 to address a critical security vulnerability in the uHTTPd web server that enabled unauthenticated remote command execution as root. While default firewall rules block WAN access, local attackers on the LAN could exploit the flaw. Immediate upgrades are recommended across affected devices.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1115634/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #infosec #networking&lt;/p&gt;</summary>
+    <title>[$] Finding human contributors in the age of LLMs</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-35-finding-human-contributors-in-the"/>
+    <link rel="related" href="https://lwn.net/Articles/1114205/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-35-finding-human-contributors-in-the</id>
+    <updated>2026-12-22T14:47:13+00:00</updated>
+    <summary type="html">&lt;p&gt;Yoshifumi Yamaguchi is a contributor to the OpenTelemetry project and a maintainer of the locale team that manages Japanese translations for its documentation. At the 2026 Open Source Summit Japan , he explained that the project has plenty of users, but has struggled to get those users to make the leap to becoming contributors.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1114205/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #llm&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Linux Kernel 7.4 Release Sets Activity Record With 23,816 Changesets</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-55-some-7-4-kernel-development"/>
-    <link rel="related" href="https://lwn.net/Articles/1114209/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-55-some-7-4-kernel-development</id>
-    <updated>2026-12-21T15:19:30+00:00</updated>
-    <summary type="html">&lt;p&gt;The Linux 7.4 kernel development cycle concluded with 23,816 non-merge changesets pulled into the mainline repository. This development push added a net total of 755,000 lines of code at a rate of nearly 16 patches per hour over 63 days. The statistics highlight code contributions across recent kernel cycles, including updates from the 5.15 and 5.10 stable trees.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1114209/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #software-architecture #open-source&lt;/p&gt;</summary>
+    <title>Zotero 11 launches with multi-window support and 50% faster library loading</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-25-zotero-11-released"/>
+    <link rel="related" href="https://lwn.net/Articles/1115788/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-25-zotero-11-released</id>
+    <updated>2026-12-22T16:14:34+00:00</updated>
+    <summary type="html">&lt;p&gt;The open-source reference manager Zotero has been updated to version 11. Key feature additions include multi-window support, advanced quick search syntax, and expanded date formatting options. Benchmarks show a 50% reduction in load time for 50,000-item libraries and up to 30% lower startup memory utilization.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1115788/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #software-architecture #open-source&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Unpatched security vulnerability reported in Forgejo Actions continuous integration system</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-15-unpatched-vulnerability-affecting-forgejo-instances"/>
+    <link rel="related" href="https://lwn.net/Articles/1115798/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-15-unpatched-vulnerability-affecting-forgejo-instances</id>
+    <updated>2026-12-22T21:55:36+00:00</updated>
+    <summary type="html">&lt;p&gt;The Forgejo code-collaboration project disclosed an unpatched security vulnerability within its Forgejo Actions continuous-integration subsystem. Authenticated users can exploit this vulnerability, leading maintainers to advise administrators to temporarily disable the feature. Detailed technical information and patch timelines have not yet been released.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1115798/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #infosec #software-architecture&lt;/p&gt;</summary>
   </entry>
 </feed>

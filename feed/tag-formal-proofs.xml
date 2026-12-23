@@ -5,13 +5,53 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-formal-proofs.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-formal-proofs.xml</id>
-  <updated>2026-12-22T09:03:57.326177147+00:00</updated>
+  <updated>2026-12-23T02:30:30.770502356+00:00</updated>
   <entry>
-    <title>Slean toolchain released for faster Lean 4 workflow execution</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-22&amp;item=2026-12-22-13-slean-a-faster-drop-in"/>
-    <link rel="related" href="https://github.com/vjeux/slean"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-22-13-slean-a-faster-drop-in</id>
-    <updated>2026-12-20T22:13:35Z</updated>
-    <summary type="html">&lt;p&gt;The title announces slean, described as a faster drop-in toolchain implementation for the Lean 4 interactive theorem prover.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://github.com/vjeux/slean&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #formal-proofs #software-architecture&lt;/p&gt;</summary>
+    <title>Strict rule-implication over Grounded Arithmetic yields machine-checked consistency proofs</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-03-strict-rule-implication-over-grounded"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.36035"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-03-strict-rule-implication-over-grounded</id>
+    <updated>2026-12-22T00:06:11+00:00</updated>
+    <summary type="html">&lt;p&gt;This study extends Inductive Grounded Arithmetic (IGA) by introducing a strict rule-implication operator based on guarded table lookups to avoid Curry&amp;apos;s paradox. The formal system is sound, complete, and decidable for primitive recursive table coders, enabling proof of its own consistency and ordinal well-foundedness properties. Key theorems, including proofs surpassing systems like $\mathrm{ID}_ω$, are formally verified in the Isabelle/HOL proof assistant.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.36035&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #logic #compilers #formal-proofs&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>ORBIT: Exact Symmetry Reduction for Distributed Training Simulation</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-33-orbit-exact-symmetry-reduction-for"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.36121"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-33-orbit-exact-symmetry-reduction-for</id>
+    <updated>2026-12-22T01:59:50+00:00</updated>
+    <summary type="html">&lt;p&gt;Message-level simulators of distributed training replay one trace per rank, so their cost grows with the simulated cluster. Most ranks perform the same operations, but a rank can be omitted only if its messages still arrive at the right times, which depends on the placement of the ranks.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.36121&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #distributed-systems #computer-architecture #formal-proofs&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>AI-assisted proof framework enables machine verification of Android pKVM hypervisor</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-05-machine-checked-security-and-correctness"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.35739"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-05-machine-checked-security-and-correctness</id>
+    <updated>2026-12-21T19:46:55+00:00</updated>
+    <summary type="html">&lt;p&gt;Researchers completed the first machine-checked formal verification of Android&amp;apos;s pKVM hypervisor using the Rocq proof assistant. They introduced ownership-conditional rely-guarantee techniques, virtualization-aware Arm machine models, and a multi-agent AI framework to synthesize hundreds of thousands of proof lines. The independent machine check confirmed confidentiality, integrity, and virtualization equivalence while exposing over forty bugs and vulnerabilities.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.35739&quot;&gt;arXiv CS (Formal Languages, Logic &amp;amp; Verification)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #logic #kernel-os #formal-proofs&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Swap-then-count method machine-checks black-box cryptographic separations in EasyCrypt</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-17-swap-then-count-machine-checking"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/3548"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-17-swap-then-count-machine-checking</id>
+    <updated>2026-12-22T17:52:15+00:00</updated>
+    <summary type="html">&lt;p&gt;The authors introduce the swap-then-count proof technique to establish machine-checked black-box separations in cryptography using EasyCrypt. By swapping a hidden point with a uniform random point and analyzing adversary query distributions, they formalize proofs for one-way permutations and public-versus-secret-coin collision resistance. For Simon&amp;apos;s separation, they tighten the inversion bound to $(1+2q+6q^2)/N$, improving previous bounds while uncovering a information leak in prior public-coin separation finders.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3548&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #formal-proofs&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Online Queue-Position Estimation from Level-2 Order Books Using Level-3 Supervision</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-58-online-queue-position-estimation-from"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.36065"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-58-online-queue-position-estimation-from</id>
+    <updated>2026-12-22T00:54:34+00:00</updated>
+    <summary type="html">&lt;p&gt;Passive limit-order execution depends on the volume resting ahead in the price-level queue, which is exact in order-by-order (Level-3, L3) feeds but unobservable in aggregated depth-by-price (Level-2, L2) feeds. Existing L2 backtesters and execution engines either assume fixed heuristics based on queue fraction or ignore cancellations altogether.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.36065&quot;&gt;arXiv Quantitative Finance (q-fin.ST, q-fin.MF, q-fin.TR, q-fin.EC)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #quant-finance #ml-theory #formal-proofs&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Escaping the Lean web editor&apos;s sandbox</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-45-escaping-the-lean-web-editor"/>
+    <link rel="related" href="https://blog.trailofbits.com/2026/12/22/escaping-the-lean-web-editors-sandbox/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-45-escaping-the-lean-web-editor</id>
+    <updated>2026-12-22T12:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;We found a sandbox escape bug in Lean’s web editor that allows one user’s session to read messages created in another user’s session, breaking the editor’s intended isolation. The issue was caused by a missing flag in the editor’s sandbox configuration, which affected the interprocess communication (IPC) message queue.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://blog.trailofbits.com/2026/12/22/escaping-the-lean-web-editors-sandbox/&quot;&gt;Trail of Bits Security Research&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #formal-proofs&lt;/p&gt;</summary>
   </entry>
 </feed>
