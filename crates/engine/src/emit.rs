@@ -1255,7 +1255,9 @@ mod tests {
             }
             let issue: DailyIssue = serde_json::from_str(&text)
                 .unwrap_or_else(|e| panic!("{}: {e}", entry.path().display()));
-            assert!(!issue.items.is_empty());
+            // An issue whose records were withdrawn carries a note instead.
+            let withdrawn = text.contains("\"correction\":");
+            assert_eq!(issue.items.is_empty(), withdrawn, "{}", entry.path().display());
             loaded += 1;
         }
         assert!(loaded > 0);

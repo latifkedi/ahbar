@@ -486,7 +486,14 @@ async fn fetch_single_source(
 }
 
 fn parse_rss_or_atom(bytes: &[u8], src: &SourceDescriptor) -> Result<Vec<RawCandidate>, String> {
-    let feed = feed_rs::parser::parse(bytes).map_err(|e| e.to_string())?;
+    // Some publishers write "R&D." unescaped, which a strict XML parser rejects for the whole
+    // feed (ECB, every day). Only then are the lone ampersands escaped and the feed read again.
+    let feed = match feed_rs::parser::parse(bytes) {
+        Ok(feed) => feed,
+        Err(e) => escape_lone_ampersands(bytes)
+            .and_then(|fixed| feed_rs::parser::parse(fixed.as_slice()).ok())
+            .ok_or_else(|| e.to_string())?,
+    };
     let mut out = Vec::new();
 
     for entry in feed.entries.into_iter().take(35) {
@@ -494,6 +501,8 @@ fn parse_rss_or_atom(bytes: &[u8], src: &SourceDescriptor) -> Result<Vec<RawCand
             .title
             .map(|t| clean_html_text(&t.content))
             .unwrap_or_default();
+        // LWN marks subscriber articles with "[$]"; it is not part of the headline.
+        let raw_title = raw_title.strip_prefix("[$] ").map(str::to_string).unwrap_or(raw_title);
         if raw_title.is_empty() {
             continue;
         }
@@ -794,7 +803,24 @@ pub fn clean_html_text(raw: &str) -> String {
         text.push_str(node);
         text.push(' ');
     }
-    normalize_whitespace(&text)
+    let text = normalize_whitespace(&text);
+    // Aeon ends each feed excerpt with a link label.
+    text.strip_suffix("Read on Aeon").map(|t| t.trim_end().to_string()).unwrap_or(text)
+}
+
+/// `None` when there is nothing to escape or the bytes are not UTF-8. CDATA sections are left alone.
+fn escape_lone_ampersands(bytes: &[u8]) -> Option<Vec<u8>> {
+    static RE: OnceLock<Option<Regex>> = OnceLock::new();
+    let re = RE
+        .get_or_init(|| {
+            Regex::new(r"(?s)<!\[CDATA\[.*?\]\]>|&(?:#[0-9]+|#x[0-9a-fA-F]+|[A-Za-z][A-Za-z0-9]*);|&").ok()
+        })
+        .as_ref()?;
+    let text = std::str::from_utf8(bytes).ok()?;
+    let fixed = re.replace_all(text, |c: &regex::Captures| {
+        if &c[0] == "&" { "&amp;".to_string() } else { c[0].to_string() }
+    });
+    (fixed != text).then(|| fixed.into_owned().into_bytes())
 }
 
 pub fn normalize_whitespace(s: &str) -> String {
@@ -926,6 +952,19 @@ mod tests {
         let mut tags = Vec::new();
         infer_tags_from_text(title, "", &mut tags);
         tags
+    }
+
+    #[test]
+    fn a_lone_ampersand_does_not_cost_the_whole_feed() {
+        let xml = br#"<?xml version="1.0"?><rss version="2.0"><channel><title>t</title>
+<item><title>[$] R&D. &amp; growth</title><link>https://example.org/a</link>
+<description><![CDATA[Fiscal R&D. Read on Aeon]]></description></item></channel></rss>"#;
+        let fixed = escape_lone_ampersands(xml).unwrap();
+        let fixed = String::from_utf8(fixed).unwrap();
+        assert!(fixed.contains("R&amp;D. &amp; growth"));
+        assert!(fixed.contains("<![CDATA[Fiscal R&D. Read on Aeon]]>"));
+        assert!(feed_rs::parser::parse(fixed.as_bytes()).is_ok());
+        assert_eq!(clean_html_text("A summary. Read on Aeon"), "A summary.");
     }
 
     #[test]

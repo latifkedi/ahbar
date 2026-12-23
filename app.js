@@ -1862,7 +1862,7 @@
     var footT = document.getElementById("foot-t");
     if (footT && iss) {
       var sCount = iss.stats ? iss.stats.sources_checked : 0;
-      footT.innerHTML = t.footText(longDate(iss.date, false), sCount);
+      footT.innerHTML = iss.correction ? "" : t.footText(longDate(iss.date, false), sCount);
     }
     var expLbl = document.getElementById("l-exp");
     if (expLbl) expLbl.textContent = t.expLbl;
@@ -2116,9 +2116,16 @@
       );
     }).join("");
 
+    // Nothing left to list: the note and the way back are the whole page.
+    if (state.issue.correction && !allItems.length) {
+      mainEl.innerHTML = '<div class="home">' + oldIssueBar() + correctionBox() + "</div>";
+      return;
+    }
+
     mainEl.innerHTML =
       '<div class="home">' +
         oldIssueBar() +
+        correctionBox() +
         qualityLine() +
         frontHtml +
         tally +
@@ -2244,6 +2251,7 @@
     document.title = n.title + " — Ahbar";
     state.visibleItems = [];
     mainEl.innerHTML =
+      (state.notice.kind === "item-missing" ? correctionBox() : "") +
       '<div class="none" role="alert"><h1>' + esc(n.title) + "</h1><p>" + esc(n.text(day)) + '</p><div class="acts2">' +
         (state.notice.kind === "issue-failed" ? '<button type="button" class="btn primary" data-retry="1">' + esc(t.retry) + "</button>" : "") +
         (state.notice.kind === "item-missing"
@@ -2261,6 +2269,15 @@
     return '<p class="oldbar"><span>' + esc(t.oldIssue(longDate(date, false))) + '</span> <a href="./" data-latest="1">' + esc(t.goLatest) + "</a></p>";
   }
 
+  // An issue whose records were withdrawn says so wherever it is opened.
+  function correctionBox() {
+    var c = state.issue && state.issue.correction;
+    if (!c) return "";
+    var trk = state.lang === "tr";
+    return '<div class="none correction" role="note"><h2>' + (trk ? "Düzeltme" : "Correction") + "</h2><p>" +
+      esc(trk ? c.note_tr : c.note_en) + "</p></div>";
+  }
+
   function renderFilteredView(mainEl) {
     var t = tr();
     var allItems = state.issue.items || [];
@@ -2270,6 +2287,12 @@
 
     var crumbHome = '<p class="crumb"><a href="' + homeHref() + '" data-home="1">' + esc(t.fxHead) + "</a><b>›</b>";
     var headerHtml = "";
+    // Filters and search have nothing to work on in a withdrawn issue.
+    if (state.issue.correction && !allItems.length && !state.savedOnly) {
+      document.title = (state.lang === "tr" ? "Düzeltme" : "Correction") + " — Ahbar";
+      mainEl.innerHTML = '<div class="fieldpage">' + oldIssueBar() + correctionBox() + "</div>";
+      return;
+    }
     if (state.savedOnly) {
       var shelfBar = filtered.length > 0
         ? '<div class="shelfx"><button type="button" class="btn" id="copy-shelf-btn">' + esc(t.shareShelfBtn) + "</button></div>"
@@ -2305,6 +2328,7 @@
     mainEl.innerHTML =
       '<div class="fieldpage">' +
         oldIssueBar() +
+        correctionBox() +
         headerHtml +
         (state.savedOnly ? "" : buildToolbarHtml(filtered.length, allItems.length)) +
         listHtml +
