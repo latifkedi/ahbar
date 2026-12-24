@@ -639,7 +639,12 @@
       qualityCounts: qualityCounts,
       apiBaseFrom: apiBaseFrom,
       isEmail: isEmail,
-      unsubState: unsubState
+      unsubState: unsubState,
+      parseSearchQuery: parseSearchQuery,
+      computeItemSearchScore: function (item, query, lang) {
+        state = { lang: lang || "tr" };
+        return computeItemSearchScore(item, parseSearchQuery(query));
+      }
     };
     return;
   }
@@ -1420,6 +1425,7 @@
     return false;
   }
 
+  // Keys and values are folded too: a Turkish phone keyboard starts the query with "İs:paper".
   function parseSearchQuery(rawQuery) {
     var textTokens = [];
     var filters = {
@@ -1438,14 +1444,14 @@
       if (!part) continue;
       var colon = part.indexOf(":");
       if (colon !== -1) {
-        var key = part.slice(0, colon).toLowerCase();
-        var val = part.slice(colon + 1).toLowerCase();
+        var key = foldDiacritics(part.slice(0, colon));
+        var val = foldDiacritics(part.slice(colon + 1));
         if (key === "author" || key === "yazar") {
-          filters.author = foldDiacritics(val);
+          filters.author = val;
         } else if (key === "area" || key === "alan" || key === "kat") {
-          filters.area = foldDiacritics(val);
+          filters.area = val;
         } else if (key === "tag" || key === "etiket") {
-          filters.tag = foldDiacritics(val.replace(/^#/, ""));
+          filters.tag = val.replace(/^#/, "");
         } else if (key === "min" || key === "score" || key === "puan") {
           filters.minScore = parseFloat(val) || null;
         } else if (key === "is") {
@@ -1467,10 +1473,10 @@
   function computeItemSearchScore(item, queryParsed) {
     var f = queryParsed.filters;
     if (f.area && item.area !== f.area) {
+      // A field's own code means that field only: "cs" is also inside "Physics" and "Economics".
+      if (AREAS.some(function (a) { return a.slug === f.area; })) return 0;
       var aMeta = getArea(item.area);
-      if (!aMeta || (aMeta.slug !== f.area && foldDiacritics(aMeta.tr + " " + aMeta.en).indexOf(f.area) === -1)) {
-        return 0;
-      }
+      if (foldDiacritics(aMeta.tr + " " + aMeta.en).indexOf(f.area) === -1) return 0;
     }
     if (f.tag) {
       var hasTag = (item.tags || []).some(function (t) {
@@ -1496,11 +1502,13 @@
 
     var headFold = foldDiacritics(itemHeadline(item));
     var origFold = foldDiacritics(item.original_title || "");
-    var summaryFold = foldDiacritics(itemSummary(item));
+    // The card prints summary_simple; what can be read there must be findable.
+    var summaryFold = foldDiacritics([itemSummary(item), itemSummarySimple(item), itemSummaryTechnical(item)].join(" "));
+    var sourceFold = foldDiacritics(item.source_name || "");
     var tagsFold = (item.tags || []).map(foldDiacritics).join(" ");
     var authorsFold = (item.authors || []).map(foldDiacritics).join(" ");
     var detailFold = foldDiacritics(
-      (item.detail && (item.detail.problem_context || "") + " " + (item.detail.method_architecture || "")) || ""
+      (item.detail && [item.detail.problem_context, item.detail.method_architecture, item.detail.findings_tradeoffs].join(" ")) || ""
     );
 
     var totalScore = 0;
@@ -1512,6 +1520,7 @@
       if (tagsFold.indexOf(tok) !== -1) tokScore += 7;
       if (authorsFold.indexOf(tok) !== -1) tokScore += 5;
       if (summaryFold.indexOf(tok) !== -1) tokScore += 3;
+      if (sourceFold.indexOf(tok) !== -1) tokScore += 2;
       if (detailFold.indexOf(tok) !== -1) tokScore += 2;
 
       if (tokScore === 0 && tok.length >= 5) {
