@@ -24,8 +24,13 @@ const MIN_BATCH_SIZE: usize = 3;
 const MAX_CALLS_PER_RUN: usize = 15;
 /// Time one run may spend on summaries, waits included.
 const MAX_TOTAL_TIME: Duration = Duration::from_secs(20 * 60);
-/// A nine-record bilingual answer takes most of a minute; the old 18 s limit cut every request.
+/// Limit for a request of up to `RECORDS_PER_TIMEOUT` records; a larger one gets proportionally
+/// more, up to `MAX_REQUEST_TIMEOUT`. Three or four records took 34-102 s on 24.12.2026, so 120 s cut
+/// the nine-record batches: the request was lost, counted against the daily quota all the same, and
+/// the halved batches that followed needed more requests than a day has.
 const REQUEST_TIMEOUT: Duration = Duration::from_secs(120);
+const RECORDS_PER_TIMEOUT: usize = 4;
+const MAX_REQUEST_TIMEOUT: Duration = Duration::from_secs(240);
 /// With less time than this left, a request could not finish anyway.
 const MIN_USEFUL_TIME: Duration = Duration::from_secs(10);
 /// Source text sent per record, in bytes.
@@ -51,6 +56,13 @@ const MAX_OUTAGE_PAUSE: Duration = Duration::from_secs(240);
 const PATIENT_AFTER: usize = 3;
 /// Refusals in a row after which the last provider is given up as well (about a quarter of an hour).
 const MAX_REFUSALS: usize = 8;
+
+/// The completion pass (`--complete-summaries`) shares its quota day with the next morning's issue,
+/// so it may send only this many requests, refused ones included, and only for this long.
+const COMPLETION_MAX_CALLS: usize = 6;
+const COMPLETION_MAX_TIME: Duration = Duration::from_secs(15 * 60);
+/// Refusals in a row that end the completion pass; a 429 ends it at once.
+const COMPLETION_MAX_REFUSALS: usize = 2;
 
 /// Gemini reports a wrong key with HTTP 400.
 const BAD_KEY: &str = "API key not valid";
@@ -146,6 +158,8 @@ pub struct FreeLlmRouter {
     request_timeout: Duration,
     max_calls: usize,
     max_total: Duration,
+    /// Completion pass: every request counts, and a provider that refuses is left alone.
+    frugal: bool,
     run: Mutex<RunState>,
 }
 
@@ -245,8 +259,20 @@ impl FreeLlmRouter {
             request_timeout: REQUEST_TIMEOUT,
             max_calls: MAX_CALLS_PER_RUN,
             max_total: MAX_TOTAL_TIME,
+            frugal: false,
             run: Mutex::default(),
         }
+    }
+
+    /// The same providers with the small budget of the completion pass.
+    pub fn for_completion(mut self) -> Self {
+        self.frugal = true;
+        self.max_calls = COMPLETION_MAX_CALLS;
+        self.max_total = COMPLETION_MAX_TIME;
+        self.max_retries = COMPLETION_MAX_REFUSALS - 1;
+        self.backoff_base = MAX_BACKOFF;
+        self.outage_pause = Duration::ZERO;
+        self
     }
 
     pub fn has_providers(&self) -> bool {
@@ -324,7 +350,7 @@ impl FreeLlmRouter {
         for (idx, provider) in self.providers.iter().enumerate() {
             let mut attempt = 0;
             while !self.with_state(idx, |st| st.disabled) {
-                let Some(timeout) = self.reserve_call() else {
+                let Some(timeout) = self.reserve_call(records.len()) else {
                     return BatchOutcome { evals: records.iter().map(|_| None).collect(), timed_out };
                 };
                 self.pace(idx).await;
@@ -430,11 +456,12 @@ impl FreeLlmRouter {
             || detail.contains(BAD_KEY);
         let patient = self.is_waited_for(idx, failure);
         let refused = matches!(failure, ProviderFailure::Transient | ProviderFailure::RateLimited);
-        if refused {
+        if refused && !self.frugal {
             // Not answered, so not taken from the free quota either; time limits these calls.
             let mut run = self.lock();
             run.calls = run.calls.saturating_sub(1);
         }
+        let max_refusals = if self.frugal { COMPLETION_MAX_REFUSALS } else { MAX_REFUSALS };
         self.with_state(idx, |st| {
             st.refusals = if refused { st.refusals + 1 } else { 0 };
             if !patient {
@@ -446,7 +473,8 @@ impl FreeLlmRouter {
             st.disabled = hopeless
                 || detail.contains("[daily-quota]")
                 || st.rejected_requests >= 2
-                || st.refusals >= MAX_REFUSALS
+                || st.refusals >= max_refusals
+                || (self.frugal && failure == ProviderFailure::RateLimited)
                 || st.consecutive_rate_limits >= RATE_LIMIT_TRIP
                 || st.consecutive_failures >= FAILURE_TRIP;
             st.disabled
@@ -493,9 +521,9 @@ impl FreeLlmRouter {
         self.max_total.saturating_sub(spent)
     }
 
-    /// Takes one request out of the budget and returns how long it may last, or `None` when the
-    /// call budget or the time limit of this run is used up.
-    fn reserve_call(&self) -> Option<Duration> {
+    /// Takes one request for `records` records out of the budget and returns how long it may last,
+    /// or `None` when the call budget or the time limit of this run is used up.
+    fn reserve_call(&self, records: usize) -> Option<Duration> {
         let mut run = self.lock();
         run.started.get_or_insert_with(Instant::now);
         let left = self.time_left(&run);
@@ -508,7 +536,7 @@ impl FreeLlmRouter {
             return None;
         }
         run.calls += 1;
-        Some(self.request_timeout.min(left))
+        Some(timeout_for(self.request_timeout, records).min(left))
     }
 
     /// Sleeps until `min_interval` has passed since this provider's previous call.
@@ -525,12 +553,18 @@ impl FreeLlmRouter {
     }
 }
 
+/// Time a request for `records` records may take, `base` being enough for a small batch.
+fn timeout_for(base: Duration, records: usize) -> Duration {
+    let scaled = base.saturating_mul(records as u32) / RECORDS_PER_TIMEOUT as u32;
+    scaled.min(MAX_REQUEST_TIMEOUT).max(base)
+}
+
 /// Client for LLM requests only: the 18 s limit that suits feeds is far too short here.
 pub fn llm_client() -> Option<Client> {
     Client::builder()
         .user_agent(ENGINE_USER_AGENT)
         .connect_timeout(Duration::from_secs(15))
-        .timeout(REQUEST_TIMEOUT)
+        .timeout(MAX_REQUEST_TIMEOUT)
         .build()
         .ok()
 }
@@ -1097,6 +1131,7 @@ mod tests {
                 request_timeout: Duration::from_secs(5),
                 max_calls: 100,
                 max_total: Duration::from_secs(3600),
+                frugal: false,
                 run: Mutex::default(),
             }
         }
@@ -1618,6 +1653,47 @@ mod tests {
         assert_eq!(r.max_calls, 15);
         assert!(90usize.div_ceil(BATCH_SIZE) < r.max_calls, "a full issue leaves room for repairs");
         assert!((90..=120).contains(&r.request_timeout.as_secs()));
+    }
+
+    #[test]
+    fn a_large_batch_gets_more_time_than_a_small_one() {
+        let limit = |n| timeout_for(REQUEST_TIMEOUT, n).as_secs();
+        assert_eq!([limit(1), limit(3), limit(4)], [120, 120, 120]);
+        assert_eq!([limit(6), limit(BATCH_SIZE), limit(50)], [180, 240, 240]);
+        // A full batch that hangs must still leave most of the run to the others.
+        assert!(MAX_REQUEST_TIMEOUT * 4 < MAX_TOTAL_TIME);
+    }
+
+    /// The completion pass may not eat up the quota of the next morning's issue.
+    #[tokio::test]
+    async fn the_completion_pass_counts_every_request_and_stops_when_it_is_refused() {
+        let frugal = |url: &str| {
+            let mut router = FreeLlmRouter::bare(vec![provider(url)]).for_completion();
+            router.backoff_base = Duration::ZERO;
+            router
+        };
+        let full = || ok((1..=9).map(element).collect());
+
+        let server = MockServer::start((0..9).map(|_| full()).collect()).await;
+        let out = frugal(&server.url).evaluate_all(&Client::new(), &numbered(90)).await;
+        assert_eq!(server.hits(), COMPLETION_MAX_CALLS);
+        assert_eq!(out.iter().flatten().count(), 9 * COMPLETION_MAX_CALLS);
+
+        // Any 429 ends it, not only one that names the daily quota.
+        let limited = ("429 Too Many Requests", "{}".to_string());
+        let server = MockServer::start(vec![full(), limited, full()]).await;
+        let out = frugal(&server.url).evaluate_all(&Client::new(), &numbered(27)).await;
+        assert_eq!((server.hits(), out.iter().flatten().count()), (2, 9));
+
+        // One 503 is repeated, a second one in a row ends it. Refused requests are counted.
+        let busy = || ("503 Service Unavailable", "{}".to_string());
+        let server = MockServer::start(vec![busy(), busy(), full()]).await;
+        frugal(&server.url).evaluate_all(&Client::new(), &numbered(27)).await;
+        assert_eq!(server.hits(), 2);
+        let answers = (0..12).map(|i| if i % 2 == 0 { busy() } else { full() }).collect();
+        let server = MockServer::start(answers).await;
+        let out = frugal(&server.url).evaluate_all(&Client::new(), &numbered(90)).await;
+        assert_eq!((server.hits(), out.iter().flatten().count()), (COMPLETION_MAX_CALLS, 27));
     }
 
     #[tokio::test]

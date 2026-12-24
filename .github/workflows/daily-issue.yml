@@ -9,8 +9,11 @@ on:
     #   - before 05:00 TSİ nothing is built (arXiv and the morning feeds are not in yet);
     #   - the first run from 05:00 TSİ builds today's issue;
     #   - later runs until 12:00 TSİ only resume delivery (the engine is idempotent);
-    #   - after 12:00 TSİ a run exits at once if today's issue is published and the dispatch ledger
-    #     says that the day is delivered ("done:<date>"). Until then it tries again.
+    #   - the first run from 11:00 TSİ (08:00 UTC, when the free Gemini quota is renewed) asks again
+    #     for missing summaries if fewer than half of the records have one, once a day
+    #     ("fill:<date>" in the ledger);
+    #   - after 12:00 TSİ a run exits at once if today's issue is published, needs no such pass and
+    #     the dispatch ledger says that the day is delivered ("done:<date>"). Until then it tries again.
     # Even hourly runs get skipped or delayed for hours, so the morning window (02:00-08:59 UTC =
     # 05:00-11:59 TSİ) has two extra triggers at other off-peak minutes (:41 and :53), i.e. three
     # chances per hour there. Runs queue under the concurrency group below (a running job is never
@@ -84,11 +87,22 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
         run: |
           SKIP=false
+          FILL=false
           # One call: two could fall on either side of midnight.
           read -r TODAY HOUR <<< "$(TZ=Europe/Istanbul date '+%Y-%m-%d %H')"
+          ISSUE="data/issues/${TODAY}.json"
+          # The first "<name>": <number> of the issue file, which is the one in its stats.
+          field() { grep -m1 -oE "\"$1\": *[0-9]+" "$ISSUE" | grep -oE '[0-9]+$' || echo 0; }
+          if [ -f "$ISSUE" ] && [ "$HOUR" -ge 11 ] && ! grep -qs "\"fill:${TODAY}\"" data/dispatch-log.json; then
+            TOTAL=$(field qualified_items)
+            if [ $(($(field llm_count) * 2)) -lt "$TOTAL" ] || [ $(($(field tr_count) * 2)) -lt "$TOTAL" ]; then
+              FILL=true
+              echo "Fewer than half of the records are summarized; asking for the rest once more."
+            fi
+          fi
           if [ "$EVENT_NAME" = "schedule" ]; then
-            if [ -f "data/issues/${TODAY}.json" ]; then
-              if [ "$HOUR" -ge 12 ] && grep -qs "\"done:${TODAY}\"" data/dispatch-log.json; then
+            if [ -f "$ISSUE" ]; then
+              if [ "$FILL" = "false" ] && [ "$HOUR" -ge 12 ] && grep -qs "\"done:${TODAY}\"" data/dispatch-log.json; then
                 SKIP=true
                 echo "Issue ${TODAY} is published and delivered and it is past 12:00 TSİ; nothing to do."
               fi
@@ -98,6 +112,7 @@ jobs:
             fi
           fi
           echo "skip=${SKIP}" >> "$GITHUB_OUTPUT"
+          echo "fill=${FILL}" >> "$GITHUB_OUTPUT"
           # One date for the whole job, so a run across midnight delivers the issue it built.
           echo "date=${TODAY}" >> "$GITHUB_OUTPUT"
 
@@ -139,6 +154,28 @@ jobs:
             FORCE_FLAG="--force-regenerate"
           fi
           cargo run --release -p ahbar-engine -- --root . --date "$ISSUE_DATE" $FORCE_FLAG
+
+      # The issue keeps its number and its records, and nobody gets a second mail: the ledger already
+      # lists them. A forced rebuild has just asked for every summary itself.
+      - name: Complete missing summaries
+        id: fill
+        if: steps.gate.outputs.skip != 'true' && steps.gate.outputs.fill == 'true' && github.event.inputs.force_regenerate != 'true'
+        timeout-minutes: 25
+        env:
+          ISSUE_DATE: ${{ steps.gate.outputs.date }}
+          FREELLMAPI_URL: ${{ secrets.FREELLMAPI_URL }}
+          FREELLMAPI_KEY: ${{ secrets.FREELLMAPI_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_BASE_URL: ${{ secrets.OPENAI_BASE_URL }}
+          OPENAI_MODEL: ${{ secrets.OPENAI_MODEL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          AHBAR_SITE_URL: "https://latifkedi.github.io/ahbar"
+        run: |
+          cargo run --release -p ahbar-engine -- --root . --date "$ISSUE_DATE" --complete-summaries
 
       # Used twice below: for the issue before anything is sent, for the ledger afterwards.
       - name: Prepare the push helper
@@ -279,11 +316,13 @@ jobs:
           bash "$RUNNER_TEMP/commit-and-push.sh" "chore(issue): record deliveries for ${ISSUE_DATE}" \
             data/dispatch-log.json
 
-      # The issue is out either way; a red run is how somebody finds out that it is a poor one.
+      # The issue is out either way; a red run is how somebody finds out that it is a poor one. Only
+      # the completion pass sets this: a morning without quota is mended a few hours later, and the
+      # run that built the issue shows a warning.
       - name: Flag a low-quality issue
-        if: always() && steps.build.outputs.degraded != ''
+        if: always() && steps.fill.outputs.degraded != ''
         env:
-          PROBLEM: ${{ steps.build.outputs.degraded }}
+          PROBLEM: ${{ steps.fill.outputs.degraded }}
         run: |
           echo "::error::${PROBLEM}"
           exit 1
