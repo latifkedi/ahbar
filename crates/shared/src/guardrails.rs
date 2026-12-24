@@ -1,3 +1,4 @@
+use crate::math::{split_math, Segment};
 use serde::{Deserialize, Serialize};
 use std::collections::HashSet;
 use url::Url;
@@ -57,10 +58,15 @@ pub fn is_sponsored_or_clickbait(title: &str, summary: &str, url: &str) -> bool 
     let bad_summary_markers = [
         "this post is sponsored by",
         "thank you to our sponsor",
-        "in partnership with",
+        "paid partnership with",
+        "presented in partnership with",
+        "content in partnership with",
         "use coupon code",
     ];
-    bad_summary_markers.iter().any(|m| s_low.contains(m))
+    // As a label at the start it announces an advertorial. In running text it is ordinary news:
+    // "a telescope built in partnership with NASA".
+    s_low.trim_start().starts_with("in partnership with")
+        || bad_summary_markers.iter().any(|m| s_low.contains(m))
 }
 
 /// Returns `true` if `expr` (the content between single `$ ... $` delimiters)
@@ -95,6 +101,10 @@ pub fn is_likely_latex_math(expr: &str) -> bool {
                 return false;
             }
         }
+        // `$65{,}536$` is LaTeX's way to write a thousands separator; nobody writes money so.
+        if expr.contains("{,}") {
+            return true;
+        }
         // Pure number without math symbols between two `$` is also unlikely to be math if > 6 chars
         if !expr.chars().any(|c| matches!(c, '^' | '_' | '=' | '<' | '>' | '+' | '-' | '*' | '/'))
             && expr.len() > 6
@@ -119,7 +129,61 @@ pub fn sanitize_and_validate_latex(input: &str) -> String {
     // Unescape any previously escaped `\$` before currency numbers so prose stays clean
     text = text.replace("\\$", "$");
 
-    text
+    unwrap_text_commands(&text)
+}
+
+/// Font commands of running text. Abstracts carry them outside formulas, where nothing draws them.
+const TEXT_COMMANDS: [&str; 10] = [
+    "\\emph{", "\\textit{", "\\textbf{", "\\textsf{", "\\texttt{", "\\textsc{", "\\textrm{", "\\textsl{",
+    "\\textnormal{", "\\underline{",
+];
+/// The older form, a switch at the start of a group: `{\em word}`.
+const TEXT_SWITCHES: [&str; 8] =
+    ["{\\em ", "{\\it ", "{\\bf ", "{\\sf ", "{\\tt ", "{\\sc ", "{\\sl ", "{\\rm "];
+
+/// `an \emph{error} and {\em more}` becomes `an error and more`. Formulas and all other braces
+/// stay as they are; a group whose end was cut off with the text loses its beginning too.
+fn unwrap_text_commands(text: &str) -> String {
+    let opener = |s: &str| {
+        TEXT_COMMANDS.iter().chain(&TEXT_SWITCHES).find(|o| s.starts_with(**o)).map(|o| o.len())
+    };
+    if !text.contains('\\') {
+        return text.to_string();
+    }
+    let mut out = String::with_capacity(text.len());
+    // One entry per open brace: true when the brace belongs to a removed command.
+    let mut open: Vec<bool> = Vec::new();
+    for segment in split_math(text) {
+        let prose = match segment {
+            Segment::Math { raw, .. } => {
+                out.push_str(raw);
+                continue;
+            }
+            Segment::Text(prose) => prose,
+        };
+        let mut rest = prose.as_str();
+        while let Some(c) = rest.chars().next() {
+            let mut len = c.len_utf8();
+            if let Some(n) = opener(rest) {
+                open.push(true);
+                rest = &rest[n..];
+                continue;
+            }
+            match c {
+                // An escaped brace opens or closes nothing.
+                '\\' if rest[1..].starts_with(['{', '}', '\\']) => len = 2,
+                '{' => open.push(false),
+                '}' if open.pop() == Some(true) => {
+                    rest = &rest[1..];
+                    continue;
+                }
+                _ => {}
+            }
+            out.push_str(&rest[..len]);
+            rest = &rest[len..];
+        }
+    }
+    out
 }
 
 /// Computes a 64-bit SimHash fingerprint over normalized word/character 3-grams
@@ -535,6 +599,43 @@ mod tests {
     fn test_latex_sanitizer() {
         let valid = "Runs in $O(n \\log n)$ time with $$E = mc^2$$.";
         assert_eq!(sanitize_and_validate_latex(valid), valid);
+    }
+
+    /// 13.11.2026 and before: "a \emph{prover}" and "$65{,}536$" were printed as they stand.
+    #[test]
+    fn font_commands_in_prose_are_unwrapped() {
+        for (raw, clean) in [
+            ("bootstrap the \\emph{error}. By", "bootstrap the error. By"),
+            ("known as {\\em double obliviousness}) typically", "known as double obliviousness) typically"),
+            ("\\textbf{\\emph{Şifreli} metin} ğ", "Şifreli metin ğ"),
+            ("the \\emph{case $x_{1}$ of} {a}", "the case $x_{1}$ of {a}"),
+            ("mikroARPES kullanarak \\textit{saniyede…", "mikroARPES kullanarak saniyede…"),
+            // Formulas, code and unknown commands stay.
+            ("$\\textit{relevant}$ and $\\mathbb{R}$", "$\\textit{relevant}$ and $\\mathbb{R}$"),
+            ("fn a() { b(\"\\n\") } \\emph kept", "fn a() { b(\"\\n\") } \\emph kept"),
+            ("a \\{1\\} } \\", "a \\{1\\} } \\"),
+        ] {
+            assert_eq!(sanitize_and_validate_latex(raw), clean, "{raw}");
+            assert_eq!(sanitize_and_validate_latex(clean), clean, "{clean}");
+        }
+    }
+
+    #[test]
+    fn grouped_numbers_are_formulas_and_money_is_not() {
+        for expr in ["1{,}971", "65{,}536", "15", "10^{-6}"] {
+            assert!(is_likely_latex_math(expr), "{expr}");
+        }
+        for expr in ["1,000,000", "5 million and", "28 to", "2.5 billion (US"] {
+            assert!(!is_likely_latex_math(expr), "{expr}");
+        }
+    }
+
+    #[test]
+    fn a_partnership_in_the_news_is_not_an_advert() {
+        let blocked = |summary: &str| is_sponsored_or_clickbait("Some title", summary, "https://example.com");
+        assert!(!blocked("The telescope was built in partnership with NASA and ESA."));
+        assert!(blocked("In partnership with CloudDB. Ten ways to save."));
+        assert!(blocked("This story is presented in partnership with CloudDB."));
     }
 
     #[test]
