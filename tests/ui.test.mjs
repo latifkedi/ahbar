@@ -188,3 +188,9 @@ test("whatever a card prints can be searched for", () => {
   for (const q of ["ışıldayan", "IŞILDAYAN", "quanta", "verim", "uzun"]) assert.ok(ui.computeItemSearchScore(item, q) > 0, q);
   assert.equal(ui.computeItemSearchScore(item, "zürafa"), 0);
 });
+
+test("formula commands that math.rs draws are drawn on the page too", () => {
+  const drawn = ui.latexToMathml("M_\\odot \\le \\lVert x\\rVert \\emph{s} \\textsf{FROST}");
+  for (const part of ["⊙", "‖", "<mtext>s</mtext>", "<mtext>FROST</mtext>"]) assert.ok(drawn.includes(part), `${part}: ${drawn}`);
+  assert.ok(!drawn.includes("odot") && !drawn.includes("Vert"), drawn);
+});

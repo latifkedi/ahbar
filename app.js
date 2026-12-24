@@ -584,11 +584,12 @@
   var MATH_SYM = {
     times: "×", cdot: "·", le: "≤", leq: "≤", leqslant: "≤", ge: "≥", geq: "≥", geqslant: "≥", neq: "≠", ne: "≠",
     approx: "≈", sim: "∼", simeq: "≃", cong: "≅", equiv: "≡", propto: "∝", ll: "≪", gg: "≫", lesssim: "≲", gtrsim: "≳",
-    to: "→", rightarrow: "→", leftarrow: "←", mapsto: "↦", Rightarrow: "⇒", leftrightarrow: "↔", infty: "∞", pm: "±", mp: "∓",
+    to: "→", rightarrow: "→", longrightarrow: "→", downarrow: "↓", leftarrow: "←", mapsto: "↦", Rightarrow: "⇒", leftrightarrow: "↔", infty: "∞", pm: "±", mp: "∓",
     "in": "∈", notin: "∉", subset: "⊂", subseteq: "⊆", supset: "⊃", supseteq: "⊇", cup: "∪", cap: "∩", setminus: "∖", emptyset: "∅",
     forall: "∀", exists: "∃", nabla: "∇", partial: "∂", sum: "∑", prod: "∏", "int": "∫", circ: "∘", ast: "∗", star: "⋆",
     otimes: "⊗", oplus: "⊕", wedge: "∧", vee: "∨", parallel: "∥", perp: "⊥", mid: "∣", sharp: "♯", dagger: "†", prime: "′",
-    langle: "⟨", rangle: "⟩", lfloor: "⌊", rfloor: "⌋", lceil: "⌈", rceil: "⌉", dots: "…", ldots: "…", cdots: "⋯",
+    langle: "⟨", rangle: "⟩", lfloor: "⌊", rfloor: "⌋", lceil: "⌈", rceil: "⌉", dots: "…", ldots: "…", cdots: "⋯", vdots: "⋮",
+    colon: ":", odot: "⊙", lVert: "‖", rVert: "‖", Vert: "‖", lvert: "|", rvert: "|", vert: "|",
     alpha: "α", beta: "β", gamma: "γ", delta: "δ", epsilon: "ε", varepsilon: "ε", zeta: "ζ", eta: "η", theta: "θ", iota: "ι",
     kappa: "κ", lambda: "λ", mu: "μ", nu: "ν", xi: "ξ", pi: "π", rho: "ρ", sigma: "σ", tau: "τ", upsilon: "υ", phi: "φ",
     varphi: "φ", chi: "χ", psi: "ψ", omega: "ω", Gamma: "Γ", Delta: "Δ", Theta: "Θ", Lambda: "Λ", Xi: "Ξ", Pi: "Π",
@@ -862,7 +863,7 @@
         if (name === "mathbb") return tag("mi", esc(mathLetters(rawArg(), 0x1d538, MATH_BB)));
         if (name === "mathcal" || name === "mathscr") return tag("mi", esc(mathLetters(rawArg(), 0x1d49c, MATH_CAL)));
         if (name === "mathbf" || name === "boldsymbol" || name === "bm") return tag("mi", esc(mathLetters(rawArg(), 0x1d400, {})));
-        if (/^(text|textit|textbf|textrm|mathrm|mathsf|mathtt|mathit|operatorname)$/.test(name)) return tag("mtext", esc(rawArg()));
+        if (/^(text|textit|textbf|textrm|textsf|texttt|textsc|textnormal|emph|mathrm|mathsf|mathtt|mathit|mathfrak|operatorname)$/.test(name)) return tag("mtext", esc(rawArg()));
         if (hasOwn(MATH_ACCENT, name)) return tag("mover", arg() + tag("mo", MATH_ACCENT[name]));
         if (hasOwn(MATH_SYM, name)) return tag(/^[α-ωΑ-Ωℓℏℜℑℵ∞∅]$/.test(MATH_SYM[name]) ? "mi" : "mo", MATH_SYM[name]);
         if (!/^[a-zA-Z]/.test(name)) return tag("mo", esc(name)); // \%, \{ and other escapes

@@ -203,7 +203,7 @@ fn symbol(name: &str) -> Option<&'static str> {
         "perp" => "⊥", "mid" => "∣", "sharp" => "♯", "dagger" => "†", "prime" => "′", "langle" => "⟨",
         "rangle" => "⟩", "lfloor" => "⌊", "rfloor" => "⌋", "lceil" => "⌈", "rceil" => "⌉",
         "dots" | "ldots" => "…", "cdots" => "⋯", "vdots" => "⋮", "colon" => ":", "odot" => "⊙",
-        "downarrow" => "↓", "lVert" | "rVert" | "Vert" => "∥", "lvert" | "rvert" | "vert" => "|",
+        "downarrow" => "↓", "lVert" | "rVert" | "Vert" => "‖", "lvert" | "rvert" | "vert" => "|",
         "alpha" => "α", "beta" => "β", "gamma" => "γ", "delta" => "δ", "epsilon" | "varepsilon" => "ε",
         "zeta" => "ζ", "eta" => "η", "theta" => "θ", "iota" => "ι", "kappa" => "κ", "lambda" => "λ",
         "mu" => "μ", "nu" => "ν", "xi" => "ξ", "pi" => "π", "rho" => "ρ", "sigma" => "σ", "tau" => "τ",
@@ -683,7 +683,7 @@ mod tests {
             ("$\\frac{1}{15}$, $\\frac{n+1}{2}$, $\\sqrt{n}$, $\\sqrt{n+1}$", "1/15, (n+1)/2, √n, √(n+1)"),
             ("$\\mathbf{x} \\in \\mathbb{R}^d$ and $\\hat{x}$", "x ∈ ℝ^d and x\u{302}"),
             ("$\\textsf{FROST}$, $\\texttt{a_b}$, $\\mathfrak{g}$, $M_\\odot$", "FROST, a_b, g, M_⊙"),
-            ("$\\|x\\|$, $\\lVert x\\rVert$, $f\\colon X$", "|x|, ∥x∥, f: X"),
+            ("$\\|x\\|$, $\\lVert x\\rVert$, $f\\colon X$", "|x|, ‖ x‖, f: X"),
             ("from \\textsf{A} to \\emph{b c}", "from A to b c"),
             ("$45^\\circ$, 5\\% and 3 \\times 4, \\emph kept", "45°, 5% and 3 × 4, \\emph kept"),
         ] {
