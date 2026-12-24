@@ -238,6 +238,7 @@ fn completion_pass_fills_the_published_issue_and_changes_nothing_else() {
     let answer = serde_json::json!({ "choices": [{ "message": { "content": content } }] });
     let url = model_server(vec![("200 OK", answer.to_string()), ("429 Too Many Requests", "{}".to_string())]);
     let output = root.0.join("github-output");
+    fs::write(&output, "").unwrap(); // Actions makes the file, the engine only appends to it.
     let envs = [
         ("FREELLMAPI_URL", url.as_str()),
         ("AHBAR_LLM_MIN_INTERVAL_MS", "0"),
