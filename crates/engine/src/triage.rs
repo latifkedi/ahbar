@@ -567,6 +567,107 @@ pub async fn stage2_evaluate_and_summarize(
         .collect()
 }
 
+/// Asks the model again for the records of a published issue that lack its summary or their Turkish
+/// text, and merges every good answer into its own record. Returns how many records got better.
+pub async fn complete_records(
+    items: &mut [NewsItem],
+    client: &Client,
+    router: &FreeLlmRouter,
+) -> usize {
+    let wanted = records_to_complete(items);
+    let clusters: Vec<ClusteredCandidate> =
+        wanted.iter().map(|&i| cluster_from_item(&items[i])).collect();
+    let evals = router.evaluate_all(client, &clusters).await;
+    let mut improved = 0;
+    for (i, eval) in wanted.into_iter().zip(evals) {
+        if let Some(eval) = eval {
+            improved += usize::from(merge_eval(&mut items[i], eval));
+        }
+    }
+    improved
+}
+
+/// Positions of the records worth another request. The few requests go to records without any model
+/// summary first, and among those to the top picks; otherwise the order of the issue is kept.
+fn records_to_complete(items: &[NewsItem]) -> Vec<usize> {
+    let summarized = |i: usize| items[i].summary_quality == SummaryQuality::Llm;
+    let mut wanted: Vec<usize> =
+        (0..items.len()).filter(|&i| !summarized(i) || !items[i].has_turkish()).collect();
+    wanted.sort_by_key(|&i| (summarized(i), !items[i].is_top_pick));
+    wanted
+}
+
+/// The model's input for a published record. `abstract_excerpt` holds the text the source sent; a
+/// record without one had nothing but its title.
+fn cluster_from_item(item: &NewsItem) -> ClusteredCandidate {
+    let text = item.detail.abstract_excerpt.as_ref().unwrap_or(&item.summary);
+    ClusteredCandidate {
+        primary: RawCandidate {
+            source_id: String::new(),
+            source_name: item.source_name.clone(),
+            area: item.area,
+            is_paper: item.is_paper,
+            authority_weight: 0.0,
+            title: item.original_title.clone(),
+            summary: text.clone(),
+            url: item.url.clone(),
+            authors: item.authors.clone(),
+            pdf_url: item.links.pdf_url.clone(),
+            html_ar5iv_url: item.links.html_ar5iv_url.clone(),
+            code_url: item.links.code_url.clone(),
+            discussion_url: item.links.discussion_url.clone(),
+            discussion_label: item.links.discussion_label.clone(),
+            community_points: item.metrics.community_points,
+            raw_tags: item.tags.clone(),
+            published_at: item.published_at.clone(),
+        },
+        fingerprint: 0,
+        cross_source_count: item.metrics.cross_source_count,
+        total_community_points: item.metrics.community_points,
+        clustered_sources: item.links.clustered_sources.clone(),
+        base_score: item.metrics.base_score,
+    }
+}
+
+/// Puts a late answer of the model into a published record; false when the record stays as it is.
+/// A model summary that is already there is kept and only gets the Turkish text it lacks, and Turkish
+/// text is never given up for an answer without any. The id, the place in the issue, the top-pick
+/// mark and `final_score`, which the page sorts by, stay what readers have already seen.
+fn merge_eval(item: &mut NewsItem, eval: LlmEvalOutput) -> bool {
+    let clean = |s: String| sanitize_and_validate_latex(&s);
+    let turkish = eval.headline_tr.is_some() && eval.summary_tr.is_some();
+    let summarized = item.summary_quality == SummaryQuality::Llm;
+    if eval.quality != SummaryQuality::Llm || (!turkish && (summarized || item.has_turkish())) {
+        return false;
+    }
+
+    item.headline_tr = eval.headline_tr.map(clean);
+    item.summary_tr = eval.summary_tr.map(clean);
+    item.summary_simple_tr = eval.summary_simple_tr.map(clean);
+    item.summary_technical_tr = eval.summary_technical_tr.map(clean);
+    item.detail.problem_context_tr = eval.problem_context_tr.map(clean);
+    item.detail.method_architecture_tr = eval.method_architecture_tr.map(clean);
+    item.detail.findings_tradeoffs_tr = eval.findings_tradeoffs_tr.map(clean);
+    if summarized {
+        return true;
+    }
+
+    item.headline = clean(fit_headline(&eval.headline, &item.original_title));
+    item.summary = clean(eval.summary);
+    item.summary_simple = eval.summary_simple.map(clean);
+    item.summary_technical = eval.summary_technical.map(clean);
+    item.detail.problem_context = clean(eval.problem_context);
+    item.detail.method_architecture = clean(eval.method_architecture);
+    item.detail.findings_tradeoffs = clean(eval.findings_tradeoffs);
+    item.metrics.llm_novelty = eval.novelty;
+    item.metrics.llm_rigor = eval.rigor;
+    let mut tags = item.tags.clone();
+    tags.extend(eval.tags);
+    item.tags = normalize_tags(&tags);
+    item.summary_quality = SummaryQuality::Llm;
+    true
+}
+
 /// Longest extractive summary. Only a single sentence longer than this is ever cut.
 const MAX_EXTRACT_CHARS: usize = 420;
 /// Longest text handed to the translation fallback, which takes it in the request address.
@@ -1292,6 +1393,159 @@ mod tests {
         assert_eq!(b.summary_tr.as_deref(), Some("Çevrilmiş özet cümlesi."));
         assert_eq!(b.metrics.llm_novelty, None);
         assert_eq!(gtx.hits(), 1, "the summarized record needs no translation");
+    }
+
+    /// A published issue of `n` extractive records without Turkish text, the last one a top pick.
+    async fn published_items(n: usize) -> Vec<NewsItem> {
+        let services = Services { http: None, ..Services::offline() };
+        let names = ["Compiler rewrite", "Orbital telescope", "Protein folding", "Zero knowledge"];
+        let clusters = (0..n)
+            .map(|i| {
+                let url = format!("https://example.org/{i}");
+                let text = format!("The source sentence number {i} says what was built and why.");
+                make_candidate(Area::ALL[i], names[i], &text, &url)
+            })
+            .collect();
+        let clusters = stage1_cluster_and_rank(clusters);
+        let mut items = stage2_evaluate_and_summarize(clusters, "2026-12-22", 1, &services).await;
+        for (i, item) in items.iter_mut().enumerate() {
+            item.is_top_pick = i + 1 == n;
+        }
+        items
+    }
+
+    fn late_answer(turkish: bool) -> LlmEvalOutput {
+        LlmEvalOutput {
+            headline: "Model headline".to_string(),
+            summary: "Model summary.".to_string(),
+            headline_tr: turkish.then(|| "Model başlığı".to_string()),
+            summary_tr: turkish.then(|| "Modelin yazdığı özet.".to_string()),
+            problem_context: "A problem.".to_string(),
+            novelty: Some(9.0),
+            rigor: Some(8.0),
+            tags: vec!["rust".to_string()],
+            quality: SummaryQuality::Llm,
+            ..extractive_summary(&cluster_from_item(&NewsItem {
+                original_title: "Any title at all".to_string(),
+                ..blank_item()
+            }))
+        }
+    }
+
+    fn blank_item() -> NewsItem {
+        NewsItem {
+            id: "2026-12-22-01-any".to_string(),
+            issue_date: "2026-12-22".to_string(),
+            issue_number: 1,
+            area: Area::Ai,
+            is_top_pick: true,
+            is_paper: false,
+            headline: "Source headline".to_string(),
+            summary: "Source sentence.".to_string(),
+            headline_tr: None,
+            summary_tr: None,
+            summary_simple: None,
+            summary_simple_tr: None,
+            summary_technical: None,
+            summary_technical_tr: None,
+            detail: TechnicalDetail {
+                abstract_excerpt: Some("Source sentence. And all the rest of it.".to_string()),
+                ..TechnicalDetail::default()
+            },
+            original_title: "Source headline".to_string(),
+            authors: Vec::new(),
+            source_name: "Test Source".to_string(),
+            url: "https://example.org/1".to_string(),
+            links: ItemLinks::default(),
+            tags: vec!["llm".to_string()],
+            metrics: ItemMetrics {
+                base_score: 6.0,
+                llm_novelty: None,
+                llm_rigor: None,
+                final_score: 6.0,
+                community_points: 0,
+                cross_source_count: 1,
+                citation_count: None,
+                influential_citations: None,
+            },
+            published_at: "2026-12-22T00:00:00Z".to_string(),
+            summary_quality: SummaryQuality::Extractive,
+            content_lang: None,
+        }
+    }
+
+    #[test]
+    fn a_late_model_answer_fills_the_record_but_not_its_place() {
+        let mut item = blank_item();
+        assert_eq!(cluster_from_item(&item).primary.summary, "Source sentence. And all the rest of it.");
+        assert!(merge_eval(&mut item, late_answer(true)));
+        assert_eq!((item.headline.as_str(), item.summary.as_str()), ("Model headline", "Model summary."));
+        assert!(item.has_turkish());
+        assert_eq!(item.summary_quality, SummaryQuality::Llm);
+        assert_eq!(item.detail.problem_context, "A problem.");
+        assert_eq!(item.detail.abstract_excerpt, blank_item().detail.abstract_excerpt);
+        assert_eq!(item.tags, ["llm", "rust"]);
+        assert_eq!(item.metrics.llm_novelty, Some(9.0));
+        assert_eq!(item.metrics.final_score, 6.0, "the page sorts by it");
+        assert_eq!((item.id, item.is_top_pick), (blank_item().id, true));
+    }
+
+    #[test]
+    fn a_late_answer_never_makes_a_record_worse() {
+        // Without Turkish it still is an improvement on a record that has none either ...
+        let mut item = blank_item();
+        assert!(merge_eval(&mut item, late_answer(false)));
+        assert_eq!(item.summary, "Model summary.");
+        // ... but not on one that is translated, nor on one the model has already summarized.
+        let mut item = blank_item();
+        item.headline_tr = Some("Çeviri".to_string());
+        item.summary_tr = Some("Çevrilmiş özet.".to_string());
+        assert!(!merge_eval(&mut item, late_answer(false)));
+        assert_eq!((item.summary.as_str(), item.summary_tr.as_deref()), ("Source sentence.", Some("Çevrilmiş özet.")));
+
+        let mut item = NewsItem { summary_quality: SummaryQuality::Llm, ..blank_item() };
+        assert!(!merge_eval(&mut item, late_answer(false)));
+        assert!(merge_eval(&mut item, late_answer(true)), "the missing Turkish text is added");
+        assert_eq!(item.summary, "Source sentence.", "the good summary stays");
+        assert_eq!(item.summary_tr.as_deref(), Some("Modelin yazdığı özet."));
+        assert_eq!(item.metrics.llm_novelty, None);
+
+        let mut fallback = late_answer(true);
+        fallback.quality = SummaryQuality::Extractive;
+        assert!(!merge_eval(&mut blank_item(), fallback));
+    }
+
+    /// The answer covers one of the two records asked for; the finished one is not asked for.
+    #[tokio::test]
+    async fn the_completion_pass_asks_only_for_what_is_missing() {
+        let answer = serde_json::json!({ "items": [{
+            "id": "r1",
+            "headline": "Model headline",
+            "summary": "Model summary.",
+            "headline_tr": "Model başlığı",
+            "summary_tr": "Modelin yazdığı özet."
+        }]});
+        let body = serde_json::json!({ "choices": [{ "message": { "content": answer.to_string() } }] });
+        let llm = MockServer::start(vec![("200 OK", body.to_string())]).await;
+
+        let mut items = published_items(3).await;
+        assert!(merge_eval(&mut items[0], late_answer(true)));
+        assert_eq!(records_to_complete(&items), [2, 1], "top picks first");
+        let before = items.clone();
+        let router = FreeLlmRouter::for_test(&llm.url);
+        assert_eq!(complete_records(&mut items, &Client::new(), &router).await, 1);
+
+        let asked = llm.request_body(0);
+        assert!(asked.contains(&before[1].original_title) && asked.contains(&before[2].original_title));
+        assert!(!asked.contains(&before[0].original_title));
+        assert_eq!(items[2].headline, "Model headline");
+        assert_eq!(items[1].headline, before[1].headline);
+        let ids = |list: &[NewsItem]| list.iter().map(|i| i.id.clone()).collect::<Vec<_>>();
+        assert_eq!(ids(&items), ids(&before));
+        // Everybody is served: no request at all.
+        let mut done = vec![items[0].clone()];
+        assert_eq!(complete_records(&mut done, &Client::new(), &router).await, 0);
+        assert_eq!(llm.hits(), 1);
     }
 
     /// Up to 90 records wait for the translator one after another: with 18 s each, 27 minutes.

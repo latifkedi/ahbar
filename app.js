@@ -584,11 +584,12 @@
   var MATH_SYM = {
     times: "×", cdot: "·", le: "≤", leq: "≤", leqslant: "≤", ge: "≥", geq: "≥", geqslant: "≥", neq: "≠", ne: "≠",
     approx: "≈", sim: "∼", simeq: "≃", cong: "≅", equiv: "≡", propto: "∝", ll: "≪", gg: "≫", lesssim: "≲", gtrsim: "≳",
-    to: "→", rightarrow: "→", leftarrow: "←", mapsto: "↦", Rightarrow: "⇒", leftrightarrow: "↔", infty: "∞", pm: "±", mp: "∓",
+    to: "→", rightarrow: "→", longrightarrow: "→", downarrow: "↓", leftarrow: "←", mapsto: "↦", Rightarrow: "⇒", leftrightarrow: "↔", infty: "∞", pm: "±", mp: "∓",
     "in": "∈", notin: "∉", subset: "⊂", subseteq: "⊆", supset: "⊃", supseteq: "⊇", cup: "∪", cap: "∩", setminus: "∖", emptyset: "∅",
     forall: "∀", exists: "∃", nabla: "∇", partial: "∂", sum: "∑", prod: "∏", "int": "∫", circ: "∘", ast: "∗", star: "⋆",
     otimes: "⊗", oplus: "⊕", wedge: "∧", vee: "∨", parallel: "∥", perp: "⊥", mid: "∣", sharp: "♯", dagger: "†", prime: "′",
-    langle: "⟨", rangle: "⟩", lfloor: "⌊", rfloor: "⌋", lceil: "⌈", rceil: "⌉", dots: "…", ldots: "…", cdots: "⋯",
+    langle: "⟨", rangle: "⟩", lfloor: "⌊", rfloor: "⌋", lceil: "⌈", rceil: "⌉", dots: "…", ldots: "…", cdots: "⋯", vdots: "⋮",
+    colon: ":", odot: "⊙", lVert: "‖", rVert: "‖", Vert: "‖", lvert: "|", rvert: "|", vert: "|",
     alpha: "α", beta: "β", gamma: "γ", delta: "δ", epsilon: "ε", varepsilon: "ε", zeta: "ζ", eta: "η", theta: "θ", iota: "ι",
     kappa: "κ", lambda: "λ", mu: "μ", nu: "ν", xi: "ξ", pi: "π", rho: "ρ", sigma: "σ", tau: "τ", upsilon: "υ", phi: "φ",
     varphi: "φ", chi: "χ", psi: "ψ", omega: "ω", Gamma: "Γ", Delta: "Δ", Theta: "Θ", Lambda: "Λ", Xi: "Ξ", Pi: "Π",
@@ -639,7 +640,12 @@
       qualityCounts: qualityCounts,
       apiBaseFrom: apiBaseFrom,
       isEmail: isEmail,
-      unsubState: unsubState
+      unsubState: unsubState,
+      parseSearchQuery: parseSearchQuery,
+      computeItemSearchScore: function (item, query, lang) {
+        state = { lang: lang || "tr" };
+        return computeItemSearchScore(item, parseSearchQuery(query));
+      }
     };
     return;
   }
@@ -857,7 +863,7 @@
         if (name === "mathbb") return tag("mi", esc(mathLetters(rawArg(), 0x1d538, MATH_BB)));
         if (name === "mathcal" || name === "mathscr") return tag("mi", esc(mathLetters(rawArg(), 0x1d49c, MATH_CAL)));
         if (name === "mathbf" || name === "boldsymbol" || name === "bm") return tag("mi", esc(mathLetters(rawArg(), 0x1d400, {})));
-        if (/^(text|textit|textbf|textrm|mathrm|mathsf|mathtt|mathit|operatorname)$/.test(name)) return tag("mtext", esc(rawArg()));
+        if (/^(text|textit|textbf|textrm|textsf|texttt|textsc|textnormal|emph|mathrm|mathsf|mathtt|mathit|mathfrak|operatorname)$/.test(name)) return tag("mtext", esc(rawArg()));
         if (hasOwn(MATH_ACCENT, name)) return tag("mover", arg() + tag("mo", MATH_ACCENT[name]));
         if (hasOwn(MATH_SYM, name)) return tag(/^[α-ωΑ-Ωℓℏℜℑℵ∞∅]$/.test(MATH_SYM[name]) ? "mi" : "mo", MATH_SYM[name]);
         if (!/^[a-zA-Z]/.test(name)) return tag("mo", esc(name)); // \%, \{ and other escapes
@@ -1420,6 +1426,7 @@
     return false;
   }
 
+  // Keys and values are folded too: a Turkish phone keyboard starts the query with "İs:paper".
   function parseSearchQuery(rawQuery) {
     var textTokens = [];
     var filters = {
@@ -1438,14 +1445,14 @@
       if (!part) continue;
       var colon = part.indexOf(":");
       if (colon !== -1) {
-        var key = part.slice(0, colon).toLowerCase();
-        var val = part.slice(colon + 1).toLowerCase();
+        var key = foldDiacritics(part.slice(0, colon));
+        var val = foldDiacritics(part.slice(colon + 1));
         if (key === "author" || key === "yazar") {
-          filters.author = foldDiacritics(val);
+          filters.author = val;
         } else if (key === "area" || key === "alan" || key === "kat") {
-          filters.area = foldDiacritics(val);
+          filters.area = val;
         } else if (key === "tag" || key === "etiket") {
-          filters.tag = foldDiacritics(val.replace(/^#/, ""));
+          filters.tag = val.replace(/^#/, "");
         } else if (key === "min" || key === "score" || key === "puan") {
           filters.minScore = parseFloat(val) || null;
         } else if (key === "is") {
@@ -1467,10 +1474,10 @@
   function computeItemSearchScore(item, queryParsed) {
     var f = queryParsed.filters;
     if (f.area && item.area !== f.area) {
+      // A field's own code means that field only: "cs" is also inside "Physics" and "Economics".
+      if (AREAS.some(function (a) { return a.slug === f.area; })) return 0;
       var aMeta = getArea(item.area);
-      if (!aMeta || (aMeta.slug !== f.area && foldDiacritics(aMeta.tr + " " + aMeta.en).indexOf(f.area) === -1)) {
-        return 0;
-      }
+      if (foldDiacritics(aMeta.tr + " " + aMeta.en).indexOf(f.area) === -1) return 0;
     }
     if (f.tag) {
       var hasTag = (item.tags || []).some(function (t) {
@@ -1496,11 +1503,13 @@
 
     var headFold = foldDiacritics(itemHeadline(item));
     var origFold = foldDiacritics(item.original_title || "");
-    var summaryFold = foldDiacritics(itemSummary(item));
+    // The card prints summary_simple; what can be read there must be findable.
+    var summaryFold = foldDiacritics([itemSummary(item), itemSummarySimple(item), itemSummaryTechnical(item)].join(" "));
+    var sourceFold = foldDiacritics(item.source_name || "");
     var tagsFold = (item.tags || []).map(foldDiacritics).join(" ");
     var authorsFold = (item.authors || []).map(foldDiacritics).join(" ");
     var detailFold = foldDiacritics(
-      (item.detail && (item.detail.problem_context || "") + " " + (item.detail.method_architecture || "")) || ""
+      (item.detail && [item.detail.problem_context, item.detail.method_architecture, item.detail.findings_tradeoffs].join(" ")) || ""
     );
 
     var totalScore = 0;
@@ -1512,6 +1521,7 @@
       if (tagsFold.indexOf(tok) !== -1) tokScore += 7;
       if (authorsFold.indexOf(tok) !== -1) tokScore += 5;
       if (summaryFold.indexOf(tok) !== -1) tokScore += 3;
+      if (sourceFold.indexOf(tok) !== -1) tokScore += 2;
       if (detailFold.indexOf(tok) !== -1) tokScore += 2;
 
       if (tokScore === 0 && tok.length >= 5) {

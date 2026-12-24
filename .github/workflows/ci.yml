@@ -2,7 +2,7 @@ name: Rust CI
 
 on:
   push:
-    branches: ["main"]
+    branches: ["main", "cebrail/**"]
   pull_request:
     branches: ["main"]
 

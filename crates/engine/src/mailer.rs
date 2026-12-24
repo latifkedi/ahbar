@@ -32,6 +32,9 @@ const COLOR_DARK_VERMILION: &str = "#e0755f";
 const COLOR_DARK_MUTED: &str = "#b5ae9e";
 const COLOR_DARK_RULE: &str = "#2e2c25";
 
+/// Stands next to the source of a record that a Turkish mail has to print in English.
+const ENGLISH_NOTE: &str = "(İngilizce)";
+
 /// Rendered HTML and plain-text versions of one digest.
 #[derive(Debug, Clone)]
 pub struct RenderedEmail {
@@ -374,7 +377,7 @@ fn render_digest_html_with_profile(
     let full_site_url = issue_page_url(&base, &issue.date, "&all=1", is_tr);
     let web_url = issue_page_url(&base, &issue.date, "", is_tr);
 
-    let leads = select_lead_headlines(items, profile.lead_cap);
+    let leads = select_lead_headlines(items, profile.lead_cap, is_tr);
     let lead_ids: HashSet<&str> = leads.iter().map(|i| i.id.as_str()).collect();
 
     let total_issue_items = issue.stats.qualified_items.max(issue.items.len()).max(items.len());
@@ -405,7 +408,7 @@ fn render_digest_html_with_profile(
     html.push_str("<meta name=\"supported-color-schemes\" content=\"light dark\">\n");
     html.push_str(&format!(
         "<title>Ahbar · {}</title>\n",
-        escape_xml(&edition_label)
+        escape_html(&edition_label)
     ));
     html.push_str("<!--[if mso]><noscript><xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml></noscript><![endif]-->\n");
     html.push_str(&format!(
@@ -454,7 +457,7 @@ fn render_digest_html_with_profile(
     html.push_str(&format!(
         "<div style=\"display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:{bg};opacity:0;\">{pre}&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;</div>\n",
         bg = COLOR_PAPER_BG,
-        pre = escape_xml(&preheader)
+        pre = escape_html(&preheader)
     ));
 
     html.push_str(&format!(
@@ -485,26 +488,26 @@ fn render_digest_html_with_profile(
     html.push_str("<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\">\n<tr>\n");
     html.push_str(&format!(
         "<td valign=\"bottom\"><h1 style=\"margin:0;font-family:Georgia,'Times New Roman',serif;font-size:24px;line-height:1.1;font-weight:700;letter-spacing:-0.02em;\"><a href=\"{url}\" class=\"ink\" style=\"color:{ink};text-decoration:none;\"><span aria-hidden=\"true\" class=\"accent\" style=\"color:{vermilion};\">&#9711;</span> Ahbar</a></h1></td>\n",
-        url = escape_xml(&web_url),
+        url = escape_html(&web_url),
         ink = COLOR_INK,
         vermilion = COLOR_VERMILION
     ));
     html.push_str(&format!(
         "<td align=\"right\" valign=\"bottom\" class=\"accent\" style=\"font-size:11.5px;font-weight:700;letter-spacing:0.08em;color:{vermilion};text-transform:uppercase;\">{badge}</td>\n",
         vermilion = COLOR_VERMILION,
-        badge = escape_xml(&edition_label)
+        badge = escape_html(&edition_label)
     ));
     html.push_str("</tr>\n<tr>\n");
     html.push_str(&format!(
         "<td style=\"padding-top:4px;font-size:12px;color:{muted};\" class=\"muted\">{sub}</td>\n",
         muted = COLOR_MUTED,
-        sub = escape_xml(subtitle)
+        sub = escape_html(subtitle)
     ));
     html.push_str(&format!(
         "<td align=\"right\" style=\"padding-top:4px;font-size:12px;\"><a href=\"{url}\" class=\"muted\" style=\"color:{muted};text-decoration:underline;\">{lbl}</a></td>\n",
-        url = escape_xml(&web_url),
+        url = escape_html(&web_url),
         muted = COLOR_MUTED,
-        lbl = escape_xml(read_online)
+        lbl = escape_html(read_online)
     ));
     html.push_str("</tr>\n</table>\n</td></tr>\n");
 
@@ -522,7 +525,7 @@ fn render_digest_html_with_profile(
             rule = COLOR_RULE,
             vermilion = COLOR_VERMILION,
             muted = COLOR_MUTED,
-            msg = escape_xml(empty_msg)
+            msg = escape_html(empty_msg)
         ));
     } else {
         let lead_heading = if is_tr {
@@ -539,14 +542,15 @@ fn render_digest_html_with_profile(
         html.push_str(&format!(
             "<tr><td style=\"padding:14px 16px 6px 16px;\"><h2 class=\"accent\" style=\"margin:0;font-size:11.5px;font-weight:700;letter-spacing:0.1em;color:{vermilion};text-transform:uppercase;\">{h}</h2></td></tr>\n",
             vermilion = COLOR_VERMILION,
-            h = escape_xml(lead_heading)
+            h = escape_html(lead_heading)
         ));
 
         for (idx, item) in leads.iter().enumerate() {
             let detail_url = build_item_detail_url(&base, item, is_tr);
             let headline = clean_display_headline(item, is_tr, profile.headline_max);
             let summary = clean_display_summary(item, lang, profile.lead_summary_max);
-            let source = truncate_chars_clean(&item.source_name, 48);
+            let source = source_line_html(item, is_tr, 48);
+            let text_lang = text_lang_attr(item, is_tr);
             let row_border = if idx + 1 < leads.len() {
                 format!("border-bottom:1px solid {};", COLOR_RULE)
             } else {
@@ -567,21 +571,21 @@ fn render_digest_html_with_profile(
             html.push_str(&format!(
                 "<div class=\"muted\" style=\"font-size:11px;font-weight:600;letter-spacing:0.04em;color:{muted};text-transform:uppercase;margin-bottom:2px;\">{num} {area} <span aria-hidden=\"true\">·</span> {src}</div>\n",
                 muted = COLOR_MUTED,
-                num = escape_xml(item.area.numeral()),
-                area = escape_xml(item.area.short_label(is_tr)),
-                src = escape_xml(&source)
+                num = escape_html(item.area.numeral()),
+                area = escape_html(item.area.short_label(is_tr)),
+                src = source
             ));
             html.push_str(&format!(
-                "<h3 class=\"h-title\" style=\"margin:0 0 4px 0;font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:1.3;font-weight:700;\"><a href=\"{url}\" class=\"ink\" style=\"color:{ink};text-decoration:none;\">{head}</a></h3>\n",
-                url = escape_xml(&detail_url),
+                "<h3{text_lang} class=\"h-title\" style=\"margin:0 0 4px 0;font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:1.3;font-weight:700;\"><a href=\"{url}\" class=\"ink\" style=\"color:{ink};text-decoration:none;\">{head}</a></h3>\n",
+                url = escape_html(&detail_url),
                 ink = COLOR_INK,
-                head = escape_xml(&headline)
+                head = escape_html(&headline)
             ));
             if !summary.is_empty() {
                 html.push_str(&format!(
-                    "<p class=\"muted\" style=\"margin:0;font-size:13.5px;line-height:1.5;color:{muted};\">{sum}</p>\n",
+                    "<p{text_lang} class=\"muted\" style=\"margin:0;font-size:13.5px;line-height:1.5;color:{muted};\">{sum}</p>\n",
                     muted = COLOR_MUTED,
-                    sum = escape_xml(&summary)
+                    sum = escape_html(&summary)
                 ));
             }
             html.push_str("</td></tr></table>\n</td></tr>\n");
@@ -608,11 +612,11 @@ fn render_digest_html_with_profile(
         for area in &populated_areas {
             jump_links.push(format!(
                 "<a href=\"#area-{slug}\" class=\"ink\" style=\"color:{ink};text-decoration:none;white-space:nowrap;\"><span class=\"accent\" style=\"font-family:Georgia,serif;font-weight:700;color:{vermilion};\">{num}</span> {lbl}</a>",
-                slug = escape_xml(area.slug()),
+                slug = escape_html(area.slug()),
                 ink = COLOR_INK,
                 vermilion = COLOR_VERMILION,
-                num = escape_xml(area.numeral()),
-                lbl = escape_xml(area.short_label(is_tr))
+                num = escape_html(area.numeral()),
+                lbl = escape_html(area.short_label(is_tr))
             ));
         }
         html.push_str(&jump_links.join(" <span aria-hidden=\"true\">·</span> "));
@@ -621,7 +625,7 @@ fn render_digest_html_with_profile(
 
     // 4. Per-Area Sections: Best 1–3 items per area + "Sitede devamı" link for remaining items
     for area in &populated_areas {
-        let area_items = select_area_items(items, *area, &lead_ids, profile.per_area_cap);
+        let area_items = select_area_items(items, *area, &lead_ids, profile.per_area_cap, is_tr);
         if area_items.is_empty() {
             continue;
         }
@@ -651,7 +655,7 @@ fn render_digest_html_with_profile(
         // Area header row
         html.push_str(&format!(
             "<tr><td id=\"area-{slug}\" class=\"rule\" style=\"padding:20px 0 6px 0;border-bottom:1px solid {rule};\">\n",
-            slug = escape_xml(area.slug()),
+            slug = escape_html(area.slug()),
             rule = COLOR_RULE
         ));
         html.push_str("<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\"><tr>\n");
@@ -659,8 +663,8 @@ fn render_digest_html_with_profile(
             "<td><h2 class=\"ink\" style=\"margin:0;font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.25;font-weight:700;color:{ink};\"><span class=\"accent\" style=\"color:{vermilion};margin-right:6px;\">{num}</span>{title}</h2></td>\n",
             ink = COLOR_INK,
             vermilion = COLOR_VERMILION,
-            num = escape_xml(area.numeral()),
-            title = escape_xml(area_title)
+            num = escape_html(area.numeral()),
+            title = escape_html(area_title)
         ));
         html.push_str(&format!(
             "<td align=\"right\" class=\"muted\" style=\"font-size:11.5px;color:{muted};white-space:nowrap;\">{shown}/{total}</td>\n",
@@ -677,7 +681,8 @@ fn render_digest_html_with_profile(
                 sanitize_http_url(&item.url).unwrap_or_else(|| detail_url.clone());
             let headline = clean_display_headline(item, is_tr, profile.headline_max);
             let summary = clean_display_summary(item, lang, profile.item_summary_max);
-            let source = truncate_chars_clean(&item.source_name, 52);
+            let source = source_line_html(item, is_tr, 52);
+            let text_lang = text_lang_attr(item, is_tr);
 
             let badge = item_primary_badge(item, is_tr);
 
@@ -689,7 +694,7 @@ fn render_digest_html_with_profile(
             html.push_str(&format!(
                 "<div class=\"muted\" style=\"font-size:11.5px;color:{muted};margin-bottom:3px;\">{src}",
                 muted = COLOR_MUTED,
-                src = escape_xml(&source)
+                src = source
             ));
             if let Some(badge_text) = badge {
                 html.push_str(&format!(
@@ -697,25 +702,25 @@ fn render_digest_html_with_profile(
                     panel = COLOR_PANEL_BG,
                     ink = COLOR_INK,
                     rule = COLOR_RULE,
-                    b = escape_xml(badge_text)
+                    b = escape_html(badge_text)
                 ));
             }
             html.push_str("</div>\n");
 
             // Clean serif headline
             html.push_str(&format!(
-                "<h3 class=\"h-title\" style=\"margin:0 0 5px 0;font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:1.32;font-weight:700;\"><a href=\"{url}\" class=\"ink\" style=\"color:{ink};text-decoration:none;\">{head}</a></h3>\n",
-                url = escape_xml(&detail_url),
+                "<h3{text_lang} class=\"h-title\" style=\"margin:0 0 5px 0;font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:1.32;font-weight:700;\"><a href=\"{url}\" class=\"ink\" style=\"color:{ink};text-decoration:none;\">{head}</a></h3>\n",
+                url = escape_html(&detail_url),
                 ink = COLOR_INK,
-                head = escape_xml(&headline)
+                head = escape_html(&headline)
             ));
 
             // Concise summary
             if !summary.is_empty() {
                 html.push_str(&format!(
-                    "<p class=\"muted\" style=\"margin:0 0 7px 0;font-size:14px;line-height:1.55;color:{muted};\">{sum}</p>\n",
+                    "<p{text_lang} class=\"muted\" style=\"margin:0 0 7px 0;font-size:14px;line-height:1.55;color:{muted};\">{sum}</p>\n",
                     muted = COLOR_MUTED,
-                    sum = escape_xml(&summary)
+                    sum = escape_html(&summary)
                 ));
             }
 
@@ -731,15 +736,15 @@ fn render_digest_html_with_profile(
             ));
             html.push_str(&format!(
                 "<a href=\"{url}\" class=\"accent\" style=\"color:{vermilion};font-weight:700;text-decoration:none;\">{lbl}</a>",
-                url = escape_xml(&detail_url),
+                url = escape_html(&detail_url),
                 vermilion = COLOR_VERMILION,
-                lbl = escape_xml(analysis_lbl)
+                lbl = escape_html(analysis_lbl)
             ));
             html.push_str(&format!(
                 " <span aria-hidden=\"true\">·</span> <a href=\"{url}\" class=\"muted\" style=\"color:{muted};text-decoration:underline;\">{lbl}</a>",
-                url = escape_xml(&safe_source_url),
+                url = escape_html(&safe_source_url),
                 muted = COLOR_MUTED,
-                lbl = escape_xml(source_lbl)
+                lbl = escape_html(source_lbl)
             ));
 
             if profile.include_secondary_links {
@@ -747,7 +752,7 @@ fn render_digest_html_with_profile(
                     if let Some(safe_pdf) = sanitize_http_url(pdf) {
                         html.push_str(&format!(
                             " <span aria-hidden=\"true\">·</span> <a href=\"{url}\" class=\"muted\" style=\"color:{muted};text-decoration:underline;\">PDF</a>",
-                            url = escape_xml(&safe_pdf),
+                            url = escape_html(&safe_pdf),
                             muted = COLOR_MUTED
                         ));
                     }
@@ -756,9 +761,9 @@ fn render_digest_html_with_profile(
                     if let Some(safe_code) = sanitize_http_url(code) {
                         html.push_str(&format!(
                             " <span aria-hidden=\"true\">·</span> <a href=\"{url}\" class=\"muted\" style=\"color:{muted};text-decoration:underline;\">{lbl}</a>",
-                            url = escape_xml(&safe_code),
+                            url = escape_html(&safe_code),
                             muted = COLOR_MUTED,
-                            lbl = escape_xml(code_lbl)
+                            lbl = escape_html(code_lbl)
                         ));
                     }
                 }
@@ -768,9 +773,9 @@ fn render_digest_html_with_profile(
                 );
                 html.push_str(&format!(
                     " <span aria-hidden=\"true\">·</span> <a href=\"{url}\" class=\"muted\" style=\"color:{muted};text-decoration:underline;\">{lbl}</a>",
-                    url = escape_xml(&wayback_url),
+                    url = escape_html(&wayback_url),
                     muted = COLOR_MUTED,
-                    lbl = escape_xml(archive_lbl)
+                    lbl = escape_html(archive_lbl)
                 ));
             }
 
@@ -780,7 +785,7 @@ fn render_digest_html_with_profile(
                     if !clean_tag.is_empty() {
                         html.push_str(&format!(
                             " <span aria-hidden=\"true\">·</span> <span>#{}</span>",
-                            escape_xml(&clean_tag)
+                            escape_html(&clean_tag)
                         ));
                     }
                 }
@@ -799,9 +804,9 @@ fn render_digest_html_with_profile(
             };
             html.push_str(&format!(
                 "<tr><td style=\"padding:8px 0 4px 0;\"><a href=\"{url}\" class=\"accent\" style=\"font-size:12.5px;font-weight:700;color:{vermilion};text-decoration:underline;\">{txt}</a></td></tr>\n",
-                url = escape_xml(&area_site_url),
+                url = escape_html(&area_site_url),
                 vermilion = COLOR_VERMILION,
-                txt = escape_xml(&more_text)
+                txt = escape_html(&more_text)
             ));
         }
     }
@@ -820,9 +825,9 @@ fn render_digest_html_with_profile(
         "<table role=\"presentation\" class=\"epanel\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"background-color:{panel};border:1px solid {rule};margin-bottom:14px;\">\n<tr><td align=\"center\" style=\"padding:12px 16px;\"><a href=\"{url}\" class=\"accent\" style=\"font-family:Georgia,'Times New Roman',serif;font-size:14.5px;font-weight:700;color:{vermilion};text-decoration:none;\">{cta}</a></td></tr>\n</table>\n",
         panel = COLOR_PANEL_BG,
         rule = COLOR_RULE,
-        url = escape_xml(&full_site_url),
+        url = escape_html(&full_site_url),
         vermilion = COLOR_VERMILION,
-        cta = escape_xml(&cta_text)
+        cta = escape_html(&cta_text)
     ));
 
     html.push_str(&format!(
@@ -832,30 +837,30 @@ fn render_digest_html_with_profile(
     if is_tr {
         html.push_str(&format!(
             "<a href=\"{base}/k/\" class=\"muted\" style=\"color:{muted};text-decoration:underline;\">Düz metin dizini (k/)</a> <span aria-hidden=\"true\">·</span> ",
-            base = escape_xml(&base),
+            base = escape_html(&base),
             muted = COLOR_MUTED
         ));
         html.push_str(&format!(
             "<a href=\"{prefs}\" class=\"accent\" style=\"color:{vermilion};font-weight:600;text-decoration:underline;\">Etiket &amp; Tercih Yönetimi (Şifresiz)</a>",
-            prefs = escape_xml(&links.prefs_url),
+            prefs = escape_html(&links.prefs_url),
             vermilion = COLOR_VERMILION
         ));
     } else {
         html.push_str(&format!(
             "<a href=\"{base}/k/en/\" class=\"muted\" style=\"color:{muted};text-decoration:underline;\">Plain-text index (k/)</a> <span aria-hidden=\"true\">·</span> ",
-            base = escape_xml(&base),
+            base = escape_html(&base),
             muted = COLOR_MUTED
         ));
         html.push_str(&format!(
             "<a href=\"{prefs}\" class=\"accent\" style=\"color:{vermilion};font-weight:600;text-decoration:underline;\">Manage Tags &amp; Preferences (No Login)</a>",
-            prefs = escape_xml(&links.prefs_url),
+            prefs = escape_html(&links.prefs_url),
             vermilion = COLOR_VERMILION
         ));
     }
     if let Some((url, label)) = links.unsubscribe.link(is_tr) {
         html.push_str(&format!(
             " <span aria-hidden=\"true\">·</span> <a href=\"{url}\" class=\"muted\" style=\"color:{muted};text-decoration:underline;\">{label}</a>\n",
-            url = escape_xml(url),
+            url = escape_html(url),
             muted = COLOR_MUTED
         ));
     }
@@ -882,7 +887,7 @@ pub fn render_digest_email_text_with_lang(
 
     let active_areas = count_active_areas(items);
     let per_area_cap = if active_areas <= 5 { 3 } else { 2 };
-    let leads = select_lead_headlines(items, 5);
+    let leads = select_lead_headlines(items, 5, is_tr);
     let lead_ids: HashSet<&str> = leads.iter().map(|i| i.id.as_str()).collect();
     let total_issue_items = issue.stats.qualified_items.max(issue.items.len()).max(items.len());
 
@@ -921,7 +926,7 @@ pub fn render_digest_email_text_with_lang(
                 idx + 1,
                 item.area.numeral(),
                 item.area.short_label(is_tr),
-                truncate_chars_clean(&item.source_name, 48),
+                source_line_text(item, is_tr, 48),
                 headline
             ));
             if !summary.is_empty() {
@@ -932,7 +937,7 @@ pub fn render_digest_email_text_with_lang(
     }
 
     for area in Area::ALL {
-        let area_items = select_area_items(items, area, &lead_ids, per_area_cap);
+        let area_items = select_area_items(items, area, &lead_ids, per_area_cap, is_tr);
         if area_items.is_empty() {
             continue;
         }
@@ -965,9 +970,9 @@ pub fn render_digest_email_text_with_lang(
             let headline = clean_display_headline(item, is_tr, 150);
             let summary = clean_display_summary(item, lang, 190);
             out.push_str(&format!(
-                "* {} ({})\n",
+                "* {} · {}\n",
                 headline,
-                truncate_chars_clean(&item.source_name, 52)
+                source_line_text(item, is_tr, 52)
             ));
             if !summary.is_empty() {
                 out.push_str(&format!("  {}\n", summary));
@@ -1013,15 +1018,17 @@ pub fn render_digest_email_text_with_lang(
     out
 }
 
-fn select_lead_headlines<'a>(items: &[&'a NewsItem], cap: usize) -> Vec<&'a NewsItem> {
+fn select_lead_headlines<'a>(items: &[&'a NewsItem], cap: usize, is_tr: bool) -> Vec<&'a NewsItem> {
     if cap == 0 || items.is_empty() {
         return Vec::new();
     }
 
+    // Among records of the same rank a Turkish mail leads with those that have Turkish words.
     let mut ranked: Vec<(usize, &'a NewsItem)> = items.iter().copied().enumerate().collect();
     ranked.sort_by(|(ia, a), (ib, b)| {
         b.is_top_pick
             .cmp(&a.is_top_pick)
+            .then_with(|| is_foreign(a, is_tr).cmp(&is_foreign(b, is_tr)))
             .then_with(|| b.metrics.final_score.total_cmp(&a.metrics.final_score))
             .then_with(|| ia.cmp(ib))
     });
@@ -1058,6 +1065,7 @@ fn select_area_items<'a>(
     area: Area,
     lead_ids: &HashSet<&str>,
     per_area_cap: usize,
+    is_tr: bool,
 ) -> Vec<&'a NewsItem> {
     if per_area_cap == 0 {
         return Vec::new();
@@ -1077,6 +1085,7 @@ fn select_area_items<'a>(
     area_ranked.sort_by(|(ia, a), (ib, b)| {
         b.is_top_pick
             .cmp(&a.is_top_pick)
+            .then_with(|| is_foreign(a, is_tr).cmp(&is_foreign(b, is_tr)))
             .then_with(|| b.metrics.final_score.total_cmp(&a.metrics.final_score))
             .then_with(|| ia.cmp(ib))
     });
@@ -1135,11 +1144,47 @@ fn sanitize_base_url(raw: &str) -> String {
         .to_string()
 }
 
-fn clean_display_headline(item: &NewsItem, is_tr: bool, max_chars: usize) -> String {
-    let raw = if is_tr {
-        item.headline_tr.as_deref().unwrap_or(&item.headline)
+/// True for a record that a Turkish text shows in English because it has no Turkish words yet.
+fn is_foreign(item: &NewsItem, is_tr: bool) -> bool {
+    is_tr && !item.has_turkish()
+}
+
+/// `lang` attribute for the texts of a record, so that screen readers read English as English.
+fn text_lang_attr(item: &NewsItem, is_tr: bool) -> &'static str {
+    if is_foreign(item, is_tr) {
+        " lang=\"en\""
     } else {
-        &item.headline
+        ""
+    }
+}
+
+/// Source line of a record in the HTML mail. `lang` keeps a Turkish mail from upper-casing the
+/// "i" of a proper name to "İ".
+fn source_line_html(item: &NewsItem, is_tr: bool, max_chars: usize) -> String {
+    let name = truncate_chars_clean(&item.source_name, max_chars);
+    let lang = if name.contains(['ğ', 'Ğ', 'ş', 'Ş', 'ı', 'İ']) { "tr" } else { "en" };
+    let note = if is_foreign(item, is_tr) {
+        format!(" <span style=\"font-weight:400;text-transform:none;\">{ENGLISH_NOTE}</span>")
+    } else {
+        String::new()
+    };
+    format!("<span lang=\"{lang}\">{}</span>{note}", escape_html(&name))
+}
+
+/// Source line of a record in the plain-text mail.
+fn source_line_text(item: &NewsItem, is_tr: bool, max_chars: usize) -> String {
+    let name = truncate_chars_clean(&item.source_name, max_chars);
+    if is_foreign(item, is_tr) {
+        format!("{name} {ENGLISH_NOTE}")
+    } else {
+        name
+    }
+}
+
+fn clean_display_headline(item: &NewsItem, is_tr: bool, max_chars: usize) -> String {
+    let raw = match &item.headline_tr {
+        Some(headline_tr) if is_tr && item.has_turkish() => headline_tr,
+        _ => &item.headline,
     };
 
     let mut s = raw.trim();
@@ -1170,7 +1215,8 @@ fn clean_display_summary(item: &NewsItem, lang: &str, max_chars: usize) -> Strin
     if max_chars == 0 {
         return String::new();
     }
-    let raw = item.simple_summary(lang);
+    // A Turkish summary under an English headline would be a half-translated record.
+    let raw = item.simple_summary(if item.has_turkish() { lang } else { "en" });
     let unicode = latex_to_email_unicode(raw);
     truncate_chars_clean(&collapse_whitespace(&unicode), max_chars)
 }
@@ -1186,6 +1232,11 @@ fn item_primary_badge(item: &NewsItem, is_tr: bool) -> Option<&'static str> {
         return Some(if is_tr { "Bildiri" } else { "Paper" });
     }
     None
+}
+
+/// Text for HTML mail and Telegram. `&apos;` is XML: Telegram and Outlook print it as it stands.
+fn escape_html(s: &str) -> String {
+    escape_xml(s).replace("&apos;", "&#39;")
 }
 
 fn collapse_whitespace(s: &str) -> String {
@@ -1302,7 +1353,7 @@ pub fn extract_unsubscribe_url(html: &str) -> Option<String> {
             let unescaped = candidate
                 .replace("&amp;", "&")
                 .replace("&quot;", "\"")
-                .replace("&apos;", "'");
+                .replace("&#39;", "'");
             return validate_unsubscribe_url(&unescaped);
         }
         search_from = start + rel_end + 1;
@@ -1350,7 +1401,7 @@ pub fn html_to_plain_text(html: &str) -> String {
         .replace("&lt;", "<")
         .replace("&gt;", ">")
         .replace("&quot;", "\"")
-        .replace("&apos;", "'")
+        .replace("&#39;", "'")
         .replace("&#9711;", "◯")
         .replace("&nbsp;", " ")
         .replace("&zwnj;", "");
@@ -1690,7 +1741,7 @@ pub fn build_telegram_digest_text(issue: &DailyIssue, site_base_url: &str) -> St
     );
     let footer = format!(
         "🌐 <a href=\"{}\">Tüm bülteni web üzerinde oku ({}) →</a>",
-        escape_xml(&issue_page_url(&base, &issue.date, "", true)),
+        escape_html(&issue_page_url(&base, &issue.date, "", true)),
         issue.items.len()
     );
 
@@ -1700,11 +1751,11 @@ pub fn build_telegram_digest_text(issue: &DailyIssue, site_base_url: &str) -> St
 
     let mut picked = Vec::new();
     for area in Area::ALL {
-        if let Some(item) = issue
-            .items
-            .iter()
-            .find(|i| i.area == area && i.is_top_pick)
-            .or_else(|| issue.items.iter().find(|i| i.area == area))
+        let in_area = || issue.items.iter().filter(move |i| i.area == area);
+        if let Some(item) = in_area()
+            .find(|i| i.is_top_pick && i.has_turkish())
+            .or_else(|| in_area().find(|i| i.is_top_pick))
+            .or_else(|| in_area().next())
         {
             picked.push(item);
         }
@@ -1717,14 +1768,15 @@ pub fn build_telegram_digest_text(issue: &DailyIssue, site_base_url: &str) -> St
         let item_link = build_item_detail_url(&base, item, true);
 
         let block = format!(
-            "<b>{} {}</b> · <a href=\"{}\">{}</a>\n{}\n<a href=\"{}\">Detay &amp; Analiz →</a> · <a href=\"{}\">Kaynak ↗</a>\n\n",
+            "<b>{} {}</b> · <a href=\"{}\">{}</a>\n{}\n<a href=\"{}\">Detay &amp; Analiz →</a> · <a href=\"{}\">Kaynak ↗</a>{}\n\n",
             item.area.numeral(),
-            escape_xml(item.area.title_tr()),
-            escape_xml(&item_link),
-            escape_xml(&title),
-            escape_xml(&summary),
-            escape_xml(&item_link),
-            escape_xml(&safe_url)
+            escape_html(item.area.title_tr()),
+            escape_html(&item_link),
+            escape_html(&title),
+            escape_html(&summary),
+            escape_html(&item_link),
+            escape_html(&safe_url),
+            if is_foreign(item, true) { format!(" {ENGLISH_NOTE}") } else { String::new() }
         );
 
         if text.chars().count() + block.chars().count() + footer_chars > TELEGRAM_SAFE_CHARS {
@@ -2026,7 +2078,7 @@ mod tests {
             "https://latifkedi.github.io/ahbar",
             "en",
         );
-        assert!(html_en.contains("TODAY&apos;S HEADLINES"));
+        assert!(html_en.contains("TODAY&#39;S HEADLINES"));
         assert!(html_en.contains("More on site (+"));
         // Ensure zero Turkish UI chrome leaked into English email
         assert!(!html_en.contains("GitHub Kaynak Kodu"));
@@ -2378,6 +2430,82 @@ mod tests {
         assert!(plain.contains("GÜNÜN MANŞETLERİ"));
         assert!(!plain.contains("prefers-color-scheme"));
         assert!(!plain.contains("<table"));
+    }
+
+    /// On 24 December 63 of 90 records were English in the Turkish mail, with nothing to say so.
+    #[test]
+    fn a_turkish_mail_marks_the_records_it_has_to_print_in_english() {
+        let mut issue = make_90_item_issue(0, 0);
+        issue.items.truncate(2);
+        let (english, half) = (&mut issue.items[0].clone(), &mut issue.items[1].clone());
+        english.headline = "English only".into();
+        english.headline_tr = None;
+        english.summary_tr = None;
+        english.summary_simple_tr = None;
+        // A headline without a summary is no translation: the whole record stays English.
+        half.headline = "Second in English".into();
+        half.headline_tr = Some("Yarım çeviri".into());
+        half.summary_simple = Some("English words.".into());
+        half.summary_tr = None;
+        issue.items = vec![english.clone(), half.clone()];
+        let render = |issue: &DailyIssue, lang: &str| {
+            let refs: Vec<&NewsItem> = issue.items.iter().collect();
+            render_digest_email_bundle(issue, &refs, &api_links(), DEFAULT_SITE_BASE, lang)
+        };
+
+        let mail = render(&issue, "tr");
+        let telegram = build_telegram_digest_text(&issue, DEFAULT_SITE_BASE);
+        assert!(mail.text.contains("Kaynak 1 (İngilizce)] English only"), "{}", mail.text);
+        assert!(mail.text.contains("Second in English") && !mail.text.contains("Yarım çeviri"));
+        assert!(mail.html.contains(">(İngilizce)</span>") && mail.html.contains("<h3 lang=\"en\""));
+        assert!(telegram.contains("Kaynak ↗</a> (İngilizce)\n"), "{telegram}");
+        let english_mail = render(&issue, "en");
+        assert!(!english_mail.html.contains("İngilizce") && !english_mail.text.contains("İngilizce"));
+
+        let translated = make_90_item_issue(0, 0);
+        let mail = render(&translated, "tr");
+        assert!(!mail.html.contains(ENGLISH_NOTE) && !mail.text.contains(ENGLISH_NOTE));
+        assert!(!build_telegram_digest_text(&translated, DEFAULT_SITE_BASE).contains(ENGLISH_NOTE));
+    }
+
+    /// Records of the same rank only: a top pick in English still beats a lesser one in Turkish.
+    #[test]
+    fn a_turkish_mail_leads_with_records_that_have_turkish_text() {
+        let mut issue = make_90_item_issue(0, 0);
+        issue.items.truncate(4); // three top picks and one that is not
+        issue.items[0].metrics.final_score = 50.0;
+        issue.items[0].headline_tr = None;
+        issue.items[1].headline_tr = None;
+        let refs: Vec<&NewsItem> = issue.items.iter().collect();
+        let lead = |is_tr| select_lead_headlines(&refs, 1, is_tr)[0].id.as_str();
+        assert_eq!(lead(true), issue.items[2].id);
+        assert_eq!(lead(false), issue.items[0].id);
+        let area = |is_tr| -> Vec<&str> {
+            select_area_items(&refs, Area::Cs, &HashSet::new(), 4, is_tr).iter().map(|i| i.id.as_str()).collect()
+        };
+        assert_eq!(area(true)[0], issue.items[2].id);
+        assert_eq!(area(true)[3], issue.items[3].id);
+        assert_eq!(area(false)[0], issue.items[0].id);
+        let telegram = build_telegram_digest_text(&issue, DEFAULT_SITE_BASE);
+        assert!(telegram.contains(&issue.items[2].id) && !telegram.contains(&issue.items[0].id));
+    }
+
+    /// Telegram knows four named entities; readers saw "Google&apos;ın" in the digest.
+    #[test]
+    fn apostrophes_are_written_so_that_telegram_and_outlook_can_read_them() {
+        let mut issue = make_90_item_issue(1, 1);
+        issue.items.truncate(1);
+        issue.items[0].headline_tr = Some("Google'ın yeni modeli".into());
+        issue.items[0].summary_simple_tr = Some("Türkiye'de de <açık> & \"ücretsiz\", &apos; değil".into());
+        let refs: Vec<&NewsItem> = issue.items.iter().collect();
+        let mail = render_digest_email_bundle(&issue, &refs, &api_links(), DEFAULT_SITE_BASE, "tr");
+        for body in [&mail.html, &build_telegram_digest_text(&issue, DEFAULT_SITE_BASE)] {
+            assert!(body.contains("Google&#39;ın yeni modeli"));
+            assert!(body.contains("Türkiye&#39;de de &lt;açık&gt; &amp; &quot;ücretsiz&quot;, &amp;apos; değil"));
+            assert!(!body.contains("&apos;"));
+        }
+        assert!(mail.text.contains("Google'ın yeni modeli"));
+        assert!(html_to_plain_text(&mail.html).contains("Google'ın yeni modeli"));
     }
 
     #[test]

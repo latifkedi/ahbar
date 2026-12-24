@@ -12,7 +12,7 @@ mod triage;
 
 use ahbar_shared::{
     env_nonempty, Area, ContentFilter, DailyIssue, DigestDensity, DigestFrequency, DigestMode,
-    EditionType, IssueStats, SourceHealthRecord, SubscriptionPreferences, SummaryQuality, SOURCES,
+    EditionType, IssueStats, NewsItem, SourceHealthRecord, SubscriptionPreferences, SummaryQuality, SOURCES,
 };
 use chrono::{DateTime, Datelike, NaiveDate, Utc, Weekday};
 use chrono_tz::Europe::Istanbul;
@@ -80,6 +80,12 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         let issue = load_existing_issue(&root_dir, &date_str)
             .ok_or_else(|| format!("{date_str} sayısı yok; sayfalar yenilenemedi"))?;
         emit::emit_pages(&root_dir, &issue)?;
+        return Ok(());
+    }
+
+    // Used by the workflow once a day, after the free quota of the model has been renewed.
+    if args.iter().any(|a| a == "--complete-summaries") {
+        complete_summaries(&root_dir, &date_str, &site_base_url).await?;
         return Ok(());
     }
 
@@ -193,17 +199,15 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 clusters_formed,
                 qualified_items: items.len(),
                 top_picks_count,
-                llm_count: items
-                    .iter()
-                    .filter(|i| i.summary_quality == SummaryQuality::Llm)
-                    .count(),
-                tr_count: items.iter().filter(|i| i.has_turkish()).count(),
+                llm_count: llm_count(&items),
+                tr_count: tr_count(&items),
             },
             items,
         };
 
         emit::emit_all(&root_dir, &issue, &health_records, &site_base_url)?;
         if !offline_mode {
+            // Not flagged yet: the completion pass later in the day usually mends it.
             report_quality(&issue.stats, has_llm_key());
         }
 
@@ -323,6 +327,9 @@ const TELEGRAM_SENT: &str = "tg:sent";
 const DELIVERED: &str = "done:";
 /// Ledger entry of a day, followed by a number: passes that ended with something undelivered.
 const TRIED: &str = "try:";
+/// Ledger entry of a day, followed by the date: the completion pass has had its turn. The workflow
+/// gate looks for it.
+const COMPLETED: &str = "fill:";
 /// After this many such passes the day counts as delivered. An address that is always refused must
 /// not keep the workflow busy until midnight every day.
 const MAX_PASSES: usize = 12;
@@ -519,17 +526,61 @@ impl Delivery<'_> {
     }
 }
 
-/// Reports an issue that went out far below its usual quality. The issue is still published; the
-/// workflow marks the run as failed at its very end when `degraded` is set.
-fn report_quality(stats: &IssueStats, llm_expected: bool) {
+/// Second chance for an issue that went out while the model was overloaded or its daily quota used
+/// up: asks again for the summaries it lacks and publishes it anew under the same number. Nothing is
+/// collected and nothing is sent. An issue that is still poor afterwards is flagged for the workflow.
+async fn complete_summaries(root_dir: &Path, date: &str, site_base_url: &str) -> Result<(), String> {
+    let mut issue = load_existing_issue(root_dir, date)
+        .ok_or_else(|| format!("{date} sayısı yok; özetler tamamlanamadı"))?;
+    let data_dir = root_dir.join("data");
+    let health: Vec<SourceHealthRecord> = fs::read_to_string(data_dir.join("health.json"))
+        .map_err(|e| e.to_string())
+        .and_then(|raw| serde_json::from_str(&raw).map_err(|e| e.to_string()))
+        .map_err(|e| format!("Kaynak durumu okunamadı: {e}"))?;
+
+    // Whatever the model answers, the day gets one such pass: the next morning needs the rest of
+    // the quota.
+    let ledger_path = data_dir.join("dispatch-log.json");
+    let mut ledger = load_dispatch_ledger(&ledger_path)?;
+    ledger.entry(date.to_string()).or_default().insert(format!("{COMPLETED}{date}"));
+    save_dispatch_ledger(&ledger_path, &ledger)?;
+
+    let router = llm::FreeLlmRouter::from_env().for_completion();
+    let llm_expected = router.has_providers();
+    let improved = match llm::llm_client() {
+        Some(client) if llm_expected => {
+            triage::complete_records(&mut issue.items, &client, &router).await
+        }
+        _ => 0,
+    };
+    if improved > 0 {
+        issue.stats.llm_count = llm_count(&issue.items);
+        issue.stats.tr_count = tr_count(&issue.items);
+        emit::emit_all(root_dir, &issue, &health, site_base_url)?;
+    }
+    println!(
+        "[Ahbar Engine] Completion pass: {improved} record(s) improved; {}/{} with a model summary, {} in Turkish.",
+        issue.stats.llm_count, issue.stats.qualified_items, issue.stats.tr_count
+    );
+    if let Some(problem) = report_quality(&issue.stats, llm_expected) {
+        flag_degraded(&problem);
+    }
+    Ok(())
+}
+
+/// Reports an issue that is far below its usual quality, and returns what is wrong with it.
+fn report_quality(stats: &IssueStats, llm_expected: bool) -> Option<String> {
     let extractive = stats.qualified_items - stats.llm_count.min(stats.qualified_items);
     if llm_expected && extractive > 0 {
         println!("::warning::LLM özeti eksik: {}/{} madde çıkarımsal (extractive) kaldı.", extractive, stats.qualified_items);
     }
-    let Some(problem) = quality_problem(stats, llm_expected) else {
-        return;
-    };
+    let problem = quality_problem(stats, llm_expected)?;
     println!("::warning::{problem}");
+    Some(problem)
+}
+
+/// Hands the problem to the workflow, which marks the run as failed at its very end.
+fn flag_degraded(problem: &str) {
     if let Some(path) = env_nonempty("GITHUB_OUTPUT") {
         let line = format!("degraded={problem}\n");
         let written = fs::OpenOptions::new()
@@ -540,6 +591,14 @@ fn report_quality(stats: &IssueStats, llm_expected: bool) {
             println!("::warning::Kalite durumu iş akışına yazılamadı: {e}");
         }
     }
+}
+
+fn llm_count(items: &[NewsItem]) -> usize {
+    items.iter().filter(|i| i.summary_quality == SummaryQuality::Llm).count()
+}
+
+fn tr_count(items: &[NewsItem]) -> usize {
+    items.iter().filter(|i| i.has_turkish()).count()
 }
 
 /// One line saying what is wrong when fewer than half of the records have what they should.
