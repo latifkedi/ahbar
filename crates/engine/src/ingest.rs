@@ -8,13 +8,23 @@ use reqwest::dns::{Addrs, Name, Resolve, Resolving};
 use reqwest::header::{HeaderMap, HeaderValue, ACCEPT, ACCEPT_LANGUAGE, CACHE_CONTROL, USER_AGENT};
 use reqwest::{redirect, Client};
 use serde::Deserialize;
+use std::future::Future;
 use std::io;
 use std::net::{IpAddr, Ipv4Addr, Ipv6Addr, SocketAddr};
 use std::sync::{Arc, OnceLock};
 use std::time::{Duration, Instant};
+use tokio::sync::Mutex;
 use url::{Host, Url};
 
 const MAX_FEED_BYTES: usize = 5 * 1024 * 1024;
+/// Wait before the second and last try of a source that failed for a passing reason.
+const RETRY_PAUSE: Duration = Duration::from_secs(10);
+/// No second try starts later than this after the scan began: when a host is down for all of its
+/// queries, the issue must not wait for each of them twice.
+const RETRY_WINDOW: Duration = Duration::from_secs(120);
+/// The arXiv API allows one connection at a time and one request every three seconds. Fourteen
+/// queries at once were answered with 429 or not at all (14 and 15.12.2026).
+const ARXIV_PAUSE: Duration = Duration::from_secs(3);
 const BOT_USER_AGENT: &str = "Ahbar/1.0 (+https://github.com/latifkedi/ahbar)";
 const BROWSER_USER_AGENT: &str = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
 const FEED_ACCEPT_HEADER: &str = "application/rss+xml, application/atom+xml, application/xml;q=0.9, text/xml;q=0.8, application/json;q=0.8, text/html;q=0.7, */*;q=0.5";
@@ -239,11 +249,23 @@ pub fn build_http_client() -> Result<Client, IngestError> {
 pub async fn try_fetch_all_sources() -> Result<IngestResult, IngestError> {
     let client = build_http_client()?;
 
+    let retry_until = Instant::now() + RETRY_WINDOW;
+    let arxiv_turn = Arc::new(Mutex::new(()));
+
     let mut handles = Vec::new();
     for src in SOURCES {
         let client_clone = client.clone();
+        let arxiv_turn = Arc::clone(&arxiv_turn);
         handles.push(tokio::spawn(async move {
-            fetch_single_source(&client_clone, src).await
+            let fetch = || fetch_single_source(&client_clone, src);
+            if src.kind == SourceKind::ArxivApi {
+                let _turn = arxiv_turn.lock().await;
+                let fetched = with_second_try(fetch, RETRY_PAUSE, retry_until).await;
+                tokio::time::sleep(ARXIV_PAUSE).await;
+                fetched
+            } else {
+                with_second_try(fetch, RETRY_PAUSE, retry_until).await
+            }
         }));
     }
 
@@ -294,10 +316,35 @@ pub async fn fetch_all_sources() -> IngestResult {
     }
 }
 
+type SourceFetch = (Vec<RawCandidate>, SourceHealthRecord);
+
+/// Whether a failed fetch may well succeed a moment later: rate limits, server errors, timeouts,
+/// cut connections, and the empty or HTML page some hosts send in place of the feed for a while.
+/// A missing or forbidden page stays that way.
+fn is_passing_failure(status: &str) -> bool {
+    matches!(status, "error" | "read_error" | "parse_error" | "http_408" | "http_429")
+        || status.starts_with("http_5")
+}
+
+/// Runs `fetch`, and once more after `pause` when it failed for a passing reason. One bad answer
+/// used to cost a source its whole day.
+async fn with_second_try<F, Fut>(mut fetch: F, pause: Duration, retry_until: Instant) -> SourceFetch
+where
+    F: FnMut() -> Fut,
+    Fut: Future<Output = SourceFetch>,
+{
+    let first = fetch().await;
+    if !is_passing_failure(&first.1.status) || Instant::now() >= retry_until {
+        return first;
+    }
+    tokio::time::sleep(pause).await;
+    fetch().await
+}
+
 async fn fetch_single_source(
     client: &Client,
     src: &SourceDescriptor,
-) -> (Vec<RawCandidate>, SourceHealthRecord) {
+) -> SourceFetch {
     let start = Instant::now();
     let now_iso = Utc::now().to_rfc3339();
 
@@ -1173,6 +1220,46 @@ mod tests {
         let (items, health) = fetch_single_source(&client, &src).await;
         assert!(items.is_empty());
         assert_eq!(health.status, "ssrf_blocked");
+    }
+
+    /// Runs `with_second_try` over scripted statuses; returns the number of tries and the status.
+    async fn tries_for(statuses: &[&str], retry_until: Instant) -> (usize, String) {
+        let mut tries = 0;
+        let fetch = || {
+            let status = statuses[tries].to_string();
+            tries += 1;
+            async move {
+                let health = SourceHealthRecord {
+                    id: "t".to_string(),
+                    name: "T".to_string(),
+                    area: Area::Bio,
+                    url: "https://example.org/feed".to_string(),
+                    status,
+                    items_fetched: 0,
+                    latency_ms: 0,
+                    last_checked: String::new(),
+                    error: None,
+                };
+                (Vec::new(), health)
+            }
+        };
+        let (_, health) = with_second_try(fetch, Duration::ZERO, retry_until).await;
+        (tries, health.status)
+    }
+
+    /// 24.12.2026: one HTTP 500 cost bioRxiv the day. 14.12.2026: 429 cost arXiv nine queries.
+    #[tokio::test]
+    async fn a_passing_failure_gets_one_second_try() {
+        let later = Instant::now() + Duration::from_secs(600);
+        for status in ["http_500", "http_504", "http_429", "error", "read_error", "parse_error"] {
+            assert_eq!(tries_for(&[status, "ok"], later).await, (2, "ok".to_string()), "{status}");
+        }
+        assert_eq!(tries_for(&["error", "http_503"], later).await, (2, "http_503".to_string()));
+        for status in ["ok", "http_403", "http_404", "http_410", "ssrf_blocked", "payload_too_large"] {
+            assert_eq!(tries_for(&[status], later).await, (1, status.to_string()));
+        }
+        // Past the window a failure stands.
+        assert_eq!(tries_for(&["error"], Instant::now()).await, (1, "error".to_string()));
     }
 
     #[tokio::test]
