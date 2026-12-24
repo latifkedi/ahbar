@@ -32,6 +32,9 @@ const COLOR_DARK_VERMILION: &str = "#e0755f";
 const COLOR_DARK_MUTED: &str = "#b5ae9e";
 const COLOR_DARK_RULE: &str = "#2e2c25";
 
+/// Stands next to the source of a record that a Turkish mail has to print in English.
+const ENGLISH_NOTE: &str = "(İngilizce)";
+
 /// Rendered HTML and plain-text versions of one digest.
 #[derive(Debug, Clone)]
 pub struct RenderedEmail {
@@ -374,7 +377,7 @@ fn render_digest_html_with_profile(
     let full_site_url = issue_page_url(&base, &issue.date, "&all=1", is_tr);
     let web_url = issue_page_url(&base, &issue.date, "", is_tr);
 
-    let leads = select_lead_headlines(items, profile.lead_cap);
+    let leads = select_lead_headlines(items, profile.lead_cap, is_tr);
     let lead_ids: HashSet<&str> = leads.iter().map(|i| i.id.as_str()).collect();
 
     let total_issue_items = issue.stats.qualified_items.max(issue.items.len()).max(items.len());
@@ -546,7 +549,8 @@ fn render_digest_html_with_profile(
             let detail_url = build_item_detail_url(&base, item, is_tr);
             let headline = clean_display_headline(item, is_tr, profile.headline_max);
             let summary = clean_display_summary(item, lang, profile.lead_summary_max);
-            let source = truncate_chars_clean(&item.source_name, 48);
+            let source = source_line_html(item, is_tr, 48);
+            let text_lang = text_lang_attr(item, is_tr);
             let row_border = if idx + 1 < leads.len() {
                 format!("border-bottom:1px solid {};", COLOR_RULE)
             } else {
@@ -569,17 +573,17 @@ fn render_digest_html_with_profile(
                 muted = COLOR_MUTED,
                 num = escape_html(item.area.numeral()),
                 area = escape_html(item.area.short_label(is_tr)),
-                src = escape_html(&source)
+                src = source
             ));
             html.push_str(&format!(
-                "<h3 class=\"h-title\" style=\"margin:0 0 4px 0;font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:1.3;font-weight:700;\"><a href=\"{url}\" class=\"ink\" style=\"color:{ink};text-decoration:none;\">{head}</a></h3>\n",
+                "<h3{text_lang} class=\"h-title\" style=\"margin:0 0 4px 0;font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:1.3;font-weight:700;\"><a href=\"{url}\" class=\"ink\" style=\"color:{ink};text-decoration:none;\">{head}</a></h3>\n",
                 url = escape_html(&detail_url),
                 ink = COLOR_INK,
                 head = escape_html(&headline)
             ));
             if !summary.is_empty() {
                 html.push_str(&format!(
-                    "<p class=\"muted\" style=\"margin:0;font-size:13.5px;line-height:1.5;color:{muted};\">{sum}</p>\n",
+                    "<p{text_lang} class=\"muted\" style=\"margin:0;font-size:13.5px;line-height:1.5;color:{muted};\">{sum}</p>\n",
                     muted = COLOR_MUTED,
                     sum = escape_html(&summary)
                 ));
@@ -621,7 +625,7 @@ fn render_digest_html_with_profile(
 
     // 4. Per-Area Sections: Best 1–3 items per area + "Sitede devamı" link for remaining items
     for area in &populated_areas {
-        let area_items = select_area_items(items, *area, &lead_ids, profile.per_area_cap);
+        let area_items = select_area_items(items, *area, &lead_ids, profile.per_area_cap, is_tr);
         if area_items.is_empty() {
             continue;
         }
@@ -677,7 +681,8 @@ fn render_digest_html_with_profile(
                 sanitize_http_url(&item.url).unwrap_or_else(|| detail_url.clone());
             let headline = clean_display_headline(item, is_tr, profile.headline_max);
             let summary = clean_display_summary(item, lang, profile.item_summary_max);
-            let source = truncate_chars_clean(&item.source_name, 52);
+            let source = source_line_html(item, is_tr, 52);
+            let text_lang = text_lang_attr(item, is_tr);
 
             let badge = item_primary_badge(item, is_tr);
 
@@ -689,7 +694,7 @@ fn render_digest_html_with_profile(
             html.push_str(&format!(
                 "<div class=\"muted\" style=\"font-size:11.5px;color:{muted};margin-bottom:3px;\">{src}",
                 muted = COLOR_MUTED,
-                src = escape_html(&source)
+                src = source
             ));
             if let Some(badge_text) = badge {
                 html.push_str(&format!(
@@ -704,7 +709,7 @@ fn render_digest_html_with_profile(
 
             // Clean serif headline
             html.push_str(&format!(
-                "<h3 class=\"h-title\" style=\"margin:0 0 5px 0;font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:1.32;font-weight:700;\"><a href=\"{url}\" class=\"ink\" style=\"color:{ink};text-decoration:none;\">{head}</a></h3>\n",
+                "<h3{text_lang} class=\"h-title\" style=\"margin:0 0 5px 0;font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:1.32;font-weight:700;\"><a href=\"{url}\" class=\"ink\" style=\"color:{ink};text-decoration:none;\">{head}</a></h3>\n",
                 url = escape_html(&detail_url),
                 ink = COLOR_INK,
                 head = escape_html(&headline)
@@ -713,7 +718,7 @@ fn render_digest_html_with_profile(
             // Concise summary
             if !summary.is_empty() {
                 html.push_str(&format!(
-                    "<p class=\"muted\" style=\"margin:0 0 7px 0;font-size:14px;line-height:1.55;color:{muted};\">{sum}</p>\n",
+                    "<p{text_lang} class=\"muted\" style=\"margin:0 0 7px 0;font-size:14px;line-height:1.55;color:{muted};\">{sum}</p>\n",
                     muted = COLOR_MUTED,
                     sum = escape_html(&summary)
                 ));
@@ -882,7 +887,7 @@ pub fn render_digest_email_text_with_lang(
 
     let active_areas = count_active_areas(items);
     let per_area_cap = if active_areas <= 5 { 3 } else { 2 };
-    let leads = select_lead_headlines(items, 5);
+    let leads = select_lead_headlines(items, 5, is_tr);
     let lead_ids: HashSet<&str> = leads.iter().map(|i| i.id.as_str()).collect();
     let total_issue_items = issue.stats.qualified_items.max(issue.items.len()).max(items.len());
 
@@ -921,7 +926,7 @@ pub fn render_digest_email_text_with_lang(
                 idx + 1,
                 item.area.numeral(),
                 item.area.short_label(is_tr),
-                truncate_chars_clean(&item.source_name, 48),
+                source_line_text(item, is_tr, 48),
                 headline
             ));
             if !summary.is_empty() {
@@ -932,7 +937,7 @@ pub fn render_digest_email_text_with_lang(
     }
 
     for area in Area::ALL {
-        let area_items = select_area_items(items, area, &lead_ids, per_area_cap);
+        let area_items = select_area_items(items, area, &lead_ids, per_area_cap, is_tr);
         if area_items.is_empty() {
             continue;
         }
@@ -965,9 +970,9 @@ pub fn render_digest_email_text_with_lang(
             let headline = clean_display_headline(item, is_tr, 150);
             let summary = clean_display_summary(item, lang, 190);
             out.push_str(&format!(
-                "* {} ({})\n",
+                "* {} · {}\n",
                 headline,
-                truncate_chars_clean(&item.source_name, 52)
+                source_line_text(item, is_tr, 52)
             ));
             if !summary.is_empty() {
                 out.push_str(&format!("  {}\n", summary));
@@ -1013,15 +1018,17 @@ pub fn render_digest_email_text_with_lang(
     out
 }
 
-fn select_lead_headlines<'a>(items: &[&'a NewsItem], cap: usize) -> Vec<&'a NewsItem> {
+fn select_lead_headlines<'a>(items: &[&'a NewsItem], cap: usize, is_tr: bool) -> Vec<&'a NewsItem> {
     if cap == 0 || items.is_empty() {
         return Vec::new();
     }
 
+    // Among records of the same rank a Turkish mail leads with those that have Turkish words.
     let mut ranked: Vec<(usize, &'a NewsItem)> = items.iter().copied().enumerate().collect();
     ranked.sort_by(|(ia, a), (ib, b)| {
         b.is_top_pick
             .cmp(&a.is_top_pick)
+            .then_with(|| is_foreign(a, is_tr).cmp(&is_foreign(b, is_tr)))
             .then_with(|| b.metrics.final_score.total_cmp(&a.metrics.final_score))
             .then_with(|| ia.cmp(ib))
     });
@@ -1058,6 +1065,7 @@ fn select_area_items<'a>(
     area: Area,
     lead_ids: &HashSet<&str>,
     per_area_cap: usize,
+    is_tr: bool,
 ) -> Vec<&'a NewsItem> {
     if per_area_cap == 0 {
         return Vec::new();
@@ -1077,6 +1085,7 @@ fn select_area_items<'a>(
     area_ranked.sort_by(|(ia, a), (ib, b)| {
         b.is_top_pick
             .cmp(&a.is_top_pick)
+            .then_with(|| is_foreign(a, is_tr).cmp(&is_foreign(b, is_tr)))
             .then_with(|| b.metrics.final_score.total_cmp(&a.metrics.final_score))
             .then_with(|| ia.cmp(ib))
     });
@@ -1135,11 +1144,47 @@ fn sanitize_base_url(raw: &str) -> String {
         .to_string()
 }
 
-fn clean_display_headline(item: &NewsItem, is_tr: bool, max_chars: usize) -> String {
-    let raw = if is_tr {
-        item.headline_tr.as_deref().unwrap_or(&item.headline)
+/// True for a record that a Turkish text shows in English because it has no Turkish words yet.
+fn is_foreign(item: &NewsItem, is_tr: bool) -> bool {
+    is_tr && !item.has_turkish()
+}
+
+/// `lang` attribute for the texts of a record, so that screen readers read English as English.
+fn text_lang_attr(item: &NewsItem, is_tr: bool) -> &'static str {
+    if is_foreign(item, is_tr) {
+        " lang=\"en\""
     } else {
-        &item.headline
+        ""
+    }
+}
+
+/// Source line of a record in the HTML mail. `lang` keeps a Turkish mail from upper-casing the
+/// "i" of a proper name to "İ".
+fn source_line_html(item: &NewsItem, is_tr: bool, max_chars: usize) -> String {
+    let name = truncate_chars_clean(&item.source_name, max_chars);
+    let lang = if name.contains(['ğ', 'Ğ', 'ş', 'Ş', 'ı', 'İ']) { "tr" } else { "en" };
+    let note = if is_foreign(item, is_tr) {
+        format!(" <span style=\"font-weight:400;text-transform:none;\">{ENGLISH_NOTE}</span>")
+    } else {
+        String::new()
+    };
+    format!("<span lang=\"{lang}\">{}</span>{note}", escape_html(&name))
+}
+
+/// Source line of a record in the plain-text mail.
+fn source_line_text(item: &NewsItem, is_tr: bool, max_chars: usize) -> String {
+    let name = truncate_chars_clean(&item.source_name, max_chars);
+    if is_foreign(item, is_tr) {
+        format!("{name} {ENGLISH_NOTE}")
+    } else {
+        name
+    }
+}
+
+fn clean_display_headline(item: &NewsItem, is_tr: bool, max_chars: usize) -> String {
+    let raw = match &item.headline_tr {
+        Some(headline_tr) if is_tr && item.has_turkish() => headline_tr,
+        _ => &item.headline,
     };
 
     let mut s = raw.trim();
@@ -1170,7 +1215,8 @@ fn clean_display_summary(item: &NewsItem, lang: &str, max_chars: usize) -> Strin
     if max_chars == 0 {
         return String::new();
     }
-    let raw = item.simple_summary(lang);
+    // A Turkish summary under an English headline would be a half-translated record.
+    let raw = item.simple_summary(if item.has_turkish() { lang } else { "en" });
     let unicode = latex_to_email_unicode(raw);
     truncate_chars_clean(&collapse_whitespace(&unicode), max_chars)
 }
@@ -1705,11 +1751,11 @@ pub fn build_telegram_digest_text(issue: &DailyIssue, site_base_url: &str) -> St
 
     let mut picked = Vec::new();
     for area in Area::ALL {
-        if let Some(item) = issue
-            .items
-            .iter()
-            .find(|i| i.area == area && i.is_top_pick)
-            .or_else(|| issue.items.iter().find(|i| i.area == area))
+        let in_area = || issue.items.iter().filter(move |i| i.area == area);
+        if let Some(item) = in_area()
+            .find(|i| i.is_top_pick && i.has_turkish())
+            .or_else(|| in_area().find(|i| i.is_top_pick))
+            .or_else(|| in_area().next())
         {
             picked.push(item);
         }
@@ -1722,14 +1768,15 @@ pub fn build_telegram_digest_text(issue: &DailyIssue, site_base_url: &str) -> St
         let item_link = build_item_detail_url(&base, item, true);
 
         let block = format!(
-            "<b>{} {}</b> · <a href=\"{}\">{}</a>\n{}\n<a href=\"{}\">Detay &amp; Analiz →</a> · <a href=\"{}\">Kaynak ↗</a>\n\n",
+            "<b>{} {}</b> · <a href=\"{}\">{}</a>\n{}\n<a href=\"{}\">Detay &amp; Analiz →</a> · <a href=\"{}\">Kaynak ↗</a>{}\n\n",
             item.area.numeral(),
             escape_html(item.area.title_tr()),
             escape_html(&item_link),
             escape_html(&title),
             escape_html(&summary),
             escape_html(&item_link),
-            escape_html(&safe_url)
+            escape_html(&safe_url),
+            if is_foreign(item, true) { format!(" {ENGLISH_NOTE}") } else { String::new() }
         );
 
         if text.chars().count() + block.chars().count() + footer_chars > TELEGRAM_SAFE_CHARS {
@@ -2383,6 +2430,64 @@ mod tests {
         assert!(plain.contains("GÜNÜN MANŞETLERİ"));
         assert!(!plain.contains("prefers-color-scheme"));
         assert!(!plain.contains("<table"));
+    }
+
+    /// On 24 December 63 of 90 records were English in the Turkish mail, with nothing to say so.
+    #[test]
+    fn a_turkish_mail_marks_the_records_it_has_to_print_in_english() {
+        let mut issue = make_90_item_issue(0, 0);
+        issue.items.truncate(2);
+        let (english, half) = (&mut issue.items[0].clone(), &mut issue.items[1].clone());
+        english.headline = "English only".into();
+        english.headline_tr = None;
+        english.summary_tr = None;
+        english.summary_simple_tr = None;
+        // A headline without a summary is no translation: the whole record stays English.
+        half.headline = "Second in English".into();
+        half.headline_tr = Some("Yarım çeviri".into());
+        half.summary_simple = Some("English words.".into());
+        half.summary_tr = None;
+        issue.items = vec![english.clone(), half.clone()];
+        let render = |issue: &DailyIssue, lang: &str| {
+            let refs: Vec<&NewsItem> = issue.items.iter().collect();
+            render_digest_email_bundle(issue, &refs, &api_links(), DEFAULT_SITE_BASE, lang)
+        };
+
+        let mail = render(&issue, "tr");
+        let telegram = build_telegram_digest_text(&issue, DEFAULT_SITE_BASE);
+        assert!(mail.text.contains("Kaynak 1 (İngilizce)] English only"), "{}", mail.text);
+        assert!(mail.text.contains("Second in English") && !mail.text.contains("Yarım çeviri"));
+        assert!(mail.html.contains(">(İngilizce)</span>") && mail.html.contains("<h3 lang=\"en\""));
+        assert!(telegram.contains("Kaynak ↗</a> (İngilizce)\n"), "{telegram}");
+        let english_mail = render(&issue, "en");
+        assert!(!english_mail.html.contains("İngilizce") && !english_mail.text.contains("İngilizce"));
+
+        let translated = make_90_item_issue(0, 0);
+        let mail = render(&translated, "tr");
+        assert!(!mail.html.contains(ENGLISH_NOTE) && !mail.text.contains(ENGLISH_NOTE));
+        assert!(!build_telegram_digest_text(&translated, DEFAULT_SITE_BASE).contains(ENGLISH_NOTE));
+    }
+
+    /// Records of the same rank only: a top pick in English still beats a lesser one in Turkish.
+    #[test]
+    fn a_turkish_mail_leads_with_records_that_have_turkish_text() {
+        let mut issue = make_90_item_issue(0, 0);
+        issue.items.truncate(4); // three top picks and one that is not
+        issue.items[0].metrics.final_score = 50.0;
+        issue.items[0].headline_tr = None;
+        issue.items[1].headline_tr = None;
+        let refs: Vec<&NewsItem> = issue.items.iter().collect();
+        let lead = |is_tr| select_lead_headlines(&refs, 1, is_tr)[0].id.as_str();
+        assert_eq!(lead(true), issue.items[2].id);
+        assert_eq!(lead(false), issue.items[0].id);
+        let area = |is_tr| -> Vec<&str> {
+            select_area_items(&refs, Area::Cs, &HashSet::new(), 4, is_tr).iter().map(|i| i.id.as_str()).collect()
+        };
+        assert_eq!(area(true)[0], issue.items[2].id);
+        assert_eq!(area(true)[3], issue.items[3].id);
+        assert_eq!(area(false)[0], issue.items[0].id);
+        let telegram = build_telegram_digest_text(&issue, DEFAULT_SITE_BASE);
+        assert!(telegram.contains(&issue.items[2].id) && !telegram.contains(&issue.items[0].id));
     }
 
     /// Telegram knows four named entities; readers saw "Google&apos;ın" in the digest.
