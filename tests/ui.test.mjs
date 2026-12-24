@@ -146,3 +146,24 @@ test("formulas are found by all four delimiters; money and lone signs stay text"
   }
   assert.equal(f("\\$5 <b>"), "$5 &lt;b&gt;");
 });
+
+test("invented sample records never reach a committed issue, and withdrawn issues say why", () => {
+  const seed = fs.readFileSync(new URL("../crates/engine/src/seed.rs", import.meta.url), "utf8");
+  const invented = [...seed.matchAll(/^\s+url: "([^"]+)"/gm)].map((m) => m[1]);
+  assert.equal(invented.length, 30);
+  const dir = new URL("../data/", import.meta.url);
+  const files = fs.readdirSync(new URL("issues/", dir)).map((f) => "issues/" + f)
+    .concat(fs.readdirSync(dir).filter((f) => f.endsWith(".json")));
+  for (const f of files) {
+    const text = fs.readFileSync(new URL(f, dir), "utf8");
+    for (const url of invented) assert.ok(!text.includes(url), f + " contains " + url);
+  }
+  for (const date of ["2026-10-19", "2026-10-20"]) {
+    for (const lang of ["", ".tr", ".en"]) {
+      const issue = JSON.parse(fs.readFileSync(new URL(`issues/${date}${lang}.json`, dir), "utf8"));
+      assert.equal(issue.items.length, 0);
+      assert.equal(issue.correction.removed, 30);
+      assert.ok(issue.correction.note_tr && issue.correction.note_en);
+    }
+  }
+});
