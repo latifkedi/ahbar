@@ -167,3 +167,24 @@ test("invented sample records never reach a committed issue, and withdrawn issue
     }
   }
 });
+
+test("search filters survive Turkish capitals and a field code means that field only", () => {
+  const paper = { area: "physics", is_paper: true, authors: ["İnci Işık"], tags: ["quantum-computing"] };
+  const hit = (q, item = paper) => ui.computeItemSearchScore(item, q) > 0;
+  for (const q of ["is:paper", "İs:paper", "IS:PAPER", "İS:MAKALE", "ETİKET:quantum-computing", "yazar:IŞIK", "Yazar:inci", "alan:physics", "ALAN:FİZİK"]) {
+    assert.ok(hit(q), q);
+  }
+  assert.ok(hit("is:seçkin", { area: "cs", is_top_pick: true }));
+  for (const area of ["physics", "math", "econ"]) assert.ok(!hit("alan:cs", { area }), area);
+  assert.ok(hit("alan:cs", { area: "cs" }));
+  assert.ok(!hit("is:code"));
+});
+
+test("whatever a card prints can be searched for", () => {
+  const item = {
+    area: "bio", headline: "Başlık", summary: "Uzun özet.", summary_simple: "Işıldayan bakteriler", source_name: "Quanta Magazine",
+    detail: { findings_tradeoffs: "Verim yüzde on arttı" }
+  };
+  for (const q of ["ışıldayan", "IŞILDAYAN", "quanta", "verim", "uzun"]) assert.ok(ui.computeItemSearchScore(item, q) > 0, q);
+  assert.equal(ui.computeItemSearchScore(item, "zürafa"), 0);
+});
