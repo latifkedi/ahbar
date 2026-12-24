@@ -7,19 +7,19 @@
   <id>https://latifkedi.github.io/ahbar/feed/tag-econometrics.xml</id>
   <updated>2026-12-24T03:23:44.875351231+00:00</updated>
   <entry>
-    <title>Regret Lower Bounds for Best-of-Both-Worlds Bandits under Self-Bounding Constraints</title>
+    <title>Analysis Proves Regret Bounds for Best-of-Both-Worlds Bandits</title>
     <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-42-regret-lower-bounds-for-best"/>
     <link rel="related" href="https://arxiv.org/abs/2612.38682"/>
     <id>https://latifkedi.github.io/ahbar/item/2026-12-24-42-regret-lower-bounds-for-best</id>
     <updated>2026-12-23T09:21:41+00:00</updated>
-    <summary type="html">&lt;p&gt;We study regret lower bounds for best-of-both-worlds bandits under a self-bounding constraint. For $K$ arms and $T$ rounds, the constraint requires regret to be at least the gap parameter $Δ$ times the expected number of selections of arms other than a fixed arm $i^*$ minus the corruption level $C$.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.38682&quot;&gt;arXiv Statistical Machine Learning (stat.ML)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #econometrics #probability-stats&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;The authors derive minimax regret lower bounds for best-of-both-worlds bandits under self-bounding constraints. For adaptive losses across $K$ arms, $T$ rounds, corruption level $C$, and gap parameter $\Delta$, the bound scales as $\sqrt{CS\log(T\Delta/C)}$ where $S=(K-1)/\Delta$, matching known upper bounds up to constant factors. For oblivious losses, the bound reduces to $\sqrt{CS}$ for fixed parameters.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.38682&quot;&gt;arXiv Statistical Machine Learning (stat.ML)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #econometrics #probability-stats&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Testing High-Dimensional Forecasts against Autoregressive Benchmarks</title>
+    <title>Corrected Forecast Encompassing Test Fixes Autoregressive Noise Bias</title>
     <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-52-testing-high-dimensional-forecasts-against"/>
     <link rel="related" href="https://arxiv.org/abs/2612.38230"/>
     <id>https://latifkedi.github.io/ahbar/item/2026-12-24-52-testing-high-dimensional-forecasts-against</id>
     <updated>2026-12-23T03:17:59+00:00</updated>
-    <summary type="html">&lt;p&gt;Out-of-sample tests of whether many predictors improve on an autoregressive benchmark credit the larger model with the variance of its estimation noise. When the benchmark regresses on lags of the target, as the HAR does in volatility forecasting, the forecast weights depend on the innovations they multiply and the credit is miscentred.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.38230&quot;&gt;arXiv Statistical Machine Learning (stat.ML)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #econometrics #probability-stats&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;The author presents a corrected forecast-encompassing statistic for evaluating high-dimensional predictors against autoregressive benchmarks like the HAR model. By integrating by parts within a GARCH-t framework, the method eliminates estimation noise bias and ensures a conditional mean of zero under the null hypothesis. Empirical evaluation on S&amp;amp;P 500 ETF daily realized variance reveals that implied variance carries unique information despite worse overall forecasting accuracy.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.38230&quot;&gt;arXiv Statistical Machine Learning (stat.ML)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #econometrics #probability-stats&lt;/p&gt;</summary>
   </entry>
 </feed>

@@ -7,12 +7,12 @@
   <id>https://latifkedi.github.io/ahbar/feed/area-systems.xml</id>
   <updated>2026-12-24T03:23:44.875351231+00:00</updated>
   <entry>
-    <title>CMACS: Concrete Microarchitecture-Aware Cache Side-Channel Analysis Framework</title>
+    <title>CMACS Framework Detects Microarchitectural Cache Side-Channel Leaks in Binaries</title>
     <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-05-cmacs-concrete-microarchitecture-aware-cache"/>
     <link rel="related" href="https://arxiv.org/abs/2612.38109"/>
     <id>https://latifkedi.github.io/ahbar/item/2026-12-24-05-cmacs-concrete-microarchitecture-aware-cache</id>
     <updated>2026-12-23T00:59:47+00:00</updated>
-    <summary type="html">&lt;p&gt;Cache-based side channels continue to pose a major security risk in contemporary computer systems. Identifying these information leaks involves examining how software interacts with the underlying cache hierarchy.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.38109&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #computer-architecture&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;CMACS is a binary analysis framework that connects path exploration tools with high-fidelity microarchitectural models to detect cache side-channel vulnerabilities. By integrating detailed hardware parameters like cache replacement policies directly into binary execution paths, it bridge static models and hardware analysis. Tests on seven OpenSSL cryptographic routines across 12 hardware profiles identified microarchitectural leakages overlooked by previous tools.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.38109&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #computer-architecture&lt;/p&gt;</summary>
   </entry>
   <entry>
     <title>Open source maintainer highlights automated vulnerability coordination email dynamics</title>
@@ -23,12 +23,12 @@
     <summary type="html">&lt;p&gt;An open-source software maintainer shares an email received from an automated security scanning service detailing 55 claimed security findings. The post urges security researchers and automated services to communicate directly via standard security report channels rather than through aggressive platform onboarding emails.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lobste.rs/s/u6lrzv/please_just_email_me_security_reports&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #databases #open-source #software-architecture&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>An 8-year-old Linux kernel flaw gives attackers root access</title>
+    <title>Eight-Year-Old Linux Kernel Vulnerability Grants Privilege Escalation to Root</title>
     <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-25-an-8-year-old-linux"/>
     <link rel="related" href="https://arstechnica.com/gadgets/2026/12/dirty-wrap-is-the-latest-in-a-string-of-linux-kernel-vulnerabilities/"/>
     <id>https://latifkedi.github.io/ahbar/item/2026-12-24-25-an-8-year-old-linux</id>
     <updated>2026-12-23T21:50:56+00:00</updated>
-    <summary type="html">&lt;p&gt;An 8-year-old Linux kernel flaw gives attackers root access&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arstechnica.com/gadgets/2026/12/dirty-wrap-is-the-latest-in-a-string-of-linux-kernel-vulnerabilities/&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #kernel-os&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;An eight-year-old security vulnerability in the Linux kernel allows unprivileged local attackers to gain root access.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arstechnica.com/gadgets/2026/12/dirty-wrap-is-the-latest-in-a-string-of-linux-kernel-vulnerabilities/&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #kernel-os&lt;/p&gt;</summary>
   </entry>
   <entry>
     <title>LWN&apos;s 2026 retrospective</title>

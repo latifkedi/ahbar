@@ -7,19 +7,19 @@
   <id>https://latifkedi.github.io/ahbar/feed/tag-computer-architecture.xml</id>
   <updated>2026-12-24T03:23:44.875351231+00:00</updated>
   <entry>
-    <title>CMACS: Concrete Microarchitecture-Aware Cache Side-Channel Analysis Framework</title>
+    <title>CMACS Framework Detects Microarchitectural Cache Side-Channel Leaks in Binaries</title>
     <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-05-cmacs-concrete-microarchitecture-aware-cache"/>
     <link rel="related" href="https://arxiv.org/abs/2612.38109"/>
     <id>https://latifkedi.github.io/ahbar/item/2026-12-24-05-cmacs-concrete-microarchitecture-aware-cache</id>
     <updated>2026-12-23T00:59:47+00:00</updated>
-    <summary type="html">&lt;p&gt;Cache-based side channels continue to pose a major security risk in contemporary computer systems. Identifying these information leaks involves examining how software interacts with the underlying cache hierarchy.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.38109&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #computer-architecture&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;CMACS is a binary analysis framework that connects path exploration tools with high-fidelity microarchitectural models to detect cache side-channel vulnerabilities. By integrating detailed hardware parameters like cache replacement policies directly into binary execution paths, it bridge static models and hardware analysis. Tests on seven OpenSSL cryptographic routines across 12 hardware profiles identified microarchitectural leakages overlooked by previous tools.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.38109&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #computer-architecture&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>SymbolicLight V3: Native Activation-Sparse Dual-Path Language Modeling, Gaussian Sparsity Fixed Points, and Cross-Tier Hardware Execution</title>
+    <title>SymbolicLight V3 Achieves High Activation Sparsity on Dual-Path LLMs</title>
     <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-72-symboliclight-v3-native-activation-sparse"/>
     <link rel="related" href="https://arxiv.org/abs/2612.38845"/>
     <id>https://latifkedi.github.io/ahbar/item/2026-12-24-72-symboliclight-v3-native-activation-sparse</id>
     <updated>2026-12-23T11:10:40+00:00</updated>
-    <summary type="html">&lt;p&gt;Activation sparsity speeds up language decoding only when zero inputs are omitted from arithmetic and memory traffic while preserving model quality. SymbolicLight V1 (arXiv:2605.21333) trained at high sparsity but ran slower on dense GPUs, whereas SymbolicLight V2 (arXiv:2609.09772) lowered fixed-checkpoint FPGA/ARM energy while trailing a same-budget dense GPT-2 194M control by ~18% in perplexity.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.38845&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #computer-architecture #ml-theory&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;SymbolicLight V3 introduces a 197.45M parameter activation-sparse dual-path language model natively pre-trained on 50B tokens. By pairing UnitRMSNorm with continuous 2x FirmShrink, the system maintains theoretical Gaussian sparsity fixed points and skips 59.94% of backbone weights. The model outperforms a compute-matched dense GPT-2 baseline across 11-domain perplexity, commonsense accuracy, and procedural reasoning while enabling accelerated INT8 and FP4 execution on low-power hardware.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.38845&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #computer-architecture #ml-theory&lt;/p&gt;</summary>
   </entry>
 </feed>

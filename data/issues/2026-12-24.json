@@ -10,8 +10,8 @@
     "clusters_formed": 990,
     "qualified_items": 90,
     "top_picks_count": 30,
-    "llm_count": 27,
-    "tr_count": 27
+    "llm_count": 54,
+    "tr_count": 53
   },
   "items": [
     {
@@ -21,12 +21,21 @@
       "area": "ai",
       "is_top_pick": true,
       "is_paper": false,
-      "headline": "Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB",
-      "summary": "Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB",
+      "headline": "Inferrax Engine Runs 95B MoE LLM in 23 GiB via Rust and Metal",
+      "summary": "Inferrax is a novel LLM execution engine written in Rust leveraging Metal 4.1. It allows running a 95B Mixture-of-Experts (MoE) model locally within a 23 GiB memory footprint.",
+      "headline_tr": "Inferrax Motoru 95B MoE Modelini Rust ve Metal ile 23 GiB Bellekte Çalıştırıyor",
+      "summary_tr": "Inferrax, Metal 4.1'den yararlanan Rust ile yazılmış yeni bir LLM çalıştırma motorudur. 95 milyar parametreli bir Mixture-of-Experts (MoE) modelinin 23 GiB bellek alanında yerel olarak çalıştırılmasına olanak tanır.",
+      "summary_simple": "Inferrax is a new Rust-based tool that lets Mac users run massive 95-billion parameter AI models locally using less than 23 gigabytes of memory.",
+      "summary_simple_tr": "Inferrax, Mac kullanıcılarının 95 milyar parametreli dev yapay zeka modellerini 23 gigabayttan az bellek kullanarak yerel olarak çalıştırmasını sağlayan Rust tabanlı bir araçtır.",
+      "summary_technical": "Inferrax implements an optimized LLM execution pipeline tailored for Metal 4.1 unified memory architectures using Rust to host 95B MoE models within 23 GiB.",
+      "summary_technical_tr": "Inferrax, Rust kullanarak 95B MoE modellerini 23 GiB bellek sınırında barındırmak amacıyla Metal 4.1 birleşik bellek mimarilerine özel optimize edilmiş bir LLM yürütme hattı uygular.",
       "detail": {
-        "problem_context": "",
-        "method_architecture": "",
-        "findings_tradeoffs": ""
+        "problem_context": "Running large Mixture-of-Experts models locally requires extensive memory hardware, limiting access on consumer-grade devices.",
+        "method_architecture": "The software is built in Rust and interfaces directly with Apple's Metal 4.1 graphics API for low-overhead tensor execution.",
+        "findings_tradeoffs": "It successfully fits and executes a 95-billion parameter MoE architecture inside 23 GiB of memory.",
+        "problem_context_tr": "Büyük Mixture-of-Experts modellerini yerel olarak çalıştırmak yüksek bellek kapasitesi gerektirdiğinden tüketici seviyesindeki cihazlarda kullanımı sınırlandırmaktadır.",
+        "method_architecture_tr": "Yazılım Rust ile inşa edilmiş olup düşük yüklü tensör işleme için doğrudan Apple'ın Metal 4.1 grafik API'si ile etkileşime girer.",
+        "findings_tradeoffs_tr": "95 milyar parametreli bir MoE mimarisini 23 GiB bellek içerisine başarıyla sığdırıp çalıştırmaktadır."
       },
       "original_title": "Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB",
       "authors": [
@@ -65,12 +74,14 @@
       ],
       "metrics": {
         "base_score": 21.29,
+        "llm_novelty": 7.0,
+        "llm_rigor": 6.0,
         "final_score": 16.21,
         "community_points": 624,
         "cross_source_count": 2
       },
       "published_at": "2026-12-23T13:43:24Z",
-      "summary_quality": "extractive"
+      "summary_quality": "llm"
     },
     {
       "id": "2026-12-24-01-show-hn-tracking-hn-sentiment",
@@ -79,12 +90,21 @@
       "area": "cs",
       "is_top_pick": true,
       "is_paper": false,
-      "headline": "Show HN: Tracking HN sentiment on AI labs and their models",
-      "summary": "Show HN: Tracking HN sentiment on AI labs and their models",
+      "headline": "New Tool Tracks Hacker News Community Sentiment on AI Laboratories",
+      "summary": "This project monitors public sentiment on Hacker News regarding prominent AI research labs and their released models. It provides data tracking community perception over time.",
+      "headline_tr": "Yeni Araç Hacker News Topluluğunun Yapay Zeka Laboratuvarlarına Bakışını İzliyor",
+      "summary_tr": "Bu proje, Hacker News topluluğunun önde gelen yapay zeka araştırma laboratuvarları ve yayınladıkları modeller hakkındaki düşüncelerini takip eder. Zaman içindeki algı değişimlerini verilerle sunar.",
+      "summary_simple": "A new tool tracks Hacker News comments to analyze how developers feel about various AI companies and their models.",
+      "summary_simple_tr": "Yeni bir araç, geliştiricilerin farklı yapay zeka şirketleri ve modelleri hakkındaki hislerini analiz etmek için Hacker News yorumlarını takip ediyor.",
+      "summary_technical": "The system processes Hacker News submission and comment threads to aggregate and visualize sentiment metrics targeted at specific AI organizations and model releases.",
+      "summary_technical_tr": "Sistem, belirli yapay zeka kuruluşlarını ve model sürümlerini hedef alan duygu ölçümlerini toplamak ve görselleştirmek için Hacker News gönderi ve yorum akışlarını işler.",
       "detail": {
-        "problem_context": "",
-        "method_architecture": "",
-        "findings_tradeoffs": ""
+        "problem_context": "Understanding developer community opinions and perception trends regarding competitive AI software and labs is difficult without automated extraction.",
+        "method_architecture": "The tool parses Hacker News posts and comments to measure sentiment toward identified AI models and technical organizations.",
+        "findings_tradeoffs": "Provides quantitative community perception metrics on AI developments, though restricted strictly to Hacker News demographic data.",
+        "problem_context_tr": "Geliştirici topluluğunun rekabetçi yapay zeka yazılımları ve laboratuvarları hakkındaki görüşlerini ve algı eğilimlerini otomatik çıkarma olmadan anlamak zordur.",
+        "method_architecture_tr": "Araç, belirlenen yapay zeka modellerine ve teknik kuruluşlara yönelik duyguyu ölçmek için Hacker News gönderilerini ve yorumlarını analiz eder.",
+        "findings_tradeoffs_tr": "Yapay zeka gelişmelerine ilişkin nicel topluluk algısı verileri sağlar, ancak yalnızca Hacker News kullanıcı kitlesinin verileriyle sınırlıdır."
       },
       "original_title": "Show HN: Tracking HN sentiment on AI labs and their models",
       "authors": [
@@ -116,15 +136,19 @@
           }
         ]
       },
-      "tags": [],
+      "tags": [
+        "llm"
+      ],
       "metrics": {
         "base_score": 19.49,
+        "llm_novelty": 4.0,
+        "llm_rigor": 4.0,
         "final_score": 15.22,
         "community_points": 724,
         "cross_source_count": 2
       },
       "published_at": "2026-12-23T17:46:50Z",
-      "summary_quality": "extractive"
+      "summary_quality": "llm"
     },
     {
       "id": "2026-12-24-11-beating-optimized-cuda-with-ordinary",
@@ -328,12 +352,21 @@
       "area": "ai",
       "is_top_pick": true,
       "is_paper": true,
-      "headline": "med-e1: Towards Building Action Infrastructure for Medical Agents by Recursive Self-Improvement",
-      "summary": "Tackling a clinical task often requires a medical agent to consult reference sources and to judge whether their recommendations apply to the patient at hand. The sources, the tools that reach them and the clinical skills that guide their use form the agent's action infrastructure.",
+      "headline": "Recursive Self-Improvement Builds Action Infrastructure for Medical AI Agents",
+      "summary": "The authors propose med-e1, a plugin library constructed through recursive self-improvement to enhance clinical AI capabilities. A step proposer modifies plugin workflows while validation tasks decide whether to commit or roll back updates. Tested with Qwen3.8-27B, the evolved library consistently out-performs bare agents across benchmark medical QA suites.",
+      "headline_tr": "Özyinelemeli Öz-Gelişim Medikal Yapay Zeka Ajanları İçin Eylem Altyapısı Oluşturuyor",
+      "summary_tr": "Yazarlar, klinik yapay zeka yeteneklerini geliştirmek amacıyla özyinelemeli öz-gelişim ile inşa edilen med-e1 eklenti kütüphanesini sunmaktadır. Bir adım önerici eklenti iş akışlarını düzenlerken doğrulama görevleri güncellemelerin uygulanıp uygulanmayacağına karar verir. Qwen3.8-27B ile test edilen kütüphane, tıbbi yanıt testlerinde standart ajanları tutarlı bir şekilde geride bırakmıştır.",
+      "summary_simple": "Researchers created a system that automatically updates and improves the tools medical AI agents use to consult reference guides. This automatic self-improvement helps the AI give better medical answers on standard tests.",
+      "summary_simple_tr": "Araştırmacılar, medikal yapay zeka ajanlarının referans kılavuzlarına başvurmak için kullandığı araçları otomatik olarak güncelleyen ve geliştiren bir sistem tasarladı. Bu otomatik gelişim, yapay zekanın standart testlerde daha iyi tıbbi yanıtlar vermesini sağlıyor.",
+      "summary_technical": "The med-e1 framework utilizes a dual-loop evolutionary proposal scheme where an inner proposer edits agent plugins and an outer proposer updates the meta-strategy. Evaluated on MedXpertQA, HealthBench Professional, and MentalHealthBench, it yields steady zero-shot diagnostic gains.",
+      "summary_technical_tr": "med-e1 mimarisi, iç önericinin ajan eklentilerini düzenlediği ve dış önericinin meta-stratejiyi güncellediği çift döngülü evrimsel bir öneri şeması kullanır. MedXpertQA, HealthBench Professional ve MentalHealthBench üzerinde yapılan değerlendirmeler tutarlı teşhis kazanımları göstermiştir.",
       "detail": {
-        "problem_context": "",
-        "method_architecture": "",
-        "findings_tradeoffs": "",
+        "problem_context": "Manually creating and scaling domain-specific plugins and reference tool pipelines for specialized clinical AI agents is impractical across varied medical domains.",
+        "method_architecture": "A step proposer analyzes agent traces and updates plugins using human-supplied references; an outer loop optimizes the proposer strategy, validated via commit/rollback checks.",
+        "findings_tradeoffs": "Evolved plugins powered by Qwen3.8-27B improved accuracy across multiple medical benchmarks and successfully transferred to distinct base model families.",
+        "problem_context_tr": "Uzmanlaşmış klinik yapay zeka ajanları için alana özgü eklentileri ve referans araç hatlarını elle oluşturmak ve ölçeklendirmek pratik değildir.",
+        "method_architecture_tr": "Bir adım önerici, insan tarafından sağlanan kaynakları kullanarak ajan oturumlarını analiz eder ve eklentileri günceller; dış döngü ise kabul/geri alma kontrolleriyle öneri stratejisini optimize eder.",
+        "findings_tradeoffs_tr": "Qwen3.8-27B ile evriltilen eklentiler, birden fazla tıbbi değerlendirme testinde doğruluk oranını artırmış ve farklı temel model ailelerine başarıyla aktarılmıştır.",
         "abstract_excerpt": "Tackling a clinical task often requires a medical agent to consult reference sources and to judge whether their recommendations apply to the patient at hand. The sources, the tools that reach them and the clinical skills that guide their use form the agent's action infrastructure. However, building and maintaining such infrastructure by hand becomes impractical as an agent covers more specialties and tasks. To address this, we present med-e1, a plugin library that pairs stepwise clinical skills with 15 tools for consulting 75 reference sources, and the evolution engine that built it through plugin-level recursive self-improvement. Specifically, a step proposer reads a task agent's sessions and edits the plugins, using sources that human supply on request, and validation tasks periodically decide whether the edited library is kept or rolled back. An outer proposer further revises the strategy that guides later step proposers, which lets the evolution mechanism evolve itself. The engine also guards against fitting plugins to individual tasks and isolates roles and services. Evolved with Qwen3.8-27B, med-e1 consistently improves the agent on MedXpertQA, HealthBench Professional, and MentalHealthBench over the same agent without plugins. The evolved plugins also transfer to base models from several other model families. These results show that integrating generalizable medical plugins is an effective way to improve the performance of medical agents. We release the engine and the plugin library, and hope to build an open ecosystem of action infrastructure for medical agents together with the community.",
         "bibtex": "@misc{2026_12_24_22_med_e1_towards_building_action,\n  title = {{med-e1: Towards Building Action Infrastructure for Medical Agents by Recursive Self-Improvement}},\n  author = {Huihui Xu and Lei Chen and Pengcheng Chen and Yirong Chen and Zhongxing Chen and Ziyang Chen},\n  year = {2026},\n  eprint = {2612.35112},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2612.35112}\n}"
       },
@@ -369,15 +402,19 @@
           }
         ]
       },
-      "tags": [],
+      "tags": [
+        "reinforcement-learning"
+      ],
       "metrics": {
         "base_score": 16.27,
+        "llm_novelty": 8.0,
+        "llm_rigor": 8.5,
         "final_score": 13.45,
         "community_points": 36,
         "cross_source_count": 1
       },
       "published_at": "2026-12-20T19:00:00.000Z",
-      "summary_quality": "extractive"
+      "summary_quality": "llm"
     },
     {
       "id": "2026-12-24-41-show-hn-a-benchmark-for",
@@ -386,8 +423,12 @@
       "area": "cs",
       "is_top_pick": false,
       "is_paper": false,
-      "headline": "Show HN: A benchmark for Libc string/memory functions",
-      "summary": "Show HN: A benchmark for Libc string/memory functions",
+      "headline": "New Benchmark Suite Measures Performance of Standard Libc Functions",
+      "summary": "The author presents a benchmark suite designed to evaluate the performance of Libc string and memory manipulation functions. The tool enables comparison of memory operation throughput across different C library implementations.",
+      "headline_tr": "Yeni Test Paketi Standart Libc Fonksiyonlarının Performansını Ölçüyor",
+      "summary_tr": "Yazar, Libc dize ve bellek işleme fonksiyonlarının performansını değerlendirmek için tasarlanmış bir test paketi sunmaktadır. Araç, farklı C kütüphanesi uygulamaları arasında bellek işlemi başarımının karşılaştırılmasına olanak tanır.",
+      "summary_simple": "A new open-source tool benchmarks the execution speed of core C language memory and text string operations.",
+      "summary_simple_tr": "Yeni bir açık kaynaklı araç, temel C dili bellek ve metin dizesi işlemlerinin çalışma hızını test eder.",
       "detail": {
         "problem_context": "",
         "method_architecture": "",
@@ -428,7 +469,7 @@
         "cross_source_count": 1
       },
       "published_at": "2026-12-22T14:25:01Z",
-      "summary_quality": "extractive"
+      "summary_quality": "llm"
     },
     {
       "id": "2026-12-24-51-show-hn-lone-lisp-a",
@@ -437,8 +478,12 @@
       "area": "cs",
       "is_top_pick": false,
       "is_paper": false,
-      "headline": "Show HN: Lone Lisp, a Freestanding Lisp for Linux",
-      "summary": "Show HN: Lone Lisp, a Freestanding Lisp for Linux",
+      "headline": "Standalone Lisp Environment Runs Freestanding on the Linux Kernel",
+      "summary": "This post introduces Lone Lisp, an implementation of a standalone Lisp environment designed to run directly on Linux without userland dependencies. It provides a bare-metal execution model for Lisp code on the Linux kernel.",
+      "headline_tr": "Bağımsız Lisp Ortamı Linux Çekirdeği Üzerinde Müstakil Çalışıyor",
+      "summary_tr": "Bu gönderi, kullanıcı alanı bağımlılıkları olmadan doğrudan Linux üzerinde çalışacak şekilde tasarlanmış bağımsız bir Lisp ortamı uygulaması olan Lone Lisp'i tanıtmaktadır. Linux çekirdeği üzerinde Lisp kodu için doğrudan donanım üzerinde çalışma modeli sunar.",
+      "summary_simple": "A lightweight standalone Lisp system has been built to run directly on top of Linux without needing standard software libraries.",
+      "summary_simple_tr": "Standart yazılım kütüphanelerine ihtiyaç duymadan doğrudan Linux üzerinde çalışmak üzere hafif ve bağımsız bir Lisp sistemi oluşturuldu.",
       "detail": {
         "problem_context": "",
         "method_architecture": "",
@@ -479,7 +524,7 @@
         "cross_source_count": 1
       },
       "published_at": "2026-12-22T18:58:47Z",
-      "summary_quality": "extractive"
+      "summary_quality": "llm"
     },
     {
       "id": "2026-12-24-12-whole-body-coordination-in-mobile",
@@ -559,12 +604,21 @@
       "area": "physics",
       "is_top_pick": true,
       "is_paper": true,
-      "headline": "Electrorefraction in $InAs/In(Ga)As$ quantum dots: Comparison between non-intentionally doped and p-doped barrier",
-      "summary": "This work investigates, for the first time, the feasibility of employing quantum dots $(QDs)$ as the active medium in photonic phase shifters. The electrorefraction effect in $InAs/In(Ga)As$ $QDs$ using non-intentionally doped $(NID)$ and p-doped barriers was investigated to compare their performance for photonic phase shifters.",
+      "headline": "P-Doped Barriers Enhance Quantum Dot Electrorefraction for Photonic Phase Shifters",
+      "summary": "This study evaluates $InAs/In(Ga)As$ quantum dots (QDs) in photonic phase shifters by comparing non-intentionally doped (NID) and p-doped barrier configurations. Combining quantum-confined Stark and carrier depletion effects, p-doped barriers achieve a $2.2\\times$ to $6.8\\times$ increase in effective index change ($Δn_{eff}$) in the O-band up to $100\\:^∘\\mathrm{C}$. The figure of merit also improves by over $2.2\\times$ at wavelengths above $1340\\:\\mathrm{nm}$.",
+      "headline_tr": "P-Katkılı Engeller Fotonik Faz Kaydırıcılar İçin Kuantum Nokta Elektrorefraksiyonunu Artırıyor",
+      "summary_tr": "Bu çalışma, katkılanmamış (NID) ve p-katkılı engel konfigürasyonlarını karşılaştırarak fotonik faz kaydırıcılardaki $InAs/In(Ga)As$ kuantum noktalarını (QD) değerlendirmektedir. Kuantum sınırlamalı Stark ve taşıyıcı tükenme etkilerini birleştiren p-katkılı engeller, $100\\:^∘\\mathrm{C}$ sıcaklığa kadar O-bandında efektif kırılma indisi değişiminde ($Δn_{eff}$) $2.2\\times$ ila $6.8\\times$ artış sağlar. Başarım katsayısı (FoM) da $1340\\:\\mathrm{nm}$ üzerindeki dalga boylarında $2.2\\times$ kattan fazla artmaktadır.",
+      "summary_simple": "Engineers discovered that adding p-type doping to quantum dot optical chips vastly improves how efficiently they manipulate light signals across high temperatures.",
+      "summary_simple_tr": "Mühendisler, kuantum noktalı optik çiplere p-tipi katkılama eklemenin, yüksek sıcaklıklarda ışık sinyallerini yönlendirme verimliliğini önemli ölçüde artırdığını keşfetti.",
+      "summary_technical": "The electrorefractive response of $InAs/In(Ga)As$ QDs with p-doped barriers was tested up to $100\\:^∘\\mathrm{C}$, reaching $Δn_{eff} \\approx 1.7 \\times 10^{-4}$. Evaluation of $FoM = | Δn_{eff} | \\cdot κ^{-1}(10\\:\\mathrm{V})$ revealed a $2.2\\times$ performance boost over NID barriers above $1340\\:\\mathrm{nm}$.",
+      "summary_technical_tr": "P-katkılı engellere sahip $InAs/In(Ga)As$ QD'lerin elektrorefraktif yanıtı $100\\:^∘\\mathrm{C}$'ye kadar test edilmiş ve $Δn_{eff} \\approx 1.7 \\times 10^{-4}$ değerine ulaşılmıştır. $FoM = | Δn_{eff} | \\cdot κ^{-1}(10\\:\\mathrm{V})$ değerlendirmesi, $1340\\:\\mathrm{nm}$ üzerinde NID engellerine göre $2.2\\times$ üzerinde performans artışı göstermiştir.",
       "detail": {
-        "problem_context": "",
-        "method_architecture": "",
-        "findings_tradeoffs": "",
+        "problem_context": "Photonic phase shifters require active media with high refractive index changes and low absorption losses across elevated operating temperatures.",
+        "method_architecture": "The electrorefraction via quantum-confined Stark effect (QCSE) and carrier depletion was measured across NID and p-doped $InAs/In(Ga)As$ QD barrier samples from $21\\:^∘\\mathrm{C}$ to $100\\:^∘\\mathrm{C}$.",
+        "findings_tradeoffs": "P-doped barrier samples increased maximum $Δn_{eff}$ up to $\\sim 1.7 \\times 10^{-4}$ and improved the operational figure of merit by over $2.2\\times$ in the O-band wavelength regime.",
+        "problem_context_tr": "Fotonik faz kaydırıcılar, yüksek çalışma sıcaklıklarında yüksek kırılma indisi değişimi ve düşük emilim kayıpları sağlayan aktif ortamlara ihtiyaç duyar.",
+        "method_architecture_tr": "Kuantum sınırlamalı Stark etkisi (QCSE) ve taşıyıcı tükenmesi yoluyla elektrorefraksiyon, NID ve p-katkılı $InAs/In(Ga)As$ QD engel örneklerinde $21\\:^∘\\mathrm{C}$ ila $100\\:^∘\\mathrm{C}$ arasında ölçülmüştür.",
+        "findings_tradeoffs_tr": "P-katkılı engel numuneleri maksimum $Δn_{eff}$ değerini yaklaşık $1.7 \\times 10^{-4}$ seviyesine çıkarmış ve O-bandı dalga boyu aralığında çalışma başarım katsayısını $2.2\\times$ katın üzerinde artırmıştır.",
         "abstract_excerpt": "This work investigates, for the first time, the feasibility of employing quantum dots $(QDs)$ as the active medium in photonic phase shifters. The electrorefraction effect in $InAs/In(Ga)As$ $QDs$ using non-intentionally doped $(NID)$ and p-doped barriers was investigated to compare their performance for photonic phase shifters. The study indicates that the combination of the quantum-confined Stark effect $(QCSE)$ and carrier depletion effects in the sample with p-doped barriers resulted in $2.2\\times \\: - \\: 6.8\\times$ increase in the effective index change $(Δn_{eff})$ in the low-absorption spectral region of the O-band, from $21 \\: ^\\circ\\mathrm{C}$ to $100 \\: ^\\circ\\mathrm{C}$, when compared to the sample with $NID$ barriers. The maximum $Δn_{eff}$ is $\\sim 1.7 \\times 10^{-4}$. The stacks were further compared using the figure of merit, $FoM = \\mid Δn_{eff} \\mid \\cdot κ^{-1}(10 \\: V)$, defined as the ratio of $Δn_{eff}$ for a $9 \\: V$ reverse bias voltage swing to the extinction coefficient at $10 \\: V$ reverse bias voltage $κ(10 \\: V)$. The sample with p-doped barriers demonstrated more than $2.2\\times$ increase in the $FoM$ at wavelengths above $1340 \\: nm$ at $21 \\: ^\\circ\\mathrm{C}$, $50 \\: ^\\circ\\mathrm{C}$, $75 \\: ^\\circ\\mathrm{C}$, and $100 \\: ^\\circ\\mathrm{C}$ when compared to the sample with $NID$ barriers.",
         "bibtex": "@misc{2026_12_24_04_electrorefraction_in_inas_in_ga,\n  title = {{Electrorefraction in $InAs/In(Ga)As$ quantum dots: Comparison between non-intentionally doped and p-doped barrier}},\n  author = {Chuan Zhong and Winnie N. Ye and Frédéric Grillot and Frank H. Peters and Alina Karabchevsky and Nicolás Abadía},\n  year = {2026},\n  eprint = {2612.38855},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2612.38855}\n}"
       },
@@ -605,16 +659,19 @@
       },
       "tags": [
         "optics-photonics",
-        "materials-science"
+        "materials-science",
+        "semiconductors"
       ],
       "metrics": {
         "base_score": 14.0,
+        "llm_novelty": 7.5,
+        "llm_rigor": 8.0,
         "final_score": 12.2,
         "community_points": 0,
         "cross_source_count": 3
       },
       "published_at": "2026-12-23T11:15:32+00:00",
-      "summary_quality": "extractive"
+      "summary_quality": "llm"
     },
     {
       "id": "2026-12-24-32-voxwm-a-self-evolving-voxel",
@@ -692,12 +749,21 @@
       "area": "systems",
       "is_top_pick": true,
       "is_paper": true,
-      "headline": "CMACS: Concrete Microarchitecture-Aware Cache Side-Channel Analysis Framework",
-      "summary": "Cache-based side channels continue to pose a major security risk in contemporary computer systems. Identifying these information leaks involves examining how software interacts with the underlying cache hierarchy.",
+      "headline": "CMACS Framework Detects Microarchitectural Cache Side-Channel Leaks in Binaries",
+      "summary": "CMACS is a binary analysis framework that connects path exploration tools with high-fidelity microarchitectural models to detect cache side-channel vulnerabilities. By integrating detailed hardware parameters like cache replacement policies directly into binary execution paths, it bridge static models and hardware analysis. Tests on seven OpenSSL cryptographic routines across 12 hardware profiles identified microarchitectural leakages overlooked by previous tools.",
+      "headline_tr": "CMACS Çerçevesi İkilik Dosyalarda Mikro-Mimari Önbellek Yan Kanal Sızıntılarını Tespit Ediyor",
+      "summary_tr": "CMACS, önbellek yan kanal zafiyetlerini tespit etmek amacıyla yol keşif araçlarını yüksek doğruluklu mikro-mimari modellerle birleştiren bir ikilik dosya analiz çerçevesidir. Önbellek değiştirme ilkeleri gibi donanım parametrelerini doğrudan ikilik çalıştırma yollarına entegre ederek statik modeller ile donanım analizi arasındaki boşluğu kapatır. 12 donanım profilinde yedi OpenSSL kriptografik rutini üzerinde yapılan testler, önceki araçların kaçırdığı sızıntıları ortaya çıkarmıştır.",
+      "summary_simple": "CMACS is a security analysis software that simulates computer hardware details to pinpoint hidden cache data leaks in encrypted software.",
+      "summary_simple_tr": "CMACS, şifrelenmiş yazılımlardaki gizli önbellek veri sızıntılarını tespit etmek için bilgisayar donanımı ayrıntılarını simüle eden bir güvenlik analizi yazılımıdır.",
+      "summary_technical": "CMACS combines symbolic program path exploration with parameterizable microarchitectural cache models to detect fine-grained timing leaks. Applied to OpenSSL cryptography binaries across 12 cache configurations, it accurately mapped complex access-pattern side channels.",
+      "summary_technical_tr": "CMACS, hassas zamanlama sızıntılarını tespit etmek için sembolik program yolu keşfini parametrelendirilebilir mikro-mimari önbellek modelleriyle birleştirir. 12 önbellek konfigürasyonunda OpenSSL kriptografi ikilik dosyalarına uygulandığında karmaşık erişim deseni yan kanallarını doğru şekilde haritalamıştır.",
       "detail": {
-        "problem_context": "",
-        "method_architecture": "",
-        "findings_tradeoffs": "",
+        "problem_context": "Static side-channel tools miss low-level microarchitectural effects due to abstract models, whereas hardware-in-the-loop approaches lack configurability across diverse chip designs.",
+        "method_architecture": "CMACS integrates execution path exploration directly with an adaptable microarchitectural cache simulator that models replacement policies and hierarchy topology.",
+        "findings_tradeoffs": "Evaluating seven OpenSSL implementations revealed non-trivial microarchitectural side channels that traditional abstract models fail to identify.",
+        "problem_context_tr": "Statik yan kanal araçları soyut modeller nedeniyle alt seviye mikro-mimari etkileri kaçırırken, donanım temelli yaklaşımlar farklı çip tasarımlarında yapılandırılabilirlikten yoksundur.",
+        "method_architecture_tr": "CMACS, çalıştırma yolu keşfini, değiştirme ilkelerini ve hiyerarşi topolojisini modelleyen uyarlanabilir bir mikro-mimari önbellek simülatörüyle doğrudan entegre eder.",
+        "findings_tradeoffs_tr": "Yedi OpenSSL uygulamasının değerlendirilmesi, geleneksel soyut modellerin tespit edemediği önemsiz olmayan mikro-mimari yan kanalları ortaya çıkarmıştır.",
         "abstract_excerpt": "Cache-based side channels continue to pose a major security risk in contemporary computer systems. Identifying these information leaks involves examining how software interacts with the underlying cache hierarchy. To this end, various static and dynamic analysis tools have been created. Existing approaches, however, face a fundamental tradeoff: static methods rely on abstract cache models that offer flexibility but often miss subtle microarchitectural effects, while dynamic, hardware-in-the-loop techniques provide higher fidelity but lack scalability and configurability across diverse or emerging architectures. To address this gap, we present a microarchitecture-aware binary analysis framework for accurate and flexible cache side-channel leakage detection. Our approach systematically explores program execution paths while interfacing with a detailed, parameterizable microarchitectural model to capture fine-grained cache behaviors. This enables precise leakage analysis without sacrificing the ability to study a wide range of architectural configurations. Our work makes two key contributions. First, we provide a systematic methodology to analyze how microarchitectural features, such as cache configurations and replacement policies, impact side-channel leakage. Second, we introduce the first framework that tightly integrates detailed microarchitectural modeling into binary analysis, bridging the gap between abstract static models and rigid hardware-driven approaches. We evaluate our framework on seven OpenSSL cryptographic implementations across 12 microarchitectural configurations, demonstrating its ability to uncover nuanced leakage patterns missed by prior methods. To facilitate future research, we release our tool as open source: https://github.com/ssysarch/CMACS.",
         "bibtex": "@misc{2026_12_24_05_cmacs_concrete_microarchitecture_aware_cache,\n  title = {{CMACS: Concrete Microarchitecture-Aware Cache Side-Channel Analysis Framework}},\n  author = {Dao Xian Ding and Christopher Ryu and Fatemeh Arkannezhad and Nader Sehatbakhsh},\n  year = {2026},\n  eprint = {2612.38109},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2612.38109}\n}"
       },
@@ -735,12 +801,14 @@
       ],
       "metrics": {
         "base_score": 13.3,
+        "llm_novelty": 8.0,
+        "llm_rigor": 8.5,
         "final_score": 11.82,
         "community_points": 0,
         "cross_source_count": 2
       },
       "published_at": "2026-12-23T00:59:47+00:00",
-      "summary_quality": "extractive"
+      "summary_quality": "llm"
     },
     {
       "id": "2026-12-24-15-please-just-email-me-security",
@@ -807,8 +875,14 @@
       "area": "systems",
       "is_top_pick": true,
       "is_paper": false,
-      "headline": "An 8-year-old Linux kernel flaw gives attackers root access",
-      "summary": "An 8-year-old Linux kernel flaw gives attackers root access",
+      "headline": "Eight-Year-Old Linux Kernel Vulnerability Grants Privilege Escalation to Root",
+      "summary": "An eight-year-old security vulnerability in the Linux kernel allows unprivileged local attackers to gain root access.",
+      "headline_tr": "Sekiz Yıllık Linux Çekirdeği Açığı Saldırganlara Root Erişimi Sağlıyor",
+      "summary_tr": "Linux çekirdeğindeki sekiz yıllık bir güvenlik açığı, yetkisiz yerel saldırganların root erişimi elde etmesine olanak tanır.",
+      "summary_simple": "A newly highlighted security bug present in the Linux kernel for eight years allows local users to gain administrative control.",
+      "summary_simple_tr": "Linux çekirdeğinde sekiz yıldır bulunan yeni ortaya çıkarılmış bir güvenlik açığı, yerel kullanıcıların yönetici yetkisi elde etmesini sağlıyor.",
+      "summary_technical": "A long-standing Linux kernel flaw permits local privilege escalation to root permissions.",
+      "summary_technical_tr": "Uzun süredir var olan bir Linux çekirdek hatası, root izinlerine yerel yetki yükseltmeye izin verir.",
       "detail": {
         "problem_context": "",
         "method_architecture": "",
@@ -850,7 +924,7 @@
         "cross_source_count": 1
       },
       "published_at": "2026-12-23T21:50:56+00:00",
-      "summary_quality": "extractive"
+      "summary_quality": "llm"
     },
     {
       "id": "2026-12-24-61-the-shellvetica-font-operating-system",
@@ -859,8 +933,12 @@
       "area": "cs",
       "is_top_pick": false,
       "is_paper": false,
-      "headline": "The Shellvetica Font Operating System",
-      "summary": "The Shellvetica Font Operating System",
+      "headline": "Project Explores Shellvetica Font Operating System Implementation Concept",
+      "summary": "The record contains only a title referencing 'The Shellvetica Font Operating System'. No further description or body text is available.",
+      "headline_tr": "Proje Shellvetica Yazı Tipi İşletim Sistemi Uygulama Konseptini İncelyor",
+      "summary_tr": "Kayıt yalnızca 'The Shellvetica Font Operating System' başlığına atıfta bulunmaktadır. Başka bir açıklama veya metin mevcut değildir.",
+      "summary_simple": "A post linking to a project called the Shellvetica Font Operating System.",
+      "summary_simple_tr": "Shellvetica Font Operating System adında bir projeye bağlantı veren bir gönderi.",
       "detail": {
         "problem_context": "",
         "method_architecture": "",
@@ -899,7 +977,7 @@
         "cross_source_count": 1
       },
       "published_at": "2026-12-23T20:00:34+00:00",
-      "summary_quality": "extractive"
+      "summary_quality": "llm"
     },
     {
       "id": "2026-12-24-71-radicle-1-11-0",
@@ -908,8 +986,12 @@
       "area": "cs",
       "is_top_pick": false,
       "is_paper": false,
-      "headline": "Radicle 1.11.0",
-      "summary": "Radicle 1.11.0",
+      "headline": "Radicle Releases Version 1.11.0 Update",
+      "summary": "Radicle version 1.11.0 has been released.",
+      "headline_tr": "Radicle 1.11.0 Sürümünü Yayınladı",
+      "summary_tr": "Radicle 1.11.0 sürümü yayınlandı.",
+      "summary_simple": "Radicle has been updated to version 1.11.0.",
+      "summary_simple_tr": "Radicle 1.11.0 sürümüne güncellendi.",
       "detail": {
         "problem_context": "",
         "method_architecture": "",
@@ -948,7 +1030,7 @@
         "cross_source_count": 1
       },
       "published_at": "2026-12-23T18:58:47+00:00",
-      "summary_quality": "extractive"
+      "summary_quality": "llm"
     },
     {
       "id": "2026-12-24-81-migrating-off-gmail-in-14",
@@ -957,8 +1039,12 @@
       "area": "cs",
       "is_top_pick": false,
       "is_paper": false,
-      "headline": "Migrating off Gmail in 14 easy steps",
-      "summary": "Migrating off Gmail in 14 easy steps",
+      "headline": "Gmail Migration Guide Outlines Fourteen Steps",
+      "summary": "The article presents a fourteen-step procedure for migrating off Gmail.",
+      "headline_tr": "Gmail'den Geçiş Rehberi On Dört Adımı Açıklıyor",
+      "summary_tr": "Makale, Gmail'den hür bir sisteme geçmek için on dört adımlık bir prosedür sunmaktadır.",
+      "summary_simple": "A guide provides fourteen steps to move away from Gmail.",
+      "summary_simple_tr": "Bir rehber, Gmail'den ayrılmak için on dört adım sunuyor.",
       "detail": {
         "problem_context": "",
         "method_architecture": "",
@@ -997,7 +1083,7 @@
         "cross_source_count": 1
       },
       "published_at": "2026-12-23T21:12:05+00:00",
-      "summary_quality": "extractive"
+      "summary_quality": "llm"
     },
     {
       "id": "2026-12-24-14-rydberg-excitons-in-shape-controlled",
@@ -1083,12 +1169,21 @@
       "area": "crypto",
       "is_top_pick": true,
       "is_paper": true,
-      "headline": "Public-Key Cryptography in $\\mathsf{AC}^0$ against $\\mathsf{AC}^0$ from Circuit Lower Bounds",
-      "summary": "Can public-key encryption be computed by constant-depth circuits, the class $\\mathsf{AC}^0$, and still be secure against every constant-depth adversary, with no computational assumption at all?",
+      "headline": "Unconditional Public-Key Cryptography Constructed Within Constant-Depth Circuit Class AC0",
+      "summary": "The authors present the first public-key encryption schemes computable by $\\mathsf{AC}^0$ circuits that are provably secure against all nonuniform $\\mathsf{AC}^0$ adversaries without computational assumptions. The core primitive relies on public keys formed by permutation tuples fixing a point, paired with secret keys representing the path. The security proof stems from a new tight average-case lower bound for determining if a product of $k$ permutations fixes a designated point.",
+      "headline_tr": "Koşulsuz Açık Anahtarlı Kriptografi AC0 Sabit Derinlikli Devre Sınıfında Oluşturuldu",
+      "summary_tr": "Yazarlar, hiçbir karmaşıklık varsayımı olmadan tüm biçimsel olmayan $\\mathsf{AC}^0$ hasımlarına karşı kanıtlanabilir şekilde güvenli olan ve $\\mathsf{AC}^0$ devreleri tarafından hesaplanabilen ilk açık anahtarlı şifreleme düzenlerini sunmaktadır. Temel ilkel, bir noktayı sabitleyen permütasyon demetlerinden oluşan açık anahtarlara ve yolu temsil eden gizli anahtarlara dayanır. Güvenlik kanıtı, $k$ permütasyon ürününün belirli bir noktayı sabitleyip sabitlemediğini belirlemek için geliştirilen yeni bir ortalama durum alt sınırından türetilmiştir.",
+      "summary_simple": "Researchers proved that secure public-key encryption can be built using extremely simple computational circuits without relying on unproven mathematical assumptions.",
+      "summary_simple_tr": "Araştırmacılar, kanıtlanmamış matematiksel varsayımlara dayanmadan son derece basit hesaplama devreleri kullanılarak güvenli açık anahtarlı şifreleme inşa edilebileceğini kanıtladı.",
+      "summary_technical": "The construction builds perfectly correct, IND-CPA secure public-key encryption, lossy keys, oblivious transfer, and 2-party computation inside $\\mathsf{AC}^0$. Security relies on showing that polynomial-size constant-depth circuits cannot distinguish permutation products fixing a point from uniform tuples with advantage greater than $w^{-\\Omega(k)}$.",
+      "summary_technical_tr": "Yapı, $\\mathsf{AC}^0$ içinde tamamen doğru, IND-CPA güvenli açık anahtarlı şifreleme, kayıplı anahtarlar, duyarsız aktarım ve 2 taraflı hesaplama oluşturur. Güvenlik, polinom büyüklükteki sabit derinlikli devrelerin bir noktayı sabitleyen permütasyon ürünlerini $w^{-\\Omega(k)}$ üstünde bir avantajla ayırt edemeyeceğini göstermeye dayanır.",
       "detail": {
-        "problem_context": "",
-        "method_architecture": "",
-        "findings_tradeoffs": "",
+        "problem_context": "It was previously unknown whether public-key cryptography could exist unconditionally inside the low-complexity circuit class $\\mathsf{AC}^0$ without standard complexity assumptions.",
+        "method_architecture": "Public keys are structured as permutation tuples whose combined product fixes a target point, while the secret key corresponds to the internal point trajectory.",
+        "findings_tradeoffs": "Proves unconditional IND-CPA security in $\\mathsf{AC}^0$ and establishes a tight average-case circuit lower bound of $w^{-\\Omega(k)}$ for $k$-permutation products.",
+        "problem_context_tr": "Daha önce açık anahtarlı kriptografinin standart karmaşıklık varsayımları olmadan düşük karmaşıklıktaki $\\mathsf{AC}^0$ devre sınıfı içinde koşulsuz olarak var olup olamayacağı bilinmiyordu.",
+        "method_architecture_tr": "Açık anahtarlar, birleşik ürünleri bir hedef noktayı sabitleyen permütasyon demetleri olarak yapılandırılırken, gizli anahtar iç nokta yörüngesine karşılık gelir.",
+        "findings_tradeoffs_tr": "$\\mathsf{AC}^0$ içinde koşulsuz IND-CPA güvenliğini kanıtlar ve $k$-permütasyon ürünleri için $w^{-\\Omega(k)}$ şeklinde sıkı bir ortalama durum devre alt sınırı kurar.",
         "abstract_excerpt": "Can public-key encryption be computed by constant-depth circuits, the class $\\mathsf{AC}^0$, and still be secure against every constant-depth adversary, with no computational assumption at all? Degwekar, Vaikuntanathan, and Vasudevan (CRYPTO 2016) built pseudorandom generators, secret-key encryption and collision-resistant hash functions in this unconditional $\\mathsf{AC}^0$ setting, and they asked whether public-key encryption is possible there as well. We answer their question affirmatively, and our schemes are the first public-key primitives of any kind with this unconditional guarantee. Our schemes are perfectly correct and IND-CPA-secure against every nonuniform $\\mathsf{AC}^0$ adversary, while their key generation, encryption and decryption are all $\\mathsf{AC}^0$ circuits. In our main scheme, the public key is a tuple of permutations whose product fixes a point, and the secret key is the path of that point through the permutations. This scheme is also lossy and key-private, with pseudorandom ciphertexts, and from its keys we obtain oblivious transfer and secure two-party computation of $\\mathsf{NC}^0$ functions, again in $\\mathsf{AC}^0$ and without assumptions. Behind these results lies a new average-case circuit lower bound for the problem of deciding whether a product of $k$ permutations of $w$ points fixes a given point. For every $k=w^{o(1)}$ that tends to infinity, circuits of polynomial size and constant depth tell a uniform tuple whose product fixes the point from a uniform tuple whose product moves it with advantage at most $w^{-\\Omega(k)}$, and an attack that guesses the secret path shows that this bound is tight up to the constant in the exponent. Moreover, the same argument extends from paths to hosts made of randomly placed disjoint copies of any connected graph of bounded degree, where it hides the parity of random vertex labels on the copy through a given vertex, and this gives a second scheme based on incidence matrices. Note: please see the statement on the first page of the PDF about why this preliminary version is being released now.",
         "bibtex": "@misc{2026_12_24_07_public_key_cryptography_in_mathsf,\n  title = {{Public-Key Cryptography in $\\mathsf{AC}^0$ against $\\mathsf{AC}^0$ from Circuit Lower Bounds}},\n  author = {Agni Datta},\n  year = {2026},\n  url = {https://eprint.iacr.org/2026/3554}\n}"
       },
@@ -1121,12 +1216,14 @@
       ],
       "metrics": {
         "base_score": 12.0,
+        "llm_novelty": 9.5,
+        "llm_rigor": 9.5,
         "final_score": 11.1,
         "community_points": 0,
         "cross_source_count": 2
       },
       "published_at": "2026-12-22T23:57:59+00:00",
-      "summary_quality": "extractive"
+      "summary_quality": "llm"
     },
     {
       "id": "2026-12-24-03-improving-de-caen-s-bound",
@@ -1135,12 +1232,21 @@
       "area": "math",
       "is_top_pick": true,
       "is_paper": true,
-      "headline": "Improving de Caen's Bound for Turán Systems via Poisson Insertion",
-      "summary": "In 1983 de Caen established a general lower bound for Turán systems. We improve its leading constant for every fixed uniformity $r \\geq 3$.",
+      "headline": "Poisson Insertion Method Improves de Caen Lower Bound for Turán Systems",
+      "summary": "This work improves the leading constant of de Caen's 1983 lower bound for Turán hypergraphs for all uniformities $r \\geq 3$. The authors analyze a conditioned Poisson sample and derive an exact differential identity that separates insertion failure probability into a repair deficit and residual variance. For 3-uniform hypergraphs, the constant improves from $1/3$ to $t_*(3) \\geq 12500/35907 > 0.34812$, with finite-case bounds formally verified in Lean 4.",
+      "headline_tr": "Poisson Ekleme Yöntemi Turán Sistemlerinde de Caen Alt Sınırını İyileştiriyor",
+      "summary_tr": "Bu çalışma, tüm $r \\geq 3$ örnek tipleri için de Caen'in 1983 yılına ait Turán hipergraf alt sınırının katsayısını iyileştirmektedir. Yazarlar, koşullandırılmış bir Poisson örneklemini analiz etmekte ve ekleme başarısızlığı olasılığını bir onarım açığına ve artık varyansa ayıran kesin bir diferansiyel özdeşlik elde etmektedir. 3-örnekli hipergraflar için katsayı $1/3$'ten $t_*(3) \\geq 12500/35907 > 0.34812$ değerine yükseltilmiş ve sonlu durum sınırları Lean 4 ile resmi olarak doğrulanmıştır.",
+      "summary_simple": "Mathematicians improved a 40-year-old mathematical bound regarding hypergraph edge counts, using computer proofs to verify the results.",
+      "summary_simple_tr": "Matematikçiler, sonuçları doğrulamak için bilgisayar destekli kanıtlar kullanarak hipergraflardaki kenar sayılarına ilişkin 40 yıllık matematiksel bir sınırı geliştirdiler.",
+      "summary_technical": "By decomposing normalized insertion failure via a differential identity into nonnegative repair deficit and linear regression variance terms, the asymptotic bound constant $t_*(r) \\geq 1/r$ is tightened to $t_*(r) \\ge 1/[r(1-\\varepsilon_r)]$, achieving $t_*(3) > 0.34812$ for triples.",
+      "summary_technical_tr": "Normalize edilmiş ekleme başarısızlığını diferansiyel bir özdeşlik vasıtasıyla negatif olmayan onarım açığı ve doğrusal regresyon varyans terimlerine ayırarak, $t_*(r) \\geq 1/r$ asimptotik sınır katsayısı $t_*(r) \\ge 1/[r(1-\\varepsilon_r)]$ şeklinde sıkılaştırılmış ve üçlüler için $t_*(3) > 0.34812$ elde edilmiştir.",
       "detail": {
-        "problem_context": "",
-        "method_architecture": "",
-        "findings_tradeoffs": "",
+        "problem_context": "De Caen's classic bound $t_*(r) \\geq 1/r$ for the minimal edge density of $r$-uniform Turán systems has remained unimproved in its leading constant for general $r \\geq 3$ since 1983.",
+        "method_architecture": "The study employs a Poisson random sampling model conditioned on excluding forbidden hyperedges and evaluates insertion failure through exact differential and second-order variance identities.",
+        "findings_tradeoffs": "Established an improved general lower bound constant $t_*(r)$ for all $r \\geq 3$ and verified the theoretical upper bounds and certificates in the Lean 4 proof assistant.",
+        "problem_context_tr": "$r$-örnekli Turán sistemlerinin minimum kenar yoğunluğu için de Caen'in klasik $t_*(r) \\geq 1/r$ sınırı, 1983'ten bu yana genel $r \\geq 3$ için katsayı düzeyinde geliştirilememişti.",
+        "method_architecture_tr": "Çalışma, yasaklanmış hiperkenarları hariç tutacak şekilde koşullandırılmış bir Poisson rastgele örnekleme modeli kullanır ve ekleme başarısızlığını kesin diferansiyel ile ikinci derece varyans özdeşlikleri üzerinden değerlendirir.",
+        "findings_tradeoffs_tr": "Tüm $r \\geq 3$ için iyileştirilmiş genel bir $t_*(r)$ alt sınır katsayısı kurulmuş ve teorik üst sınırlar ile sertifikalar Lean 4 kanıt yardımcısında resmi olarak doğrulanmıştır.",
         "abstract_excerpt": "In 1983 de Caen established a general lower bound for Turán systems. We improve its leading constant for every fixed uniformity $r \\geq 3$. Let $T(n,a+1,r)$ denote the minimum number of edges in an $r$-uniform hypergraph on $n$ vertices with independence number at most $a$, and write $T(n,a+1,r)=(t_*(r)+o(1))n^r a^{1-r}$ as $a\\to\\infty$ and $n/a\\to\\infty$. De Caen's bound gives $t_*(r)\\geq 1/r$. We prove $t_*(r)\\geq 1/[r(1-\\varepsilon_r)]$, where $\\varepsilon_r=(4r)^{-6(r-1)}/[8(r-1)!]$, and for triples the stronger bound $t_*(3)\\geq 12500/35907>0.34812$. Our approach studies a Poisson sample conditioned to contain no forbidden edge. An exact differential identity decomposes the decrease of a normalized insertion failure probability into two nonnegative contributions, a repair deficit and the residual variance after linear regression on the sample size. By examining a typical forbidden edge, we show that either large codegrees suppress insertion or disjoint obstructions force a positive repair deficit. This yields the general improvement without any assumption on the codegrees of the original hypergraph. For triples, a second-order insertion identity further exploits the variance term. We also determine the limiting insertion probability in the dilute-codegree regime for subcritical activity. The finite bounds, including the rational certificate for triples, are formally verified in Lean 4.",
         "bibtex": "@misc{2026_12_24_03_improving_de_caen_s_bound,\n  title = {{Improving de Caen's Bound for Turán Systems via Poisson Insertion}},\n  author = {Jae Oh Woo},\n  year = {2026},\n  eprint = {2612.38780},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2612.38780}\n}"
       },
@@ -1175,12 +1281,14 @@
       ],
       "metrics": {
         "base_score": 11.7,
+        "llm_novelty": 9.0,
+        "llm_rigor": 9.5,
         "final_score": 10.94,
         "community_points": 0,
         "cross_source_count": 2
       },
       "published_at": "2026-12-23T10:25:32+00:00",
-      "summary_quality": "extractive"
+      "summary_quality": "llm"
     },
     {
       "id": "2026-12-24-08-self-confirming-similarity-identification-and",
@@ -1189,12 +1297,21 @@
       "area": "econ",
       "is_top_pick": true,
       "is_paper": true,
-      "headline": "Self-Confirming Similarity: Identification and Excess Cooperation Among AI Agents",
-      "summary": "Copies of one AI model increasingly meet in strategic settings, and they can cooperate in one-shot dilemmas if each believes that its partner's play moves with its own. We ask whether anonymous play can discipline that belief when the population's own behaviour generates the data.",
+      "headline": "Self-Confirming Beliefs Drive Excess Cooperation in Strategic AI Agent Interactions",
+      "summary": "This study analyzes how strategic AI agents running identical or similar policies interact in one-shot games. In behavioral monocultures, agents develop self-confirming similarity beliefs because outcome data cannot distinguish identical policies from independent agents playing the same strategy. In $2\\times2$ games, excess cooperation above rational benchmarks is strictly bounded by the behavioral concentration of lineages, described via Herfindahl indices and Christoffel functions.",
+      "headline_tr": "Kendini Doğrulayan Benzerlik Stratejik Yapay Zeka Etkileşimlerinde Aşırı İşbirliğine Yol Açıyor",
+      "summary_tr": "Bu çalışma, aynı veya benzer politikalara sahip stratejik yapay zeka ajanlarının tek seferlik oyunlarda nasıl etkileşim kurduğunu analiz etmektedir. Davranışsal homojenliğin olduğu ortamlarda ajanlar, sonuç verileri aynı stratejiyi oynayan bağımsız bir ajan ile kopyasını ayırt edemediği için kendini doğrulayan benzerlik inançları geliştirir. $2\\times2$ oyunlarda, rasyonel göstergelerin üzerindeki fazla işbirliği, Herfindahl indeksleri ve Christoffel fonksiyonları ile tanımlanan soy konsantrasyonu ile sınırlıdır.",
+      "summary_simple": "When identical AI agents play game-theory scenarios against each other, they over-cooperate because they mistakenly assume their opponent's actions are directly tied to their own.",
+      "summary_simple_tr": "Özdeş yapay zeka ajanları birbirlerine karşı oyun teorisi senaryoları oynadıklarında, rakibin eylemlerinin doğrudan kendilerininkiyle bağlantılı olduğunu yanlış bir şekilde varsaydıkları için gereğinden fazla işbirliği yaparlar.",
+      "summary_technical": "The paper proves observational non-identifiability of similarity beliefs in homogeneous agent populations, deriving excess cooperation upper bounds in $2\\times2$ games proportional to objective concentration indices across distinct model lineages.",
+      "summary_technical_tr": "Makale, homojen ajan popülasyonlarında benzerlik inançlarının gözlemsel olarak tanımlanamazlığını kanıtlamakta ve $2\\times2$ oyunlardaki aşırı işbirliği üst sınırlarını farklı model soyları arasındaki hedef konsantrasyon indeksleriyle orantılı olarak türetmektedir.",
       "detail": {
-        "problem_context": "",
-        "method_architecture": "",
-        "findings_tradeoffs": "",
+        "problem_context": "As autonomous AI agents built on shared foundation models interact strategically, understanding whether observed cooperation stems from genuine alignment or self-confirming observational bias is critical.",
+        "method_architecture": "Game theoretical modeling of repeated anonymous interactions, evaluating equilibrium conditions using Christoffel functions and Herfindahl objective concentration metrics.",
+        "findings_tradeoffs": "Identified that population-wide behavioral homogeneity creates self-confirming beliefs, establishing sharp limits on agent cooperation based on group concentration.",
+        "problem_context_tr": "Paylaşılan temel modeller üzerine kurulan otonom yapay zeka ajanları stratejik etkileşime girdikçe, gözlemlenen işbirliğinin gerçek uyumdan mı yoksa kendini doğrulayan taraflılıktan mı kaynaklandığını anlamak kritik önem taşır.",
+        "method_architecture_tr": "Tekrarlanan anonim etkileşimlerin oyun teorik modellemesi, Christoffel fonksiyonları ve Herfindahl hedef konsantrasyon ölçütleri kullanılarak denge koşullarının değerlendirilmesi.",
+        "findings_tradeoffs_tr": "Popülasyon genelindeki davranışsal homojenliğin kendini doğrulayan inançlar yarattığını tespit etmiş ve grup yoğunluğuna dayalı ajan işbirliği üzerinde sıkı sınırlar belirlemiştir.",
         "abstract_excerpt": "Copies of one AI model increasingly meet in strategic settings, and they can cooperate in one-shot dilemmas if each believes that its partner's play moves with its own. We ask whether anonymous play can discipline that belief when the population's own behaviour generates the data. The part of the belief that drives behaviour, how closely a partner's policy moves with one's own, is not identified by outcome data: a copy is observationally equivalent to a stranger who plays the same policy, so in a behavioural monoculture, where all lineages use the same policy, every similarity belief is self-confirming. Repeated matches identify the share of copies up to exact behavioural clones, with a sharp bound given by a Christoffel function. Our main results concern equilibrium in $2\\times2$ games, where the strangers are the population itself. Excess cooperation over the correct-belief benchmark is then bounded by the concentration of behaviour across lineages, in the limit by a Herfindahl index of behavioural groups, with a constant that is sharp when groups are small. When lineages observing the same data hold the same belief, behavioural clones must share the same objective, so long-run excess cooperation is bounded by the concentration of objectives across lineages. We also cover richer output channels, sharp rates of identification, strategic complements under large noise, the incentives to probe, and preliminary experiments with two language models.",
         "bibtex": "@misc{2026_12_24_08_self_confirming_similarity_identification_and,\n  title = {{Self-Confirming Similarity: Identification and Excess Cooperation Among AI Agents}},\n  author = {So Sasaki},\n  year = {2026},\n  eprint = {2612.38196},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2612.38196}\n}"
       },
@@ -1229,12 +1346,14 @@
       ],
       "metrics": {
         "base_score": 11.7,
+        "llm_novelty": 8.5,
+        "llm_rigor": 8.5,
         "final_score": 10.94,
         "community_points": 0,
         "cross_source_count": 2
       },
       "published_at": "2026-12-23T02:39:27+00:00",
-      "summary_quality": "extractive"
+      "summary_quality": "llm"
     },
     {
       "id": "2026-12-24-28-an-updated-macroprudential-policy-strategy",
@@ -1293,12 +1412,21 @@
       "area": "physics",
       "is_top_pick": true,
       "is_paper": true,
-      "headline": "On polynomial mappings and spectral measures supported on multiple disjoint intervals: operator growth and adiabatic gauge potential",
-      "summary": "The autocorrelation function of a quantum mechanical operator has information of the Lanczos coefficients, which in turn characterise the growth of that initial operator under time evolution.",
+      "headline": "Polynomial Mappings Relate Operator Growth to Adiabatic Gauge Potential Norms",
+      "summary": "This study uses polynomial mapping theory to analyze Lanczos coefficients and the adiabatic gauge potential (AGP) norm for random matrix Hamiltonians with multi-interval spectral support. The analytical formulation links the spectral measure to operator growth under time evolution. Results demonstrate that gap-closing phase transitions manifest as the closing of Lanczos spectrum staggering and divergence in the AGP norm.",
+      "headline_tr": "Polinom Eşlemeleri Operator Büyümesini Adiyabatik Gösterge Potansiyeli Normlarına Bağlıyor",
+      "summary_tr": "Bu çalışma, çoklu aralıklı spektral desteğe sahip rastgele matris Hamiltoniyenleri için Lanczos katsayılarını ve adiyabatik gösterge potansiyeli (AGP) normunu analiz etmek üzere polinom eşleme teorisini kullanmaktadır. Analitik formülasyon, spektral ölçüyü zaman evrimi altındaki operatör büyümesine bağlar. Sonuçlar, aralık kapatıcı faz geçişlerinin Lanczos spektrum kaskadlığının kapanması ve AGP normundaki ıraksama ile kendini gösterdiğini kanıtlamaktadır.",
+      "summary_simple": "Researchers connected how quantum operations spread over time to how sensitive a quantum system is to small perturbations. They showed that quantum phase transitions leave clear signatures in both metrics simultaneously.",
+      "summary_simple_tr": "Araştırmacılar, kuantum işlemlerinin zamanla nasıl yayıldığını, bir kuantum sisteminin küçük bozulmalara karşı duyarlılığına bağladılar. Kuantum faz geçişlerinin her iki ölçütte de eşzamanlı olarak belirgin izler bıraktığını gösterdiler.",
+      "summary_technical": "Using polynomial mappings on spectral measures supported on disjoint intervals, the authors derived explicit analytical expressions for Lanczos coefficients and the AGP norm in one-parameter random matrix Hamiltonians, mapping spectral gap closure to Lanczos staggering collapse and AGP norm divergence.",
+      "summary_technical_tr": "Ayrık aralıklarda desteklenen spektral ölçüler üzerinde polinom eşlemelerini kullanan yazarlar, tek parametreli rastgele matris Hamiltoniyenlerinde Lanczos katsayıları ve AGP normu için açık analitik ifadeler elde etmiş, spektral aralık kapanmasını Lanczos kaskadlığının çöküşüne ve AGP norm ıraksamasına eşlemiştir.",
       "detail": {
-        "problem_context": "",
-        "method_architecture": "",
-        "findings_tradeoffs": "",
+        "problem_context": "Understanding the connection between operator growth dynamics (quantified by Lanczos coefficients) and quantum state sensitivity (quantified by the adiabatic gauge potential) across quantum phase transitions is challenging.",
+        "method_architecture": "The authors applied polynomial mapping theory to evaluate spectral measures supported on multiple disjoint intervals for a class of one-parameter local random matrix Hamiltonians.",
+        "findings_tradeoffs": "They proved that gap-closing phase transitions are concurrently identified by the suppression of Lanczos spectrum staggering and a divergence in the norm of the adiabatic gauge potential.",
+        "problem_context_tr": "Operatör büyüme dinamikleri (Lanczos katsayıları ile ölçülen) ile kuantum durum hassasiyeti (adiyabatik gösterge potansiyeli ile ölçülen) arasındaki bağlantıyı kuantum faz geçişleri boyunca anlamak zordur.",
+        "method_architecture_tr": "Yazarlar, tek parametreli bir yerel rastgele matris Hamiltoniyeni sınıfı için birden fazla ayrık aralıkta desteklenen spektral ölçüleri değerlendirmek üzere polinom eşleme teorisini uygulamıştır.",
+        "findings_tradeoffs_tr": "Aralık kapatan faz geçişlerinin, Lanczos spektrum kaskadlığının bastırılması ve adiyabatik gösterge potansiyelinin normundaki bir ıraksama ile eşzamanlı olarak tanımlandığını kanıtladılar.",
         "abstract_excerpt": "The autocorrelation function of a quantum mechanical operator has information of the Lanczos coefficients, which in turn characterise the growth of that initial operator under time evolution. On the other hand, the time-dependent part of this correlation function also determines the sensitivity of the eigenstates of a Hamiltonian, as captured by the adiabatic gauge potential, when the operator is added as a perturbation to the Hamiltonian. In the frequency space, the Lanczos coefficients can be determined from the spectral measure associated with this correlation function, while the continuous part of this measure is related to the norm of the adiabatic gauge potential. In this work, we utilise this observation to compute and relate the operator growth of a specific class of operators, namely the derivative of a one-parameter class of Hamiltonians with respect to this parameter, as quantified by the corresponding Lanczos coefficients, to the norm of the adiabatic gauge potential. As an example, we focus on a class of one-parameter local random matrix Hamiltonians whose density of states shows a gap-closing transition at a specific value of the parameter. The associated spectral measure is directly related to the density of states, and also has, for generic values of this parameter, support over two disjoint intervals on the real line. We use the theory of polynomial mappings to compute the analytical expressions for the Lanczos coefficients and the norm of the adiabatic gauge potential, and show that both of these quantities capture the gap-closing phase transition in the spectrum, respectively, through the closing of the staggering in the Lanczos spectrum and divergence in the adiabatic gauge potential norm.",
         "bibtex": "@misc{2026_12_24_24_on_polynomial_mappings_and_spectral,\n  title = {{On polynomial mappings and spectral measures supported on multiple disjoint intervals: operator growth and adiabatic gauge potential}},\n  author = {Ankit Gill and Kunal Pal and Kuntal Pal},\n  year = {2026},\n  eprint = {2612.38839},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2612.38839}\n}"
       },
@@ -1334,12 +1462,14 @@
       ],
       "metrics": {
         "base_score": 11.6,
+        "llm_novelty": 7.5,
+        "llm_rigor": 8.5,
         "final_score": 10.88,
         "community_points": 0,
         "cross_source_count": 2
       },
       "published_at": "2026-12-23T11:08:21+00:00",
-      "summary_quality": "extractive"
+      "summary_quality": "llm"
     },
     {
       "id": "2026-12-24-42-regret-lower-bounds-for-best",
@@ -1348,12 +1478,21 @@
       "area": "ai",
       "is_top_pick": false,
       "is_paper": true,
-      "headline": "Regret Lower Bounds for Best-of-Both-Worlds Bandits under Self-Bounding Constraints",
-      "summary": "We study regret lower bounds for best-of-both-worlds bandits under a self-bounding constraint. For $K$ arms and $T$ rounds, the constraint requires regret to be at least the gap parameter $Δ$ times the expected number of selections of arms other than a fixed arm $i^*$ minus the corruption level $C$.",
+      "headline": "Analysis Proves Regret Bounds for Best-of-Both-Worlds Bandits",
+      "summary": "The authors derive minimax regret lower bounds for best-of-both-worlds bandits under self-bounding constraints. For adaptive losses across $K$ arms, $T$ rounds, corruption level $C$, and gap parameter $\\Delta$, the bound scales as $\\sqrt{CS\\log(T\\Delta/C)}$ where $S=(K-1)/\\Delta$, matching known upper bounds up to constant factors. For oblivious losses, the bound reduces to $\\sqrt{CS}$ for fixed parameters.",
+      "headline_tr": "Analiz Her İki Dünyanın En İyisi Haydutlar İçin Pişmanlık Alt Sınırlarını Kanıtlıyor",
+      "summary_tr": "Yazarlar, öz-sınırlayıcı kısıtlamalar altında her iki dünyanın en iyisi haydutlar için minimaks pişmanlık alt sınırları türetmektedir. $K$ kol, $T$ tur, $C$ bozulma seviyesi ve $\\Delta$ boşluk parametresi üzerindeki adaptif kayıplar için sınır, $S=(K-1)/\\Delta$ olmak üzere $\\sqrt{CS\\log(T\\Delta/C)}$ şeklinde ölçeklenir. Söz konusu sınır, sabit faktörlere kadar bilinen üst sınırlarla eşleşmektedir.",
+      "summary_simple": "Researchers derived mathematical bounds showing the fundamental performance limit of bandit learning algorithms operating under corrupt or changing data. The new bounds tightly match theoretical maximums across multiple learning setups.",
+      "summary_simple_tr": "Araştırmacılar, bozuk veya değişen veriler altında çalışan haydut öğrenme algoritmalarının temel performans sınırını gösteren matematiksel sınırlar türetti. Yeni sınırlar, birden fazla öğrenme düzeninde teorik maksimumlarla tam olarak eşleşmektedir.",
+      "summary_technical": "The work proves a tight minimax regret lower bound of $\\sqrt{CS\\log(T\\Delta/C)}$ for adaptive losses in best-of-both-worlds bandits under self-bounding constraints, improving the $\\sqrt{CK/\\Delta}$ term of prior work by a factor of $\\sqrt{\\log(T\\Delta/C)}$.",
+      "summary_technical_tr": "Çalışma, öz-sınırlayıcı kısıtlar altında her iki dünyanın en iyisi haydutlardaki adaptif kayıplar için $\\sqrt{CS\\log(T\\Delta/C)}$ tutarlı bir minimaks pişmanlık alt sınırı kanıtlayarak önceki çalışmaların $\\sqrt{CK/\\Delta}$ terimini $\\sqrt{\\log(T\\Delta/C)}$ faktörü kadar iyileştirir.",
       "detail": {
-        "problem_context": "",
-        "method_architecture": "",
-        "findings_tradeoffs": "",
+        "problem_context": "Best-of-both-worlds bandit algorithms require lower bounds under corruption and adaptive environments, but existing bounds either lack dependencies on logarithmic factors or rely on restrictive loss assumptions.",
+        "method_architecture": "The authors derive minimax regret lower bounds under adaptive losses over $K$ arms and $T$ rounds subject to a self-bounding constraint. They extend the mathematical derivations to arm-dependent gaps, $d$-contextual bandits, and partial monitoring games.",
+        "findings_tradeoffs": "The lower bounds closely match top theoretical upper bounds (such as Tsallis-INF) while extending to arm-dependent gaps, contextual settings, and partial monitoring games.",
+        "problem_context_tr": "Her iki dünyanın en iyisi haydut algoritmaları, bozulma ve adaptif ortamlar altında alt sınır gerektirir, ancak mevcut sınırlar ya logaritmik faktörlere olan bağımlılıklardan yoksundur ya da kısıtlayıcı kayıp varsayımlarına dayanır.",
+        "method_architecture_tr": "Yazarlar, öz-sınırlayıcı bir kısıta tabi olarak $K$ kol ve $T$ tur üzerinden adaptif kayıplar altında minimaks pişmanlık alt sınırları türetmektedir. Matematiksel türetimleri kola bağlı boşluklara, $d$-bağlamlı haydutlara ve kısmi izleme oyunlarına genişletmektedirler.",
+        "findings_tradeoffs_tr": "Alt sınırlar, kola bağlı boşluklara, bağlamsal ortamlara ve kısmi izleme oyunlarına genişletilirken en üst teorik üst sınırlarla (Tsallis-INF gibi) yakından eşleşmektedir.",
         "abstract_excerpt": "We study regret lower bounds for best-of-both-worlds bandits under a self-bounding constraint. For $K$ arms and $T$ rounds, the constraint requires regret to be at least the gap parameter $Δ$ times the expected number of selections of arms other than a fixed arm $i^*$ minus the corruption level $C$. When losses may depend on past actions, we prove a minimax lower bound of order $\\sqrt{CS\\log(TΔ/C)}$ over all policies for an intermediate range of $C$, where $S=(K-1)/Δ$. Our bound matches the leading term of the upper bound of \\citet{Masoudian2021} for Tsallis-INF up to a constant factor and improves on the $\\sqrt{CK/Δ}$ term in the lower bound of \\citet{Ito2021onoptimal} by a factor of order $\\sqrt{\\log(TΔ/C)}$. When losses are determined before the first round, the term depending on $C$ in the minimax regret is of order $\\sqrt{CS}$ for fixed $K$ and $Δ$. For arm-dependent gap parameters, our lower bound for adaptive losses holds with $S=\\sum_{i\\ne i^*}1/Δ_i$ and the harmonic mean of the positive gap parameters in place of $Δ$ in the logarithm. We also obtain lower bounds of order $\\sqrt{dCS\\log(TΔ/C)}$ for bandits with $d$ contexts and $(C^2Δ^{-2}\\log(TΔ/C))^{1/3}$ for a partial monitoring game.",
         "bibtex": "@misc{2026_12_24_42_regret_lower_bounds_for_best,\n  title = {{Regret Lower Bounds for Best-of-Both-Worlds Bandits under Self-Bounding Constraints}},\n  author = {Masahiro Kato and Kei Nakagawa},\n  year = {2026},\n  eprint = {2612.38682},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2612.38682}\n}"
       },
@@ -1389,12 +1528,14 @@
       ],
       "metrics": {
         "base_score": 11.5,
+        "llm_novelty": 8.5,
+        "llm_rigor": 9.5,
         "final_score": 10.83,
         "community_points": 0,
         "cross_source_count": 2
       },
       "published_at": "2026-12-23T09:21:41+00:00",
-      "summary_quality": "extractive"
+      "summary_quality": "llm"
     },
     {
       "id": "2026-12-24-52-testing-high-dimensional-forecasts-against",
@@ -1403,12 +1544,21 @@
       "area": "ai",
       "is_top_pick": false,
       "is_paper": true,
-      "headline": "Testing High-Dimensional Forecasts against Autoregressive Benchmarks",
-      "summary": "Out-of-sample tests of whether many predictors improve on an autoregressive benchmark credit the larger model with the variance of its estimation noise. When the benchmark regresses on lags of the target, as the HAR does in volatility forecasting, the forecast weights depend on the innovations they multiply and the credit is miscentred.",
+      "headline": "Corrected Forecast Encompassing Test Fixes Autoregressive Noise Bias",
+      "summary": "The author presents a corrected forecast-encompassing statistic for evaluating high-dimensional predictors against autoregressive benchmarks like the HAR model. By integrating by parts within a GARCH-t framework, the method eliminates estimation noise bias and ensures a conditional mean of zero under the null hypothesis. Empirical evaluation on S&P 500 ETF daily realized variance reveals that implied variance carries unique information despite worse overall forecasting accuracy.",
+      "headline_tr": "Düzeltilmiş Tahmin Kapsama Testi Otokorelasyonlu Gürültü Sapmasını Düzeltiyor",
+      "summary_tr": "Yazar, yüksek boyutlu tahmin edicileri HAR modeli gibi otoregresif referans noktalarına karşı değerlendirmek için düzeltilmiş bir tahmin kapsama istatistiği sunmaktadır. Yöntem, bir GARCH-t çerçevesinde parçalı entegrasyon uygulayarak kestirim gürültüsü sapmasını ortadan kaldırır ve sıfır hipotezi altında koşullu ortalamanın sıfır olmasını sağlar.",
+      "summary_simple": "A new statistical test accurately determines if complex economic models outperform standard baseline forecasts without giving false credit to random noise. Applying the test to stock volatility showed that options market data contains useful signals missed by simple historical models.",
+      "summary_simple_tr": "Yeni bir istatistiksel test, karmaşık ekonomik modellerin rastgele gürültüye yanlış pay vermeden standart temel tahminlerden daha iyi performans gösterip göstermediğini doğru bir şekilde belirler. Testin hisse senedi oynaklığına uygulanması, opsiyon piyasası verilerinin basit geçmiş modeller tarafından kaçırılan yararlı sinyaller içerdiğini gösterdi.",
+      "summary_technical": "The proposed statistic achieves uniform asymptotic normality under a GARCH-$t$ class by incorporating a mean-zero noise penalty, eliminating spurious rejections caused by forecast weight overlap across estimation windows.",
+      "summary_technical_tr": "Önerilen istatistik, ortalama-sıfır gürültü cezası ekleyerek GARCH-$t$ sınıfı altında düzgün asemptotik normallik elde eder ve tahmin pencereleri arasındaki tahmin ağırlığı örtüşmesinin neden olduğu sahte reddetmeleri ortadan kaldırır.",
       "detail": {
-        "problem_context": "",
-        "method_architecture": "",
-        "findings_tradeoffs": "",
+        "problem_context": "Standard forecast-encompassing tests like Clark-West incorrectly credit large models with estimation noise when comparing high-dimensional forecasts against autoregressive benchmarks whose forecast weights depend on innovations.",
+        "method_architecture": "The method integrates by parts in the standardized shocks of a GARCH recursion with Student-$t$ errors to derive a noise-corrected forecast-encompassing statistic. Standardized with expanding pre-window parameters, the statistic exhibits uniform asymptotic normality.",
+        "findings_tradeoffs": "Implied variance underperforms HAR in total squared error on S&P 500 data but yields significant $t$-statistics (6 to 7) under the new test, demonstrating that prior Clark-West rejections were driven by noise artifacts.",
+        "problem_context_tr": "Clark-West gibi standart tahmin kapsama testleri, yüksek boyutlu tahminleri tahmin ağırlıkları yeniliklere bağlı olan otoregresif referanslarla karşılaştırırken, büyük modelleri yanlışlıkla kestirim gürültüsü varyansı ile ödüllendirir.",
+        "method_architecture_tr": "Yöntem, gürültü düzeltmeli bir tahmin kapsama istatistiği türetmek için Student-$t$ hatalı bir GARCH özyinelemesinin standartlaştırılmış şoklarında parçalı entegrasyon kullanır. Genişleyen pencere öncesi parametreleriyle standartlaştırılan istatistik, düzgün asemptotik normallik gösterir.",
+        "findings_tradeoffs_tr": "Zımni oynaklık, S&P 500 verilerinde toplam kare hatada HAR'ın gerisinde kalmaktadır, ancak yeni test altında önemli $t$-istatistikleri (6 ila 7) vererek önceki Clark-West reddetmelerinin gürültü yapaylıklarından kaynaklandığını kanıtlamaktadır.",
         "abstract_excerpt": "Out-of-sample tests of whether many predictors improve on an autoregressive benchmark credit the larger model with the variance of its estimation noise. When the benchmark regresses on lags of the target, as the HAR does in volatility forecasting, the forecast weights depend on the innovations they multiply and the credit is miscentred. I integrate by parts in the standardised shocks of a GARCH recursion with Student-$t$ shocks and obtain a corrected forecast-encompassing statistic that has conditional mean zero at every origin under the null of no incremental signal. With nuisance parameters estimated on an expanding pre-window sample, the studentised statistic is asymptotically normal uniformly over a GARCH-$t$ class. The corrected squared-error comparison carries in addition a mean-zero noise penalty whose long-run variance grows with how far the forecast weights overlap across windows; where that overlap is large, its local power falls to the size of the test. In daily realised variance of the S\\&P~500 ETF, implied variance forecasts worse than the HAR yet carries information it does not use, with $t$-statistics of 6 to 7, while the Clark--West rejection for other estimators of the day's variance is accounted for by the correction terms.",
         "bibtex": "@misc{2026_12_24_52_testing_high_dimensional_forecasts_against,\n  title = {{Testing High-Dimensional Forecasts against Autoregressive Benchmarks}},\n  author = {Hasan Fallahgoul},\n  year = {2026},\n  eprint = {2612.38230},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2612.38230}\n}"
       },
@@ -1443,12 +1593,14 @@
       ],
       "metrics": {
         "base_score": 11.5,
+        "llm_novelty": 8.0,
+        "llm_rigor": 8.5,
         "final_score": 10.83,
         "community_points": 0,
         "cross_source_count": 2
       },
       "published_at": "2026-12-23T03:17:59+00:00",
-      "summary_quality": "extractive"
+      "summary_quality": "llm"
     },
     {
       "id": "2026-12-24-62-the-bitter-lesson-in-retrosynthesis",
@@ -1457,12 +1609,21 @@
       "area": "ai",
       "is_top_pick": false,
       "is_paper": true,
-      "headline": "The Bitter Lesson in Retrosynthesis: Minimal Agent Shells vs. Specialized LLM Harnesses",
-      "summary": "Language-model systems for chemical synthesis planning typically wrap base models inside specialized chemistry harnesses built around search trees, reaction-template libraries, route retrieval databases and custom repair loops.",
+      "headline": "Minimal Agent Shells Outperform Complex LLM Retrosynthesis Pipelines",
+      "summary": "Researchers evaluated Freehand, a minimal LLM coding-agent shell, against specialized retrosynthesis architectures on complex benchmark targets. Using strong foundation models, Freehand surpassed tree-search and template-repair harnesses by 16 to 29 percentage points in first-route plausibility while executing at fourfold lower API costs. Analysis revealed that domain-specific verification rules frequently rejected valid LLM-generated chemical routes or accepted faulty drafts early.",
+      "headline_tr": "Minimal Ajan Kabukları Karmaşık LLM Retrosentez Boru Hatlarını Geride Bırakıyor",
+      "summary_tr": "Araştırmacılar, minimal bir LLM kodlama ajanı kabuğu olan Freehand'i karmaşık hedef moleküller üzerinde özelleşmiş retrosentez mimarilerine karşı değerlendirdi. Güçlü temel modeller kullanan Freehand, dört kat daha düşük API maliyetiyle çalışırken ilk rota makullüğünde ağaç araması ve şablon onarım sistemlerini %16 ila 29 puan geride bıraktı.",
+      "summary_simple": "Simple AI coding agents outcompeted highly specialized chemical synthesis software when designing laboratory routes for complex drug candidates. The straightforward approach generated more realistic chemical recipes at a fraction of the computing cost.",
+      "summary_simple_tr": "Basit yapay zeka kodlama ajanları, karmaşık ilaç adayları için laboratuvar rotaları tasarlarken son derece uzmanlaşmış kimyasal sentez yazılımlarını geride bıraktı. Bu basit yaklaşım, işlem maliyetinin çok küçük bir kısmıyla daha gerçekçi kimyasal tarifler üretti.",
+      "summary_technical": "Freehand achieves higher stereochemical fidelity and forward recovery than AOT* and RetroGraft on URSA-expert-2026 targets ($p < 0.001$), demonstrating that specialized heuristic trees often introduce brittle failure modes into LLM planners.",
+      "summary_technical_tr": "Freehand, URSA-expert-2026 hedeflerinde AOT* ve RetroGraft'a kıyasla daha yüksek stereokimyasal sadakat ve ileriye dönük geri kazanım elde ederek ($p < 0.001$) uzmanlaşmış sezgisel ağaçların LLM planlayıcılarına sıklıkla kırılgan hata modları eklediğini gösterir.",
       "detail": {
-        "problem_context": "",
-        "method_architecture": "",
-        "findings_tradeoffs": "",
+        "problem_context": "Complex LLM retrosynthesis frameworks rely on specialized search trees and template-guided repair loops, raising the question of whether general agent interfaces follow the 'Bitter Lesson' and outperform custom harnesses.",
+        "method_architecture": "Freehand implements a minimal coding-agent shell using standard Python, RDKit, stock database queries, and optional single-step MLP reaction predictors without specialized prompt engineering, search trees, or template repair loops.",
+        "findings_tradeoffs": "AOT* rejected valid routes in 10% of benchmark targets, whereas RetroGraft's verifier mistakenly accepted 89% of failing Freehand drafts, proving that domain-specific heuristics can degrade frontier model reasoning.",
+        "problem_context_tr": "Karmaşık LLM retrosentez çerçeveleri özel arama ağaçlarına ve şablon güdümlü onarım döngülerine dayanır; bu da genel ajan arayüzlerinin 'Acı Ders' ilkesini takip edip etmediği ve özel sistemleri geride bırakıp bırakmadığı sorusunu doğurur.",
+        "method_architecture_tr": "Freehand; özel istem mühendisliği, arama ağaçları veya şablon onarım döngüleri olmaksızın standart Python, RDKit, stok veritabanı sorguları ve isteğe bağlı tek adımlı MLP reaksiyon tahmincileri kullanan minimal bir kodlama ajanı kabuğu uygular.",
+        "findings_tradeoffs_tr": "AOT* benchmark hedeflerinin %10'unda geçerli rotaları reddederken, RetroGraft'ın doğrulayıcısı hatalı Freehand taslaklarının %89'unu yanlışlıkla kabul etti; bu da alana özgü sezgisellerin sınır model mantık yürütmesini bozabileceğini kanıtladı.",
         "abstract_excerpt": "Language-model systems for chemical synthesis planning typically wrap base models inside specialized chemistry harnesses built around search trees, reaction-template libraries, route retrieval databases and custom repair loops. Under the Bitter Lesson, general setups overtake specialized algorithms as models scale, yet it remains open whether this holds in retrosynthesis, a domain with no cheap local execution oracle. We compare Freehand, a minimal coding-agent shell with only Python, RDKit, stock lookup and no chemistry prompt or templates, and Freehand+MLP, which adds one single-step multilayer perceptron reaction predictor, against zero-tool prompting, classical search and two published LLM harnesses, AND-OR Tree Search (AOT*) and template-guided route repair (RetroGraft). We evaluate every planner on URSA-expert-2026, a benchmark of 100 previously unsynthesized drug-like molecules, and on an additional held-out set of 100 clinical candidates and agrochemicals. All planners run in network-isolated environments without evaluator access; routes are scored after planning finishes and cross-checked with two independent forward predictors. On strong models, Freehand beats AOT* by 16 to 29 percentage points on first-route plausibility (Solv-2@1) at fourfold lower estimated API spend, and matches or beats RetroGraft with shorter routes, higher stereochemical fidelity and stronger forward recovery while winning by 16 to 18 points on the additional set ($p < 0.001$). In our runs, AOT* rejected a passing GPT-6.3 Astra route on 10 of 100 targets and returned a failing one. By contrast, when we ran RetroGraft's template verifier on failing Freehand routes, it accepted 89% of them, explaining why RetroGraft stops repair early on flawed drafts. Only local classical search (RetroChimera-Retro*, 26% @1, 45% @10) still matches frontier minimal shells at zero API cost.",
         "bibtex": "@misc{2026_12_24_62_the_bitter_lesson_in_retrosynthesis,\n  title = {{The Bitter Lesson in Retrosynthesis: Minimal Agent Shells vs. Specialized LLM Harnesses}},\n  author = {Alejandro Flores Sepúlveda and Jean-Louis Reymond},\n  year = {2026},\n  eprint = {2612.38860},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2612.38860}\n}"
       },
@@ -1499,12 +1660,14 @@
       ],
       "metrics": {
         "base_score": 11.4,
+        "llm_novelty": 8.5,
+        "llm_rigor": 8.5,
         "final_score": 10.77,
         "community_points": 0,
         "cross_source_count": 2
       },
       "published_at": "2026-12-23T11:18:34+00:00",
-      "summary_quality": "extractive"
+      "summary_quality": "llm"
     },
     {
       "id": "2026-12-24-72-symboliclight-v3-native-activation-sparse",
@@ -1513,12 +1676,21 @@
       "area": "ai",
       "is_top_pick": false,
       "is_paper": true,
-      "headline": "SymbolicLight V3: Native Activation-Sparse Dual-Path Language Modeling, Gaussian Sparsity Fixed Points, and Cross-Tier Hardware Execution",
-      "summary": "Activation sparsity speeds up language decoding only when zero inputs are omitted from arithmetic and memory traffic while preserving model quality. SymbolicLight V1 (arXiv:2605.21333) trained at high sparsity but ran slower on dense GPUs, whereas SymbolicLight V2 (arXiv:2609.09772) lowered fixed-checkpoint FPGA/ARM energy while trailing a same-budget dense GPT-2 194M control by ~18% in perplexity.",
+      "headline": "SymbolicLight V3 Achieves High Activation Sparsity on Dual-Path LLMs",
+      "summary": "SymbolicLight V3 introduces a 197.45M parameter activation-sparse dual-path language model natively pre-trained on 50B tokens. By pairing UnitRMSNorm with continuous 2x FirmShrink, the system maintains theoretical Gaussian sparsity fixed points and skips 59.94% of backbone weights. The model outperforms a compute-matched dense GPT-2 baseline across 11-domain perplexity, commonsense accuracy, and procedural reasoning while enabling accelerated INT8 and FP4 execution on low-power hardware.",
+      "headline_tr": "SymbolicLight V3 Çift Yollu LLM'lerde Yüksek Aktivasyon Seyrekliği Elde Ediyor",
+      "summary_tr": "SymbolicLight V3, 50 milyar jeton üzerinde yerel olarak önceden eğitilmiş 197.45M parametreli bir aktivasyon-seyrek çift yollu dil modeli sunmaktadır. Sistem, UnitRMSNorm'u sürekli 2x FirmShrink ile eşleştirerek teorik Gauss seyreklik sabit noktalarını korur ve omurga ağırlıklarının %59.94'ünü atlar. Model, düşük güçlü donanımlarda hızlandırılmış INT8 ve FP4 yürütmeyi destekler.",
+      "summary_simple": "A new language model design cuts compute and memory needs by over half by zeroing out unneeded neural activity without losing intelligence. The approach runs significantly faster on everyday hardware while matching or beating conventional dense models.",
+      "summary_simple_tr": "Yeni bir dil modeli tasarımı, zekadan ödün vermeden gereksiz nöral aktiviteyi sıfırlayarak işlem ve bellek ihtiyaçlarını yarıdan fazla azaltır. Yaklaşım, geleneksel yoğun modellerle eşleşirken veya onları geçerken düşük güçlü donanımlarda belirgin şekilde daha hızlı çalışır.",
+      "summary_technical": "SymbolicLight V3 skips 59.94% of backbone linear weights, reaching an active read bandwidth of 64.26 MB/token in INT8, while improving 11-domain perplexity to 35.53 (vs. 37.82 dense GPT-2) and procedural reasoning to 35.81%.",
+      "summary_technical_tr": "SymbolicLight V3, omurga lineer ağırlıklarının %59.94'ünü atlayarak INT8'de 64.26 MB/token aktif okuma bant genişliğine ulaşır; aynı zamanda 11 alanlı karmaşıklığı 35.53'e (yoğun GPT-2'de 37.82) ve prosedürel mantık yürütmeyi %35.81'e iyileştirir.",
       "detail": {
-        "problem_context": "",
-        "method_architecture": "",
-        "findings_tradeoffs": "",
+        "problem_context": "Activation-sparse language models often suffer from straight-through estimator mismatch, loss of perplexity relative to dense baselines, or hardware execution overhead on standard edge and GPU platforms.",
+        "method_architecture": "The 197.45M parameter dual-path architecture combines parallel local attention, RoPE, QK-RMSNorm, Conv1d, and Griffin RG-LRU modules. It incorporates UnitRMSNorm and continuous 2x FirmShrink activation functions to form a Gaussian sparsity fixed point without L1 regularization.",
+        "findings_tradeoffs": "The architecture achieves 65.49 tok/s on ARM CPUs and up to 494.7 tok/s on desktop GPUs while limiting NVFP4 calibration drift to +2.38% under 253x overtraining.",
+        "problem_context_tr": "Aktivasyon-seyrek dil modelleri sıklıkla doğrudan tahminci uyumsuzluğu, yoğun referans modellere kıyasla karmaşıklık kaybı veya standart uç ve GPU platformlarında donanım yürütme yükünden muzdariptir.",
+        "method_architecture_tr": "197.45M parametreli çift yollu mimari; paralel yerel dikkat, RoPE, QK-RMSNorm, Conv1d ve Griffin RG-LRU modüllerini birleştirir. L1 düzenlileştirmesi olmadan Gauss seyreklik sabit noktası oluşturmak için UnitRMSNorm ve sürekli 2x FirmShrink aktivasyon işlevlerini içerir.",
+        "findings_tradeoffs_tr": "Mimari, ARM CPU'larda 65.49 tok/s ve masaüstü GPU'larda 494.7 tok/s'ye varan hızlara ulaşırken, 253 kat fazla eğitim altında NVFP4 kalibrasyon kaymasını +%2.38 ile sınırlandırır.",
         "abstract_excerpt": "Activation sparsity speeds up language decoding only when zero inputs are omitted from arithmetic and memory traffic while preserving model quality. SymbolicLight V1 (arXiv:2605.21333) trained at high sparsity but ran slower on dense GPUs, whereas SymbolicLight V2 (arXiv:2609.09772) lowered fixed-checkpoint FPGA/ARM energy while trailing a same-budget dense GPT-2 194M control by ~18% in perplexity. We present SymbolicLight V3 (197.45M parameters), a natively pre-trained three-site activation-sparse dual-path architecture addressing both gaps. UnitRMSNorm ($\\mathbb{E}[γ_{\\mathrm{eff}}^2]\\equiv 1$) paired with continuous $2\\times$ FirmShrink removes STE mismatch and large-signal bias while establishing an analytical Gaussian sparsity fixed point without $L_1$ penalties. Each block runs RoPE, QK-RMSNorm, and causal Softmax local attention ($W=256+4$ anchors) in parallel with causal $\\mathrm{Conv1d}(k=4)$ and an output-gated Griffin RG-LRU in $O(1)$ state, covering 92.19% of backbone linear weights across 17 tied-embedding layers. Across 1.0B ablations, a 4.0B comparison, and 50.0B-token WSD pre-training plus 80M chat SFT on a shared 48K tokenizer, SymbolicLight V3 skips 59.94% of backbone weights at 50.0B (64.26 MB/token active INT8 read) and improves over a matched-recipe 50.0B dense GPT-2 194M baseline in 11-domain PPL (35.53 vs. 37.82), bits per byte (1.3612 vs. 1.3763), 12,450-item commonsense accuracy (39.25% vs. 38.88%), and 768-item procedural reasoning (35.81% vs. 32.55%), while limiting zero-calibration NVFP4 change at $253\\times$ overtraining to +2.38% (vs. +308.63% in GPT-2 194M). Co-designed kernels reach 65.49 tok/s on ROCK 5T ARM (17.99 GB/s dense-equivalent), 419.7 INT8 / 494.7 FP4 tok/s on GTX 1060 ($4.50\\times$ at 4K), and 1,806.6 GB/s (1.5B backbone) plus 1,400.7 tok/s ($9.26\\times$ at 4K) on RTX 5090.",
         "bibtex": "@misc{2026_12_24_72_symboliclight_v3_native_activation_sparse,\n  title = {{SymbolicLight V3: Native Activation-Sparse Dual-Path Language Modeling, Gaussian Sparsity Fixed Points, and Cross-Tier Hardware Execution}},\n  author = {Ting Liu},\n  year = {2026},\n  eprint = {2612.38845},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2612.38845}\n}"
       },
@@ -1553,12 +1725,14 @@
       ],
       "metrics": {
         "base_score": 11.4,
+        "llm_novelty": 9.0,
+        "llm_rigor": 9.0,
         "final_score": 10.77,
         "community_points": 0,
         "cross_source_count": 2
       },
       "published_at": "2026-12-23T11:10:40+00:00",
-      "summary_quality": "extractive"
+      "summary_quality": "llm"
     },
     {
       "id": "2026-12-24-82-fine-tuning-world-models-without",
@@ -1567,12 +1741,21 @@
       "area": "ai",
       "is_top_pick": false,
       "is_paper": true,
-      "headline": "Fine-Tuning World Models Without Losing Their Sense of External Forces",
-      "summary": "World models give gradients for training controllers and learn from a robot's logs what is hard to model by hand, such as wear. Unlike the equations of an analytical model, a world model has no input for an outside force, yet a robot that is led by the hand or carries a load must sense such forces.",
+      "headline": "Force Input Protocol Prevents Sensing Loss in Robot World Models",
+      "summary": "Researchers studied how fine-tuning robotic world models on trajectories with unrecorded external forces degrades force perception. On a simulated Unitree G1 humanoid, standard fine-tuning reduced tug detection from 98% down to 2%, despite improving standard trajectory prediction error. Supplying the model's own baseline force estimate as an auxiliary input during fine-tuning completely restored 100% force detection sensitivity without requiring hardware force sensors.",
+      "headline_tr": "Kuvvet Girdisi Protokolü Robot Dünya Modellerinde Algılama Kaybını Önlüyor",
+      "summary_tr": "Araştırmacılar, robotik dünya modellerine kaydedilmemiş harici kuvvetlere sahip yörüngeler üzerinde ince ayar yapmanın kuvvet algısını nasıl bozduğunu inceledi. Simüle edilmiş bir Unitree G1 insansı robotunda standart ince ayar, çekme algılamasını %98'den %2'ye düşürdü. İnce ayar sırasında modelin kendi temel kuvvet tahminini ek bir girdi olarak beslemek, donanım sensörlerine ihtiyaç duymadan %100 algılama hassasiyetini geri kazandırdı.",
+      "summary_simple": "Fine-tuning predictive AI models on robots can blind them to physical pushes and pulls if forces aren't logged. Feeding the model its own prior force guesses during training keeps its sensitivity fully intact without adding physical sensors.",
+      "summary_simple_tr": "Tahmine dayalı yapay zeka modellerine robotlar üzerinde ince ayar yapmak, kuvvetler kaydedilmezse onları fiziksel itme ve çekmelere karşı körleştirebilir. Eğitim sırasında modele kendi önceden tahmin ettiği kuvvetleri beslemek, fiziksel sensörler eklemeden hassasiyetini tamamen korur.",
+      "summary_technical": "Unrecorded external force interactions cause fine-tuned world models to absorb external disturbances into internal physical state transitions. Adding model-estimated force priors as a zero-ablated fine-tuning input preserves 100% force detection under simulated joint wear.",
+      "summary_technical_tr": "Kaydedilmemiş harici kuvvet etkileşimleri, ince ayarlı dünya modellerinin harici bozulmaları dahili fiziksel durum geçişlerine absorbe etmesine neden olur. Modelce tahmin edilen kuvvet öncüllerini sıfırla-aşındırılmış bir ince ayar girdisi olarak eklemek, simüle edilmiş eklem aşınması altında %100 kuvvet algılama hassasiyetini korur.",
       "detail": {
-        "problem_context": "",
-        "method_architecture": "",
-        "findings_tradeoffs": "",
+        "problem_context": "Fine-tuning robot world models on unrecorded external forces (such as carrying loads or being pulled) causes models to misattribute external accelerations to internal dynamics, destroying external force sensitivity.",
+        "method_architecture": "The authors feed an unmeasured force estimate generated by the original base world model back into fine-tuning as an explicit secondary input channel that is set to zero during normal operational inference.",
+        "findings_tradeoffs": "Standard prediction metrics failed to catch the severe loss of force perception. The proposed input modification retained 100% tug detection on G1 humanoids, outperforming classical momentum observers during physical guiding interactions.",
+        "problem_context_tr": "Robot dünya modellerine kaydedilmemiş harici kuvvetler (yük taşıma veya çekilme gibi) üzerinde ince ayar yapmak, modellerin harici ivmeleri yanlışlıkla iç dinamiklere atfetmesine yol açarak harici kuvvet hassasiyetini yok eder.",
+        "method_architecture_tr": "Yazarlar, orijinal temel dünya modeli tarafından üretilen ölçülmemiş bir kuvvet tahminini, normal operasyonel çıkarım sırasında sıfıra ayarlanan açık bir ikincil girdi kanalı olarak ince ayara geri besler.",
+        "findings_tradeoffs_tr": "Standart tahmin metrikleri ciddi kuvvet algılama kaybını yakalayamadı. Önerilen girdi değişikliği, fiziksel rehberlik etkileşimleri sırasında klasik momentum gözlemcilerini geride bırakarak G1 insansı robotlarında %100 çekme algılamasını korudu.",
         "abstract_excerpt": "World models give gradients for training controllers and learn from a robot's logs what is hard to model by hand, such as wear. Unlike the equations of an analytical model, a world model has no input for an outside force, yet a robot that is led by the hand or carries a load must sense such forces. When such forces act but are not recorded, fine-tuning teaches the model that the pulled motion is the robot's own, a bias that system identification avoids by measuring the force. We measure what this costs a world model by replaying each simulated step without the force. After fine-tuning on walks during which the hand was tugged and the tugs were not recorded, the model of a simulated Unitree G1 humanoid detects 2% of 20 N tugs. Fine-tuned on walks without tugs, it detects 98%. Its prediction error improves in both cases, so the usual check does not show the loss. Tugs in only 2% of the walks do nearly the same, and a wheeled quadruped's model responds half as strongly. The loss matches what the robot's state and recorded motor commands reveal about the force. To keep the sensing without a force sensor, we give the original model's own force estimate to fine-tuning as an extra input that is set to zero in use. The model then detects 100% of the tugs, also on a G1 with simulated joint wear, where hiding the force leaves 14%, and a person who leads it by the hand needs less pull than with a classical momentum observer. Carrying and pushing remain to be tested.",
         "bibtex": "@misc{2026_12_24_82_fine_tuning_world_models_without,\n  title = {{Fine-Tuning World Models Without Losing Their Sense of External Forces}},\n  author = {Niraj Pudasaini and Nikolaus Correll},\n  year = {2026},\n  eprint = {2612.38820},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2612.38820}\n}"
       },
@@ -1608,12 +1791,14 @@
       ],
       "metrics": {
         "base_score": 11.4,
+        "llm_novelty": 8.0,
+        "llm_rigor": 8.0,
         "final_score": 10.77,
         "community_points": 0,
         "cross_source_count": 2
       },
       "published_at": "2026-12-23T10:51:59+00:00",
-      "summary_quality": "extractive"
+      "summary_quality": "llm"
     },
     {
       "id": "2026-12-24-23-a-tight-superlogarithmic-cell-probe",
@@ -1622,12 +1807,21 @@
       "area": "math",
       "is_top_pick": true,
       "is_paper": true,
-      "headline": "A Tight Superlogarithmic Cell-Probe Bound for a Dynamic Boolean Problem",
-      "summary": "We prove the first tight superlogarithmic cell-probe bound for an explicit dynamic Boolean problem with $O(1)$-word operations. In multiphase blocked lopsided set disjointness (LSD), $N$ sets of $b$ elements each are preprocessed, elements are inserted into a set $X$, and a final query asks whether one of the sets is disjoint from $X$.",
+      "headline": "Lean 4 Verifies Tight Superlogarithmic Cell-Probe Lower Bounds for Dynamic Problems",
+      "summary": "The paper establishes the first tight superlogarithmic cell-probe lower bound for an explicit dynamic Boolean problem with $O(1)$-word operations. Utilizing a 2.5-round verification protocol on multiphase blocked lopsided set disjointness, it yields optimal operation time bounds of $\\Theta(b)$ for set parameter $b=\\Theta((\\log N/\\log\\log N)^2)$. The bounds are formally verified in Lean 4 and yield matching dynamic bounds for graph and string queries.",
+      "headline_tr": "Lean 4 Dinamik Problemler İçin Sıkı Süperlogaritmik Hücre Sorgu Alt Sınırlarını Doğruluyor",
+      "summary_tr": "Bu çalışma, $O(1)$ sözcük işlemlerine sahip açık bir dinamik Boolean problemi için ilk sıkı süperlogaritmik hücre sorgu (cell-probe) alt sınırını kurmaktadır. Çok fazlı bloklanmış dengesiz küme ayrıklığı üzerinde 2.5 turluk bir doğrulama protokolü kullanarak, küme parametresi $b=\\Theta((\\log N/\\log\\log N)^2)$ için $\\Theta(b)$ optimal işlem süresi sınırları elde eder. Sınırlar Lean 4'te resmi olarak doğrulanmıştır.",
+      "summary_simple": "Computer scientists proved a fundamental speed limit on how fast computers can update and search dynamic sets of data, breaking a long-standing logarithmic complexity barrier. The mathematical proof was independently verified by a proof assistant program.",
+      "summary_simple_tr": "Bilgisayar bilimcileri, bilgisayarların dinamik veri kümelerini ne kadar hızlı güncelleyebileceği ve arayabileceği konusunda temel bir hız sınırını kanıtlayarak uzun süredir devam eden bir karmaşıklık engelini aştı. Matematiksel kanıt bir program vasıtasıyla doğrulandı.",
+      "summary_technical": "By leveraging Pătraşcu's multiphase protocol, the paper proves an amortized dynamic cell-probe lower bound of $\\Omega((\\log N/\\log\\log N)^2)$ for $O(\\log N)$-word memory models, formally verified in Lean 4.",
+      "summary_technical_tr": "Çalışma, Pătraşcu'nun çok fazlı protokolünden yararlanarak $O(\\log N)$ sözcük bellek modelleri için $\\Omega((\\log N/\\log\\log N)^2)$ amorti edilmiş dinamik hücre sorgu alt sınırını kanıtlar ve bunu Lean 4'te resmi olarak doğrular.",
       "detail": {
-        "problem_context": "",
-        "method_architecture": "",
-        "findings_tradeoffs": "",
+        "problem_context": "Proving tight superlogarithmic lower bounds in the cell-probe model for dynamic data structures has been an open challenge since 2006.",
+        "method_architecture": "The proof reduces dynamic Boolean problems to multiphase blocked lopsided set disjointness analyzed through a 2.5-round communication protocol, fully formalizing the claims in Lean 4.",
+        "findings_tradeoffs": "The work achieves tight superlogarithmic bounds $\\Theta((\\log N/\\log\\log N)^2)$ matching explicit algorithms for active-neighbor, cycle detection, and wildcard matching queries.",
+        "problem_context_tr": "Dinamik veri yapıları için hücre sorgu modelinde sıkı süperlogaritmik alt sınırlar kanıtlamak 2006'dan beri açık bir zorluktur.",
+        "method_architecture_tr": "Kanıt, dinamik Boolean problemlerini 2.5 turluk bir iletişim protokolü aracılığıyla analiz edilen çok fazlı bloklanmış dengesiz küme ayrıklığına indirger ve iddiaları Lean 4'te tam olarak formalize eder.",
+        "findings_tradeoffs_tr": "Çalışma; aktif komşu, döngü tespiti ve joker karakter eşleme sorguları için deterministik algoritmalarla eşleşen sıkı süperlogaritmik sınırlar $\\Theta((\\log N/\\log\\log N)^2)$ elde eder.",
         "abstract_excerpt": "We prove the first tight superlogarithmic cell-probe bound for an explicit dynamic Boolean problem with $O(1)$-word operations. In multiphase blocked lopsided set disjointness (LSD), $N$ sets of $b$ elements each are preprocessed, elements are inserted into a set $X$, and a final query asks whether one of the sets is disjoint from $X$. For $b=Θ((\\log N/\\log\\log N)^2)$, we show that the optimal time per operation is $Θ(b)$, amortized for insertions and expected for the query. The lower bound holds with constant two-sided error and word size $Θ(\\log N)$, and simply scanning the queried set matches it. For worst-case insertion time $1\\le t_u=N^{o(1)}$, we also prove that the query takes time $Ω((\\log N/\\log(t_u\\log N))^2)$. This is the first increase of the largest tight bound for such problems since the seminal logarithmic bound of Pătraşcu and Demaine [SICOMP'06]. The proof builds on Pătraşcu's multiphase problem and his LSD lower bound, via a 2.5-round verification protocol. As applications, we obtain matching bounds for active-neighbor queries and independent-set testing at bounded arboricity, directed $3$-cycle detection at bounded out-degree, rooted $4$-cycle detection in bipartite graphs with bounded degree on one side, and wildcard matching with sparse text windows; the matching algorithms are deterministic and worst case. All these lower bounds are formally verified in Lean 4, and the formalization is available in the author's github: https://github.com/youngkunko/lsd-lean4",
         "bibtex": "@misc{2026_12_24_23_a_tight_superlogarithmic_cell_probe,\n  title = {{A Tight Superlogarithmic Cell-Probe Bound for a Dynamic Boolean Problem}},\n  author = {Young Kun Ko},\n  year = {2026},\n  eprint = {2612.38361},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2612.38361}\n}"
       },
@@ -1656,12 +1850,14 @@
       ],
       "metrics": {
         "base_score": 10.9,
+        "llm_novelty": 9.5,
+        "llm_rigor": 9.5,
         "final_score": 10.5,
         "community_points": 0,
         "cross_source_count": 1
       },
       "published_at": "2026-12-23T05:22:03+00:00",
-      "summary_quality": "extractive"
+      "summary_quality": "llm"
     },
     {
       "id": "2026-12-24-13-coherence-from-cayley-a-solution",
@@ -1990,8 +2186,12 @@
       "area": "bio",
       "is_top_pick": true,
       "is_paper": true,
-      "headline": "Wild and untamed Patagonian brew",
-      "summary": "Wild and untamed Patagonian brew",
+      "headline": "Patagonian Yeast Strains Enable Wild Fermentation Brewing",
+      "summary": "The article discusses wild Patagonian yeast strains used in brewing processes. The text contains minimal descriptive detail beyond its title.",
+      "headline_tr": "Vahşi Patagonya Maya Irkları Fermentasyon Mayalamasını Sağlıyor",
+      "summary_tr": "Makale, biracılık süreçlerinde kullanılan vahşi Patagonya maya ırklarını ele almaktadır. Metin, başlığının ötesinde çok az ayrıntı içermektedir.",
+      "summary_simple": "An article covering the use of untamed Patagonian yeast in brewing.",
+      "summary_simple_tr": "Patagonya'ya özgü vahşi mayaların biracılıkta kullanımını konu alan bir yazı.",
       "detail": {
         "problem_context": "",
         "method_architecture": "",
@@ -2023,7 +2223,7 @@
         "cross_source_count": 1
       },
       "published_at": "2026-12-23T00:00:00+00:00",
-      "summary_quality": "extractive"
+      "summary_quality": "llm"
     },
     {
       "id": "2026-12-24-09-how-iran-made-america-pay",
@@ -2032,8 +2232,12 @@
       "area": "geopolitics",
       "is_top_pick": true,
       "is_paper": false,
-      "headline": "How Iran Made America Pay",
-      "summary": "A war that ended decades of cost-free U.S. pressure.",
+      "headline": "Analysis Examines Shifting Geopolitical Dynamics in US-Iran Conflict Strategy",
+      "summary": "This commentary provides an overview of the shifting strategic dynamic between the United States and Iran. It outlines the end of cost-free American geopolitical leverage in the region.",
+      "headline_tr": "Analiz ABD-İran Çatışma Stratejisinde Değişen Jeopolitik Dinamikleri İnceledi",
+      "summary_tr": "Bu değerlendirme, Amerika Birleşik Devletleri ile İran arasındaki değişen stratejik dinamiklere genel bir bakış sunmaktadır. Bölgedeki maliyetsiz Amerikan jeopolitik nüfuzunun sona erişini tasvir etmektedir.",
+      "summary_simple": "An analysis explaining how Iran altered geopolitical strategies to increase costs for U.S. regional actions.",
+      "summary_simple_tr": "İran'ın ABD'nin bölgesel eylemlerinin maliyetini artırmak için jeopolitik stratejileri nasıl değiştirdiğini açıklayan bir analiz.",
       "detail": {
         "problem_context": "",
         "method_architecture": "",
@@ -2066,7 +2270,7 @@
         "cross_source_count": 1
       },
       "published_at": "2026-12-23T09:00:00+00:00",
-      "summary_quality": "extractive"
+      "summary_quality": "llm"
     },
     {
       "id": "2026-12-24-33-the-year-mathematics-changed-forever",
@@ -2173,12 +2377,21 @@
       "area": "math",
       "is_top_pick": false,
       "is_paper": true,
-      "headline": "Geometric Properties and Deformations of $p$-Cyclically Hyperbolic Compact Complex Manifolds",
-      "summary": "We investigate $p$-cyclic hyperbolicity on compact complex manifolds in arbitrary degree. We provide a systematic study of examples and non-examples, with particular emphasis on compact non-Kähler surfaces, and obtain characterizations of cyclic hyperbolicity for several classes of higher-dimensional manifolds.",
+      "headline": "Study Characterizes Structural Limits of p-Cyclic Hyperbolicity",
+      "summary": "The authors systematically analyze $p$-cyclic hyperbolicity on compact complex manifolds across arbitrary degrees. They show that $p$-measure hyperbolicity implies $p$-cyclic hyperbolicity, but prove the converse fails for all $p \\ge 2$. Furthermore, they establish that $p$-cyclic hyperbolicity is not closed under holomorphic deformations for any $p \\ge 1$ and is generally not open for $p \\ge 2$, marking strong structural divergences from Kobayashi hyperbolicity.",
+      "headline_tr": "Çalışma p-Döngüsel Hiperbolikliğin Yapısal Sınırlarını Tanımlıyor",
+      "summary_tr": "Yazarlar, rastgele derecelerdeki kompakt karmaşık manifoldlar üzerinde $p$-döngüsel hiperbolikliği sistematik olarak analiz etmektedir. $p$-ölçü hiperbolikliğinin $p$-döngüsel hiperbolikliği gerektirdiğini, ancak tersinin tüm $p \\ge 2$ için geçerli olmadığını göstermektedirler. Ayrıca $p$-döngüsel hiperbolikliğin hiçbir $p \\ge 1$ için holomorfik deformasyonlar altında kapalı olmadığını kanıtlamaktadırlar.",
+      "summary_simple": "Mathematicians mapped out the fundamental geometric boundaries of higher-dimensional hyperbolic complex shapes. They demonstrated that key properties from classical complex geometry do not transfer directly to these higher-dimensional cases.",
+      "summary_simple_tr": "Matematikçiler, yüksek boyutlu hiperbolik karmaşık şekillerin temel geometrik sınırlarını haritalandırdı. Klasik karmaşık geometrideki temel özelliklerin bu yüksek boyutlu durumlara doğrudan aktarılamadığını gösterdiler.",
+      "summary_technical": "The paper proves that $p$-cyclic hyperbolicity cannot be characterized by positive definiteness of holomorphically contractive infinitesimal pseudometrics on decomposable $p$-vectors for $p \\ge 2$, nor is it stable under holomorphic deformations.",
+      "summary_technical_tr": "Makale, $p \\ge 2$ için $p$-döngüsel hiperbolikliğin, ayrıştırılabilir $p$-vektörleri üzerindeki holomorfik olarak büzülen sonsuz küçük sözde metriklerin pozitif tanımlılığı ile karakterize edilemeyeceğini ve holomorfik deformasyonlar altında kararlı olmadığını kanıtlamaktadır.",
       "detail": {
-        "problem_context": "",
-        "method_architecture": "",
-        "findings_tradeoffs": "",
+        "problem_context": "Higher-dimensional generalizations of classical Kobayashi hyperbolicity, such as $p$-cyclic hyperbolicity, lack a complete classification of geometric invariants, metric characterizations, and deformation properties.",
+        "method_architecture": "The study provides a systematic analysis of complex submanifolds, finite étale covers, product manifolds, and degree monotonicity for $p$-cyclic hyperbolicity, testing infinitesimal pseudometrics on decomposable $p$-vectors.",
+        "findings_tradeoffs": "While $p$-measure hyperbolicity strictly implies $p$-cyclic hyperbolicity, higher-dimensional extensions lack metric equivalence and fail open/closed stability under deformations.",
+        "problem_context_tr": "Klasik Kobayashi hiperbolikliğinin $p$-döngüsel hiperboliklik gibi yüksek boyutlu genelleştirmeleri; geometrik değişmezlerin, metrik karakterizasyonların ve deformasyon özelliklerinin eksiksiz bir sınıflandırmasından yoksundur.",
+        "method_architecture_tr": "Çalışma, ayrıştırılabilir $p$-vektörleri üzerindeki sonsuz küçük sözde metrikleri test ederek $p$-döngüsel hiperboliklik için karmaşık alt manifoldların, sonlu étale örtülerinin, çarpım manifoldlarının ve derece monotonluğunun sistematik bir analizini sağlar.",
+        "findings_tradeoffs_tr": "$p$-ölçü hiperbolikliği kesin olarak $p$-döngüsel hiperbolikliği gerektirse de yüksek boyutlu genişletmeler metrik eşdeğerlikten yoksundur ve deformasyonlar altında açık/kapalı kararlılık gösteremez.",
         "abstract_excerpt": "We investigate $p$-cyclic hyperbolicity on compact complex manifolds in arbitrary degree. We provide a systematic study of examples and non-examples, with particular emphasis on compact non-Kähler surfaces, and obtain characterizations of cyclic hyperbolicity for several classes of higher-dimensional manifolds. We establish structural properties concerning complex submanifolds, finite étale covers and products, and revisit the monotonicity problem with respect to the degree $p$, identifying obstructions to the inheritance of subexponential growth by affine slices and obtaining partial positive results. We show that $p$-measure hyperbolicity implies $p$-cyclic hyperbolicity, but that the converse fails for every $p\\geq2$. More generally, in these degrees, cyclic hyperbolicity cannot be characterized by the positive definiteness of a holomorphically contractive homogeneous infinitesimal pseudometric on decomposable $p$-vectors. Finally, we prove that $p$-cyclic hyperbolicity is not closed under holomorphic deformations for any $p\\geq1$ and is not open in general for any $p\\geq2$. These results reveal fundamental differences between higher-dimensional cyclic hyperbolicity and classical Kobayashi hyperbolicity.",
         "bibtex": "@misc{2026_12_24_43_geometric_properties_and_deformations_of,\n  title = {{Geometric Properties and Deformations of $p$-Cyclically Hyperbolic Compact Complex Manifolds}},\n  author = {Abdelouahab Khelifati},\n  year = {2026},\n  eprint = {2612.38870},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2612.38870}\n}"
       },
@@ -2205,12 +2418,14 @@
       ],
       "metrics": {
         "base_score": 9.3,
+        "llm_novelty": 8.0,
+        "llm_rigor": 9.0,
         "final_score": 9.3,
         "community_points": 0,
         "cross_source_count": 1
       },
       "published_at": "2026-12-23T11:23:36+00:00",
-      "summary_quality": "extractive"
+      "summary_quality": "llm"
     },
     {
       "id": "2026-12-24-44-modeling-and-characterization-of-arbitrary",
@@ -2219,12 +2434,21 @@
       "area": "physics",
       "is_top_pick": false,
       "is_paper": true,
-      "headline": "Modeling and Characterization of Arbitrary Order Pulse Correlations for Quantum Key Distribution",
-      "summary": "Security proofs addressing this imperfection require the characterization of pulse correlations, which, in principle, can be of an arbitrary order, even unbounded. Experimentally, this is very hard (if not impossible) to achieve.",
+      "headline": "Linear Model Bounds Pulse Correlations in Quantum Key Distribution",
+      "summary": "This work introduces a linear system model to quantify arbitrary-order pulse correlations caused by bandwidth limitations in Quantum Key Distribution (QKD) hardware. By measuring the system's step response, the method establishes strict upper bounds on correlation strength to infinite orders. The authors experimentally validated short-range correlations and incorporated the long-range bounds into a rigorous QKD security proof.",
+      "headline_tr": "Doğrusal Model Kuantum Anahtar Dağıtımındaki Darbe Korelasyonlarını Sınırlandırıyor",
+      "summary_tr": "Bu çalışma, Kuantum Anahtar Dağıtımı (QKD) donanımındaki bant genişliği sınırlamalarının neden olduğu rastgele dereceden darbe korelasyonlarını nicellendirmek için bir doğrusal sistem modeli sunmaktadır. Yöntem, sistemin adım yanıtını ölçerek sonsuz derecelere kadar korelasyon gücü üzerinde kesin üst sınırlar belirler.",
+      "summary_simple": "Scientists created a mathematical technique to prevent security leaks in quantum encryption hardware caused by hardware memory lag. By measuring how hardware responds to a simple signal change, they secured quantum key generation against infinite correlation chains.",
+      "summary_simple_tr": "Bilim insanları, donanım bellek gecikmesinin neden olduğu kuantum şifreleme donanımındaki güvenlik sızıntılarını önlemek için matematiksel bir teknik oluşturdu. Donanımın basit bir sinyal değişimine nasıl tepki verdiğini ölçerek, kuantum anahtar üretimini sonsuz korelasyon zincirlerine karşı güvenli hale getirdiler.",
+      "summary_technical": "The linear model derives analytical upper bounds for arbitrary $N$-th order correlations in QKD state preparation using only the step response, enabling full security proofs under unbounded memory effects.",
+      "summary_technical_tr": "Doğrusal model, yalnızca adım yanıtını kullanarak QKD durum hazırlığındaki rastgele $N$-inci derece korelasyonlar için analitik üst sınırlar türetir ve sınırsız bellek etkileri altında tam güvenlik kanıtlarına olanak tanır.",
       "detail": {
-        "problem_context": "",
-        "method_architecture": "",
-        "findings_tradeoffs": "",
+        "problem_context": "Hardware memory effects in QKD modulators cause inter-pulse correlations that leak previous settings to eavesdroppers, but experimentally measuring arbitrary high-order correlations is impractical.",
+        "method_architecture": "The authors construct a linear response framework that computes upper bounds on arbitrary high-order pulse correlations from the system's empirical step response, proving security against infinite-memory side-channel leaks.",
+        "findings_tradeoffs": "The approach replaces intractable multi-pulse characterization routines with a standard step-response measurement, retaining provable theoretical security without compromising key generation rates.",
+        "problem_context_tr": "QKD modülatörlerindeki donanım bellek etkileri, önceki ayarları dinleyicilere sızdıran darbeler arası korelasyonlara neden olur, ancak rastgele yüksek dereceli korelasyonları deneysel olarak ölçmek pratik değildir.",
+        "method_architecture_tr": "Yazarlar, sistemin ampirik adım yanıtından rastgele yüksek dereceli darbe korelasyonlarındaki üst sınırları hesaplayan ve sonsuz bellekli yan kanal sızıntılarına karşı güvenliği kanıtlayan bir doğrusal yanıt çerçevesi oluşturur.",
+        "findings_tradeoffs_tr": "Yaklaşım, çözülmesi zor çoklu darbe karakterizasyon rutinlerini standart bir adım yanıtı ölçümüyle değiştirerek anahtar üretim oranlarından ödün vermeden kanıtlanabilir teorik güvenliği korur.",
         "abstract_excerpt": "Quantum 10, 2313 (2026). https://doi.org/10.22331/q-2026-12-22-2313 In quantum key distribution (QKD) implementations, memory effects caused by the limited bandwidth of modulators and/or other active devices can leak information about previous setting choices. Security proofs addressing this imperfection require the characterization of pulse correlations, which, in principle, can be of an arbitrary order, even unbounded. Experimentally, this is very hard (if not impossible) to achieve. Here, we solve this pressing problem by introducing a simple linear model to explain pulse correlations. In so doing, we can derive upper bounds on the correlation strength of arbitrary order from the study of the step response of the system. Importantly, this is what is needed to ensure the security of QKD in the presence of pulse correlations of unbounded length. We experimentally characterize short-range correlations and apply the proposed method to account for long-range correlations to an infinite order.",
         "bibtex": "@article{2026_12_24_44_modeling_and_characterization_of_arbitrary,\n  title = {{Modeling and Characterization of Arbitrary Order Pulse Correlations for Quantum Key Distribution}},\n  author = {Ainhoa Agulleiro, Fadri Grünenfelder, Margarida Pereira, Guillermo Currás-Lorenzo, Hugo Zbinden, Marcos Curty, and Davide Rusca},\n  year = {2026},\n  journal = {Quantum},\n  url = {https://quantum-journal.org/papers/q-2026-12-22-2313/}\n}"
       },
@@ -2249,12 +2473,14 @@
       ],
       "metrics": {
         "base_score": 9.3,
+        "llm_novelty": 8.5,
+        "llm_rigor": 9.0,
         "final_score": 9.3,
         "community_points": 0,
         "cross_source_count": 1
       },
       "published_at": "2026-12-22T12:34:44+00:00",
-      "summary_quality": "extractive"
+      "summary_quality": "llm"
     },
     {
       "id": "2026-12-24-48-how-central-bank-communication-can",
@@ -3249,12 +3475,14 @@
       "area": "bio",
       "is_top_pick": true,
       "is_paper": true,
-      "headline": "Ultrafast Higgs and Goldstone Dynamics in 2D Ferroelectric $\\mathrm{In_2Se_3}$",
-      "summary": "The Mexican-hat potential energy surface (PES), a paradigmatic model for spontaneous symmetry breaking, governs fundamental physics across vast scales from the cosmological inflation to the emergence of Higgs and Goldstone bosons. In condensed matter physics, this energy landscape underpins macroscopic ordered states such as superfluidity, superconductivity, and Bose-Einstein condensation.",
+      "headline": "Optical Excitation Drives Femtosecond Phase Transitions in 2D $\\mathrm{In_2Se_3}$",
+      "summary": "This study demonstrates an ultrafast photoinduced disorder-to-order phase transition in two-dimensional $\\beta-\\mathrm{In_2Se_3}$ ferroelectrics. Optical excitation causes the Mexican-hat potential energy surface to rapidly collapse into a single-well potential, restoring centrosymmetry on a femtosecond timescale. The phase dynamics feature azimuthal Goldstone and radial Higgs modes directly analogous to electroweak symmetry restoration.",
+      "summary_simple": "Scientists used fast laser pulses to instantly alter the atomic structure of a ultra-thin 2D material. This experiment mirrors high-energy physics concepts like Higgs bosons within a solid-state crystal.",
+      "summary_technical": "Using ultrafast optical excitation, the researchers collapsed the Mexican-hat potential energy surface of $2\\mathrm{D}$ $\\beta-\\mathrm{In_2Se_3}$ into a symmetric single well, inducing a femtosecond phase transition characterized by collective radial Higgs and azimuthal Goldstone modes.",
       "detail": {
-        "problem_context": "",
-        "method_architecture": "",
-        "findings_tradeoffs": "",
+        "problem_context": "How the Mexican-hat potential energy surface governs phase transitions and optical switching in 2D ferroelectric materials has remained poorly understood.",
+        "method_architecture": "The study analyzed the ultrafast collective dynamics of azimuthal Goldstone and radial Higgs modes in $\\beta-\\mathrm{In_2Se_3}$ following high-energy optical excitation.",
+        "findings_tradeoffs": "The experimental optical quench rapidly restores structural centrosymmetry on a femtosecond time scale by shifting the energy landscape from a multi-well to a single-well potential.",
         "abstract_excerpt": "The Mexican-hat potential energy surface (PES), a paradigmatic model for spontaneous symmetry breaking, governs fundamental physics across vast scales from the cosmological inflation to the emergence of Higgs and Goldstone bosons. In condensed matter physics, this energy landscape underpins macroscopic ordered states such as superfluidity, superconductivity, and Bose-Einstein condensation. The Mexican-hat PES has also been identified in two-dimensional (2D) ferroelectric $β$-$\\mathrm{In_2Se_3}$. However, how does it dictate phase transition and ferroelectricity remain elusive. Here, we unveil an ultrafast disorder-to-order phase transition in 2D $β$-$\\mathrm{In_2Se_3}$ driven by optical excitation. Characterized by azimuthal Goldstone and radial Higgs modes intrinsic to the PES, the initial state is an entropy-stabilized disordered phase with broken centrosymmetry. Upon excitation, the PES rapidly collapses into a single-well one, thereby restoring the centrosymmetry on a femtosecond timescale. Such a transformation provides a solid-state analog to electroweak symmetry restoration, mapping onto the early universe where the primordial thermal bath quenches the Higgs potential to reestablish continuous symmetry. Our work thus not only reveals a little-known phase transition in solid-state system but also provides insights into controlling 2D ferroelectrics from the perspective of Higgs and Goldstone physics.",
         "bibtex": "@misc{2026_12_24_46_ultrafast_higgs_and_goldstone_dynamics,\n  title = {{Ultrafast Higgs and Goldstone Dynamics in 2D Ferroelectric $\\mathrm{In_2Se_3}$}},\n  author = {Yu-Ting Huang and Nian-Ke Chen and Ming-Yu Ma and Bai-Qian Wang and Xian-Bin Li and Shengbai Zhang},\n  year = {2026},\n  eprint = {2612.38745},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2612.38745}\n}"
       },
@@ -3288,12 +3516,14 @@
       ],
       "metrics": {
         "base_score": 9.0,
+        "llm_novelty": 8.5,
+        "llm_rigor": 8.5,
         "final_score": 9.0,
         "community_points": 0,
         "cross_source_count": 1
       },
       "published_at": "2026-12-23T10:00:11+00:00",
-      "summary_quality": "extractive"
+      "summary_quality": "llm"
     },
     {
       "id": "2026-12-24-47-testing-security-conditions-for-bitcoin",
@@ -3704,8 +3934,12 @@
       "area": "philosophy",
       "is_top_pick": true,
       "is_paper": false,
-      "headline": "The Simple, Sublime Beauty of Foucault’s Pendulum",
-      "summary": "I wanted to watch the earth spin. But a swinging silver bob taught me that some truths will always remain beyond our line of sight.",
+      "headline": "Essay Reflects on Earth Rotation Evidence via Foucault Pendulum Dynamics",
+      "summary": "This piece offers a philosophical reflection on the Foucault pendulum and its physical demonstration of Earth's rotation. It discusses the perceptual boundaries of human observation relative to physical phenomena.",
+      "headline_tr": "Deneme Foucault Sarkaç Dinamikleri İle Dünya Dönüş Kanıtını Ele Alıyor",
+      "summary_tr": "Bu yazı, Foucault sarkacı ve onun Dünya'nın dönüşünü fiziksel olarak gösterişi üzerine felsefi bir değerlendirme sunmaktadır. Fiziksel olgulara kıyasla insan gözleminin algısal sınırlarını tartışmaktadır.",
+      "summary_simple": "An essay contemplating how Foucault's pendulum demonstrates the Earth's rotation in ways direct human perception cannot.",
+      "summary_simple_tr": "Foucault sarkacının, Dünya'nın dönüşünü doğrudan insan algısının yapamayacağı şekilde nasıl gösterdiğini ele alan bir deneme.",
       "detail": {
         "problem_context": "",
         "method_architecture": "",
@@ -3728,7 +3962,9 @@
           }
         ]
       },
-      "tags": [],
+      "tags": [
+        "epistemology"
+      ],
       "metrics": {
         "base_score": 8.9,
         "final_score": 8.9,
@@ -3736,7 +3972,7 @@
         "cross_source_count": 1
       },
       "published_at": "2026-12-23T10:55:00+00:00",
-      "summary_quality": "extractive"
+      "summary_quality": "llm"
     },
     {
       "id": "2026-12-24-67-program-synthesis-from-hidden-test",

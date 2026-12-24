@@ -7,19 +7,27 @@
   <id>https://latifkedi.github.io/ahbar/feed/tag-llm.xml</id>
   <updated>2026-12-24T03:23:44.875351231+00:00</updated>
   <entry>
-    <title>Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB</title>
+    <title>Inferrax Engine Runs 95B MoE LLM in 23 GiB via Rust and Metal</title>
     <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-02-show-hn-inferrax-rust-and"/>
     <link rel="related" href="https://github.com/erfanzar/inferrex"/>
     <id>https://latifkedi.github.io/ahbar/item/2026-12-24-02-show-hn-inferrax-rust-and</id>
     <updated>2026-12-23T13:43:24Z</updated>
-    <summary type="html">&lt;p&gt;Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://github.com/erfanzar/inferrex&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #rust #llm&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;Inferrax is a novel LLM execution engine written in Rust leveraging Metal 4.1. It allows running a 95B Mixture-of-Experts (MoE) model locally within a 23 GiB memory footprint.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://github.com/erfanzar/inferrex&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #rust #llm&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>SymbolicLight V3: Native Activation-Sparse Dual-Path Language Modeling, Gaussian Sparsity Fixed Points, and Cross-Tier Hardware Execution</title>
+    <title>New Tool Tracks Hacker News Community Sentiment on AI Laboratories</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-01-show-hn-tracking-hn-sentiment"/>
+    <link rel="related" href="https://www.adriankrebs.ch/hn-lab-sentiment/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-24-01-show-hn-tracking-hn-sentiment</id>
+    <updated>2026-12-23T17:46:50Z</updated>
+    <summary type="html">&lt;p&gt;This project monitors public sentiment on Hacker News regarding prominent AI research labs and their released models. It provides data tracking community perception over time.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.adriankrebs.ch/hn-lab-sentiment/&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>SymbolicLight V3 Achieves High Activation Sparsity on Dual-Path LLMs</title>
     <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-72-symboliclight-v3-native-activation-sparse"/>
     <link rel="related" href="https://arxiv.org/abs/2612.38845"/>
     <id>https://latifkedi.github.io/ahbar/item/2026-12-24-72-symboliclight-v3-native-activation-sparse</id>
     <updated>2026-12-23T11:10:40+00:00</updated>
-    <summary type="html">&lt;p&gt;Activation sparsity speeds up language decoding only when zero inputs are omitted from arithmetic and memory traffic while preserving model quality. SymbolicLight V1 (arXiv:2605.21333) trained at high sparsity but ran slower on dense GPUs, whereas SymbolicLight V2 (arXiv:2609.09772) lowered fixed-checkpoint FPGA/ARM energy while trailing a same-budget dense GPT-2 194M control by ~18% in perplexity.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.38845&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #computer-architecture #ml-theory&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;SymbolicLight V3 introduces a 197.45M parameter activation-sparse dual-path language model natively pre-trained on 50B tokens. By pairing UnitRMSNorm with continuous 2x FirmShrink, the system maintains theoretical Gaussian sparsity fixed points and skips 59.94% of backbone weights. The model outperforms a compute-matched dense GPT-2 baseline across 11-domain perplexity, commonsense accuracy, and procedural reasoning while enabling accelerated INT8 and FP4 execution on low-power hardware.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.38845&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #computer-architecture #ml-theory&lt;/p&gt;</summary>
   </entry>
 </feed>

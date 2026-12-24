@@ -7,44 +7,44 @@
   <id>https://latifkedi.github.io/ahbar/feed/tag-ml-theory.xml</id>
   <updated>2026-12-24T03:23:44.875351231+00:00</updated>
   <entry>
-    <title>Regret Lower Bounds for Best-of-Both-Worlds Bandits under Self-Bounding Constraints</title>
+    <title>Analysis Proves Regret Bounds for Best-of-Both-Worlds Bandits</title>
     <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-42-regret-lower-bounds-for-best"/>
     <link rel="related" href="https://arxiv.org/abs/2612.38682"/>
     <id>https://latifkedi.github.io/ahbar/item/2026-12-24-42-regret-lower-bounds-for-best</id>
     <updated>2026-12-23T09:21:41+00:00</updated>
-    <summary type="html">&lt;p&gt;We study regret lower bounds for best-of-both-worlds bandits under a self-bounding constraint. For $K$ arms and $T$ rounds, the constraint requires regret to be at least the gap parameter $Δ$ times the expected number of selections of arms other than a fixed arm $i^*$ minus the corruption level $C$.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.38682&quot;&gt;arXiv Statistical Machine Learning (stat.ML)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #econometrics #probability-stats&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;The authors derive minimax regret lower bounds for best-of-both-worlds bandits under self-bounding constraints. For adaptive losses across $K$ arms, $T$ rounds, corruption level $C$, and gap parameter $\Delta$, the bound scales as $\sqrt{CS\log(T\Delta/C)}$ where $S=(K-1)/\Delta$, matching known upper bounds up to constant factors. For oblivious losses, the bound reduces to $\sqrt{CS}$ for fixed parameters.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.38682&quot;&gt;arXiv Statistical Machine Learning (stat.ML)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #econometrics #probability-stats&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Testing High-Dimensional Forecasts against Autoregressive Benchmarks</title>
+    <title>Corrected Forecast Encompassing Test Fixes Autoregressive Noise Bias</title>
     <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-52-testing-high-dimensional-forecasts-against"/>
     <link rel="related" href="https://arxiv.org/abs/2612.38230"/>
     <id>https://latifkedi.github.io/ahbar/item/2026-12-24-52-testing-high-dimensional-forecasts-against</id>
     <updated>2026-12-23T03:17:59+00:00</updated>
-    <summary type="html">&lt;p&gt;Out-of-sample tests of whether many predictors improve on an autoregressive benchmark credit the larger model with the variance of its estimation noise. When the benchmark regresses on lags of the target, as the HAR does in volatility forecasting, the forecast weights depend on the innovations they multiply and the credit is miscentred.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.38230&quot;&gt;arXiv Statistical Machine Learning (stat.ML)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #econometrics #probability-stats&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;The author presents a corrected forecast-encompassing statistic for evaluating high-dimensional predictors against autoregressive benchmarks like the HAR model. By integrating by parts within a GARCH-t framework, the method eliminates estimation noise bias and ensures a conditional mean of zero under the null hypothesis. Empirical evaluation on S&amp;amp;P 500 ETF daily realized variance reveals that implied variance carries unique information despite worse overall forecasting accuracy.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.38230&quot;&gt;arXiv Statistical Machine Learning (stat.ML)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #econometrics #probability-stats&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>The Bitter Lesson in Retrosynthesis: Minimal Agent Shells vs. Specialized LLM Harnesses</title>
+    <title>Minimal Agent Shells Outperform Complex LLM Retrosynthesis Pipelines</title>
     <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-62-the-bitter-lesson-in-retrosynthesis"/>
     <link rel="related" href="https://arxiv.org/abs/2612.38860"/>
     <id>https://latifkedi.github.io/ahbar/item/2026-12-24-62-the-bitter-lesson-in-retrosynthesis</id>
     <updated>2026-12-23T11:18:34+00:00</updated>
-    <summary type="html">&lt;p&gt;Language-model systems for chemical synthesis planning typically wrap base models inside specialized chemistry harnesses built around search trees, reaction-template libraries, route retrieval databases and custom repair loops.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.38860&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #bioinformatics #python #databases&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;Researchers evaluated Freehand, a minimal LLM coding-agent shell, against specialized retrosynthesis architectures on complex benchmark targets. Using strong foundation models, Freehand surpassed tree-search and template-repair harnesses by 16 to 29 percentage points in first-route plausibility while executing at fourfold lower API costs. Analysis revealed that domain-specific verification rules frequently rejected valid LLM-generated chemical routes or accepted faulty drafts early.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.38860&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #bioinformatics #python #databases&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>SymbolicLight V3: Native Activation-Sparse Dual-Path Language Modeling, Gaussian Sparsity Fixed Points, and Cross-Tier Hardware Execution</title>
+    <title>SymbolicLight V3 Achieves High Activation Sparsity on Dual-Path LLMs</title>
     <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-72-symboliclight-v3-native-activation-sparse"/>
     <link rel="related" href="https://arxiv.org/abs/2612.38845"/>
     <id>https://latifkedi.github.io/ahbar/item/2026-12-24-72-symboliclight-v3-native-activation-sparse</id>
     <updated>2026-12-23T11:10:40+00:00</updated>
-    <summary type="html">&lt;p&gt;Activation sparsity speeds up language decoding only when zero inputs are omitted from arithmetic and memory traffic while preserving model quality. SymbolicLight V1 (arXiv:2605.21333) trained at high sparsity but ran slower on dense GPUs, whereas SymbolicLight V2 (arXiv:2609.09772) lowered fixed-checkpoint FPGA/ARM energy while trailing a same-budget dense GPT-2 194M control by ~18% in perplexity.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.38845&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #computer-architecture #ml-theory&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;SymbolicLight V3 introduces a 197.45M parameter activation-sparse dual-path language model natively pre-trained on 50B tokens. By pairing UnitRMSNorm with continuous 2x FirmShrink, the system maintains theoretical Gaussian sparsity fixed points and skips 59.94% of backbone weights. The model outperforms a compute-matched dense GPT-2 baseline across 11-domain perplexity, commonsense accuracy, and procedural reasoning while enabling accelerated INT8 and FP4 execution on low-power hardware.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.38845&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #computer-architecture #ml-theory&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Fine-Tuning World Models Without Losing Their Sense of External Forces</title>
+    <title>Force Input Protocol Prevents Sensing Loss in Robot World Models</title>
     <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-82-fine-tuning-world-models-without"/>
     <link rel="related" href="https://arxiv.org/abs/2612.38820"/>
     <id>https://latifkedi.github.io/ahbar/item/2026-12-24-82-fine-tuning-world-models-without</id>
     <updated>2026-12-23T10:51:59+00:00</updated>
-    <summary type="html">&lt;p&gt;World models give gradients for training controllers and learn from a robot&amp;apos;s logs what is hard to model by hand, such as wear. Unlike the equations of an analytical model, a world model has no input for an outside force, yet a robot that is led by the hand or carries a load must sense such forces.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.38820&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #robotics #ml-theory #optimization&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;Researchers studied how fine-tuning robotic world models on trajectories with unrecorded external forces degrades force perception. On a simulated Unitree G1 humanoid, standard fine-tuning reduced tug detection from 98% down to 2%, despite improving standard trajectory prediction error. Supplying the model&amp;apos;s own baseline force estimate as an auxiliary input during fine-tuning completely restored 100% force detection sensitivity without requiring hardware force sensors.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.38820&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #robotics #ml-theory #optimization&lt;/p&gt;</summary>
   </entry>
   <entry>
     <title>Informative Prices in Asymmetric Duopolies Do Not Prove Algorithmic Collusion</title>

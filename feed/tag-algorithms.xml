@@ -7,11 +7,11 @@
   <id>https://latifkedi.github.io/ahbar/feed/tag-algorithms.xml</id>
   <updated>2026-12-24T03:23:44.875351231+00:00</updated>
   <entry>
-    <title>A Tight Superlogarithmic Cell-Probe Bound for a Dynamic Boolean Problem</title>
+    <title>Lean 4 Verifies Tight Superlogarithmic Cell-Probe Lower Bounds for Dynamic Problems</title>
     <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-23-a-tight-superlogarithmic-cell-probe"/>
     <link rel="related" href="https://arxiv.org/abs/2612.38361"/>
     <id>https://latifkedi.github.io/ahbar/item/2026-12-24-23-a-tight-superlogarithmic-cell-probe</id>
     <updated>2026-12-23T05:22:03+00:00</updated>
-    <summary type="html">&lt;p&gt;We prove the first tight superlogarithmic cell-probe bound for an explicit dynamic Boolean problem with $O(1)$-word operations. In multiphase blocked lopsided set disjointness (LSD), $N$ sets of $b$ elements each are preprocessed, elements are inserted into a set $X$, and a final query asks whether one of the sets is disjoint from $X$.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.38361&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #algorithms #formal-proofs&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;The paper establishes the first tight superlogarithmic cell-probe lower bound for an explicit dynamic Boolean problem with $O(1)$-word operations. Utilizing a 2.5-round verification protocol on multiphase blocked lopsided set disjointness, it yields optimal operation time bounds of $\Theta(b)$ for set parameter $b=\Theta((\log N/\log\log N)^2)$. The bounds are formally verified in Lean 4 and yield matching dynamic bounds for graph and string queries.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.38361&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #algorithms #formal-proofs&lt;/p&gt;</summary>
   </entry>
 </feed>

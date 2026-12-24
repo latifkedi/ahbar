@@ -15,11 +15,11 @@
     <summary type="html">&lt;p&gt;This survey evaluates whole-body coordination in mobile manipulation across wheeled, legged, and hybrid robotic platforms. It categorizes coordination responsibilities across Planning, Acting, and Controlling (PAC) functions rather than focusing solely on physical hardware embodiments. The analysis contrasts policy action spaces, observation representations, and simulated-to-real learning methods across various task benchmarks.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.37522&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #robotics&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Fine-Tuning World Models Without Losing Their Sense of External Forces</title>
+    <title>Force Input Protocol Prevents Sensing Loss in Robot World Models</title>
     <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-82-fine-tuning-world-models-without"/>
     <link rel="related" href="https://arxiv.org/abs/2612.38820"/>
     <id>https://latifkedi.github.io/ahbar/item/2026-12-24-82-fine-tuning-world-models-without</id>
     <updated>2026-12-23T10:51:59+00:00</updated>
-    <summary type="html">&lt;p&gt;World models give gradients for training controllers and learn from a robot&amp;apos;s logs what is hard to model by hand, such as wear. Unlike the equations of an analytical model, a world model has no input for an outside force, yet a robot that is led by the hand or carries a load must sense such forces.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.38820&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #robotics #ml-theory #optimization&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;Researchers studied how fine-tuning robotic world models on trajectories with unrecorded external forces degrades force perception. On a simulated Unitree G1 humanoid, standard fine-tuning reduced tug detection from 98% down to 2%, despite improving standard trajectory prediction error. Supplying the model&amp;apos;s own baseline force estimate as an auxiliary input during fine-tuning completely restored 100% force detection sensitivity without requiring hardware force sensors.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.38820&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #robotics #ml-theory #optimization&lt;/p&gt;</summary>
   </entry>
 </feed>
