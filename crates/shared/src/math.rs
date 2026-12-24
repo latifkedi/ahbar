@@ -120,7 +120,10 @@ fn prose_commands_to_unicode(text: &str) -> String {
         let group = tail.strip_prefix('{').and_then(|t| t.split_once('}'));
         match (name, group) {
             ("left" | "right", _) => {}
-            ("mathbb" | "mathcal" | "text", Some((inner, tail))) => {
+            (
+                "mathbb" | "mathcal" | "text" | "emph" | "textit" | "textbf" | "textrm" | "textsf" | "texttt" | "textsc",
+                Some((inner, tail)),
+            ) => {
                 out.push_str(&plain(&parse(&format!("\\{name}{{{inner}}}"))));
                 rest = tail;
             }
@@ -191,7 +194,7 @@ fn symbol(name: &str) -> Option<&'static str> {
         "times" => "×", "cdot" => "·", "le" | "leq" | "leqslant" => "≤", "ge" | "geq" | "geqslant" => "≥",
         "ne" | "neq" => "≠", "approx" => "≈", "sim" => "∼", "simeq" => "≃", "cong" => "≅", "equiv" => "≡",
         "propto" => "∝", "ll" => "≪", "gg" => "≫", "lesssim" => "≲", "gtrsim" => "≳",
-        "to" | "rightarrow" => "→", "leftarrow" => "←", "mapsto" => "↦", "Rightarrow" => "⇒",
+        "to" | "rightarrow" | "longrightarrow" => "→", "leftarrow" => "←", "mapsto" => "↦", "Rightarrow" => "⇒",
         "leftrightarrow" => "↔", "infty" => "∞", "pm" => "±", "mp" => "∓", "in" => "∈", "notin" => "∉",
         "subset" => "⊂", "subseteq" => "⊆", "supset" => "⊃", "supseteq" => "⊇", "cup" => "∪", "cap" => "∩",
         "setminus" => "∖", "emptyset" => "∅", "forall" => "∀", "exists" => "∃", "nabla" => "∇",
@@ -199,7 +202,8 @@ fn symbol(name: &str) -> Option<&'static str> {
         "star" => "⋆", "otimes" => "⊗", "oplus" => "⊕", "wedge" => "∧", "vee" => "∨", "parallel" => "∥",
         "perp" => "⊥", "mid" => "∣", "sharp" => "♯", "dagger" => "†", "prime" => "′", "langle" => "⟨",
         "rangle" => "⟩", "lfloor" => "⌊", "rfloor" => "⌋", "lceil" => "⌈", "rceil" => "⌉",
-        "dots" | "ldots" => "…", "cdots" => "⋯",
+        "dots" | "ldots" => "…", "cdots" => "⋯", "vdots" => "⋮", "colon" => ":", "odot" => "⊙",
+        "downarrow" => "↓", "lVert" | "rVert" | "Vert" => "∥", "lvert" | "rvert" | "vert" => "|",
         "alpha" => "α", "beta" => "β", "gamma" => "γ", "delta" => "δ", "epsilon" | "varepsilon" => "ε",
         "zeta" => "ζ", "eta" => "η", "theta" => "θ", "iota" => "ι", "kappa" => "κ", "lambda" => "λ",
         "mu" => "μ", "nu" => "ν", "xi" => "ξ", "pi" => "π", "rho" => "ρ", "sigma" => "σ", "tau" => "τ",
@@ -415,8 +419,10 @@ impl<'a> Parser<'a> {
             "mathbb" => Node::Ident(styled(&self.raw_arg(), 0x1d538, &DOUBLE_STRUCK)),
             "mathcal" | "mathscr" => Node::Ident(styled(&self.raw_arg(), 0x1d49c, &SCRIPT)),
             "mathbf" | "boldsymbol" | "bm" => Node::Ident(styled(&self.raw_arg(), 0x1d400, &[])),
-            "text" | "textit" | "textbf" | "textrm" | "mathrm" | "mathsf" | "mathtt" | "mathit"
-            | "operatorname" => Node::Text(self.raw_arg()),
+            "text" | "textit" | "textbf" | "textrm" | "textsf" | "texttt" | "textsc" | "textnormal" | "emph"
+            | "mathrm" | "mathsf" | "mathtt" | "mathit" | "mathfrak" | "operatorname" => {
+                Node::Text(self.raw_arg())
+            }
             _ => {
                 if let Some(mark) = accent(name) {
                     return Node::Accent(boxed(self.arg()), mark);
@@ -676,6 +682,9 @@ mod tests {
             ("$2^{0.5n}$, $x^2$, $x_{12}$, $10^{-6}$, $x_i$", "2^(0.5n), x², x₁₂, 10⁻⁶, x_i"),
             ("$\\frac{1}{15}$, $\\frac{n+1}{2}$, $\\sqrt{n}$, $\\sqrt{n+1}$", "1/15, (n+1)/2, √n, √(n+1)"),
             ("$\\mathbf{x} \\in \\mathbb{R}^d$ and $\\hat{x}$", "x ∈ ℝ^d and x\u{302}"),
+            ("$\\textsf{FROST}$, $\\texttt{a_b}$, $\\mathfrak{g}$, $M_\\odot$", "FROST, a_b, g, M_⊙"),
+            ("$\\|x\\|$, $\\lVert x\\rVert$, $f\\colon X$", "|x|, ∥x∥, f: X"),
+            ("from \\textsf{A} to \\emph{b c}", "from A to b c"),
             ("$45^\\circ$, 5\\% and 3 \\times 4, \\emph kept", "45°, 5% and 3 × 4, \\emph kept"),
         ] {
             assert_eq!(latex_to_email_unicode(tex), text);
