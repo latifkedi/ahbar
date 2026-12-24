@@ -172,6 +172,11 @@ fn sync_step_fails_closed_when_the_tip_cannot_be_fetched() {
 
 /// Runs the gate as a scheduled run at `hour` o'clock TSİ of 2026-12-22; true when it skips.
 fn gate_skips(repo: &Path, event: &str, hour: &str) -> bool {
+    gate(repo, event, hour).contains("skip=true\n")
+}
+
+/// What the gate hands to the other steps.
+fn gate(repo: &Path, event: &str, hour: &str) -> String {
     let script = step_script(&workflow_source(), "Decide whether this run has work to do");
     let clock = "date() { echo \"2026-12-22 $FAKE_HOUR\"; }\n";
     let output = repo.parent().unwrap().join("gate-output");
@@ -188,7 +193,7 @@ fn gate_skips(repo: &Path, event: &str, hour: &str) -> bool {
     assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
     let text = fs::read_to_string(output).unwrap();
     assert!(text.contains("date=2026-12-22\n"), "{text}");
-    text.contains("skip=true")
+    text
 }
 
 #[test]
@@ -213,6 +218,42 @@ fn gate_keeps_working_until_the_issue_is_built_and_delivered() {
     assert!(!gate_skips(repo, "schedule", "11"));
     assert!(gate_skips(repo, "schedule", "12"));
     assert!(!gate_skips(repo, "workflow_dispatch", "16"), "a manual run always works");
+}
+
+/// 24.12.2026: the runs after 11:00, when the quota was back, left 63 of 90 records as they were.
+#[test]
+fn gate_asks_once_a_day_for_missing_summaries_after_the_quota_is_renewed() {
+    let sb = Sandbox::new("gate-fill");
+    let repo = &sb.first;
+    let issue = |llm: usize, tr: usize| {
+        // As the engine writes it: pretty-printed, stats before the records.
+        let text = format!("{{\n  \"date\": \"2026-12-22\",\n  \"stats\": {{\n    \"qualified_items\": 90,\n    \"llm_count\": {llm},\n    \"tr_count\": {tr}\n  }},\n  \"items\": []\n}}");
+        commit_file(repo, "data/issues/2026-12-22.json", &text, "issue");
+    };
+    let ledger = |entries: &str| {
+        let text = format!("{{\n  \"2026-12-21\": [\n    \"fill:2026-12-21\"\n  ],\n  \"2026-12-22\": [\n    {entries}\n  ]\n}}");
+        commit_file(repo, "data/dispatch-log.json", &text, "ledger");
+    };
+    let decision = |event: &str, hour: &str| {
+        let text = gate(repo, event, hour);
+        (text.contains("skip=true\n"), text.contains("fill=true\n"))
+    };
+    assert_eq!(decision("schedule", "11"), (false, false), "nothing published yet");
+
+    ledger("\"done:2026-12-22\"");
+    issue(27, 27);
+    assert_eq!(decision("schedule", "10"), (false, false), "the quota is not back yet");
+    assert_eq!(decision("schedule", "11"), (false, true));
+    assert_eq!(decision("schedule", "16"), (false, true), "also when no run came at noon");
+    assert_eq!(decision("workflow_dispatch", "16"), (false, true));
+    ledger("\"done:2026-12-22\",\n    \"fill:2026-12-22\"");
+    assert_eq!(decision("schedule", "16"), (true, false), "once a day");
+
+    ledger("\"done:2026-12-22\"");
+    issue(45, 45);
+    assert_eq!(decision("schedule", "16"), (true, false), "half is enough");
+    issue(90, 44);
+    assert_eq!(decision("schedule", "16"), (false, true), "Turkish text counts as well");
 }
 
 /// Runs a publishing step, the push helper installed first, as the job does.
@@ -249,17 +290,20 @@ fn issue_is_pushed_before_delivery_and_the_ledger_after_it_whatever_happens() {
     let at = |name: &str| wf.find(&format!("- name: {name}\n")).unwrap_or_else(|| panic!("{name}"));
     let order = [
         at("Build today's issue"),
+        at("Complete missing summaries"),
         at("Commit & push daily issue artifacts"),
         at("Deliver the published issue"),
         at("Push the dispatch ledger"),
         at("Flag a low-quality issue"),
     ];
     assert!(order.windows(2).all(|w| w[0] < w[1]));
-    let (build, deliver) = (&wf[order[0]..order[1]], &wf[order[2]..order[3]]);
+    let (build, deliver) = (&wf[order[0]..order[2]], &wf[order[3]..order[4]]);
     assert!(!build.contains("--send-") && !build.contains("TELEGRAM") && !build.contains("SMTP_"));
     assert!(deliver.contains("--deliver-only") && deliver.contains("--send-telegram"));
     assert!(!deliver.contains("always()"), "an issue that could not be pushed is not delivered");
-    assert!(wf[order[3]..order[4]].contains("if: always() && contains("));
+    assert!(wf[order[4]..order[5]].contains("if: always() && contains("));
+    let fill = &wf[order[1]..order[2]];
+    assert!(fill.contains("steps.gate.outputs.fill == 'true'") && fill.contains("--complete-summaries"));
 
     let sb = Sandbox::new("publish");
     write_artifacts(&sb.first, "issue");
@@ -378,8 +422,9 @@ fn low_quality_issue_ends_in_a_red_run() {
     let sb = Sandbox::new("quality");
     let wf = workflow_source();
     let flag = &wf[wf.find("- name: Flag a low-quality issue\n").unwrap()..];
-    assert!(flag.contains("if: always() && steps.build.outputs.degraded != ''\n"));
-    assert!(flag.contains("PROBLEM: ${{ steps.build.outputs.degraded }}\n"));
+    // The build only warns: in the afternoon the completion pass has its turn, and the last word.
+    assert!(flag.contains("if: always() && steps.fill.outputs.degraded != ''\n"));
+    assert!(flag.contains("PROBLEM: ${{ steps.fill.outputs.degraded }}\n"));
     let script = step_script(&wf, "Flag a low-quality issue");
     let out = run_script(&script, &sb.first, &[("PROBLEM", "Sayı düşük kaliteyle çıktı")]);
     assert!(!out.status.success());

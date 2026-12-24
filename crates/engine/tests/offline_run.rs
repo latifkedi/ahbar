@@ -1,6 +1,8 @@
 //! End-to-end run of the real binary with `--offline`: no network, no secrets, a throwaway root.
 
 use std::fs;
+use std::io::{BufRead, BufReader, Read, Write};
+use std::net::TcpListener;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Output};
 
@@ -184,4 +186,88 @@ fn offline_run_refuses_a_root_with_live_data() {
     assert!(!out.status.success(), "{}", stdout(&out));
     assert!(!root.0.join(format!("data/issues/{DATE}.json")).exists());
     assert_eq!(fs::read_to_string(root.0.join("data/health.json")).unwrap(), health);
+}
+
+/// Answers one request after another with the given status line and body; then the port is closed.
+fn model_server(answers: Vec<(&'static str, String)>) -> String {
+    let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+    let url = format!("http://{}", listener.local_addr().unwrap());
+    std::thread::spawn(move || {
+        for (status, body) in answers {
+            let (stream, _) = listener.accept().unwrap();
+            let mut reader = BufReader::new(stream);
+            let (mut line, mut length) = (String::new(), 0);
+            while reader.read_line(&mut line).unwrap() > 2 {
+                if let Some(n) = line.to_ascii_lowercase().strip_prefix("content-length:") {
+                    length = n.trim().parse().unwrap();
+                }
+                line.clear();
+            }
+            reader.read_exact(&mut vec![0; length]).unwrap();
+            let head = format!("HTTP/1.1 {status}\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n", body.len());
+            reader.get_mut().write_all((head + &body).as_bytes()).unwrap();
+        }
+    });
+    url
+}
+
+/// 24.12.2026: the quota ran out in the morning and 63 of 90 records stayed without a summary all
+/// day, although the quota was back at 11:00.
+#[test]
+fn completion_pass_fills_the_published_issue_and_changes_nothing_else() {
+    let root = Root::new("complete");
+    let out = root.engine(&["--complete-summaries"], &[]);
+    assert!(!out.status.success(), "there is no issue to complete");
+    assert!(root.run(&[], &[]).status.success());
+    let issue_file = format!("data/issues/{DATE}.json");
+    let (before, health) = (root.json(&issue_file), root.json("data/health.json"));
+
+    // Nine records are answered, then the quota is used up again.
+    let records: Vec<_> = (1..=9)
+        .map(|i| {
+            serde_json::json!({
+                "id": format!("r{i}"),
+                "headline": "A headline of the model",
+                "summary": "What the model says about it.",
+                "headline_tr": "Modelin başlığı",
+                "summary_tr": "Bu kayıt için modelin yazdığı kısa bir özet."
+            })
+        })
+        .collect();
+    let content = serde_json::json!({ "items": records }).to_string();
+    let answer = serde_json::json!({ "choices": [{ "message": { "content": content } }] });
+    let url = model_server(vec![("200 OK", answer.to_string()), ("429 Too Many Requests", "{}".to_string())]);
+    let output = root.0.join("github-output");
+    let envs = [
+        ("FREELLMAPI_URL", url.as_str()),
+        ("AHBAR_LLM_MIN_INTERVAL_MS", "0"),
+        ("GITHUB_OUTPUT", output.to_str().unwrap()),
+        ("AHBAR_TO_EMAIL", "reader@example.org"),
+        ("RESEND_API_KEY", "re_test"),
+    ];
+    let out = root.engine(&["--complete-summaries"], &envs);
+    let log = stdout(&out);
+    assert!(out.status.success(), "{log}");
+    assert!(log.contains("9 record(s) improved") && !log.contains("dispatch to"), "{log}");
+
+    let after = root.json(&issue_file);
+    assert_eq!(after, root.json("data/latest.json"));
+    assert_eq!(after["stats"]["llm_count"], 9);
+    assert_eq!(after["stats"]["tr_count"], 30);
+    for key in ["issue_number", "date", "generated_at"] {
+        assert_eq!(after[key], before[key], "{key}");
+    }
+    let list = |issue: &serde_json::Value, key: &str| -> Vec<serde_json::Value> {
+        issue["items"].as_array().unwrap().iter().map(|i| i[key].clone()).collect()
+    };
+    for key in ["id", "is_top_pick", "url", "source_name"] {
+        assert_eq!(list(&after, key), list(&before, key), "{key}");
+    }
+    let filled = list(&after, "summary_tr").iter().filter(|s| s.as_str().is_some_and(|s| s.contains("modelin yazdığı"))).count();
+    assert_eq!(filled, 9);
+    assert_eq!(root.json("data/health.json"), health);
+    assert_eq!(root.json("data/archive.json").as_array().unwrap().len(), 1);
+    assert_eq!(root.json("data/dispatch-log.json")[DATE], serde_json::json!([format!("fill:{DATE}")]));
+    // Nine of thirty is still a poor issue, and now nobody else will mend it.
+    assert!(fs::read_to_string(&output).unwrap().starts_with("degraded=Sayı düşük kaliteyle"));
 }
