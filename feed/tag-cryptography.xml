@@ -5,69 +5,69 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-cryptography.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-cryptography.xml</id>
-  <updated>2026-12-23T02:30:30.770502356+00:00</updated>
+  <updated>2026-12-24T03:23:44.875351231+00:00</updated>
   <entry>
-    <title>AI-assisted proof framework enables machine verification of Android pKVM hypervisor</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-05-machine-checked-security-and-correctness"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.35739"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-05-machine-checked-security-and-correctness</id>
-    <updated>2026-12-21T19:46:55+00:00</updated>
-    <summary type="html">&lt;p&gt;Researchers completed the first machine-checked formal verification of Android&amp;apos;s pKVM hypervisor using the Rocq proof assistant. They introduced ownership-conditional rely-guarantee techniques, virtualization-aware Arm machine models, and a multi-agent AI framework to synthesize hundreds of thousands of proof lines. The independent machine check confirmed confidentiality, integrity, and virtualization equivalence while exposing over forty bugs and vulnerabilities.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.35739&quot;&gt;arXiv CS (Formal Languages, Logic &amp;amp; Verification)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #logic #kernel-os #formal-proofs&lt;/p&gt;</summary>
+    <title>CMACS: Concrete Microarchitecture-Aware Cache Side-Channel Analysis Framework</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-05-cmacs-concrete-microarchitecture-aware-cache"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.38109"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-24-05-cmacs-concrete-microarchitecture-aware-cache</id>
+    <updated>2026-12-23T00:59:47+00:00</updated>
+    <summary type="html">&lt;p&gt;Cache-based side channels continue to pose a major security risk in contemporary computer systems. Identifying these information leaks involves examining how software interacts with the underlying cache hierarchy.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.38109&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #computer-architecture&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Swap-then-count method machine-checks black-box cryptographic separations in EasyCrypt</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-17-swap-then-count-machine-checking"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/3548"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-17-swap-then-count-machine-checking</id>
-    <updated>2026-12-22T17:52:15+00:00</updated>
-    <summary type="html">&lt;p&gt;The authors introduce the swap-then-count proof technique to establish machine-checked black-box separations in cryptography using EasyCrypt. By swapping a hidden point with a uniform random point and analyzing adversary query distributions, they formalize proofs for one-way permutations and public-versus-secret-coin collision resistance. For Simon&amp;apos;s separation, they tighten the inversion bound to $(1+2q+6q^2)/N$, improving previous bounds while uncovering a information leak in prior public-coin separation finders.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3548&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #formal-proofs&lt;/p&gt;</summary>
+    <title>Public-Key Cryptography in $\mathsf{AC}^0$ against $\mathsf{AC}^0$ from Circuit Lower Bounds</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-07-public-key-cryptography-in-mathsf"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/3554"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-24-07-public-key-cryptography-in-mathsf</id>
+    <updated>2026-12-22T23:57:59+00:00</updated>
+    <summary type="html">&lt;p&gt;Can public-key encryption be computed by constant-depth circuits, the class $\mathsf{AC}^0$, and still be secure against every constant-depth adversary, with no computational assumption at all?&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3554&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Graph model establishes $O(2^{2n/3})$ bound for HAIFA hash preimage resistance</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-27-into-the-graph-verse-2n"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/3553"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-27-into-the-graph-verse-2n</id>
-    <updated>2026-12-22T21:59:53+00:00</updated>
-    <summary type="html">&lt;p&gt;This work proves a $O(2^{2n/3})$ lower bound on the preimage resistance of the XOR combiner of two HAIFA-like hash functions in ideal model settings. The authors formulate a novel layered graph framework to trace adversary query transcripts across state transitions. This result narrows the theoretical security gap and demonstrates that HAIFA provides superior preimage security over Merkle-Damgård under XOR combination.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3553&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography&lt;/p&gt;</summary>
+    <title>Zero-sum game theory protects 6G federated learning against Byzantine attacks</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-17-game-theoretic-federated-aggregation-for"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.38202"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-24-17-game-theoretic-federated-aggregation-for</id>
+    <updated>2026-12-23T02:47:33+00:00</updated>
+    <summary type="html">&lt;p&gt;This study models the conflict between Byzantine model-poisoning attacks and defense aggregation rules in 6G edge federated learning as a finite zero-sum game. By computing equilibrium mixed strategies via linear programming over randomized aggregation rules and attack mechanisms, the proposed defense achieves superior model accuracy compared to static aggregation baselines such as Krum and Multi-Krum.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.38202&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #ml-theory #decision-theory #consensus&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Maximal Homogeneous Layering achieves record depth-9 AES substitution box circuit</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-07-lowering-depth-for-large-substitution"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/3520"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-07-lowering-depth-for-large-substitution</id>
-    <updated>2026-12-21T22:40:55+00:00</updated>
-    <summary type="html">&lt;p&gt;The authors present a four-pass circuit optimization method based on Maximal Homogeneous Layering (MHL) to reduce the depth of 7-bit and 8-bit substitution boxes over pure logic bases. For the standard AES SBox, the method achieves a record-low depth of 9 at AND-depth 3 with 975 gates over 2-input pure gates, beating previous bounds. It also significantly lowers logic depth for SM4 and SNOW 3G SBoxes.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3520&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography&lt;/p&gt;</summary>
+    <title>Practical Collisions Extended to 52 Steps for RIPEMD-160 Hash Function</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-37-new-practical-collision-results-for"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/3360"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-24-37-new-practical-collision-results-for</id>
+    <updated>2026-12-14T11:27:11+00:00</updated>
+    <summary type="html">&lt;p&gt;The authors present practical collisions for step-reduced RIPEMD-160 covering 47, 48, 50, 51, and 52 steps. By combining two message word difference structures, the proposed attack achieves a 52-step collision using sixteen message blocks, extending previous results into round 4. A one-block free-start collision for the first 59 steps of the compression function is also demonstrated.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3360&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Winter Solstice: A Compact Constant-Sum Winternitz One-Time Signature for Quantum-Secure Blockchains</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-47-winter-solstice-a-compact-constant"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.35465"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-47-winter-solstice-a-compact-constant</id>
-    <updated>2026-12-21T18:47:52+00:00</updated>
-    <summary type="html">&lt;p&gt;We describe Winter Solstice, a quantum-secure signature scheme in the Winternitz One-Time Signature (WOTS) family, whose length and verification costs, when optimized based on the security needs associated with blockchain token transfers, approach those of ECDSA. Winter Solstice is based on a collection of technical constructions that provide enough security.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.35465&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #consensus&lt;/p&gt;</summary>
+    <title>Testing Security Conditions for Bitcoin&apos;s Post-Quantum Migration: Spending Paths, Adoption and Residual Access</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-47-testing-security-conditions-for-bitcoin"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.38273"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-24-47-testing-security-conditions-for-bitcoin</id>
+    <updated>2026-12-23T04:02:02+00:00</updated>
+    <summary type="html">&lt;p&gt;Bitcoin&amp;apos;s transition to post-quantum (PQ) signatures can expose coins during coexistence and strand owners when older spending paths retire. We define six consensus states with separate authorisation and continued-access conditions.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.38273&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #post-quantum&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>When Agent Records Cannot Identify an Origin: Observational Equivalence, Evidence Dependency and Evaluative Reporting in Multi-Agent Incident Forensics</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-57-when-agent-records-cannot-identify"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.35142"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-57-when-agent-records-cannot-identify</id>
-    <updated>2026-12-21T16:29:59+00:00</updated>
-    <summary type="html">&lt;p&gt;Autonomous multi-agent systems built on large language models delegate tasks, spawn subordinate agents, exchange intermediate claims and propagate compromised states. After an incident, the surviving records may be incomplete, mutually dependent, false, or cryptographically intact without preserving the causal origin of the event.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.35142&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #ml-theory #agents #llm&lt;/p&gt;</summary>
+    <title>TraceWeaver: Multi-Level Visual Investigation of Ethereum Arbitrage from Execution Traces</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-57-traceweaver-multi-level-visual-investigation"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.38245"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-24-57-traceweaver-multi-level-visual-investigation</id>
+    <updated>2026-12-23T03:28:16+00:00</updated>
+    <summary type="html">&lt;p&gt;Arbitrage has become one of the most pervasive forms of Maximal Extractable Value (MEV) on Ethereum, raising growing concerns about market fairness and user welfare.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.38245&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #compilers #consensus&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Balanced-FORS for `leanSPHINCS`: 7.22× to 28.44× more signing capacity with a signer-side bitmap</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-67-balanced-fors-for-leansphincs-7"/>
-    <link rel="related" href="https://ethresear.ch/t/balanced-fors-for-leansphincs-7-22x-to-28-44x-more-signing-capacity-with-a-signer-side-bitmap/26520"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-67-balanced-fors-for-leansphincs-7</id>
-    <updated>2026-12-22T17:36:07+00:00</updated>
-    <summary type="html">&lt;p&gt;At 100 signing requests per second, a leanSPHINCS key reaches its upstream request limit in 21.78 minutes on STANDARD or 3.93 days on AUTOMATED . At that point, at least 87.5% and 96.8% of the respective FORS slots are still empty.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/balanced-fors-for-leansphincs-7-22x-to-28-44x-more-signing-capacity-with-a-signer-side-bitmap/26520&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #cryptography #rust #python&lt;/p&gt;</summary>
+    <title>HCTR4 Eliminates Inverse Block-Cipher Calls in Tweakable Enciphering</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-27-hctr4-an-inverse-free-paradigm"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/3529"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-24-27-hctr4-an-inverse-free-paradigm</id>
+    <updated>2026-12-22T08:09:07+00:00</updated>
+    <summary type="html">&lt;p&gt;The authors introduce HCTR4, an inverse-free tweakable enciphering scheme that uses only forward block-cipher calls for both encryption and decryption. Security is proven against adaptive chosen-plaintext and chosen-ciphertext attacks under the pseudorandom permutation assumption for the block cipher and $AXU_3$ hash assumptions. A single-key AES-POLYVAL implementation matches HCTR2 in AES calls and finite-field multiplications while removing inverse cipher operations.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3529&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Black-Box SRI Test Shows Limits in Detecting Text Watermarks</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-37-signals-and-limits-of-black"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.35509"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-37-signals-and-limits-of-black</id>
-    <updated>2026-12-21T18:58:36+00:00</updated>
-    <summary type="html">&lt;p&gt;Researchers analyzed the SRI black-box watermark detection method, which evaluates prefix-biased token choices, on open and proprietary large language models. Tests on Qwen3-4B and Gemma 2-2B revealed that the method generated false negatives and false positives due to intrinsic prefix preferences. Evaluations on Gemini 3.1 Flash-Lite and Claude models showed inconsistent results, indicating that prefix preference alone is insufficient to confirm text watermarking.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.35509&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #llm&lt;/p&gt;</summary>
+    <title>Program Synthesis from Hidden Test Suites</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-67-program-synthesis-from-hidden-test"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.38844"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-24-67-program-synthesis-from-hidden-test</id>
+    <updated>2026-12-23T11:09:41+00:00</updated>
+    <summary type="html">&lt;p&gt;We propose a method for synthesizing programs from hidden test suites, such as the regression suite of a vendor or the tests of a programming contest. Counterexample-guided inductive synthesis (CEGIS) is not suitable for this setting, because every counterexample reveals a hidden test.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.38844&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #cryptography #zkp&lt;/p&gt;</summary>
   </entry>
 </feed>

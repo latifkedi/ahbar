@@ -5,37 +5,37 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-kernel-os.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-kernel-os.xml</id>
-  <updated>2026-12-23T02:30:30.770502356+00:00</updated>
+  <updated>2026-12-24T03:23:44.875351231+00:00</updated>
   <entry>
-    <title>AI-assisted proof framework enables machine verification of Android pKVM hypervisor</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-05-machine-checked-security-and-correctness"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.35739"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-05-machine-checked-security-and-correctness</id>
-    <updated>2026-12-21T19:46:55+00:00</updated>
-    <summary type="html">&lt;p&gt;Researchers completed the first machine-checked formal verification of Android&amp;apos;s pKVM hypervisor using the Rocq proof assistant. They introduced ownership-conditional rely-guarantee techniques, virtualization-aware Arm machine models, and a multi-agent AI framework to synthesize hundreds of thousands of proof lines. The independent machine check confirmed confidentiality, integrity, and virtualization equivalence while exposing over forty bugs and vulnerabilities.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.35739&quot;&gt;arXiv CS (Formal Languages, Logic &amp;amp; Verification)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #logic #kernel-os #formal-proofs&lt;/p&gt;</summary>
+    <title>An 8-year-old Linux kernel flaw gives attackers root access</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-25-an-8-year-old-linux"/>
+    <link rel="related" href="https://arstechnica.com/gadgets/2026/12/dirty-wrap-is-the-latest-in-a-string-of-linux-kernel-vulnerabilities/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-24-25-an-8-year-old-linux</id>
+    <updated>2026-12-23T21:50:56+00:00</updated>
+    <summary type="html">&lt;p&gt;An 8-year-old Linux kernel flaw gives attackers root access&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arstechnica.com/gadgets/2026/12/dirty-wrap-is-the-latest-in-a-string-of-linux-kernel-vulnerabilities/&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #kernel-os&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>[$] Finding human contributors in the age of LLMs</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-35-finding-human-contributors-in-the"/>
-    <link rel="related" href="https://lwn.net/Articles/1114205/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-35-finding-human-contributors-in-the</id>
-    <updated>2026-12-22T14:47:13+00:00</updated>
-    <summary type="html">&lt;p&gt;Yoshifumi Yamaguchi is a contributor to the OpenTelemetry project and a maintainer of the locale team that manages Japanese translations for its documentation. At the 2026 Open Source Summit Japan , he explained that the project has plenty of users, but has struggled to get those users to make the leap to becoming contributors.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1114205/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #llm&lt;/p&gt;</summary>
+    <title>LWN&apos;s 2026 retrospective</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-45-lwn-s-2026-retrospective"/>
+    <link rel="related" href="https://lwn.net/Articles/1113188/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-24-45-lwn-s-2026-retrospective</id>
+    <updated>2026-12-23T17:30:02+00:00</updated>
+    <summary type="html">&lt;p&gt;It is nearing the end of December and, despite everything, we would appear to have survived another year. So it must be time to return to the predictions we made at the beginning of the year and laugh at just how bad they were.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1113188/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Zotero 11 launches with multi-window support and 50% faster library loading</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-25-zotero-11-released"/>
-    <link rel="related" href="https://lwn.net/Articles/1115788/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-25-zotero-11-released</id>
-    <updated>2026-12-22T16:14:34+00:00</updated>
-    <summary type="html">&lt;p&gt;The open-source reference manager Zotero has been updated to version 11. Key feature additions include multi-window support, advanced quick search syntax, and expanded date formatting options. Benchmarks show a 50% reduction in load time for 50,000-item libraries and up to 30% lower startup memory utilization.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1115788/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #software-architecture #open-source&lt;/p&gt;</summary>
+    <title>25 years of iterables and iterators in Python</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-55-25-years-of-iterables-and"/>
+    <link rel="related" href="https://lwn.net/Articles/1115141/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-24-55-25-years-of-iterables-and</id>
+    <updated>2026-12-23T14:38:37+00:00</updated>
+    <summary type="html">&lt;p&gt;In Python, for loops, list comprehensions, tuple unpacking, and iterable unpacking with * all rely on the iterator protocol. And yet, introductory Python courses rarely teach it.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1115141/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #python&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Unpatched security vulnerability reported in Forgejo Actions continuous integration system</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-15-unpatched-vulnerability-affecting-forgejo-instances"/>
-    <link rel="related" href="https://lwn.net/Articles/1115798/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-15-unpatched-vulnerability-affecting-forgejo-instances</id>
-    <updated>2026-12-22T21:55:36+00:00</updated>
-    <summary type="html">&lt;p&gt;The Forgejo code-collaboration project disclosed an unpatched security vulnerability within its Forgejo Actions continuous-integration subsystem. Authenticated users can exploit this vulnerability, leading maintainers to advise administrators to temporarily disable the feature. Detailed technical information and patch timelines have not yet been released.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1115798/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #infosec #software-architecture&lt;/p&gt;</summary>
+    <title>LWN.net Releases Weekly Edition Covering Git, Linux Kernel, and Open-Source Updates</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-35-lwn-net-weekly-edition-for"/>
+    <link rel="related" href="https://lwn.net/Articles/1114481/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-24-35-lwn-net-weekly-edition-for</id>
+    <updated>2026-12-24T02:04:13+00:00</updated>
+    <summary type="html">&lt;p&gt;LWN.net published its weekly edition featuring a 2026 retrospective alongside updates on Git 3.0, FUSE mounts, and Linux 7.4 statistics. The edition also highlights security releases for Forgejo and OpenWrt alongside developments in systemd and X.Org.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1114481/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #python #infosec #open-source&lt;/p&gt;</summary>
   </entry>
 </feed>

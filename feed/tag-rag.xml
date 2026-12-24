@@ -5,13 +5,5 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-rag.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-rag.xml</id>
-  <updated>2026-12-23T02:30:30.770502356+00:00</updated>
-  <entry>
-    <title>Unified LLM judging and MegaCode benchmark correct code retrieval evaluation bias</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-02-hidden-positives-why-code-retrieval"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.33656"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-02-hidden-positives-why-code-retrieval</id>
-    <updated>2026-12-19T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;The paper identifies systemic false negative labeling in code retrieval benchmarks, where 58.9% to 92.6% of relevant candidates are unlabelled in original ground truths. To resolve this, the authors propose a unified LLM-judge re-annotation protocol and build MegaCode, a dataset with 193M positive pairs used to train contrastive embedding models scaling from 0.5B to 7B parameters. The fine-tuned 0.5B model outperforms prior open baseline models up to 8B parameters in MRR@10, while the 7B variant beats top baselines by 4.6 points.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.33656&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #rag&lt;/p&gt;</summary>
-  </entry>
+  <updated>2026-12-24T03:23:44.875351231+00:00</updated>
 </feed>

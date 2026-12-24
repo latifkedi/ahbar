@@ -5,29 +5,21 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-computer-architecture.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-computer-architecture.xml</id>
-  <updated>2026-12-23T02:30:30.770502356+00:00</updated>
+  <updated>2026-12-24T03:23:44.875351231+00:00</updated>
   <entry>
-    <title>ORBIT: Exact Symmetry Reduction for Distributed Training Simulation</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-33-orbit-exact-symmetry-reduction-for"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.36121"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-33-orbit-exact-symmetry-reduction-for</id>
-    <updated>2026-12-22T01:59:50+00:00</updated>
-    <summary type="html">&lt;p&gt;Message-level simulators of distributed training replay one trace per rank, so their cost grows with the simulated cluster. Most ranks perform the same operations, but a rank can be omitted only if its messages still arrive at the right times, which depends on the placement of the ranks.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.36121&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #distributed-systems #computer-architecture #formal-proofs&lt;/p&gt;</summary>
+    <title>CMACS: Concrete Microarchitecture-Aware Cache Side-Channel Analysis Framework</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-05-cmacs-concrete-microarchitecture-aware-cache"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.38109"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-24-05-cmacs-concrete-microarchitecture-aware-cache</id>
+    <updated>2026-12-23T00:59:47+00:00</updated>
+    <summary type="html">&lt;p&gt;Cache-based side channels continue to pose a major security risk in contemporary computer systems. Identifying these information leaks involves examining how software interacts with the underlying cache hierarchy.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.38109&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #computer-architecture&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Duet: Harmonizing Compute and Memory Demands for LLM Decoding</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-62-duet-harmonizing-compute-and-memory"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.35933"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-62-duet-harmonizing-compute-and-memory</id>
-    <updated>2026-12-21T22:13:16+00:00</updated>
-    <summary type="html">&lt;p&gt;The autoregressive decoding phase dominates the cost of serving large language models, and production systems execute it under continuous batching and prefill-decoding disaggregation. In this setting, the operators of a transformer block respond to batching in opposite ways.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.35933&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #distributed-systems #ml-theory #llm&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>ARTISAN: Unlocking LLM Kernel Optimization on Hardware Agents Have Yet to Master</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-85-artisan-unlocking-llm-kernel-optimization"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.36066"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-85-artisan-unlocking-llm-kernel-optimization</id>
-    <updated>2026-12-22T00:56:29+00:00</updated>
-    <summary type="html">&lt;p&gt;As AI accelerators evolve, so must the software that realizes their performance. LLM agents can automate kernel optimization, yet their effectiveness on a particular accelerator depends on hardware-specific knowledge of what to optimize and how to realize it.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.36066&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #computer-architecture #compilers #agents&lt;/p&gt;</summary>
+    <title>SymbolicLight V3: Native Activation-Sparse Dual-Path Language Modeling, Gaussian Sparsity Fixed Points, and Cross-Tier Hardware Execution</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-72-symboliclight-v3-native-activation-sparse"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.38845"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-24-72-symboliclight-v3-native-activation-sparse</id>
+    <updated>2026-12-23T11:10:40+00:00</updated>
+    <summary type="html">&lt;p&gt;Activation sparsity speeds up language decoding only when zero inputs are omitted from arithmetic and memory traffic while preserving model quality. SymbolicLight V1 (arXiv:2605.21333) trained at high sparsity but ran slower on dense GPUs, whereas SymbolicLight V2 (arXiv:2609.09772) lowered fixed-checkpoint FPGA/ARM energy while trailing a same-budget dense GPT-2 194M control by ~18% in perplexity.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.38845&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #computer-architecture #ml-theory&lt;/p&gt;</summary>
   </entry>
 </feed>

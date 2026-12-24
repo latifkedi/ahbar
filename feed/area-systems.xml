@@ -5,77 +5,77 @@
   <link href="https://latifkedi.github.io/ahbar/feed/area-systems.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/area-systems.xml</id>
-  <updated>2026-12-23T02:30:30.770502356+00:00</updated>
+  <updated>2026-12-24T03:23:44.875351231+00:00</updated>
   <entry>
-    <title>AI-assisted proof framework enables machine verification of Android pKVM hypervisor</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-05-machine-checked-security-and-correctness"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.35739"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-05-machine-checked-security-and-correctness</id>
-    <updated>2026-12-21T19:46:55+00:00</updated>
-    <summary type="html">&lt;p&gt;Researchers completed the first machine-checked formal verification of Android&amp;apos;s pKVM hypervisor using the Rocq proof assistant. They introduced ownership-conditional rely-guarantee techniques, virtualization-aware Arm machine models, and a multi-agent AI framework to synthesize hundreds of thousands of proof lines. The independent machine check confirmed confidentiality, integrity, and virtualization equivalence while exposing over forty bugs and vulnerabilities.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.35739&quot;&gt;arXiv CS (Formal Languages, Logic &amp;amp; Verification)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #logic #kernel-os #formal-proofs&lt;/p&gt;</summary>
+    <title>CMACS: Concrete Microarchitecture-Aware Cache Side-Channel Analysis Framework</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-05-cmacs-concrete-microarchitecture-aware-cache"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.38109"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-24-05-cmacs-concrete-microarchitecture-aware-cache</id>
+    <updated>2026-12-23T00:59:47+00:00</updated>
+    <summary type="html">&lt;p&gt;Cache-based side channels continue to pose a major security risk in contemporary computer systems. Identifying these information leaks involves examining how software interacts with the underlying cache hierarchy.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.38109&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #computer-architecture&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>[$] Finding human contributors in the age of LLMs</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-35-finding-human-contributors-in-the"/>
-    <link rel="related" href="https://lwn.net/Articles/1114205/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-35-finding-human-contributors-in-the</id>
-    <updated>2026-12-22T14:47:13+00:00</updated>
-    <summary type="html">&lt;p&gt;Yoshifumi Yamaguchi is a contributor to the OpenTelemetry project and a maintainer of the locale team that manages Japanese translations for its documentation. At the 2026 Open Source Summit Japan , he explained that the project has plenty of users, but has struggled to get those users to make the leap to becoming contributors.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1114205/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #llm&lt;/p&gt;</summary>
+    <title>Open source maintainer highlights automated vulnerability coordination email dynamics</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-15-please-just-email-me-security"/>
+    <link rel="related" href="https://lobste.rs/s/u6lrzv/please_just_email_me_security_reports"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-24-15-please-just-email-me-security</id>
+    <updated>2026-12-23T14:38:59+00:00</updated>
+    <summary type="html">&lt;p&gt;An open-source software maintainer shares an email received from an automated security scanning service detailing 55 claimed security findings. The post urges security researchers and automated services to communicate directly via standard security report channels rather than through aggressive platform onboarding emails.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lobste.rs/s/u6lrzv/please_just_email_me_security_reports&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #databases #open-source #software-architecture&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Escaping the Lean web editor&apos;s sandbox</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-45-escaping-the-lean-web-editor"/>
-    <link rel="related" href="https://blog.trailofbits.com/2026/12/22/escaping-the-lean-web-editors-sandbox/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-45-escaping-the-lean-web-editor</id>
-    <updated>2026-12-22T12:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;We found a sandbox escape bug in Lean’s web editor that allows one user’s session to read messages created in another user’s session, breaking the editor’s intended isolation. The issue was caused by a missing flag in the editor’s sandbox configuration, which affected the interprocess communication (IPC) message queue.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://blog.trailofbits.com/2026/12/22/escaping-the-lean-web-editors-sandbox/&quot;&gt;Trail of Bits Security Research&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #formal-proofs&lt;/p&gt;</summary>
+    <title>An 8-year-old Linux kernel flaw gives attackers root access</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-25-an-8-year-old-linux"/>
+    <link rel="related" href="https://arstechnica.com/gadgets/2026/12/dirty-wrap-is-the-latest-in-a-string-of-linux-kernel-vulnerabilities/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-24-25-an-8-year-old-linux</id>
+    <updated>2026-12-23T21:50:56+00:00</updated>
+    <summary type="html">&lt;p&gt;An 8-year-old Linux kernel flaw gives attackers root access&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arstechnica.com/gadgets/2026/12/dirty-wrap-is-the-latest-in-a-string-of-linux-kernel-vulnerabilities/&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #kernel-os&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>The Download: The year’s worst tech and biology’s AI reckoning</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-55-the-download-the-year-s"/>
-    <link rel="related" href="https://www.technologyreview.com/2026/12/22/1154532/the-download-worst-tech-2026-biology-ai-reckoning/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-55-the-download-the-year-s</id>
-    <updated>2026-12-22T13:10:00+00:00</updated>
-    <summary type="html">&lt;p&gt;This is today’s edition of The Download, our weekday newsletter that provides a daily dose of what’s going on in the world of technology. The six worst technologies of 2026 It’s time for MIT Technology Review’s list of the top technological mistakes, menaces, and misfires of 2026.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.technologyreview.com/2026/12/22/1154532/the-download-worst-tech-2026-biology-ai-reckoning/&quot;&gt;MIT Technology Review&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; &lt;/p&gt;</summary>
+    <title>LWN&apos;s 2026 retrospective</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-45-lwn-s-2026-retrospective"/>
+    <link rel="related" href="https://lwn.net/Articles/1113188/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-24-45-lwn-s-2026-retrospective</id>
+    <updated>2026-12-23T17:30:02+00:00</updated>
+    <summary type="html">&lt;p&gt;It is nearing the end of December and, despite everything, we would appear to have survived another year. So it must be time to return to the predictions we made at the beginning of the year and laugh at just how bad they were.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1113188/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>AI in science: 5 existential questions, answered</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-65-ai-in-science-5-existential"/>
-    <link rel="related" href="https://www.technologyreview.com/2026/12/22/1151371/ai-science-5-existential-questions-answered/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-65-ai-in-science-5-existential</id>
-    <updated>2026-12-22T10:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;The first robot designed to perform scientific research all on its own was called Adam. Not exactly an android with a fig leaf, it had three mechanical arms, a centrifuge, and an AI brain loaded with scientific facts.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.technologyreview.com/2026/12/22/1151371/ai-science-5-existential-questions-answered/&quot;&gt;MIT Technology Review&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #robotics&lt;/p&gt;</summary>
+    <title>25 years of iterables and iterators in Python</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-55-25-years-of-iterables-and"/>
+    <link rel="related" href="https://lwn.net/Articles/1115141/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-24-55-25-years-of-iterables-and</id>
+    <updated>2026-12-23T14:38:37+00:00</updated>
+    <summary type="html">&lt;p&gt;In Python, for loops, list comprehensions, tuple unpacking, and iterable unpacking with * all rely on the iterator protocol. And yet, introductory Python courses rarely teach it.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1115141/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #python&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>MIT Technology Review’s most popular stories of 2026</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-75-mit-technology-review-s-most"/>
-    <link rel="related" href="https://www.technologyreview.com/2026/12/22/1154348/mit-technology-reviews-most-popular-stories-2026/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-75-mit-technology-review-s-most</id>
-    <updated>2026-12-22T10:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;As a newsroom covering emerging technology, we were relentlessly busy in 2026. We published magazine issues on innovation, crime, nature, engineering, kids, and impossible ideas.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.technologyreview.com/2026/12/22/1154348/mit-technology-reviews-most-popular-stories-2026/&quot;&gt;MIT Technology Review&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; &lt;/p&gt;</summary>
+    <title>It’s 10 p.m. Do you know what your crypto is doing?</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-65-it-s-10-p-m"/>
+    <link rel="related" href="https://blog.trailofbits.com/2026/12/23/its-10-p.m.-do-you-know-what-your-crypto-is-doing/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-24-65-it-s-10-p-m</id>
+    <updated>2026-12-23T12:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;Before you can migrate to post-quantum cryptography, you need to know which cryptographic algorithms your code uses. Today we’re releasing Cryptogrep , a static analysis tool that finds and inventories cryptographic use across an entire codebase.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://blog.trailofbits.com/2026/12/23/its-10-p.m.-do-you-know-what-your-crypto-is-doing/&quot;&gt;Trail of Bits Security Research&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #c-cpp #python #typescript&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>ARTISAN: Unlocking LLM Kernel Optimization on Hardware Agents Have Yet to Master</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-85-artisan-unlocking-llm-kernel-optimization"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.36066"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-85-artisan-unlocking-llm-kernel-optimization</id>
-    <updated>2026-12-22T00:56:29+00:00</updated>
-    <summary type="html">&lt;p&gt;As AI accelerators evolve, so must the software that realizes their performance. LLM agents can automate kernel optimization, yet their effectiveness on a particular accelerator depends on hardware-specific knowledge of what to optimize and how to realize it.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.36066&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #computer-architecture #compilers #agents&lt;/p&gt;</summary>
+    <title>The problem with crop-based jet fuel</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-75-the-problem-with-crop-based"/>
+    <link rel="related" href="https://www.technologyreview.com/2026/12/23/1153980/crop-based-jet-fuel-saf/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-24-75-the-problem-with-crop-based</id>
+    <updated>2026-12-23T17:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;Jet fuel prices have basically doubled over the past year. Wouldn’t it be great if we could just … grow more fuel to power our planes?&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.technologyreview.com/2026/12/23/1153980/crop-based-jet-fuel-saf/&quot;&gt;MIT Technology Review&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; &lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Zotero 11 launches with multi-window support and 50% faster library loading</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-25-zotero-11-released"/>
-    <link rel="related" href="https://lwn.net/Articles/1115788/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-25-zotero-11-released</id>
-    <updated>2026-12-22T16:14:34+00:00</updated>
-    <summary type="html">&lt;p&gt;The open-source reference manager Zotero has been updated to version 11. Key feature additions include multi-window support, advanced quick search syntax, and expanded date formatting options. Benchmarks show a 50% reduction in load time for 50,000-item libraries and up to 30% lower startup memory utilization.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1115788/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #software-architecture #open-source&lt;/p&gt;</summary>
+    <title>See the data behind our investigation of deaths at the border</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-85-see-the-data-behind-our"/>
+    <link rel="related" href="https://www.technologyreview.com/2026/12/23/1154595/see-the-data-behind-our-investigation-of-deaths-at-the-border/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-24-85-see-the-data-behind-our</id>
+    <updated>2026-12-23T17:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;Our investigation into why people are dying where some of the country’s most advanced surveillance technology watches the US-Mexico border meant we worked with lots of data. Now, MIT Technology Review is making that data accessible for others to analyze and build upon.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.technologyreview.com/2026/12/23/1154595/see-the-data-behind-our-investigation-of-deaths-at-the-border/&quot;&gt;MIT Technology Review&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; &lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Unpatched security vulnerability reported in Forgejo Actions continuous integration system</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-15-unpatched-vulnerability-affecting-forgejo-instances"/>
-    <link rel="related" href="https://lwn.net/Articles/1115798/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-15-unpatched-vulnerability-affecting-forgejo-instances</id>
-    <updated>2026-12-22T21:55:36+00:00</updated>
-    <summary type="html">&lt;p&gt;The Forgejo code-collaboration project disclosed an unpatched security vulnerability within its Forgejo Actions continuous-integration subsystem. Authenticated users can exploit this vulnerability, leading maintainers to advise administrators to temporarily disable the feature. Detailed technical information and patch timelines have not yet been released.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1115798/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #infosec #software-architecture&lt;/p&gt;</summary>
+    <title>LWN.net Releases Weekly Edition Covering Git, Linux Kernel, and Open-Source Updates</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-35-lwn-net-weekly-edition-for"/>
+    <link rel="related" href="https://lwn.net/Articles/1114481/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-24-35-lwn-net-weekly-edition-for</id>
+    <updated>2026-12-24T02:04:13+00:00</updated>
+    <summary type="html">&lt;p&gt;LWN.net published its weekly edition featuring a 2026 retrospective alongside updates on Git 3.0, FUSE mounts, and Linux 7.4 statistics. The edition also highlights security releases for Forgejo and OpenWrt alongside developments in systemd and X.Org.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1114481/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #python #infosec #open-source&lt;/p&gt;</summary>
   </entry>
 </feed>

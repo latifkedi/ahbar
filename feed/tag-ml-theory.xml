@@ -5,61 +5,61 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-ml-theory.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-ml-theory.xml</id>
-  <updated>2026-12-23T02:30:30.770502356+00:00</updated>
+  <updated>2026-12-24T03:23:44.875351231+00:00</updated>
   <entry>
-    <title>Who Is Watching Now, LLM or Human? How People Supervise AI Agents Once Approval Is Automated</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-52-who-is-watching-now-llm"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.36092"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-52-who-is-watching-now-llm</id>
-    <updated>2026-12-22T01:24:27+00:00</updated>
-    <summary type="html">&lt;p&gt;AI coding agents ask people to approve their actions through permission requests, also called approval prompts, and people approve almost all of them. One vendor calls the result approval fatigue.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.36092&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #software-architecture #agents #llm&lt;/p&gt;</summary>
+    <title>Regret Lower Bounds for Best-of-Both-Worlds Bandits under Self-Bounding Constraints</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-42-regret-lower-bounds-for-best"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.38682"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-24-42-regret-lower-bounds-for-best</id>
+    <updated>2026-12-23T09:21:41+00:00</updated>
+    <summary type="html">&lt;p&gt;We study regret lower bounds for best-of-both-worlds bandits under a self-bounding constraint. For $K$ arms and $T$ rounds, the constraint requires regret to be at least the gap parameter $Δ$ times the expected number of selections of arms other than a fixed arm $i^*$ minus the corruption level $C$.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.38682&quot;&gt;arXiv Statistical Machine Learning (stat.ML)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #econometrics #probability-stats&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Duet: Harmonizing Compute and Memory Demands for LLM Decoding</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-62-duet-harmonizing-compute-and-memory"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.35933"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-62-duet-harmonizing-compute-and-memory</id>
-    <updated>2026-12-21T22:13:16+00:00</updated>
-    <summary type="html">&lt;p&gt;The autoregressive decoding phase dominates the cost of serving large language models, and production systems execute it under continuous batching and prefill-decoding disaggregation. In this setting, the operators of a transformer block respond to batching in opposite ways.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.35933&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #distributed-systems #ml-theory #llm&lt;/p&gt;</summary>
+    <title>Testing High-Dimensional Forecasts against Autoregressive Benchmarks</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-52-testing-high-dimensional-forecasts-against"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.38230"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-24-52-testing-high-dimensional-forecasts-against</id>
+    <updated>2026-12-23T03:17:59+00:00</updated>
+    <summary type="html">&lt;p&gt;Out-of-sample tests of whether many predictors improve on an autoregressive benchmark credit the larger model with the variance of its estimation noise. When the benchmark regresses on lags of the target, as the HAR does in volatility forecasting, the forecast weights depend on the innovations they multiply and the credit is miscentred.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.38230&quot;&gt;arXiv Statistical Machine Learning (stat.ML)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #econometrics #probability-stats&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Unlocking Prefix Sharing in Time Series Foundation Models</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-72-unlocking-prefix-sharing-in-time"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.34053"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-72-unlocking-prefix-sharing-in-time</id>
-    <updated>2026-12-21T05:22:31+00:00</updated>
-    <summary type="html">&lt;p&gt;Time series foundation models (TSFMs) use the same history to draw many sample paths or forecast under different scenarios of future covariates, yet most implementations recompute that history per forecast. Language models avoid this by reusing the key-value (KV) cache of a shared prompt, but such reuse is exact only if the representation of the history does not depend on what differs between forecasts.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.34053&quot;&gt;arXiv Statistical Machine Learning (stat.ML)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory&lt;/p&gt;</summary>
+    <title>The Bitter Lesson in Retrosynthesis: Minimal Agent Shells vs. Specialized LLM Harnesses</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-62-the-bitter-lesson-in-retrosynthesis"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.38860"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-24-62-the-bitter-lesson-in-retrosynthesis</id>
+    <updated>2026-12-23T11:18:34+00:00</updated>
+    <summary type="html">&lt;p&gt;Language-model systems for chemical synthesis planning typically wrap base models inside specialized chemistry harnesses built around search trees, reaction-template libraries, route retrieval databases and custom repair loops.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.38860&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #bioinformatics #python #databases&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Anchor Automatically Generates Formal Software Specifications and Correctness Proofs</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-43-anchor-automated-generation-of-specification"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.35716"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-43-anchor-automated-generation-of-specification</id>
-    <updated>2026-12-21T19:29:54+00:00</updated>
-    <summary type="html">&lt;p&gt;Anchor utilizes large language models to automate the generation of specifications and correctness proofs for internal and external function calls in system software. It introduces a feasibility check to detect impossible specifications for external functions where source code is unavailable. Evaluation across seven system benchmarks identified infeasible external specifications that caused severe bugs and enabled the first full formal verification of the Lean theorem prover&amp;apos;s kernel.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.35716&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #software-architecture #ml-theory #logic #llm&lt;/p&gt;</summary>
+    <title>SymbolicLight V3: Native Activation-Sparse Dual-Path Language Modeling, Gaussian Sparsity Fixed Points, and Cross-Tier Hardware Execution</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-72-symboliclight-v3-native-activation-sparse"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.38845"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-24-72-symboliclight-v3-native-activation-sparse</id>
+    <updated>2026-12-23T11:10:40+00:00</updated>
+    <summary type="html">&lt;p&gt;Activation sparsity speeds up language decoding only when zero inputs are omitted from arithmetic and memory traffic while preserving model quality. SymbolicLight V1 (arXiv:2605.21333) trained at high sparsity but ran slower on dense GPUs, whereas SymbolicLight V2 (arXiv:2609.09772) lowered fixed-checkpoint FPGA/ARM energy while trailing a same-budget dense GPT-2 194M control by ~18% in perplexity.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.38845&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #computer-architecture #ml-theory&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Online Queue-Position Estimation from Level-2 Order Books Using Level-3 Supervision</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-58-online-queue-position-estimation-from"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.36065"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-58-online-queue-position-estimation-from</id>
-    <updated>2026-12-22T00:54:34+00:00</updated>
-    <summary type="html">&lt;p&gt;Passive limit-order execution depends on the volume resting ahead in the price-level queue, which is exact in order-by-order (Level-3, L3) feeds but unobservable in aggregated depth-by-price (Level-2, L2) feeds. Existing L2 backtesters and execution engines either assume fixed heuristics based on queue fraction or ignore cancellations altogether.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.36065&quot;&gt;arXiv Quantitative Finance (q-fin.ST, q-fin.MF, q-fin.TR, q-fin.EC)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #quant-finance #ml-theory #formal-proofs&lt;/p&gt;</summary>
+    <title>Fine-Tuning World Models Without Losing Their Sense of External Forces</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-82-fine-tuning-world-models-without"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.38820"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-24-82-fine-tuning-world-models-without</id>
+    <updated>2026-12-23T10:51:59+00:00</updated>
+    <summary type="html">&lt;p&gt;World models give gradients for training controllers and learn from a robot&amp;apos;s logs what is hard to model by hand, such as wear. Unlike the equations of an analytical model, a world model has no input for an outside force, yet a robot that is led by the hand or carries a load must sense such forces.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.38820&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #robotics #ml-theory #optimization&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>When Agent Records Cannot Identify an Origin: Observational Equivalence, Evidence Dependency and Evaluative Reporting in Multi-Agent Incident Forensics</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-57-when-agent-records-cannot-identify"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.35142"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-57-when-agent-records-cannot-identify</id>
-    <updated>2026-12-21T16:29:59+00:00</updated>
-    <summary type="html">&lt;p&gt;Autonomous multi-agent systems built on large language models delegate tasks, spawn subordinate agents, exchange intermediate claims and propagate compromised states. After an incident, the surviving records may be incomplete, mutually dependent, false, or cryptographically intact without preserving the causal origin of the event.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.35142&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #ml-theory #agents #llm&lt;/p&gt;</summary>
+    <title>Informative Prices in Asymmetric Duopolies Do Not Prove Algorithmic Collusion</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-18-a-tell-is-not-a"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.37828"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-24-18-a-tell-is-not-a</id>
+    <updated>2026-12-22T19:10:26+00:00</updated>
+    <summary type="html">&lt;p&gt;Deep reinforcement learning agents were trained in a continuous-time logit duopoly under asymmetric demand information. Zero-patience agents that cannot collude exhibited higher price information transfer ($0.78$ nats) than patient agents ($0.45$ nats), demonstrating that price signaling behavior does not imply algorithmic tacit collusion.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.37828&quot;&gt;arXiv Economics (econ.EM, econ.GN, econ.TH)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #decision-theory #agents #macroeconomics&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>ARTISAN: Unlocking LLM Kernel Optimization on Hardware Agents Have Yet to Master</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-85-artisan-unlocking-llm-kernel-optimization"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.36066"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-85-artisan-unlocking-llm-kernel-optimization</id>
-    <updated>2026-12-22T00:56:29+00:00</updated>
-    <summary type="html">&lt;p&gt;As AI accelerators evolve, so must the software that realizes their performance. LLM agents can automate kernel optimization, yet their effectiveness on a particular accelerator depends on hardware-specific knowledge of what to optimize and how to realize it.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.36066&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #computer-architecture #compilers #agents&lt;/p&gt;</summary>
+    <title>Zero-sum game theory protects 6G federated learning against Byzantine attacks</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-17-game-theoretic-federated-aggregation-for"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.38202"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-24-17-game-theoretic-federated-aggregation-for</id>
+    <updated>2026-12-23T02:47:33+00:00</updated>
+    <summary type="html">&lt;p&gt;This study models the conflict between Byzantine model-poisoning attacks and defense aggregation rules in 6G edge federated learning as a finite zero-sum game. By computing equilibrium mixed strategies via linear programming over randomized aggregation rules and attack mechanisms, the proposed defense achieves superior model accuracy compared to static aggregation baselines such as Krum and Multi-Krum.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.38202&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #ml-theory #decision-theory #consensus&lt;/p&gt;</summary>
   </entry>
 </feed>

@@ -5,37 +5,37 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-consensus.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-consensus.xml</id>
-  <updated>2026-12-23T02:30:30.770502356+00:00</updated>
+  <updated>2026-12-24T03:23:44.875351231+00:00</updated>
   <entry>
-    <title>Winter Solstice: A Compact Constant-Sum Winternitz One-Time Signature for Quantum-Secure Blockchains</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-47-winter-solstice-a-compact-constant"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.35465"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-47-winter-solstice-a-compact-constant</id>
-    <updated>2026-12-21T18:47:52+00:00</updated>
-    <summary type="html">&lt;p&gt;We describe Winter Solstice, a quantum-secure signature scheme in the Winternitz One-Time Signature (WOTS) family, whose length and verification costs, when optimized based on the security needs associated with blockchain token transfers, approach those of ECDSA. Winter Solstice is based on a collection of technical constructions that provide enough security.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.35465&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #consensus&lt;/p&gt;</summary>
+    <title>Zero-sum game theory protects 6G federated learning against Byzantine attacks</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-17-game-theoretic-federated-aggregation-for"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.38202"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-24-17-game-theoretic-federated-aggregation-for</id>
+    <updated>2026-12-23T02:47:33+00:00</updated>
+    <summary type="html">&lt;p&gt;This study models the conflict between Byzantine model-poisoning attacks and defense aggregation rules in 6G edge federated learning as a finite zero-sum game. By computing equilibrium mixed strategies via linear programming over randomized aggregation rules and attack mechanisms, the proposed defense achieves superior model accuracy compared to static aggregation baselines such as Krum and Multi-Krum.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.38202&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #ml-theory #decision-theory #consensus&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Balanced-FORS for `leanSPHINCS`: 7.22× to 28.44× more signing capacity with a signer-side bitmap</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-67-balanced-fors-for-leansphincs-7"/>
-    <link rel="related" href="https://ethresear.ch/t/balanced-fors-for-leansphincs-7-22x-to-28-44x-more-signing-capacity-with-a-signer-side-bitmap/26520"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-67-balanced-fors-for-leansphincs-7</id>
-    <updated>2026-12-22T17:36:07+00:00</updated>
-    <summary type="html">&lt;p&gt;At 100 signing requests per second, a leanSPHINCS key reaches its upstream request limit in 21.78 minutes on STANDARD or 3.93 days on AUTOMATED . At that point, at least 87.5% and 96.8% of the respective FORS slots are still empty.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/balanced-fors-for-leansphincs-7-22x-to-28-44x-more-signing-capacity-with-a-signer-side-bitmap/26520&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #cryptography #rust #python&lt;/p&gt;</summary>
+    <title>TraceWeaver: Multi-Level Visual Investigation of Ethereum Arbitrage from Execution Traces</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-57-traceweaver-multi-level-visual-investigation"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.38245"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-24-57-traceweaver-multi-level-visual-investigation</id>
+    <updated>2026-12-23T03:28:16+00:00</updated>
+    <summary type="html">&lt;p&gt;Arbitrage has become one of the most pervasive forms of Maximal Extractable Value (MEV) on Ethereum, raising growing concerns about market fairness and user welfare.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.38245&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #compilers #consensus&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Private account abstraction</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-77-private-account-abstraction"/>
-    <link rel="related" href="https://ethresear.ch/t/private-account-abstraction/26517"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-77-private-account-abstraction</id>
-    <updated>2026-12-22T14:12:26+00:00</updated>
-    <summary type="html">&lt;p&gt;Private account abstraction is the idea that the policy controlling an account (or a note in a privacy protocol, or…) can live somewhere different from the account itself, in a way where the two are not publicly linked to each other. This serves three primary purposes: It allows you to have the same level of security for all your various segregated-for-privacy accounts and notes that you have for your primary (eg.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/private-account-abstraction/26517&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #zkp #smart-contracts&lt;/p&gt;</summary>
+    <title>Post-quantum blocks and payloads: how large can they get, and can home nodes keep up?</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-77-post-quantum-blocks-and-payloads"/>
+    <link rel="related" href="https://ethresear.ch/t/post-quantum-blocks-and-payloads-how-large-can-they-get-and-can-home-nodes-keep-up/26527"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-24-77-post-quantum-blocks-and-payloads</id>
+    <updated>2026-12-23T13:46:49+00:00</updated>
+    <summary type="html">&lt;p&gt;Author: @cskiraly The post-quantum signatures planned for consensus are about 24 times larger than BLS signatures, and they don’t aggregate for free. The designs for post-quantum consensus deal with this in different ways, so they ask very different amounts of data from a node.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/post-quantum-blocks-and-payloads-how-large-can-they-get-and-can-home-nodes-keep-up/26527&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #networking #post-quantum&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Light clients after the sync committee: verifying PQ Orbit core votes directly</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-87-light-clients-after-the-sync"/>
-    <link rel="related" href="https://ethresear.ch/t/light-clients-after-the-sync-committee-verifying-pq-orbit-core-votes-directly/26515"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-87-light-clients-after-the-sync</id>
-    <updated>2026-12-22T13:59:35+00:00</updated>
-    <summary type="html">&lt;p&gt;Simon Jentzsch and Steffen Kux, corpus.core TL;DR PQ Orbit (EIP-8558) removes the sync committee, and with it the basis of today’s light client protocol. No replacement is defined yet.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/light-clients-after-the-sync-committee-verifying-pq-orbit-core-votes-directly/26515&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #post-quantum&lt;/p&gt;</summary>
+    <title>If the principal has no legal personality, what sets an agent&apos;s authority?</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-87-if-the-principal-has-no"/>
+    <link rel="related" href="https://ethresear.ch/t/if-the-principal-has-no-legal-personality-what-sets-an-agents-authority/26526"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-24-87-if-the-principal-has-no</id>
+    <updated>2026-12-23T09:57:40+00:00</updated>
+    <summary type="html">&lt;p&gt;Over 2024 to 2026 a common layer has been assembled for agents. An agent’s access to tools and data under one scheme, interaction of autonomous agents across organisational boundaries, registries of identity, reputation and validation of work, machine-readable pricing and payment.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/if-the-principal-has-no-legal-personality-what-sets-an-agents-authority/26526&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus&lt;/p&gt;</summary>
   </entry>
 </feed>

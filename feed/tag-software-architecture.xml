@@ -5,37 +5,13 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-software-architecture.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-software-architecture.xml</id>
-  <updated>2026-12-23T02:30:30.770502356+00:00</updated>
+  <updated>2026-12-24T03:23:44.875351231+00:00</updated>
   <entry>
-    <title>Who Is Watching Now, LLM or Human? How People Supervise AI Agents Once Approval Is Automated</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-52-who-is-watching-now-llm"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.36092"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-52-who-is-watching-now-llm</id>
-    <updated>2026-12-22T01:24:27+00:00</updated>
-    <summary type="html">&lt;p&gt;AI coding agents ask people to approve their actions through permission requests, also called approval prompts, and people approve almost all of them. One vendor calls the result approval fatigue.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.36092&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #software-architecture #agents #llm&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Anchor Automatically Generates Formal Software Specifications and Correctness Proofs</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-43-anchor-automated-generation-of-specification"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.35716"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-43-anchor-automated-generation-of-specification</id>
-    <updated>2026-12-21T19:29:54+00:00</updated>
-    <summary type="html">&lt;p&gt;Anchor utilizes large language models to automate the generation of specifications and correctness proofs for internal and external function calls in system software. It introduces a feasibility check to detect impossible specifications for external functions where source code is unavailable. Evaluation across seven system benchmarks identified infeasible external specifications that caused severe bugs and enabled the first full formal verification of the Lean theorem prover&amp;apos;s kernel.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.35716&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #software-architecture #ml-theory #logic #llm&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Zotero 11 launches with multi-window support and 50% faster library loading</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-25-zotero-11-released"/>
-    <link rel="related" href="https://lwn.net/Articles/1115788/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-25-zotero-11-released</id>
-    <updated>2026-12-22T16:14:34+00:00</updated>
-    <summary type="html">&lt;p&gt;The open-source reference manager Zotero has been updated to version 11. Key feature additions include multi-window support, advanced quick search syntax, and expanded date formatting options. Benchmarks show a 50% reduction in load time for 50,000-item libraries and up to 30% lower startup memory utilization.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1115788/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #software-architecture #open-source&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Unpatched security vulnerability reported in Forgejo Actions continuous integration system</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-23&amp;item=2026-12-23-15-unpatched-vulnerability-affecting-forgejo-instances"/>
-    <link rel="related" href="https://lwn.net/Articles/1115798/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-23-15-unpatched-vulnerability-affecting-forgejo-instances</id>
-    <updated>2026-12-22T21:55:36+00:00</updated>
-    <summary type="html">&lt;p&gt;The Forgejo code-collaboration project disclosed an unpatched security vulnerability within its Forgejo Actions continuous-integration subsystem. Authenticated users can exploit this vulnerability, leading maintainers to advise administrators to temporarily disable the feature. Detailed technical information and patch timelines have not yet been released.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1115798/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #infosec #software-architecture&lt;/p&gt;</summary>
+    <title>Open source maintainer highlights automated vulnerability coordination email dynamics</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-15-please-just-email-me-security"/>
+    <link rel="related" href="https://lobste.rs/s/u6lrzv/please_just_email_me_security_reports"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-24-15-please-just-email-me-security</id>
+    <updated>2026-12-23T14:38:59+00:00</updated>
+    <summary type="html">&lt;p&gt;An open-source software maintainer shares an email received from an automated security scanning service detailing 55 claimed security findings. The post urges security researchers and automated services to communicate directly via standard security report channels rather than through aggressive platform onboarding emails.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lobste.rs/s/u6lrzv/please_just_email_me_security_reports&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #databases #open-source #software-architecture&lt;/p&gt;</summary>
   </entry>
 </feed>
