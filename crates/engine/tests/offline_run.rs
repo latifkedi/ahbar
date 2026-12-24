@@ -173,3 +173,15 @@ fn offline_run_never_delivers() {
     assert!(!log.contains("Starting automated daily dispatch"), "{log}");
     assert!(!root.0.join("data/dispatch-log.json").exists());
 }
+
+/// The invented samples must never land on top of a real publication.
+#[test]
+fn offline_run_refuses_a_root_with_live_data() {
+    let root = Root::new("live");
+    let health = r#"[{"id":"a","name":"A","area":"cs","url":"https://a.example","status":"ok","items_fetched":1,"latency_ms":1,"last_checked":"2026-12-22T05:00:00Z"}]"#;
+    fs::write(root.0.join("data/health.json"), health).unwrap();
+    let out = root.run(&[], &[]);
+    assert!(!out.status.success(), "{}", stdout(&out));
+    assert!(!root.0.join(format!("data/issues/{DATE}.json")).exists());
+    assert_eq!(fs::read_to_string(root.0.join("data/health.json")).unwrap(), health);
+}

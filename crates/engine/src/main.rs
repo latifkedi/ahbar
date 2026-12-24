@@ -39,6 +39,13 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .map(|w| PathBuf::from(&w[1]))
         .unwrap_or(env::current_dir()?);
 
+    // Offline records are invented: written over a real publication they could be committed and
+    // served as real news.
+    if offline_mode && holds_live_data(&root_dir) {
+        println!("::error::--offline uydurma örnek kayıt üretir; canlı veri içeren bir kökte çalışmaz.");
+        return Err("offline run refused: the root holds live data".into());
+    }
+
     let now = Utc::now();
     let date_str = args
         .windows(2)
@@ -555,6 +562,14 @@ fn sample_mail_links(site_base_url: &str, email: &str, lang: &str) -> mailer::Ma
     let unsubscribe =
         mailer::Unsubscribe::new(None, Some("sender@example.org"), email, "sample", lang);
     mailer::MailLinks::new(site_base_url, email, "sample", unsubscribe)
+}
+
+/// Whether `data/health.json` under `root` was written by a live run.
+fn holds_live_data(root: &std::path::Path) -> bool {
+    fs::read_to_string(root.join("data").join("health.json"))
+        .ok()
+        .and_then(|t| serde_json::from_str::<Vec<SourceHealthRecord>>(&t).ok())
+        .is_some_and(|records| records.iter().any(|r| r.status != "offline_seed"))
 }
 
 /// The records an issue is built from: the invented samples offline, only collected ones live.
