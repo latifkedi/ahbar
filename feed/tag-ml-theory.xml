@@ -5,61 +5,85 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-ml-theory.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-ml-theory.xml</id>
-  <updated>2026-12-24T03:23:44.875351231+00:00</updated>
+  <updated>2026-12-25T06:16:37.044708828+00:00</updated>
   <entry>
-    <title>Analysis Proves Regret Bounds for Best-of-Both-Worlds Bandits</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-42-regret-lower-bounds-for-best"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.38682"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-24-42-regret-lower-bounds-for-best</id>
-    <updated>2026-12-23T09:21:41+00:00</updated>
-    <summary type="html">&lt;p&gt;The authors derive minimax regret lower bounds for best-of-both-worlds bandits under self-bounding constraints. For adaptive losses across $K$ arms, $T$ rounds, corruption level $C$, and gap parameter $\Delta$, the bound scales as $\sqrt{CS\log(T\Delta/C)}$ where $S=(K-1)/\Delta$, matching known upper bounds up to constant factors. For oblivious losses, the bound reduces to $\sqrt{CS}$ for fixed parameters.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.38682&quot;&gt;arXiv Statistical Machine Learning (stat.ML)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #econometrics #probability-stats&lt;/p&gt;</summary>
+    <title>PixRenderer achieves real-time streaming video rendering without a 3D VAE</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-25&amp;item=2026-12-25-02-pixrenderer-vae-free-streaming-generative"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.41443"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-25-02-pixrenderer-vae-free-streaming-generative</id>
+    <updated>2026-12-23T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;PixRenderer eliminates the traditional 3D VAE bottleneck in generative reference renderers by adopting VAE-Free In-Context Structure Conditioning and a Feature-Coupled Streaming Decoder. The structure encoder reuses geometry across denoising steps with random-color data augmentation, while the decoder uses 2D convolutions to map backbone features directly to pixels. This architecture achieves 25.65 FPS on dual GPUs with double the inference speed and half the peak memory of VAE-based baselines.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.41443&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Corrected Forecast Encompassing Test Fixes Autoregressive Noise Bias</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-52-testing-high-dimensional-forecasts-against"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.38230"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-24-52-testing-high-dimensional-forecasts-against</id>
-    <updated>2026-12-23T03:17:59+00:00</updated>
-    <summary type="html">&lt;p&gt;The author presents a corrected forecast-encompassing statistic for evaluating high-dimensional predictors against autoregressive benchmarks like the HAR model. By integrating by parts within a GARCH-t framework, the method eliminates estimation noise bias and ensures a conditional mean of zero under the null hypothesis. Empirical evaluation on S&amp;amp;P 500 ETF daily realized variance reveals that implied variance carries unique information despite worse overall forecasting accuracy.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.38230&quot;&gt;arXiv Statistical Machine Learning (stat.ML)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #econometrics #probability-stats&lt;/p&gt;</summary>
+    <title>Stein Variational Gradient Descent theoretical convergence analysis relaxed</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-25&amp;item=2026-12-25-42-improved-analysis-of-stein-variational"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.41400"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-25-42-improved-analysis-of-stein-variational</id>
+    <updated>2026-12-24T18:38:45+00:00</updated>
+    <summary type="html">&lt;p&gt;This paper presents an upgraded convergence analysis for Stein Variational Gradient Descent (SVGD) across population limit and finite-particle regimes. The authors establish explicit convergence bounds under weaker target distribution assumptions than previous studies. Consequently, the framework rigorously covers complex distributions such as Gaussian mixtures that were previously excluded.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.41400&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #optimization&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Minimal Agent Shells Outperform Complex LLM Retrosynthesis Pipelines</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-62-the-bitter-lesson-in-retrosynthesis"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.38860"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-24-62-the-bitter-lesson-in-retrosynthesis</id>
-    <updated>2026-12-23T11:18:34+00:00</updated>
-    <summary type="html">&lt;p&gt;Researchers evaluated Freehand, a minimal LLM coding-agent shell, against specialized retrosynthesis architectures on complex benchmark targets. Using strong foundation models, Freehand surpassed tree-search and template-repair harnesses by 16 to 29 percentage points in first-route plausibility while executing at fourfold lower API costs. Analysis revealed that domain-specific verification rules frequently rejected valid LLM-generated chemical routes or accepted faulty drafts early.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.38860&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #bioinformatics #python #databases&lt;/p&gt;</summary>
+    <title>AI multi-agent system proves finite groups lack nontrivial periodic automorphism towers</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-25&amp;item=2026-12-25-72-finite-groups-have-no-nontrivial"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.41408"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-25-72-finite-groups-have-no-nontrivial</id>
+    <updated>2026-12-24T18:43:56+00:00</updated>
+    <summary type="html">&lt;p&gt;Researchers proved that the automorphism tower $\mathrm{Aut}^n(G)$ of a finite group $G$ cannot be periodic unless it is constant, resolving a long-standing question posed by Simon Thomas. The proof rests on two finite $p$-group inequalities showing elementary abelian rank non-decrease $a(P)\le a(\mathrm{Aut}\,P)$ and strictly decreasing distance metrics to maximal elementary abelian normal subgroups. The formal proof was discovered and generated in Lean by a multi-agent AI system.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.41408&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #agents #formal-proofs&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>SymbolicLight V3 Achieves High Activation Sparsity on Dual-Path LLMs</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-72-symboliclight-v3-native-activation-sparse"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.38845"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-24-72-symboliclight-v3-native-activation-sparse</id>
-    <updated>2026-12-23T11:10:40+00:00</updated>
-    <summary type="html">&lt;p&gt;SymbolicLight V3 introduces a 197.45M parameter activation-sparse dual-path language model natively pre-trained on 50B tokens. By pairing UnitRMSNorm with continuous 2x FirmShrink, the system maintains theoretical Gaussian sparsity fixed points and skips 59.94% of backbone weights. The model outperforms a compute-matched dense GPT-2 baseline across 11-domain perplexity, commonsense accuracy, and procedural reasoning while enabling accelerated INT8 and FP4 execution on low-power hardware.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.38845&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #computer-architecture #ml-theory&lt;/p&gt;</summary>
+    <title>PACT voting rule guarantees polynomial-time proportionality under complex feasibility constraints</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-25&amp;item=2026-12-25-08-a-polynomial-time-proportional-and"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.41297"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-25-08-a-polynomial-time-proportional-and</id>
+    <updated>2026-12-24T17:31:00+00:00</updated>
+    <summary type="html">&lt;p&gt;The authors introduce Purchasing with Adaptive Contributions over Time (PACT), a voting rule for ranked ballots with ties that satisfies Inclusion Proportionality for Solid Coalitions (IPSC) under general feasibility constraints. PACT runs in polynomial time using arithmetic operations and calls to an extendability oracle. For approval voting, PACT simplifies to Phragmén&amp;apos;s sequential rule, and for committee selection, it is the first polynomial-time rule to simultaneously guarantee IPSC and committee monotonicity.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.41297&quot;&gt;arXiv Economics (econ.EM, econ.GN, econ.TH)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #decision-theory #ml-theory #market-design #algorithms&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Force Input Protocol Prevents Sensing Loss in Robot World Models</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-82-fine-tuning-world-models-without"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.38820"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-24-82-fine-tuning-world-models-without</id>
-    <updated>2026-12-23T10:51:59+00:00</updated>
-    <summary type="html">&lt;p&gt;Researchers studied how fine-tuning robotic world models on trajectories with unrecorded external forces degrades force perception. On a simulated Unitree G1 humanoid, standard fine-tuning reduced tug detection from 98% down to 2%, despite improving standard trajectory prediction error. Supplying the model&amp;apos;s own baseline force estimate as an auxiliary input during fine-tuning completely restored 100% force detection sensitivity without requiring hardware force sensors.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.38820&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #robotics #ml-theory #optimization&lt;/p&gt;</summary>
+    <title>Stochastic gradient descent achieves optimal logarithmic last-iterate rate for strongly convex functions</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-25&amp;item=2026-12-25-62-optimal-last-iterate-rates-for"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.41420"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-25-62-optimal-last-iterate-rates-for</id>
+    <updated>2026-12-24T18:52:35+00:00</updated>
+    <summary type="html">&lt;p&gt;The paper establishes the optimal anytime convergence rate for the last iterate of stochastic gradient descent (SGD) applied to nonsmooth strongly convex functions. The authors prove that using predetermined step sizes yields an optimal dimension-free rate of $O((\log t)/t)$. This bound holds under both deterministic and stochastic subgradient evaluations.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.41420&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #optimization #ml-theory #probability-stats&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Informative Prices in Asymmetric Duopolies Do Not Prove Algorithmic Collusion</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-18-a-tell-is-not-a"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.37828"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-24-18-a-tell-is-not-a</id>
-    <updated>2026-12-22T19:10:26+00:00</updated>
-    <summary type="html">&lt;p&gt;Deep reinforcement learning agents were trained in a continuous-time logit duopoly under asymmetric demand information. Zero-patience agents that cannot collude exhibited higher price information transfer ($0.78$ nats) than patient agents ($0.45$ nats), demonstrating that price signaling behavior does not imply algorithmic tacit collusion.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.37828&quot;&gt;arXiv Economics (econ.EM, econ.GN, econ.TH)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #decision-theory #agents #macroeconomics&lt;/p&gt;</summary>
+    <title>Kernel Conditional Factor Models Improve Asset Return Estimations</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-25&amp;item=2026-12-25-52-kernel-conditional-factor-models"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.39817"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-25-52-kernel-conditional-factor-models</id>
+    <updated>2026-12-23T19:03:45+00:00</updated>
+    <summary type="html">&lt;p&gt;This paper generalizes conditional factor models by allowing asset return factor loadings to be non-linear functions in a reproducing kernel Hilbert space. The parameters are estimated via a convex optimization problem penalized with a trace norm, which is simplified using a representer theorem. The method bounds the mean squared error of noise-free returns to $O(1/\sqrt{N})$ where $N$ is the number of assets, outperforming linear IPCA by up to 4.4 times in simulations.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.39817&quot;&gt;arXiv Statistical Machine Learning (stat.ML)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #probability-stats #quant-finance #econometrics&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Zero-sum game theory protects 6G federated learning against Byzantine attacks</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-17-game-theoretic-federated-aggregation-for"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.38202"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-24-17-game-theoretic-federated-aggregation-for</id>
-    <updated>2026-12-23T02:47:33+00:00</updated>
-    <summary type="html">&lt;p&gt;This study models the conflict between Byzantine model-poisoning attacks and defense aggregation rules in 6G edge federated learning as a finite zero-sum game. By computing equilibrium mixed strategies via linear programming over randomized aggregation rules and attack mechanisms, the proposed defense achieves superior model accuracy compared to static aggregation baselines such as Krum and Multi-Krum.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.38202&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #ml-theory #decision-theory #consensus&lt;/p&gt;</summary>
+    <title>ASAHI Transformer Restores DNA Methylation Profiles from Low-Depth Sequencing Data</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-25&amp;item=2026-12-25-26-recovering-high-fidelity-dna-methylation"/>
+    <link rel="related" href="https://www.biorxiv.org/content/10.64898/2026.12.22.776055v1?rss=1"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-25-26-recovering-high-fidelity-dna-methylation</id>
+    <updated>2026-12-23T00:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;Researchers introduced ASAHI, a self-supervised transformer model that joint-denoises and imputes whole-genome bisulfite sequencing (WGBS) data. Evaluated on low-depth profiles simulated from 39 cell types, ASAHI accurately recovers methylation signals without sacrificing biological variation. The model effectively reconstructs cell-type-specific differentially methylated regions and generalizes across independent cohorts.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.biorxiv.org/content/10.64898/2026.12.22.776055v1?rss=1&quot;&gt;bioRxiv Bioinformatics Preprints&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #bioinformatics #genomics-proteins #ml-theory&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Geometric Deep Learning Framework Predicts PROTAC Ternary Structures Accurately</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-25&amp;item=2026-12-25-36-triad-consensus-guided-geometric-deep"/>
+    <link rel="related" href="https://www.biorxiv.org/content/10.64898/2026.12.19.775516v1?rss=1"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-25-36-triad-consensus-guided-geometric-deep</id>
+    <updated>2026-12-22T00:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;This paper presents TRIAD, a geometric deep learning framework designed to accurately model PROTAC-induced ternary complex structures. TRIAD combines ternary equivariant graph neural networks with interface-aware refinement to capture protein-ligand and protein-protein interactions simultaneously. By employing a training-free geometric consensus scoring approach, it substantially improves native-like pose selection over standard confidence ranking.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.biorxiv.org/content/10.64898/2026.12.19.775516v1?rss=1&quot;&gt;bioRxiv Bioinformatics Preprints&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #bioinformatics #genomics-proteins #ml-theory&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>PC-LeanQR Speed Up High-Dimensional Bayesian Quantile Regression</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-25&amp;item=2026-12-25-82-pc-leanqr-partially-collapsed-lean"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.40790"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-25-82-pc-leanqr-partially-collapsed-lean</id>
+    <updated>2026-12-24T11:13:44+00:00</updated>
+    <summary type="html">&lt;p&gt;Researchers introduced PC-LeanQR, a Bayesian method for high-dimensional quantile regression that combines a continuous spike-and-slab prior with a partially collapsed thinned Gibbs sampler. The sampler targets a thinned joint posterior maintaining full precision blocks for active coefficients while conditionally updating inactive ones independently. Simulations and rat eye dataset analyses showed superior estimation accuracy and narrower credible intervals than baseline penalized competitors.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40790&quot;&gt;arXiv Statistical Machine Learning (stat.ML)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Hybrid Framework Enhances FAERS Pharmacovigilance Using Agentic LLMs</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-25&amp;item=2026-12-25-16-scalable-deterministic-and-agentic-investigation"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.41316"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-25-16-scalable-deterministic-and-agentic-investigation</id>
+    <updated>2026-12-24T17:42:26+00:00</updated>
+    <summary type="html">&lt;p&gt;Researchers introduced a scalable framework combining deterministic statistical metrics with multi-agent large language models to analyze FDA Adverse Event Reporting System (FAERS) data. The platform automates candidate signal detection, multi-dimensional profiling, and verification against biomedical literature like PubMed. Across 5,223 hematologic cancer signals, the agentic system demonstrated scalable automated validation, showing weak correlation between raw statistical strength and actual literature support.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.41316&quot;&gt;arXiv Quantitative Biology &amp;amp; Materials (q-bio, mtrl-sci)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #bioinformatics #ml-theory #agents #llm&lt;/p&gt;</summary>
   </entry>
 </feed>

@@ -5,77 +5,77 @@
   <link href="https://latifkedi.github.io/ahbar/feed/area-ai.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/area-ai.xml</id>
-  <updated>2026-12-24T03:23:44.875351231+00:00</updated>
+  <updated>2026-12-25T06:16:37.044708828+00:00</updated>
   <entry>
-    <title>Inferrax Engine Runs 95B MoE LLM in 23 GiB via Rust and Metal</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-02-show-hn-inferrax-rust-and"/>
-    <link rel="related" href="https://github.com/erfanzar/inferrex"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-24-02-show-hn-inferrax-rust-and</id>
-    <updated>2026-12-23T13:43:24Z</updated>
-    <summary type="html">&lt;p&gt;Inferrax is a novel LLM execution engine written in Rust leveraging Metal 4.1. It allows running a 95B Mixture-of-Experts (MoE) model locally within a 23 GiB memory footprint.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://github.com/erfanzar/inferrex&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #rust #llm&lt;/p&gt;</summary>
+    <title>PixRenderer achieves real-time streaming video rendering without a 3D VAE</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-25&amp;item=2026-12-25-02-pixrenderer-vae-free-streaming-generative"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.41443"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-25-02-pixrenderer-vae-free-streaming-generative</id>
+    <updated>2026-12-23T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;PixRenderer eliminates the traditional 3D VAE bottleneck in generative reference renderers by adopting VAE-Free In-Context Structure Conditioning and a Feature-Coupled Streaming Decoder. The structure encoder reuses geometry across denoising steps with random-color data augmentation, while the decoder uses 2D convolutions to map backbone features directly to pixels. This architecture achieves 25.65 FPS on dual GPUs with double the inference speed and half the peak memory of VAE-based baselines.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.41443&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Recursive Self-Improvement Builds Action Infrastructure for Medical AI Agents</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-22-med-e1-towards-building-action"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.35112"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-24-22-med-e1-towards-building-action</id>
-    <updated>2026-12-20T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;The authors propose med-e1, a plugin library constructed through recursive self-improvement to enhance clinical AI capabilities. A step proposer modifies plugin workflows while validation tasks decide whether to commit or roll back updates. Tested with Qwen3.8-27B, the evolved library consistently out-performs bare agents across benchmark medical QA suites.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.35112&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #reinforcement-learning&lt;/p&gt;</summary>
+    <title>PCP Protocol Grants Web-LLMs System Read and Write Access</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-25&amp;item=2026-12-25-32-show-hn-give-any-web"/>
+    <link rel="related" href="https://github.com/thom-heinrich/piratecontextprotocol"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-25-32-show-hn-give-any-web</id>
+    <updated>2026-12-22T20:11:22Z</updated>
+    <summary type="html">&lt;p&gt;This submission introduces PCP, a project enabling web-based large language models to obtain local read and write access via a shared link.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://github.com/thom-heinrich/piratecontextprotocol&quot;&gt;Show HN (Trending Repos &amp;amp; Tools)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #trending-repo #llm&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Survey Analyzes Whole-Body Coordination Methods for Mobile Robotic Manipulation Systems</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-12-whole-body-coordination-in-mobile"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.37522"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-24-12-whole-body-coordination-in-mobile</id>
-    <updated>2026-12-21T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;This survey evaluates whole-body coordination in mobile manipulation across wheeled, legged, and hybrid robotic platforms. It categorizes coordination responsibilities across Planning, Acting, and Controlling (PAC) functions rather than focusing solely on physical hardware embodiments. The analysis contrasts policy action spaces, observation representations, and simulated-to-real learning methods across various task benchmarks.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.37522&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #robotics&lt;/p&gt;</summary>
+    <title>RetakeBench Evaluates Object Fidelity and Accuracy in Extreme Camera Redirection</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-25&amp;item=2026-12-25-12-can-video-models-retake-dynamic"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.41441"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-25-12-can-video-models-retake-dynamic</id>
+    <updated>2026-12-23T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;Researchers introduced RetakeBench, a benchmark designed to test camera redirection in generative video models for dynamic real-world scenes. By generating pseudo-4D ground truth reconstructions from single monocular source videos, the framework isolates trajectory accuracy and subject fidelity under broad viewpoint changes. Experiments on state-of-the-art models demonstrate that traditional video metrics often fail to penalize physical and trajectory errors, while RetakeBench metrics closely match human judgment.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.41441&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-vision&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>VoxWM Decouples Voxel Maps and Neural Operators for Persistent World Modeling</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-32-voxwm-a-self-evolving-voxel"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.37697"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-24-32-voxwm-a-self-evolving-voxel</id>
-    <updated>2026-12-21T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;VoxWM resolves instability in interactive world models by introducing an explicit, unbounded Global Voxel Map as the central state interface. Independent neural operators communicate via discrete voxel reads and writes to manage spatial expansion (VoxGen), physical evolution with static gating (VoxEvolve), and stateless rendering (Vox2Pix). On closed-loop benchmarks, this architecture reduces long-horizon revisit LPIPS by 76%–81% and improves off-screen dynamic evolution IoU by 3.4x–4.4x.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.37697&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; &lt;/p&gt;</summary>
+    <title>World Action Models Outperform Vision-Language-Action Models in Robot Manipulation</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-25&amp;item=2026-12-25-22-wam-beats-vla-on-most"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.41454"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-25-22-wam-beats-vla-on-most</id>
+    <updated>2026-12-23T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;Researchers conducted a controlled experiment comparing vision-language-action (VLA) models and world action models (WAM) using equivalent model scale and identical flow-matching action experts. The WAM variant, W-WAM, outperformed the VLA policy across simulated benchmarks (LIBERO, RoboTwin, RoboCasa) and real-world trials. The primary performance advantage stems from video supervision during pretraining and training phases.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.41454&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #robotics #reinforcement-learning&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Analysis Proves Regret Bounds for Best-of-Both-Worlds Bandits</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-42-regret-lower-bounds-for-best"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.38682"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-24-42-regret-lower-bounds-for-best</id>
-    <updated>2026-12-23T09:21:41+00:00</updated>
-    <summary type="html">&lt;p&gt;The authors derive minimax regret lower bounds for best-of-both-worlds bandits under self-bounding constraints. For adaptive losses across $K$ arms, $T$ rounds, corruption level $C$, and gap parameter $\Delta$, the bound scales as $\sqrt{CS\log(T\Delta/C)}$ where $S=(K-1)/\Delta$, matching known upper bounds up to constant factors. For oblivious losses, the bound reduces to $\sqrt{CS}$ for fixed parameters.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.38682&quot;&gt;arXiv Statistical Machine Learning (stat.ML)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #econometrics #probability-stats&lt;/p&gt;</summary>
+    <title>Stein Variational Gradient Descent theoretical convergence analysis relaxed</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-25&amp;item=2026-12-25-42-improved-analysis-of-stein-variational"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.41400"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-25-42-improved-analysis-of-stein-variational</id>
+    <updated>2026-12-24T18:38:45+00:00</updated>
+    <summary type="html">&lt;p&gt;This paper presents an upgraded convergence analysis for Stein Variational Gradient Descent (SVGD) across population limit and finite-particle regimes. The authors establish explicit convergence bounds under weaker target distribution assumptions than previous studies. Consequently, the framework rigorously covers complex distributions such as Gaussian mixtures that were previously excluded.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.41400&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #optimization&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Corrected Forecast Encompassing Test Fixes Autoregressive Noise Bias</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-52-testing-high-dimensional-forecasts-against"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.38230"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-24-52-testing-high-dimensional-forecasts-against</id>
-    <updated>2026-12-23T03:17:59+00:00</updated>
-    <summary type="html">&lt;p&gt;The author presents a corrected forecast-encompassing statistic for evaluating high-dimensional predictors against autoregressive benchmarks like the HAR model. By integrating by parts within a GARCH-t framework, the method eliminates estimation noise bias and ensures a conditional mean of zero under the null hypothesis. Empirical evaluation on S&amp;amp;P 500 ETF daily realized variance reveals that implied variance carries unique information despite worse overall forecasting accuracy.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.38230&quot;&gt;arXiv Statistical Machine Learning (stat.ML)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #econometrics #probability-stats&lt;/p&gt;</summary>
+    <title>AI multi-agent system proves finite groups lack nontrivial periodic automorphism towers</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-25&amp;item=2026-12-25-72-finite-groups-have-no-nontrivial"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.41408"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-25-72-finite-groups-have-no-nontrivial</id>
+    <updated>2026-12-24T18:43:56+00:00</updated>
+    <summary type="html">&lt;p&gt;Researchers proved that the automorphism tower $\mathrm{Aut}^n(G)$ of a finite group $G$ cannot be periodic unless it is constant, resolving a long-standing question posed by Simon Thomas. The proof rests on two finite $p$-group inequalities showing elementary abelian rank non-decrease $a(P)\le a(\mathrm{Aut}\,P)$ and strictly decreasing distance metrics to maximal elementary abelian normal subgroups. The formal proof was discovered and generated in Lean by a multi-agent AI system.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.41408&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #agents #formal-proofs&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Minimal Agent Shells Outperform Complex LLM Retrosynthesis Pipelines</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-62-the-bitter-lesson-in-retrosynthesis"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.38860"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-24-62-the-bitter-lesson-in-retrosynthesis</id>
-    <updated>2026-12-23T11:18:34+00:00</updated>
-    <summary type="html">&lt;p&gt;Researchers evaluated Freehand, a minimal LLM coding-agent shell, against specialized retrosynthesis architectures on complex benchmark targets. Using strong foundation models, Freehand surpassed tree-search and template-repair harnesses by 16 to 29 percentage points in first-route plausibility while executing at fourfold lower API costs. Analysis revealed that domain-specific verification rules frequently rejected valid LLM-generated chemical routes or accepted faulty drafts early.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.38860&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #bioinformatics #python #databases&lt;/p&gt;</summary>
+    <title>Stochastic gradient descent achieves optimal logarithmic last-iterate rate for strongly convex functions</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-25&amp;item=2026-12-25-62-optimal-last-iterate-rates-for"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.41420"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-25-62-optimal-last-iterate-rates-for</id>
+    <updated>2026-12-24T18:52:35+00:00</updated>
+    <summary type="html">&lt;p&gt;The paper establishes the optimal anytime convergence rate for the last iterate of stochastic gradient descent (SGD) applied to nonsmooth strongly convex functions. The authors prove that using predetermined step sizes yields an optimal dimension-free rate of $O((\log t)/t)$. This bound holds under both deterministic and stochastic subgradient evaluations.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.41420&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #optimization #ml-theory #probability-stats&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>SymbolicLight V3 Achieves High Activation Sparsity on Dual-Path LLMs</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-72-symboliclight-v3-native-activation-sparse"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.38845"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-24-72-symboliclight-v3-native-activation-sparse</id>
-    <updated>2026-12-23T11:10:40+00:00</updated>
-    <summary type="html">&lt;p&gt;SymbolicLight V3 introduces a 197.45M parameter activation-sparse dual-path language model natively pre-trained on 50B tokens. By pairing UnitRMSNorm with continuous 2x FirmShrink, the system maintains theoretical Gaussian sparsity fixed points and skips 59.94% of backbone weights. The model outperforms a compute-matched dense GPT-2 baseline across 11-domain perplexity, commonsense accuracy, and procedural reasoning while enabling accelerated INT8 and FP4 execution on low-power hardware.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.38845&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #computer-architecture #ml-theory&lt;/p&gt;</summary>
+    <title>Kernel Conditional Factor Models Improve Asset Return Estimations</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-25&amp;item=2026-12-25-52-kernel-conditional-factor-models"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.39817"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-25-52-kernel-conditional-factor-models</id>
+    <updated>2026-12-23T19:03:45+00:00</updated>
+    <summary type="html">&lt;p&gt;This paper generalizes conditional factor models by allowing asset return factor loadings to be non-linear functions in a reproducing kernel Hilbert space. The parameters are estimated via a convex optimization problem penalized with a trace norm, which is simplified using a representer theorem. The method bounds the mean squared error of noise-free returns to $O(1/\sqrt{N})$ where $N$ is the number of assets, outperforming linear IPCA by up to 4.4 times in simulations.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.39817&quot;&gt;arXiv Statistical Machine Learning (stat.ML)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #probability-stats #quant-finance #econometrics&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Force Input Protocol Prevents Sensing Loss in Robot World Models</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-82-fine-tuning-world-models-without"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.38820"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-24-82-fine-tuning-world-models-without</id>
-    <updated>2026-12-23T10:51:59+00:00</updated>
-    <summary type="html">&lt;p&gt;Researchers studied how fine-tuning robotic world models on trajectories with unrecorded external forces degrades force perception. On a simulated Unitree G1 humanoid, standard fine-tuning reduced tug detection from 98% down to 2%, despite improving standard trajectory prediction error. Supplying the model&amp;apos;s own baseline force estimate as an auxiliary input during fine-tuning completely restored 100% force detection sensitivity without requiring hardware force sensors.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.38820&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #robotics #ml-theory #optimization&lt;/p&gt;</summary>
+    <title>PC-LeanQR Speed Up High-Dimensional Bayesian Quantile Regression</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-25&amp;item=2026-12-25-82-pc-leanqr-partially-collapsed-lean"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.40790"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-25-82-pc-leanqr-partially-collapsed-lean</id>
+    <updated>2026-12-24T11:13:44+00:00</updated>
+    <summary type="html">&lt;p&gt;Researchers introduced PC-LeanQR, a Bayesian method for high-dimensional quantile regression that combines a continuous spike-and-slab prior with a partially collapsed thinned Gibbs sampler. The sampler targets a thinned joint posterior maintaining full precision blocks for active coefficients while conditionally updating inactive ones independently. Simulations and rat eye dataset analyses showed superior estimation accuracy and narrower credible intervals than baseline penalized competitors.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40790&quot;&gt;arXiv Statistical Machine Learning (stat.ML)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory&lt;/p&gt;</summary>
   </entry>
 </feed>

@@ -5,21 +5,29 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-econometrics.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-econometrics.xml</id>
-  <updated>2026-12-24T03:23:44.875351231+00:00</updated>
+  <updated>2026-12-25T06:16:37.044708828+00:00</updated>
   <entry>
-    <title>Analysis Proves Regret Bounds for Best-of-Both-Worlds Bandits</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-42-regret-lower-bounds-for-best"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.38682"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-24-42-regret-lower-bounds-for-best</id>
-    <updated>2026-12-23T09:21:41+00:00</updated>
-    <summary type="html">&lt;p&gt;The authors derive minimax regret lower bounds for best-of-both-worlds bandits under self-bounding constraints. For adaptive losses across $K$ arms, $T$ rounds, corruption level $C$, and gap parameter $\Delta$, the bound scales as $\sqrt{CS\log(T\Delta/C)}$ where $S=(K-1)/\Delta$, matching known upper bounds up to constant factors. For oblivious losses, the bound reduces to $\sqrt{CS}$ for fixed parameters.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.38682&quot;&gt;arXiv Statistical Machine Learning (stat.ML)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #econometrics #probability-stats&lt;/p&gt;</summary>
+    <title>Kernel Conditional Factor Models Improve Asset Return Estimations</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-25&amp;item=2026-12-25-52-kernel-conditional-factor-models"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.39817"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-25-52-kernel-conditional-factor-models</id>
+    <updated>2026-12-23T19:03:45+00:00</updated>
+    <summary type="html">&lt;p&gt;This paper generalizes conditional factor models by allowing asset return factor loadings to be non-linear functions in a reproducing kernel Hilbert space. The parameters are estimated via a convex optimization problem penalized with a trace norm, which is simplified using a representer theorem. The method bounds the mean squared error of noise-free returns to $O(1/\sqrt{N})$ where $N$ is the number of assets, outperforming linear IPCA by up to 4.4 times in simulations.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.39817&quot;&gt;arXiv Statistical Machine Learning (stat.ML)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #probability-stats #quant-finance #econometrics&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Corrected Forecast Encompassing Test Fixes Autoregressive Noise Bias</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-24&amp;item=2026-12-24-52-testing-high-dimensional-forecasts-against"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.38230"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-24-52-testing-high-dimensional-forecasts-against</id>
-    <updated>2026-12-23T03:17:59+00:00</updated>
-    <summary type="html">&lt;p&gt;The author presents a corrected forecast-encompassing statistic for evaluating high-dimensional predictors against autoregressive benchmarks like the HAR model. By integrating by parts within a GARCH-t framework, the method eliminates estimation noise bias and ensures a conditional mean of zero under the null hypothesis. Empirical evaluation on S&amp;amp;P 500 ETF daily realized variance reveals that implied variance carries unique information despite worse overall forecasting accuracy.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.38230&quot;&gt;arXiv Statistical Machine Learning (stat.ML)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #econometrics #probability-stats&lt;/p&gt;</summary>
+    <title>Maximum Likelihood Value Derives Currency Independent Standard for Financial Valuation</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-25&amp;item=2026-12-25-18-maximum-likelihood-value-a-currency"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.40219"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-25-18-maximum-likelihood-value-a-currency</id>
+    <updated>2026-12-24T02:58:05+00:00</updated>
+    <summary type="html">&lt;p&gt;This study introduces Maximum-Likelihood Value (MLV), a framework for constructing a neutral index of financial value directly from market exchange ratios. By applying geometric normalization and modeling scale and dependence structures across asset prices, MLV determines the most likely changes in value over time. The resulting relative asset value changes remain completely invariant to the underlying currency chosen for price quotation.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40219&quot;&gt;arXiv Economics (econ.EM, econ.GN, econ.TH)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #quant-finance #econometrics&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Bayesian quantile VAR quantifies macroeconomic downside risk for prudential policy</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-25&amp;item=2026-12-25-58-macro-prudential-policy-under-asymmetric"/>
+    <link rel="related" href="https://www.ecb.europa.eu//pub/pdf/scpwps/ecb.wp3320~bcc7dae690.en.pdf"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-25-58-macro-prudential-policy-under-asymmetric</id>
+    <updated>2026-12-21T10:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;This paper formulates a decision-making framework for macro-prudential policy facing trade-offs between limiting economic downside risk and maintaining upside potential. The authors develop a Bayesian structural quantile vector autoregressive (VAR) model generating flexible, asymmetric predictive growth distributions. Quantile impulse response analysis determines under what conditions monetary and regulatory interventions successfully reduce GDP skewness and downside volatility.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.ecb.europa.eu//pub/pdf/scpwps/ecb.wp3320~bcc7dae690.en.pdf&quot;&gt;European Central Bank (ECB Research &amp;amp; Publications)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #monetary-policy #macroeconomics #econometrics&lt;/p&gt;</summary>
   </entry>
 </feed>
