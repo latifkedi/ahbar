@@ -5,13 +5,21 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-computer-architecture.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-computer-architecture.xml</id>
-  <updated>2026-12-25T06:16:37.044708828+00:00</updated>
+  <updated>2026-12-26T06:04:27.757361094+00:00</updated>
   <entry>
-    <title>NDGuard Resolves Silent LLM Inference Nondeterminism on Edge NPUs</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-25&amp;item=2026-12-25-15-ndguard-detecting-and-fixing-llm"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.40881"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-25-15-ndguard-detecting-and-fixing-llm</id>
-    <updated>2026-12-24T12:18:36+00:00</updated>
-    <summary type="html">&lt;p&gt;This paper reveals that greedy LLM decoding on Qualcomm Hexagon mobile NPUs suffers from silent non-determinism caused by timing races inside NPU matrix multiplication hand-offs. The authors present NDGuard, a monitoring proxy and fix that detects and resolves temperature-induced answer variance across chip generations. Applying their patch eliminates output randomness across thousands of test steps with a minor 6-10% latency penalty.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40881&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #inference #llm&lt;/p&gt;</summary>
+    <title>Three-Term Master Law Bounds Quantization Decision Flips in LLMs</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-75-how-many-bits-does-intelligence"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.40897"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-75-how-many-bits-does-intelligence</id>
+    <updated>2026-12-24T12:30:26+00:00</updated>
+    <summary type="html">&lt;p&gt;Researchers decoupled computation drift from representation loss in low-bit LLM quantization using associative fixed-point integer accumulation over columnar Radix-16 INT4 bit-planes. They derived a closed-form Three-Term Master Law that predicts minimum average bit-widths to control per-sample decision flips based on encoding efficiency, Fisher curvature, and margin geometry. Evaluation across six open LLMs demonstrated that exact diagonal Fisher water-filling significantly reduces KL divergence and eliminates performance degradation in 2-slice configurations.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40897&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #computer-architecture #llm&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>REFORGE Optimizes KV Management for Generative Recommendation Serving</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-65-reforge-underline-re-thinking-kv"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.40988"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-65-reforge-underline-re-thinking-kv</id>
+    <updated>2026-12-24T13:46:23+00:00</updated>
+    <summary type="html">&lt;p&gt;REFORGE improves generative recommendation serving efficiency by differentiating action-KV and item-KV handling. It reuses action-KVs across local windows, selectively recomputes item-KVs, and optimizes NPU hardware configurations to boost throughput by $3.035\times$.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40988&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #computer-architecture #llm&lt;/p&gt;</summary>
   </entry>
 </feed>

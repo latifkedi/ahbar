@@ -5,13 +5,29 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-infosec.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-infosec.xml</id>
-  <updated>2026-12-25T06:16:37.044708828+00:00</updated>
+  <updated>2026-12-26T06:04:27.757361094+00:00</updated>
   <entry>
-    <title>Upstream Anacron Repository Reports Backdoor Vulnerability Identified Since Late 2025</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-25&amp;item=2026-12-25-11-backdoor-in-upstream-anacron-since"/>
-    <link rel="related" href="https://www.openwall.com/lists/oss-security/2026/12/24/12"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-25-11-backdoor-in-upstream-anacron-since</id>
-    <updated>2026-12-24T19:48:05Z</updated>
-    <summary type="html">&lt;p&gt;The upstream anacron repository contains a backdoor vulnerability introduced in December 2025.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.openwall.com/lists/oss-security/2026/12/24/12&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #open-source #kernel-os&lt;/p&gt;</summary>
+    <title>Linux distributions release critical security updates for multiple packages</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-25-security-updates-for-friday"/>
+    <link rel="related" href="https://lwn.net/Articles/1116495/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-25-security-updates-for-friday</id>
+    <updated>2026-12-25T14:24:02+00:00</updated>
+    <summary type="html">&lt;p&gt;Debian, Fedora, Mageia, SUSE, and Ubuntu have issued security updates for numerous software packages. Key packages updated include the Linux kernel, Firefox, Samba, Expat, and Helm.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1116495/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #infosec&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Backdoor discovered in Debian anacron package versions 2.3-46 to 2.3-53</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-15-anacron-backdoor-discovered-in-debian"/>
+    <link rel="related" href="https://lwn.net/Articles/1116500/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-15-anacron-backdoor-discovered-in-debian</id>
+    <updated>2026-12-25T17:18:31+00:00</updated>
+    <summary type="html">&lt;p&gt;A backdoor was identified in the Debian package for `anacron`, affecting versions 2.3-46 through 2.3-53 after being inserted in December 2025 under the guise of a bug fix. A detection script in Python was released alongside updates for Ubuntu, while official Debian Security Advisories remain pending at publication time.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1116500/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #python #infosec&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>AES integration secures off-chain storage layer for three-tier IoT frameworks</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-47-an-aes-based-secured-off"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.41093"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-47-an-aes-based-secured-off</id>
+    <updated>2026-12-24T15:06:10+00:00</updated>
+    <summary type="html">&lt;p&gt;This study proposes incorporating AES-128/256 encryption in CTR or GCM mode into the Tier 3 off-chain storage layer of IoT-blockchain frameworks. Using existing public-key infrastructure for key management, simulations in ns-3 and Contiki-NG/Cooja show acceptable cryptographic overheads for constrained devices. AES-128 and AES-256 introduce low overhead ranges ($1.7-2.2\%$ and $2.0-2.5\%$ respectively) while securing plaintext payloads.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.41093&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #consensus #infosec&lt;/p&gt;</summary>
   </entry>
 </feed>

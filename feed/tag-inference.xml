@@ -5,13 +5,13 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-inference.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-inference.xml</id>
-  <updated>2026-12-25T06:16:37.044708828+00:00</updated>
+  <updated>2026-12-26T06:04:27.757361094+00:00</updated>
   <entry>
-    <title>NDGuard Resolves Silent LLM Inference Nondeterminism on Edge NPUs</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-25&amp;item=2026-12-25-15-ndguard-detecting-and-fixing-llm"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.40881"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-25-15-ndguard-detecting-and-fixing-llm</id>
-    <updated>2026-12-24T12:18:36+00:00</updated>
-    <summary type="html">&lt;p&gt;This paper reveals that greedy LLM decoding on Qualcomm Hexagon mobile NPUs suffers from silent non-determinism caused by timing races inside NPU matrix multiplication hand-offs. The authors present NDGuard, a monitoring proxy and fix that detects and resolves temperature-induced answer variance across chip generations. Applying their patch eliminates output randomness across thousands of test steps with a minor 6-10% latency penalty.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40881&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #inference #llm&lt;/p&gt;</summary>
+    <title>Zero-Knowledge Spot Checks Enable On-Chain LLM Verification</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-77-spot-check-proofs-for-llm"/>
+    <link rel="related" href="https://ethresear.ch/t/spot-check-proofs-for-llm-inference-one-random-token-position-proven-whole-checked-on-chain/26523"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-77-spot-check-proofs-for-llm</id>
+    <updated>2026-12-23T06:25:44+00:00</updated>
+    <summary type="html">&lt;p&gt;This research introduces a zero-knowledge proof framework for verifying LLM inference by checking a single, randomly chosen token position across all model layers. Generated in 0.68 seconds on two CPU cores, the 379 KB proof hides weight values and is verified on-chain via an Ethereum smart contract in 7.6 ms. Spot-checking a single position reliably detects model substitution or quantization while imposing low prover overhead relative to standard CPU serving.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/spot-check-proofs-for-llm-inference-one-random-token-position-proven-whole-checked-on-chain/26523&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #zkp #inference #agents&lt;/p&gt;</summary>
   </entry>
 </feed>

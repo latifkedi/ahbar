@@ -5,53 +5,37 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-post-quantum.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-post-quantum.xml</id>
-  <updated>2026-12-25T06:16:37.044708828+00:00</updated>
+  <updated>2026-12-26T06:04:27.757361094+00:00</updated>
   <entry>
-    <title>Reusable Classical Obfuscator Developed for Arbitrary Quantum Circuits</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-25&amp;item=2026-12-25-14-classical-obfuscation-of-quantum-channels"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.41419"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-25-14-classical-obfuscation-of-quantum-channels</id>
-    <updated>2026-12-24T18:51:44+00:00</updated>
-    <summary type="html">&lt;p&gt;The authors present a reusable, non-interactive classical obfuscator for polynomial-size quantum circuits within the classical oracle model, relying on post-quantum one-way functions. The evaluator queries classical oracle functions to construct circuit-independent states and teleports quantum gates via Bell pairs without maintaining quantum memory between runs. They prove simulation-based security relative to an ideal functionality that allows forward, inverse, and complex-conjugate queries to a random Stinespring dilation.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.41419&quot;&gt;arXiv Quantum &amp;amp; Condensed Matter (quant-ph, cond-mat)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #quantum-computing #cryptography #post-quantum&lt;/p&gt;</summary>
+    <title>First flexible setup-free broadcast encryption scheme constructed from plain LWE</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-27-broadcast-encryption-from-plain-learning"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/3383"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-27-broadcast-encryption-from-plain-learning</id>
+    <updated>2026-12-15T06:43:35+00:00</updated>
+    <summary type="html">&lt;p&gt;This paper presents the first broadcast encryption scheme based strictly on the plain Learning With Errors (LWE) assumption. The scheme produces ciphertexts of size $\sqrt{|S|} \cdot \mathsf{poly}(\lambda)$ for user set $S$ and security parameter $\lambda$. It supports flexible setup-free deployment where users generate their own keys without a central trusted authority, achieving adaptive security under standard post-quantum hardness assumptions.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3383&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #post-quantum&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>NIPoK-SE secures Open Banking authentication via cryptographic zero-knowledge proofs</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-25&amp;item=2026-12-25-05-a-privacy-preserving-framework-using"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.41413"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-25-05-a-privacy-preserving-framework-using</id>
-    <updated>2026-12-24T18:46:06+00:00</updated>
-    <summary type="html">&lt;p&gt;NIPoK-SE replaces vulnerable stored credentials in Open Banking with a Schnorr non-interactive proof of knowledge over the edwards25519 curve. The client proves secret ownership while the server retains only public keys, preventing impersonation attacks even if credential databases leak. Integrated into OAuth 2.0 via a Security Envelope, the scheme was formally verified across EasyCrypt, CryptoVerif, and ProVerif, achieving verification times of 67.2 $\mu$s and throughput of 83-87 authentications per second.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.41413&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #networking #databases #post-quantum&lt;/p&gt;</summary>
+    <title>SEACAST Delivers Post-Quantum Ethereum Messages Under Tight Latency Limits</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-87-efficient-networking-for-a-post"/>
+    <link rel="related" href="https://ethresear.ch/t/efficient-networking-for-a-post-quantum-slot/26514"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-87-efficient-networking-for-a-post</id>
+    <updated>2026-12-22T12:50:01+00:00</updated>
+    <summary type="html">&lt;p&gt;Post-quantum hash-based signatures on Ethereum significantly increase payload sizes to several megabytes and eliminate low-cost aggregation. Simulating a 1,000-node network across diverse bandwidth tiers revealed that SEACAST successfully delivered all message types to every bandwidth tier within slot deadlines. Other setups, like Gossipsub-Plus, failed to consistently deliver payloads in time to low-bandwidth home nodes.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/efficient-networking-for-a-post-quantum-slot/26514&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #networking #post-quantum&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Benchmark Tests Constant Time Security in LLM Generated Post Quantum Cryptography</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-25&amp;item=2026-12-25-17-cryptoctbench-can-llms-write-correct"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/3486"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-25-17-cryptoctbench-can-llms-write-correct</id>
-    <updated>2026-12-20T09:23:15+00:00</updated>
-    <summary type="html">&lt;p&gt;The authors created CryptoCTBench to assess whether LLMs write correct and constant-time C implementations for post-quantum (ML-KEM-768) and lightweight (Ascon) standards. Testing 780 code samples across 13 model setups revealed that while flagship models reliably generate functionally correct code, nearly half of the correct outputs introduce timing vulnerabilities due to secret-dependent division operations. Additionally, passing self-tests in weaker models frequently masked severe underlying cipher breakages.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3486&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #post-quantum #neuroscience #llm&lt;/p&gt;</summary>
+    <title>Post-Quantum Signature Minting Exposes Bottlenecks on X Layer Rollup</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-67-a-dos-with-no-attacker"/>
+    <link rel="related" href="https://ethresear.ch/t/a-dos-with-no-attacker-two-inscription-mints-left-x-layer-128-mb-behind/26545"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-67-a-dos-with-no-attacker</id>
+    <updated>2026-12-25T16:01:32+00:00</updated>
+    <summary type="html">&lt;p&gt;Analysis of post-quantum signature minting on X Layer reveals operational bottlenecks caused by large data availability footprints. Compressed ML-DSA-65 transactions required 26.7 times more data than ECDSA, leading to 128 MB of unposted state data due to sub-optimal L2 fee configuration.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/a-dos-with-no-attacker-two-inscription-mints-left-x-layer-128-mb-behind/26545&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #post-quantum&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Deployed quantum platform integrates post-quantum ML-DSA and measures readiness</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-25&amp;item=2026-12-25-67-post-quantum-migration-of-a"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.41225"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-25-67-post-quantum-migration-of-a</id>
-    <updated>2026-12-24T16:36:22+00:00</updated>
-    <summary type="html">&lt;p&gt;Researchers executed a partial post-quantum cryptography migration on a cloud-hosted quantum computing web platform, fixing key storage flaws and implementing ML-DSA-65 (FIPS 204) attestations. Key storage was upgraded to AES-256-GCM with per-user HKDF subkeys, while result attestations were secured using ML-DSA-65. Remote readiness probes showed 11 of 12 TLS 1.3 handshakes negotiated X25519MLKEM768, though pure JavaScript ML-DSA-65 signing latency was 8-13 times slower than Ed25519.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.41225&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #typescript #post-quantum #quantum-computing&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Headless data mediation limits exposure during agentic enterprise data access</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-25&amp;item=2026-12-25-57-shrinking-the-exposure-envelope-headless"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.41280"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-25-57-shrinking-the-exposure-envelope-headless</id>
-    <updated>2026-12-24T17:14:37+00:00</updated>
-    <summary type="html">&lt;p&gt;The paper introduces a headless, ontology-driven data mediation framework to protect enterprise data accessed by AI agents. A control plane dynamically binds requests to identity and purpose, releasing only minimal required fields while enforcing strict rate and volume budgets. Evaluated via a synthetic credential-theft pilot, the prototype drastically shrinks the exposure envelope and semantic radius before data leaves storage.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.41280&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #post-quantum #agents&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Reference Recipes Can Reduce Ethereum Block Payload Sizes</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-25&amp;item=2026-12-25-87-rebuilding-ethereum-blocks-and-payloads"/>
-    <link rel="related" href="https://ethresear.ch/t/rebuilding-ethereum-blocks-and-payloads-from-data-the-network-already-holds/26525"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-25-87-rebuilding-ethereum-blocks-and-payloads</id>
-    <updated>2026-12-23T09:47:11+00:00</updated>
-    <summary type="html">&lt;p&gt;Ethereum block propagation can be optimized by sending authenticated references to data already circulating in the network rather than retransmitting full payloads. Empirical measurements show that using references could save 27–30% of transaction bytes in median payloads, and reduce signature overhead for post-quantum votes under the Izar upgrade from 0.58 MB to 2 KB. However, this approach requires node local pools to hold the data or peers to rapidly serve missing items before block construction.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/rebuilding-ethereum-blocks-and-payloads-from-data-the-network-already-holds/26525&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #networking #post-quantum&lt;/p&gt;</summary>
+    <title>Ruby 4.1 release introduces post-quantum cryptography and ZJIT improvements</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-05-ruby-4-1-released"/>
+    <link rel="related" href="https://lwn.net/Articles/1116502/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-05-ruby-4-1-released</id>
+    <updated>2026-12-25T17:25:31+00:00</updated>
+    <summary type="html">&lt;p&gt;Ruby version 4.1.0 has been released as part of the project&amp;apos;s annual Christmas release cycle. The update features reduced overall memory usage and adds native support for post-quantum cryptography protocols. Additionally, it brings parallel execution enhancements and performance upgrades to ZJIT, the just-in-time compiler originally introduced in Ruby 4.0.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1116502/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #compilers #post-quantum&lt;/p&gt;</summary>
   </entry>
 </feed>

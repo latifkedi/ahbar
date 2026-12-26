@@ -5,21 +5,13 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-formal-proofs.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-formal-proofs.xml</id>
-  <updated>2026-12-25T06:16:37.044708828+00:00</updated>
+  <updated>2026-12-26T06:04:27.757361094+00:00</updated>
   <entry>
-    <title>AI multi-agent system proves finite groups lack nontrivial periodic automorphism towers</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-25&amp;item=2026-12-25-72-finite-groups-have-no-nontrivial"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.41408"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-25-72-finite-groups-have-no-nontrivial</id>
-    <updated>2026-12-24T18:43:56+00:00</updated>
-    <summary type="html">&lt;p&gt;Researchers proved that the automorphism tower $\mathrm{Aut}^n(G)$ of a finite group $G$ cannot be periodic unless it is constant, resolving a long-standing question posed by Simon Thomas. The proof rests on two finite $p$-group inequalities showing elementary abelian rank non-decrease $a(P)\le a(\mathrm{Aut}\,P)$ and strictly decreasing distance metrics to maximal elementary abelian normal subgroups. The formal proof was discovered and generated in Lean by a multi-agent AI system.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.41408&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #agents #formal-proofs&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Two-seed rational-pole setup secures Shamir secret sharing against physical probing</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-25&amp;item=2026-12-25-37-low-randomness-constructions-for-physical"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/3091"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-25-37-low-randomness-constructions-for-physical</id>
-    <updated>2026-11-28T00:59:13+00:00</updated>
-    <summary type="html">&lt;p&gt;This work introduces low-randomness setups for Shamir&amp;apos;s $(k,n)$ secret sharing scheme over extension fields $F_{p^d}$ to protect against physical probing and share corruptions. By generalizing orbit constructions into a two-seed rational-pole framework, the design guarantees perfect statistical security when the setup succeeds. The scheme expands security limits to 26 parties in $F_{2^{128}}$ and 55 in $F_{2^{256}}$, with core proofs formalized in Lean 4.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3091&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #formal-proofs&lt;/p&gt;</summary>
+    <title>DQC-SMT Framework Optimizes Distributed Quantum Circuit Mapping via SMT Solving</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-84-dqc-smt-smt-based-optimization"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.39405"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-84-dqc-smt-smt-based-optimization</id>
+    <updated>2026-12-23T16:00:19+00:00</updated>
+    <summary type="html">&lt;p&gt;The authors developed DQC-SMT, an SMT-based framework for joint constrained optimization and formal verification in distributed quantum computing. The encoding formalizes qubit placement, gate scheduling, communication costs, and dynamic entanglement generation into Z3 solver constraints. Experiments show lower peak memory usage, faster optimization runtimes, and verified bounds on latency and execution deadlines.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.39405&quot;&gt;arXiv CS (Formal Languages, Logic &amp;amp; Verification)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #logic #formal-proofs #quantum-computing&lt;/p&gt;</summary>
   </entry>
 </feed>

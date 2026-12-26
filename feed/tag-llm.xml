@@ -5,61 +5,109 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-llm.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-llm.xml</id>
-  <updated>2026-12-25T06:16:37.044708828+00:00</updated>
+  <updated>2026-12-26T06:04:27.757361094+00:00</updated>
   <entry>
-    <title>PCP Protocol Grants Web-LLMs System Read and Write Access</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-25&amp;item=2026-12-25-32-show-hn-give-any-web"/>
-    <link rel="related" href="https://github.com/thom-heinrich/piratecontextprotocol"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-25-32-show-hn-give-any-web</id>
-    <updated>2026-12-22T20:11:22Z</updated>
-    <summary type="html">&lt;p&gt;This submission introduces PCP, a project enabling web-based large language models to obtain local read and write access via a shared link.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://github.com/thom-heinrich/piratecontextprotocol&quot;&gt;Show HN (Trending Repos &amp;amp; Tools)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #trending-repo #llm&lt;/p&gt;</summary>
+    <title>LLMs write deterministic loop weights to solve complex maze benchmarks</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-12-looped-weight-space-programming-llm"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.41432"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-12-looped-weight-space-programming-llm</id>
+    <updated>2026-12-23T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;The authors propose looped weight-space programming, where a large language model explicitly writes single algorithmic step operations directly into the weight parameters of a transformer block. A looped transformer repeats this single block dynamically, executing deterministic steps across varying input lengths. On the Maze-Hard benchmark, a written 20K parameter transformer achieves 100% accuracy and generalizes up to $100,000 \times 100,000$ mazes, whereas standard gradient descent training fails completely.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.41432&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #ml-theory&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>DUPLEX reduces edge-cloud communication by 92.6 percent using differential privacy</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-25&amp;item=2026-12-25-07-utility-guided-knowledge-sharing-for"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.41260"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-25-07-utility-guided-knowledge-sharing-for</id>
-    <updated>2026-12-24T17:04:47+00:00</updated>
-    <summary type="html">&lt;p&gt;DUPLEX is a differentially private edge-to-cloud knowledge distillation framework where clients extract knowledge from small local models into lightweight proxies using dynamic second-order subspace selection. The edge controller uses local loss predictions to select candidate parameter updates under a privacy noise constraint before uploading indices and proxy weights. On cloud models, DUPLEX-Half increases mean ROUGE-L by 5.03 points over FedSVD while drastically decreasing network communication overhead.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.41260&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #decision-theory #llm&lt;/p&gt;</summary>
+    <title>RSI-Galaxy framework enhances agent tool execution via recursive self-improvement</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-22-rsi-galaxy-evolve-scale-and"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.41368"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-22-rsi-galaxy-evolve-scale-and</id>
+    <updated>2026-12-23T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;The authors introduce RSI-Galaxy, a recursive self-improvement framework for general LLM agent execution harnesses. The pipeline uses modular evolution, large-scale MCP task aggregation, and supervised fine-tuning distillation to embed complex environment interactions directly into models like Qwen3.6-27B. Experiments demonstrate significant accuracy improvements on AutomationBench, MCPMark, and SkillsBench alongside a reduction in median interaction turns.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.41368&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #combinatorics #agents #llm&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>NDGuard Resolves Silent LLM Inference Nondeterminism on Edge NPUs</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-25&amp;item=2026-12-25-15-ndguard-detecting-and-fixing-llm"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.40881"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-25-15-ndguard-detecting-and-fixing-llm</id>
-    <updated>2026-12-24T12:18:36+00:00</updated>
-    <summary type="html">&lt;p&gt;This paper reveals that greedy LLM decoding on Qualcomm Hexagon mobile NPUs suffers from silent non-determinism caused by timing races inside NPU matrix multiplication hand-offs. The authors present NDGuard, a monitoring proxy and fix that detects and resolves temperature-induced answer variance across chip generations. Applying their patch eliminates output randomness across thousands of test steps with a minor 6-10% latency penalty.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40881&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #inference #llm&lt;/p&gt;</summary>
+    <title>Rogue Tool Enables Open Weight Language Model Editing without Refusal Vectors</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-32-show-hn-rogue-edit-open"/>
+    <link rel="related" href="https://github.com/italianconcerto/roguelm"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-32-show-hn-rogue-edit-open</id>
+    <updated>2026-12-25T17:48:18Z</updated>
+    <summary type="html">&lt;p&gt;Rogue is a software tool developed for editing open-weight language models without relying on refusal vectors.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://github.com/italianconcerto/roguelm&quot;&gt;Show HN (Trending Repos &amp;amp; Tools)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #trending-repo #llm&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Hybrid Framework Enhances FAERS Pharmacovigilance Using Agentic LLMs</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-25&amp;item=2026-12-25-16-scalable-deterministic-and-agentic-investigation"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.41316"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-25-16-scalable-deterministic-and-agentic-investigation</id>
-    <updated>2026-12-24T17:42:26+00:00</updated>
-    <summary type="html">&lt;p&gt;Researchers introduced a scalable framework combining deterministic statistical metrics with multi-agent large language models to analyze FDA Adverse Event Reporting System (FAERS) data. The platform automates candidate signal detection, multi-dimensional profiling, and verification against biomedical literature like PubMed. Across 5,223 hematologic cancer signals, the agentic system demonstrated scalable automated validation, showing weak correlation between raw statistical strength and actual literature support.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.41316&quot;&gt;arXiv Quantitative Biology &amp;amp; Materials (q-bio, mtrl-sci)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #bioinformatics #ml-theory #agents #llm&lt;/p&gt;</summary>
+    <title>Article Explores Harmful Attractor States in Large Language Models</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-42-evil-attractor-states-in-llms"/>
+    <link rel="related" href="https://www.lesswrong.com/posts/Ya4d5kYsj4Epxo4W9/evil-attractor-states-in-llms"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-42-evil-attractor-states-in-llms</id>
+    <updated>2026-12-25T23:17:07Z</updated>
+    <summary type="html">&lt;p&gt;This post discusses the phenomenon of attractor states within large language model representations that degrade system safety or behavior.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.lesswrong.com/posts/Ya4d5kYsj4Epxo4W9/evil-attractor-states-in-llms&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Benchmark Tests Constant Time Security in LLM Generated Post Quantum Cryptography</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-25&amp;item=2026-12-25-17-cryptoctbench-can-llms-write-correct"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/3486"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-25-17-cryptoctbench-can-llms-write-correct</id>
-    <updated>2026-12-20T09:23:15+00:00</updated>
-    <summary type="html">&lt;p&gt;The authors created CryptoCTBench to assess whether LLMs write correct and constant-time C implementations for post-quantum (ML-KEM-768) and lightweight (Ascon) standards. Testing 780 code samples across 13 model setups revealed that while flagship models reliably generate functionally correct code, nearly half of the correct outputs introduce timing vulnerabilities due to secret-dependent division operations. Additionally, passing self-tests in weaker models frequently masked severe underlying cipher breakages.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3486&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #post-quantum #neuroscience #llm&lt;/p&gt;</summary>
+    <title>Grug Brained AI Developer text outlines simplistic LLM engineering guidelines</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-52-the-grug-brained-ai-developer"/>
+    <link rel="related" href="https://blog.remote-mcp.com/p/the-grug-brained-ai-developer-an-e3a"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-52-the-grug-brained-ai-developer</id>
+    <updated>2026-12-25T15:10:08+00:00</updated>
+    <summary type="html">&lt;p&gt;This article discusses practical and simplified software engineering principles applied to building large language model applications.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://blog.remote-mcp.com/p/the-grug-brained-ai-developer-an-e3a&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #software-architecture&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>LightHW Benchmark Standardizes Lightweight Cryptographic Hardware Metrics</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-25&amp;item=2026-12-25-27-sok-lightweight-cryptography-hardware-from"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/3519"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-25-27-sok-lightweight-cryptography-hardware-from</id>
-    <updated>2026-12-21T22:26:30+00:00</updated>
-    <summary type="html">&lt;p&gt;This Systematization of Knowledge introduces LightHW, a normalized machine-readable dataset containing 1312 published ASIC and FPGA implementations of lightweight block ciphers and Ascon. The paper performs a reproducibility audit showing severe reporting gaps in hardware security literature and validates data by re-synthesizing 34 open-source designs. Based on these findings, the authors propose LIGHTREP, a reporting checklist to standardize lightweight hardware security evaluation.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3519&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #llm&lt;/p&gt;</summary>
+    <title>CrossCraft Uncovers Cross-Carrier Composition Vulnerabilities in LLM Agents</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-72-cross-carrier-composition-attacks-a"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.41397"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-72-cross-carrier-composition-attacks-a</id>
+    <updated>2026-12-24T18:37:23+00:00</updated>
+    <summary type="html">&lt;p&gt;Researchers introduced CrossCraft, an automated framework demonstrating cross-carrier composition attacks on pluggable LLM agent harnesses. By combining individually harmless modifications across memory, skills, and tools, attacks succeeded in 50.8% of test runs while evading existing detectors.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.41397&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #ml-theory #llm #agents&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Study Probe Reveals LLM Susceptibility to Retracted and Fraudulent Papers</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-25&amp;item=2026-12-25-76-how-llms-deal-with-fraudulent"/>
-    <link rel="related" href="https://www.science.org/content/blog-post/how-llms-deal-fraudulent-papers"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-25-76-how-llms-deal-with-fraudulent</id>
-    <updated>2026-12-25T06:16:37.044708828+00:00</updated>
-    <summary type="html">&lt;p&gt;A continuous probe evaluation evaluated how large language models (LLMs) ingest and process corrupted scientific literature. Researchers introduced a probe corpus of 42 retracted, fraudulent, and pseudoscientific papers along with a single-shot scoring methodology to evaluate model engagement. The study demonstrates that models frequently accept and build upon fraudulent premises without detecting underlying flaws.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.science.org/content/blog-post/how-llms-deal-fraudulent-papers&quot;&gt;In the Pipeline (Derek Lowe — Drug Discovery &amp;amp; Chemistry)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #databases #agents #rag #llm&lt;/p&gt;</summary>
+    <title>Three-Term Master Law Bounds Quantization Decision Flips in LLMs</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-75-how-many-bits-does-intelligence"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.40897"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-75-how-many-bits-does-intelligence</id>
+    <updated>2026-12-24T12:30:26+00:00</updated>
+    <summary type="html">&lt;p&gt;Researchers decoupled computation drift from representation loss in low-bit LLM quantization using associative fixed-point integer accumulation over columnar Radix-16 INT4 bit-planes. They derived a closed-form Three-Term Master Law that predicts minimum average bit-widths to control per-sample decision flips based on encoding efficiency, Fisher curvature, and margin geometry. Evaluation across six open LLMs demonstrated that exact diagonal Fisher water-filling significantly reduces KL divergence and eliminates performance degradation in 2-slice configurations.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40897&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #computer-architecture #llm&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Digital Twins of Swiss Politicians and Voters Predict Referendum Outcomes accurately</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-28-silicon-politics-predicting-the-referendum"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.41197"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-28-silicon-politics-predicting-the-referendum</id>
+    <updated>2026-12-24T16:14:22+00:00</updated>
+    <summary type="html">&lt;p&gt;Researchers built LLM-based digital twins of Swiss parliamentarians and voters from public posts to measure political positions on a shared scale. Tested against actual Swiss referendum results, the politician twins predicted parliamentary votes with 83-86% accuracy, while aggregated voter twins predicted national referendum results within 5 to 8 percentage points.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.41197&quot;&gt;arXiv Economics (econ.EM, econ.GN, econ.TH)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #macroeconomics #llm&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Controlled Deletion Audit Exposes Persistent Data Residue in Agent Memory</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-57-decomposing-the-residue-of-deletion"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.41075"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-57-decomposing-the-residue-of-deletion</id>
+    <updated>2026-12-24T14:47:52+00:00</updated>
+    <summary type="html">&lt;p&gt;This paper introduces Remnant, an audit framework designed to evaluate data residue following deletion requests in LLM agent memory systems. Using 200 synthetic user profiles on a 27B open-weight model, the authors categorized residual memory into copy, lineage, and inferential components. Results show that complete dependency cascading removes direct copies, but indirect clues allow readers to recover deleted facts in up to 98.5% of cases.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.41075&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #llm&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>CoVEvoAgent Enables Traceable Genomic Surveillance for SARS-CoV-2</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-66-covevoagent-linking-a-quantitative-protein"/>
+    <link rel="related" href="https://www.biorxiv.org/content/10.64898/2026.12.17.774799v1?rss=1"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-66-covevoagent-linking-a-quantitative-protein</id>
+    <updated>2026-12-25T00:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;CoVEvoAgent integrates a specialized protein language model with an auditable reporting agent to track SARS-CoV-2 variant mutations. The model predicts binding affinity and antibody escape while the LLM reporting layer enforces 99.8% tool-traced numerical accuracy.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.biorxiv.org/content/10.64898/2026.12.17.774799v1?rss=1&quot;&gt;bioRxiv Bioinformatics Preprints&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #bioinformatics #genomics-proteins #llm&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Spectra-Expert framework extracts structured FTIR spectroscopy data using LLMs</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-26-spectra-expert-a-literature-derived"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.41290"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-26-spectra-expert-a-literature-derived</id>
+    <updated>2026-12-24T17:23:38+00:00</updated>
+    <summary type="html">&lt;p&gt;The authors developed Spectra-Expert, an LLM-based framework to build a structured database of FTIR spectral assignments from materials science literature. Analyzing 7,907 open-access PDFs focused on carbon nanomaterials, the system verified 64,280 properties to yield 65,595 numerical FTIR observations. The resulting platform enables evidence-based spectrum analysis and direct retrieval of literature references.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.41290&quot;&gt;arXiv Quantitative Biology &amp;amp; Materials (q-bio, mtrl-sci)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #materials-science #llm&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>REFORGE Optimizes KV Management for Generative Recommendation Serving</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-65-reforge-underline-re-thinking-kv"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.40988"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-65-reforge-underline-re-thinking-kv</id>
+    <updated>2026-12-24T13:46:23+00:00</updated>
+    <summary type="html">&lt;p&gt;REFORGE improves generative recommendation serving efficiency by differentiating action-KV and item-KV handling. It reuses action-KVs across local windows, selectively recomputes item-KVs, and optimizes NPU hardware configurations to boost throughput by $3.035\times$.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40988&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #computer-architecture #llm&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Fine-Tuned Small LLM with RAG Improves Network Configuration Accuracy</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-55-refine-rag-based-llm-framework"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.41101"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-55-refine-rag-based-llm-framework</id>
+    <updated>2026-12-24T15:11:43+00:00</updated>
+    <summary type="html">&lt;p&gt;This study presents REFINE, a framework combining a fine-tuned Meta-Llama-3.1-8B model with Retrieval-Augmented Generation (RAG) to generate network configuration commands. Evaluated in a network simulator, the architecture achieved over 95% accuracy for IP addressing and up to 92.8% for routing configurations. The results highlight that task-targeted prompt partitioning significantly boosts performance in complex network management scenarios.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.41101&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #networking #rag #llm&lt;/p&gt;</summary>
   </entry>
 </feed>

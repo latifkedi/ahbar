@@ -5,5 +5,21 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-zkp.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-zkp.xml</id>
-  <updated>2026-12-25T06:16:37.044708828+00:00</updated>
+  <updated>2026-12-26T06:04:27.757361094+00:00</updated>
+  <entry>
+    <title>Fixed-depth Lucas primality test mitigates leakage amplification in RSA prime generation</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-07-fixed-depth-lucas-primality-testing"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/3590"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-07-fixed-depth-lucas-primality-testing</id>
+    <updated>2026-12-23T15:53:25+00:00</updated>
+    <summary type="html">&lt;p&gt;The authors introduce FDLucas and FDTrLucas, primality testing algorithms designed to eliminate side-channel leakage variance caused by fluctuating 2-adic evaluation depths in the Miller--Rabin test. By introducing a global constraint on the Jacobi symbol $(\frac{-D}{n})=-1$, the algorithms fix the evaluation depth to one while maintaining rigorous soundness error bounds. For any composite $n$ with smallest prime factor $p_{\min}(n)\geq 7$, the soundness error bound is proven to be below $1/4+0.91/(p_{\min}(n)-2)$, approaching Miller--Rabin efficiency without its structural vulnerability.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3590&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Zero-Knowledge Spot Checks Enable On-Chain LLM Verification</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-77-spot-check-proofs-for-llm"/>
+    <link rel="related" href="https://ethresear.ch/t/spot-check-proofs-for-llm-inference-one-random-token-position-proven-whole-checked-on-chain/26523"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-77-spot-check-proofs-for-llm</id>
+    <updated>2026-12-23T06:25:44+00:00</updated>
+    <summary type="html">&lt;p&gt;This research introduces a zero-knowledge proof framework for verifying LLM inference by checking a single, randomly chosen token position across all model layers. Generated in 0.68 seconds on two CPU cores, the 379 KB proof hides weight values and is verified on-chain via an Ethereum smart contract in 7.6 ms. Spot-checking a single position reliably detects model substitution or quantization while imposing low prover overhead relative to standard CPU serving.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/spot-check-proofs-for-llm-inference-one-random-token-position-proven-whole-checked-on-chain/26523&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #zkp #inference #agents&lt;/p&gt;</summary>
+  </entry>
 </feed>
