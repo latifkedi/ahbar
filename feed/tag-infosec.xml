@@ -5,29 +5,29 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-infosec.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-infosec.xml</id>
-  <updated>2026-12-26T06:04:27.757361094+00:00</updated>
+  <updated>2026-12-27T02:39:09.315403682+00:00</updated>
   <entry>
-    <title>Linux distributions release critical security updates for multiple packages</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-25-security-updates-for-friday"/>
-    <link rel="related" href="https://lwn.net/Articles/1116495/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-25-security-updates-for-friday</id>
-    <updated>2026-12-25T14:24:02+00:00</updated>
-    <summary type="html">&lt;p&gt;Debian, Fedora, Mageia, SUSE, and Ubuntu have issued security updates for numerous software packages. Key packages updated include the Linux kernel, Firefox, Samba, Expat, and Helm.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1116495/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #infosec&lt;/p&gt;</summary>
+    <title>Linux distributions patch critical security flaws in core system packages</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-05-security-updates-for-thursday"/>
+    <link rel="related" href="https://lwn.net/Articles/1116405/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-05-security-updates-for-thursday</id>
+    <updated>2026-12-24T14:03:54+00:00</updated>
+    <summary type="html">&lt;p&gt;Multiple Linux distributions including AlmaLinux, Debian, Fedora, Mageia, Oracle, SUSE, and Ubuntu have released security updates addressing vulnerabilities in key components. Affected packages include the Linux kernel, glibc, nodejs, python, haproxy, and shadow-utils. System administrators are advised to update affected repositories to mitigate potential exploit vectors across server and desktop environments.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1116405/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #python #databases #infosec&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Backdoor discovered in Debian anacron package versions 2.3-46 to 2.3-53</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-15-anacron-backdoor-discovered-in-debian"/>
-    <link rel="related" href="https://lwn.net/Articles/1116500/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-15-anacron-backdoor-discovered-in-debian</id>
-    <updated>2026-12-25T17:18:31+00:00</updated>
-    <summary type="html">&lt;p&gt;A backdoor was identified in the Debian package for `anacron`, affecting versions 2.3-46 through 2.3-53 after being inserted in December 2025 under the guise of a bug fix. A detection script in Python was released alongside updates for Ubuntu, while official Debian Security Advisories remain pending at publication time.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1116500/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #python #infosec&lt;/p&gt;</summary>
+    <title>Post-quantum signature benchmark evaluates candidate performance across AWS instances</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-07-performance-analysis-of-additional-signatures"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/3596"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-07-performance-analysis-of-additional-signatures</id>
+    <updated>2026-12-23T21:26:43+00:00</updated>
+    <summary type="html">&lt;p&gt;This empirical study evaluates NIST Round 3 post-quantum signature candidates across 293 parameter sets using liboqs on AWS EC2 instances. Among primary standards, ML-DSA-44 demonstrated the fastest key generation, ML-DSA-44-extmu achieved the fastest signing, and Falcon-512 held the lowest verification latency. For alternative candidates, MAYO-2 delivered the lowest overall signing and verification execution times.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3596&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #post-quantum #infosec&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>AES integration secures off-chain storage layer for three-tier IoT frameworks</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-47-an-aes-based-secured-off"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.41093"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-47-an-aes-based-secured-off</id>
-    <updated>2026-12-24T15:06:10+00:00</updated>
-    <summary type="html">&lt;p&gt;This study proposes incorporating AES-128/256 encryption in CTR or GCM mode into the Tier 3 off-chain storage layer of IoT-blockchain frameworks. Using existing public-key infrastructure for key management, simulations in ns-3 and Contiki-NG/Cooja show acceptable cryptographic overheads for constrained devices. AES-128 and AES-256 introduce low overhead ranges ($1.7-2.2\%$ and $2.0-2.5\%$ respectively) while securing plaintext payloads.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.41093&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #consensus #infosec&lt;/p&gt;</summary>
+    <title>CVE Release Timing Across Timezones Affects Vulnerability Dwell Times</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-15-larson-how-does-your-timezone"/>
+    <link rel="related" href="https://lwn.net/Articles/1116171/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-15-larson-how-does-your-timezone</id>
+    <updated>2026-12-23T14:37:56+00:00</updated>
+    <summary type="html">&lt;p&gt;Seth Larson analyzed vulnerability dwell times to measure how publication days impact patch timing across different global time zones. Publishing CVEs late in the week creates disproportionate delays because some regions enter the weekend before responding, making early-to-mid week releases optimal.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1116171/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #python #infosec #software-architecture&lt;/p&gt;</summary>
   </entry>
 </feed>

@@ -5,37 +5,37 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-post-quantum.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-post-quantum.xml</id>
-  <updated>2026-12-26T06:04:27.757361094+00:00</updated>
+  <updated>2026-12-27T02:39:09.315403682+00:00</updated>
   <entry>
-    <title>First flexible setup-free broadcast encryption scheme constructed from plain LWE</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-27-broadcast-encryption-from-plain-learning"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/3383"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-27-broadcast-encryption-from-plain-learning</id>
-    <updated>2026-12-15T06:43:35+00:00</updated>
-    <summary type="html">&lt;p&gt;This paper presents the first broadcast encryption scheme based strictly on the plain Learning With Errors (LWE) assumption. The scheme produces ciphertexts of size $\sqrt{|S|} \cdot \mathsf{poly}(\lambda)$ for user set $S$ and security parameter $\lambda$. It supports flexible setup-free deployment where users generate their own keys without a central trusted authority, achieving adaptive security under standard post-quantum hardness assumptions.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3383&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #post-quantum&lt;/p&gt;</summary>
+    <title>LPMGen Automates Vectorized NTT Multiplication for Lattice Cryptography</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-47-lpmgen-generating-vectorized-ntt-based"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.41018"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-47-lpmgen-generating-vectorized-ntt-based</id>
+    <updated>2026-12-24T14:07:02+00:00</updated>
+    <summary type="html">&lt;p&gt;LPMGen automatically generates AVX2 and AVX-512 code with C and Jasmin backends for NTT-based polynomial multiplication in post-quantum cryptography. It optimizes coefficient layouts and modular reductions across forward, pointwise, and inverse NTT stages using a joint cost model and an autotuning engine. Across 23 dimension-modulus pairs, the generated code achieves up to 20.4% cycle count reductions relative to handwritten assembly benchmarks for ML-KEM and ML-DSA.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.41018&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #post-quantum #compilers&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>SEACAST Delivers Post-Quantum Ethereum Messages Under Tight Latency Limits</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-87-efficient-networking-for-a-post"/>
-    <link rel="related" href="https://ethresear.ch/t/efficient-networking-for-a-post-quantum-slot/26514"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-87-efficient-networking-for-a-post</id>
-    <updated>2026-12-22T12:50:01+00:00</updated>
-    <summary type="html">&lt;p&gt;Post-quantum hash-based signatures on Ethereum significantly increase payload sizes to several megabytes and eliminate low-cost aggregation. Simulating a 1,000-node network across diverse bandwidth tiers revealed that SEACAST successfully delivered all message types to every bandwidth tier within slot deadlines. Other setups, like Gossipsub-Plus, failed to consistently deliver payloads in time to low-bandwidth home nodes.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/efficient-networking-for-a-post-quantum-slot/26514&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #networking #post-quantum&lt;/p&gt;</summary>
+    <title>Post-quantum signature benchmark evaluates candidate performance across AWS instances</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-07-performance-analysis-of-additional-signatures"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/3596"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-07-performance-analysis-of-additional-signatures</id>
+    <updated>2026-12-23T21:26:43+00:00</updated>
+    <summary type="html">&lt;p&gt;This empirical study evaluates NIST Round 3 post-quantum signature candidates across 293 parameter sets using liboqs on AWS EC2 instances. Among primary standards, ML-DSA-44 demonstrated the fastest key generation, ML-DSA-44-extmu achieved the fastest signing, and Falcon-512 held the lowest verification latency. For alternative candidates, MAYO-2 delivered the lowest overall signing and verification execution times.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3596&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #post-quantum #infosec&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Post-Quantum Signature Minting Exposes Bottlenecks on X Layer Rollup</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-67-a-dos-with-no-attacker"/>
-    <link rel="related" href="https://ethresear.ch/t/a-dos-with-no-attacker-two-inscription-mints-left-x-layer-128-mb-behind/26545"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-67-a-dos-with-no-attacker</id>
-    <updated>2026-12-25T16:01:32+00:00</updated>
-    <summary type="html">&lt;p&gt;Analysis of post-quantum signature minting on X Layer reveals operational bottlenecks caused by large data availability footprints. Compressed ML-DSA-65 transactions required 26.7 times more data than ECDSA, leading to 128 MB of unposted state data due to sub-optimal L2 fee configuration.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/a-dos-with-no-attacker-two-inscription-mints-left-x-layer-128-mb-behind/26545&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #post-quantum&lt;/p&gt;</summary>
+    <title>Analysis reveals verification cost bounds for frame transactions under EIP-8141</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-77-what-does-a-post-quantum"/>
+    <link rel="related" href="https://ethresear.ch/t/what-does-a-post-quantum-transfer-cost-under-eip-8141-and-how-much-of-it-is-verification/26501"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-77-what-does-a-post-quantum</id>
+    <updated>2026-12-21T17:25:40+00:00</updated>
+    <summary type="html">&lt;p&gt;This empirical evaluation measures execution times and gas costs for signature verification schemes under Ethereum&amp;apos;s proposed EIP-8141 frame transaction model. The benchmark compares standard secp256k1 against post-quantum and alternative curves like leanSPHINCS, P-384, and P-521 across multiple CPU architectures. The analysis shows how gas floor rules absorb smaller verification costs while larger proofs directly drive transaction fees.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/what-does-a-post-quantum-transfer-cost-under-eip-8141-and-how-much-of-it-is-verification/26501&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #rust #post-quantum #cryptography&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Ruby 4.1 release introduces post-quantum cryptography and ZJIT improvements</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-05-ruby-4-1-released"/>
-    <link rel="related" href="https://lwn.net/Articles/1116502/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-05-ruby-4-1-released</id>
-    <updated>2026-12-25T17:25:31+00:00</updated>
-    <summary type="html">&lt;p&gt;Ruby version 4.1.0 has been released as part of the project&amp;apos;s annual Christmas release cycle. The update features reduced overall memory usage and adds native support for post-quantum cryptography protocols. Additionally, it brings parallel execution enhancements and performance upgrades to ZJIT, the just-in-time compiler originally introduced in Ruby 4.0.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1116502/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #compilers #post-quantum&lt;/p&gt;</summary>
+    <title>Codeless Ethereum Account Design Enables Post-Quantum Migration Without Delegation</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-67-post-quantum-codeless-eoas-and"/>
+    <link rel="related" href="https://ethresear.ch/t/post-quantum-codeless-eoas-and-a-simple-clean-migration-path-for-existing-accounts/26508"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-67-post-quantum-codeless-eoas-and</id>
+    <updated>2026-12-21T22:17:31+00:00</updated>
+    <summary type="html">&lt;p&gt;A signature replacement mechanism is proposed for Ethereum to transition Externally Owned Accounts (EOAs) to post-quantum security without using smart contract delegation code. By utilizing frame transactions defined in EIP-8141, signatures are carried within PROOF frames, allowing new addresses to derive directly from post-quantum keys while existing accounts store updated public keys in a protocol keystore. This framework retains compatibility with EIP-7702 delegation mechanisms and maintains support for `ecrecover` workflows across generic post-quantum signature schemes like ML-DSA.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/post-quantum-codeless-eoas-and-a-simple-clean-migration-path-for-existing-accounts/26508&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #post-quantum #smart-contracts&lt;/p&gt;</summary>
   </entry>
 </feed>

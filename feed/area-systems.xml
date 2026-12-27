@@ -5,77 +5,77 @@
   <link href="https://latifkedi.github.io/ahbar/feed/area-systems.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/area-systems.xml</id>
-  <updated>2026-12-26T06:04:27.757361094+00:00</updated>
+  <updated>2026-12-27T02:39:09.315403682+00:00</updated>
   <entry>
-    <title>Linux distributions release critical security updates for multiple packages</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-25-security-updates-for-friday"/>
-    <link rel="related" href="https://lwn.net/Articles/1116495/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-25-security-updates-for-friday</id>
-    <updated>2026-12-25T14:24:02+00:00</updated>
-    <summary type="html">&lt;p&gt;Debian, Fedora, Mageia, SUSE, and Ubuntu have issued security updates for numerous software packages. Key packages updated include the Linux kernel, Firefox, Samba, Expat, and Helm.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1116495/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #infosec&lt;/p&gt;</summary>
+    <title>Linux distributions patch critical security flaws in core system packages</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-05-security-updates-for-thursday"/>
+    <link rel="related" href="https://lwn.net/Articles/1116405/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-05-security-updates-for-thursday</id>
+    <updated>2026-12-24T14:03:54+00:00</updated>
+    <summary type="html">&lt;p&gt;Multiple Linux distributions including AlmaLinux, Debian, Fedora, Mageia, Oracle, SUSE, and Ubuntu have released security updates addressing vulnerabilities in key components. Affected packages include the Linux kernel, glibc, nodejs, python, haproxy, and shadow-utils. System administrators are advised to update affected repositories to mitigate potential exploit vectors across server and desktop environments.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1116405/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #python #databases #infosec&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Three-Term Master Law Bounds Quantization Decision Flips in LLMs</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-75-how-many-bits-does-intelligence"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.40897"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-75-how-many-bits-does-intelligence</id>
-    <updated>2026-12-24T12:30:26+00:00</updated>
-    <summary type="html">&lt;p&gt;Researchers decoupled computation drift from representation loss in low-bit LLM quantization using associative fixed-point integer accumulation over columnar Radix-16 INT4 bit-planes. They derived a closed-form Three-Term Master Law that predicts minimum average bit-widths to control per-sample decision flips based on encoding efficiency, Fisher curvature, and margin geometry. Evaluation across six open LLMs demonstrated that exact diagonal Fisher water-filling significantly reduces KL divergence and eliminates performance degradation in 2-slice configurations.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40897&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #computer-architecture #llm&lt;/p&gt;</summary>
+    <title>Linux Distributions Release Security Updates for Core System Packages</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-25-security-updates-for-wednesday"/>
+    <link rel="related" href="https://lwn.net/Articles/1116170/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-25-security-updates-for-wednesday</id>
+    <updated>2026-12-23T14:11:12+00:00</updated>
+    <summary type="html">&lt;p&gt;Multiple Linux distributions including AlmaLinux, Debian, and Fedora have published security updates for a broad array of packages. The updates address vulnerabilities in core system software such as glibc, the Linux kernel, httpd, OCaml, and Node.js. System administrators are advised to update affected packages through standard package managers.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1116170/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #python #compilers #databases&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>REFORGE Optimizes KV Management for Generative Recommendation Serving</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-65-reforge-underline-re-thinking-kv"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.40988"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-65-reforge-underline-re-thinking-kv</id>
-    <updated>2026-12-24T13:46:23+00:00</updated>
-    <summary type="html">&lt;p&gt;REFORGE improves generative recommendation serving efficiency by differentiating action-KV and item-KV handling. It reuses action-KVs across local windows, selectively recomputes item-KVs, and optimizes NPU hardware configurations to boost throughput by $3.035\times$.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40988&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #computer-architecture #llm&lt;/p&gt;</summary>
+    <title>28nm tactile processor achieves 4.6ms reaction loop for robotic hands</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-35-a-28nm-tactile-to-control"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.40755"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-35-a-28nm-tactile-to-control</id>
+    <updated>2026-12-24T10:55:09+00:00</updated>
+    <summary type="html">&lt;p&gt;This paper presents a 28nm tactile-to-control processor for low-latency robotic hand control using vision and taxel-array inputs. The architecture combines morphology-aware pruning for 1kHz contact monitoring, reconfigurable streaming-to-sparse dataflow reducing on-chip buffering by 3.3$\times$, and QP-based force control. The prototype achieves a 4.6ms, 1.4mJ control loop at 0.9V/520MHz, yielding 62$\times$ higher energy efficiency than flagship AI MCUs.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40755&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #robotics&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Fine-Tuned Small LLM with RAG Improves Network Configuration Accuracy</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-55-refine-rag-based-llm-framework"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.41101"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-55-refine-rag-based-llm-framework</id>
-    <updated>2026-12-24T15:11:43+00:00</updated>
-    <summary type="html">&lt;p&gt;This study presents REFINE, a framework combining a fine-tuned Meta-Llama-3.1-8B model with Retrieval-Augmented Generation (RAG) to generate network configuration commands. Evaluated in a network simulator, the architecture achieved over 95% accuracy for IP addressing and up to 92.8% for routing configurations. The results highlight that task-targeted prompt partitioning significantly boosts performance in complex network management scenarios.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.41101&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #networking #rag #llm&lt;/p&gt;</summary>
+    <title>SpectraSim Microarchitectural Simulator Accurately Models Modern GPU Ray Tracing</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-45-spectrasim-characterizing-and-modeling-modern"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.40742"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-45-spectrasim-characterizing-and-modeling-modern</id>
+    <updated>2026-12-24T10:45:31+00:00</updated>
+    <summary type="html">&lt;p&gt;This paper presents SpectraSim, a cycle-level microarchitectural simulator designed for NVIDIA L40 GPUs based on model-guided reverse-engineering. The framework revealed key hardware behaviors, such as TPC-shared 16-entry L0 caches, 7-bit virtual-address XOR dual-L1 routing, and live-state overheads. In evaluations across LumiBench scenes, SpectraSim achieved a 100% per-ray hit/miss agreement and reduced warm dispatch-time mean absolute percentage error (MAPE) to 6.72% on non-procedural scenes.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40742&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Backdoor discovered in Debian anacron package versions 2.3-46 to 2.3-53</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-15-anacron-backdoor-discovered-in-debian"/>
-    <link rel="related" href="https://lwn.net/Articles/1116500/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-15-anacron-backdoor-discovered-in-debian</id>
-    <updated>2026-12-25T17:18:31+00:00</updated>
-    <summary type="html">&lt;p&gt;A backdoor was identified in the Debian package for `anacron`, affecting versions 2.3-46 through 2.3-53 after being inserted in December 2025 under the guise of a bug fix. A detection script in Python was released alongside updates for Ubuntu, while official Debian Security Advisories remain pending at publication time.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1116500/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #python #infosec&lt;/p&gt;</summary>
+    <title>Rill Reclaims MicroVM Memory and Eliminates Stalls During LLM Agent Pauses</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-55-rill-reclaiming-memory-from-live"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.40713"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-55-rill-reclaiming-memory-from-live</id>
+    <updated>2026-12-24T10:11:46+00:00</updated>
+    <summary type="html">&lt;p&gt;Rill is a host and guest-host memory manager designed for live agent microVMs that idle during language model inference calls. It integrates MGLRU page generations on the host with per-VM activity, invalidates TLB entries in batches, writes compressed cold pages to SSDs via sequential logs, and uses layout-aware guest allocations to maintain intact 2 MiB huge pages. On a 384-CPU Arm server with 768 VMs, Rill cut tool wait times by up to 25.1% while maintaining zero memory stalls.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40713&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #agents&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Miniature Tracking Devices Enable Real Time Individual Insect Migration Studies</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-35-tiny-trackers-are-unlocking-the"/>
-    <link rel="related" href="https://www.technologyreview.com/2026/12/25/1151688/tiny-trackers-unlocking-lives-insects/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-35-tiny-trackers-are-unlocking-the</id>
-    <updated>2026-12-25T10:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;Researchers are deploying lightweight tracking technology to follow individual migrating insects across long distances. The miniaturized sensors allowed an entomologist to trace a monarch butterfly&amp;apos;s northward migration step-by-step from Florida to Ohio.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.technologyreview.com/2026/12/25/1151688/tiny-trackers-unlocking-lives-insects/&quot;&gt;MIT Technology Review&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; &lt;/p&gt;</summary>
+    <title>HENON CubeSat prepares for deep-space solar storm monitoring mission</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-75-guarding-the-planet-from-solar"/>
+    <link rel="related" href="https://spectrum.ieee.org/guarding-from-solar-storms"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-75-guarding-the-planet-from-solar</id>
+    <updated>2026-12-23T14:00:01+00:00</updated>
+    <summary type="html">&lt;p&gt;European engineers are preparing the HENON CubeSat mission to monitor coronal mass ejections from a distant retrograde orbit around the Sun. The spacecraft will be the first CubeSat to navigate autonomously into deep space using its own propulsion system. Launching aboard Ariane 6, it will provide advanced warnings of severe solar storms to protect infrastructure on Earth.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://spectrum.ieee.org/guarding-from-solar-storms&quot;&gt;IEEE Spectrum (Semiconductors &amp;amp; Hardware)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; &lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Ruby 4.1 release introduces post-quantum cryptography and ZJIT improvements</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-05-ruby-4-1-released"/>
-    <link rel="related" href="https://lwn.net/Articles/1116502/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-05-ruby-4-1-released</id>
-    <updated>2026-12-25T17:25:31+00:00</updated>
-    <summary type="html">&lt;p&gt;Ruby version 4.1.0 has been released as part of the project&amp;apos;s annual Christmas release cycle. The update features reduced overall memory usage and adds native support for post-quantum cryptography protocols. Additionally, it brings parallel execution enhancements and performance upgrades to ZJIT, the just-in-time compiler originally introduced in Ruby 4.0.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1116502/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #compilers #post-quantum&lt;/p&gt;</summary>
+    <title>Microfluidic flow control optimizes direct-to-chip liquid cooling performance</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-85-can-microfluidics-solve-the-biggest"/>
+    <link rel="related" href="https://spectrum.ieee.org/ai-data-center-microfluidics-cooling"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-85-can-microfluidics-solve-the-biggest</id>
+    <updated>2026-12-23T12:17:45+00:00</updated>
+    <summary type="html">&lt;p&gt;This article analyzes how microfluidic components improve direct-to-chip (D2C) liquid cooling systems for high-density compute environments. By precisely metering and distributing coolant directly to high-temperature regions of chips, microfluidic control prevents thermal throttling and structural shutdowns. The approach helps reduce overall data center Power Usage Effectiveness (PUE) ratios under heavy artificial intelligence workloads.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://spectrum.ieee.org/ai-data-center-microfluidics-cooling&quot;&gt;IEEE Spectrum (Semiconductors &amp;amp; Hardware)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; &lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Astrophysicist Develops Techniques to Detect Early Cosmic Stars</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-45-this-astrophysicist-s-techniques-could"/>
-    <link rel="related" href="https://www.technologyreview.com/2026/12/23/1151461/seiji-fujimoto-astrophysicist-reveal-very-first-stars/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-45-this-astrophysicist-s-techniques-could</id>
-    <updated>2026-12-23T10:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;Astrophysicist Seiji Fujimoto developed observational and data processing methodologies designed to capture signals from the early universe&amp;apos;s first generation of stars. The research focuses on high-redshift astronomical imaging analysis. The techniques target the detection of primordial stellar populations.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.technologyreview.com/2026/12/23/1151461/seiji-fujimoto-astrophysicist-reveal-very-first-stars/&quot;&gt;MIT Technology Review&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #astrophysics&lt;/p&gt;</summary>
+    <title>CVE Release Timing Across Timezones Affects Vulnerability Dwell Times</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-15-larson-how-does-your-timezone"/>
+    <link rel="related" href="https://lwn.net/Articles/1116171/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-15-larson-how-does-your-timezone</id>
+    <updated>2026-12-23T14:37:56+00:00</updated>
+    <summary type="html">&lt;p&gt;Seth Larson analyzed vulnerability dwell times to measure how publication days impact patch timing across different global time zones. Publishing CVEs late in the week creates disproportionate delays because some regions enter the weekend before responding, making early-to-mid week releases optimal.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1116171/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #python #infosec #software-architecture&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Robotics Industry Shifts Toward Wheeled Bases for Humanoid Upper Bodies</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-85-humanoid-robots-take-a-step"/>
-    <link rel="related" href="https://spectrum.ieee.org/wheeled-humanoid-robot"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-85-humanoid-robots-take-a-step</id>
-    <updated>2026-12-24T14:00:03+00:00</updated>
-    <summary type="html">&lt;p&gt;Robotics companies are pivoting from fully legged humanoids to upper-body humanoids mounted on wheeled bases to accelerate deployment in structured environments like factories. Legged configurations face adoption barriers due to balancing complexity, poor energy efficiency, high cost, and tipping hazards around workers. Companies like Walden Robotics are targeting industrial automation where wheeled mobility offers sufficient operational coverage with higher reliability.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://spectrum.ieee.org/wheeled-humanoid-robot&quot;&gt;IEEE Spectrum (Semiconductors &amp;amp; Hardware)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #materials-science #robotics&lt;/p&gt;</summary>
+    <title>IEEE Marks 150th Anniversary of Historic Telephone Patent Grant</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-65-ieee-commemorates-150-years-of"/>
+    <link rel="related" href="https://spectrum.ieee.org/ieee-150-years-telephone"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-65-ieee-commemorates-150-years-of</id>
+    <updated>2026-12-24T19:00:03+00:00</updated>
+    <summary type="html">&lt;p&gt;IEEE cohosted a commemorative event at the USPTO headquarters to mark the 150th anniversary of Alexander Graham Bell&amp;apos;s foundational telephone patent. The event featured panel discussions on patent history, debuted virtual museum exhibits, and highlighted Bell&amp;apos;s early contributions to electrical engineering. The proceedings emphasized the historical impact of harmonic telegraphy on modern telecommunications, the internet, and artificial intelligence infrastructure.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://spectrum.ieee.org/ieee-150-years-telephone&quot;&gt;IEEE Spectrum (Semiconductors &amp;amp; Hardware)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; &lt;/p&gt;</summary>
   </entry>
 </feed>

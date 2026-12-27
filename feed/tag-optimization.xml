@@ -5,5 +5,37 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-optimization.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-optimization.xml</id>
-  <updated>2026-12-26T06:04:27.757361094+00:00</updated>
+  <updated>2026-12-27T02:39:09.315403682+00:00</updated>
+  <entry>
+    <title>Adaptive Gradient Descent Outperforms Predetermined Schedules for Smooth Convex Minimization</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-12-adaptive-gradient-descent-breaks-the"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.38130"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-12-adaptive-gradient-descent-breaks-the</id>
+    <updated>2026-12-22T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;The authors propose an adaptive stepsize policy for smooth convex minimization that achieves a convergence rate of $O(T^{-51/40})$. This proves a polynomial separation over the optimal predetermined rate of $O(T^{-s})$ given by the Silver Stepsize Schedule, where $s \approx 1.2716$.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.38130&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #optimization&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Lower Bounds Prove Condition Number Dependency Gaps in Bilevel Optimization</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-62-on-the-condition-number-dependency"/>
+    <link rel="related" href="http://jmlr.org/papers/v27/25-2860.html"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-62-on-the-condition-number-dependency</id>
+    <updated>2026-12-27T02:39:09.315403682+00:00</updated>
+    <summary type="html">&lt;p&gt;This paper establishes new oracle complexity lower bounds for first-order methods on nonconvex strongly-convex bilevel optimization problems. The authors prove an $\Omega(\kappa_y^{5/2} \epsilon^{-2})$ lower bound in terms of the lower-level condition number $\kappa_y$, demonstrating a theoretical gap between bilevel and minimax optimization. Extended lower bounds are also proven for second-order, smooth, convex, and stochastic bilevel settings.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;http://jmlr.org/papers/v27/25-2860.html&quot;&gt;Journal of Machine Learning Research (JMLR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #optimization&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Decentralized Algorithm Achieves Nash Regret Bounds in Markov Potential Games</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-20-fully-online-decentralized-learning-in"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.40623"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-20-fully-online-decentralized-learning-in</id>
+    <updated>2026-12-24T09:00:29+00:00</updated>
+    <summary type="html">&lt;p&gt;This paper presents a fully online, uncoordinated decentralized learning framework for Markov $\alpha$-potential games under single-sample bandit feedback. The algorithm updates policies along visited trajectories using stopping-time and dynamic-tracking techniques. It proves a high-probability time-averaged Nash-gap bound of $\widetilde O(T^{-1/5})$ and a last-iterate bound of $\widetilde O(T^{-1/9})$ without depending on state-space distribution-mismatch constants.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40623&quot;&gt;arXiv Game Theory, Complex Systems &amp;amp; Soc-Phys (cs.GT, nlin.AO, physics.soc-ph)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #decision-theory #agents #optimization&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Method Reduces Dynamic Contracting Problems to Single-Entity Control Models</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-58-optimal-contract-design-without-martingale"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.40115"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-58-optimal-contract-design-without-martingale</id>
+    <updated>2026-12-24T00:35:10+00:00</updated>
+    <summary type="html">&lt;p&gt;This study introduces a reduction method for second-best dynamic optimal contracting problems, mapping them into equivalent single-entity control problems solved via the dynamic programming principle (DPP). The approach extends the principal&amp;apos;s state and control spaces by embedding the agent&amp;apos;s continuation value, bypassing global stochastic differential equations and martingale representation requirements. This framework makes dynamic contracting tractable in discrete-time settings and limiting diffusion models.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40115&quot;&gt;arXiv Quantitative Finance (q-fin.ST, q-fin.MF, q-fin.TR, q-fin.EC)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #quant-finance #optimization #computer-vision&lt;/p&gt;</summary>
+  </entry>
 </feed>

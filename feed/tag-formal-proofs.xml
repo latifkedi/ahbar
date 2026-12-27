@@ -5,13 +5,37 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-formal-proofs.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-formal-proofs.xml</id>
-  <updated>2026-12-26T06:04:27.757361094+00:00</updated>
+  <updated>2026-12-27T02:39:09.315403682+00:00</updated>
   <entry>
-    <title>DQC-SMT Framework Optimizes Distributed Quantum Circuit Mapping via SMT Solving</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-84-dqc-smt-smt-based-optimization"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.39405"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-84-dqc-smt-smt-based-optimization</id>
-    <updated>2026-12-23T16:00:19+00:00</updated>
-    <summary type="html">&lt;p&gt;The authors developed DQC-SMT, an SMT-based framework for joint constrained optimization and formal verification in distributed quantum computing. The encoding formalizes qubit placement, gate scheduling, communication costs, and dynamic entanglement generation into Z3 solver constraints. Experiments show lower peak memory usage, faster optimization runtimes, and verified bounds on latency and execution deadlines.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.39405&quot;&gt;arXiv CS (Formal Languages, Logic &amp;amp; Verification)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #logic #formal-proofs #quantum-computing&lt;/p&gt;</summary>
+    <title>Monograph Quantifies Inefficiency Floor and Bounds in Costly Information Markets</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-38-the-price-of-being-right"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.40434"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-38-the-price-of-being-right</id>
+    <updated>2026-12-24T06:49:26+00:00</updated>
+    <summary type="html">&lt;p&gt;This monograph derives four theoretical laws establishing equilibrium lower bounds on market inefficiency when acquiring information is costly. Under the instrumental-value hypothesis, aggregate risk tolerance multiplied by the squared Sharpe ratio of the price error is lower-bounded by twice the information expenditure. Additional bounds analyze equilibrium floors under finite-capacity channels, strategic continuous trading limits with a mandatory $1/3$ unresolved prior variance floor, and sustainable fixed charge limits.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40434&quot;&gt;arXiv Quantitative Finance (q-fin.ST, q-fin.MF, q-fin.TR, q-fin.EC)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #quant-finance #formal-proofs #decision-theory&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Mathematicians Prove Linear Upper Bound for Matrix Algebra Length Conjecture</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-13-a-linear-upper-bound-in"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.41381"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-13-a-linear-upper-bound-in</id>
+    <updated>2026-12-24T18:29:45+00:00</updated>
+    <summary type="html">&lt;p&gt;This paper resolves key aspects of Paz&amp;apos;s length conjecture by establishing a linear upper bound on the generator length for full matrix algebras. Using word-space growth estimates and algebraic quotient actions, the authors prove $\ell(S)\le (3/\sqrt{2})n-2$ and verify the proofs mechanically in Lean 4.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.41381&quot;&gt;arXiv Mathematics (NT, CO, AG, LO, AT, GR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #algebra-geometry #combinatorics #formal-proofs&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Native secp256k1 gnark circuits achieve constant decider Nova IVC batch ECDSA verification</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-87-native-secp256k1-r1cs-plonk-circuits"/>
+    <link rel="related" href="https://ethresear.ch/t/native-secp256k1-r1cs-plonk-circuits-451-r1cs-fixed-base-3-888-r1cs-ecdsa-and-o-1-decider-64-sig-nova-ivc-in-gnark-lean-4/26499"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-87-native-secp256k1-r1cs-plonk-circuits</id>
+    <updated>2026-12-21T14:47:29+00:00</updated>
+    <summary type="html">&lt;p&gt;The authors introduce a Lean 4 formalized standalone implementation of native-field secp256k1 arithmetic circuits in gnark v0.16.5. By utilizing a Mixed-Eisenstein Tower prime splitting and Karatsuba divisor compression, the implementation reduces fixed-base R1CS constraints to 451 and full ECDSA verification to 3,888 constraints. The framework supports a secp256k1-secq256k1 Nova IVC pipeline paired with an $O(1)$ BN254 Decider.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/native-secp256k1-r1cs-plonk-circuits-451-r1cs-fixed-base-3-888-r1cs-ecdsa-and-o-1-decider-64-sig-nova-ivc-in-gnark-lean-4/26499&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #compilers #formal-proofs #cryptography&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Bounded-budget multi-agent recovery quotient hierarchy characterizes fault-support attribution complexity</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-83-exact-information-states-for-bounded"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.40230"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-83-exact-information-states-for-bounded</id>
+    <updated>2026-12-24T03:11:46+00:00</updated>
+    <summary type="html">&lt;p&gt;This study analyzes information states for worst-case recovery and fault-support attribution in asynchronous multi-agent resource revocation models. The authors establish that Level-0 Pareto antichains provide exact representations for recovery, forming a strict $(r+1)$-level hierarchy of quotient states. Computational complexity bounds for infinite-horizon strategy existence range from EXPTIME-complete to 2EXPTIME-complete depending on variable agent counts and budget configurations.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40230&quot;&gt;arXiv CS (Formal Languages, Logic &amp;amp; Verification)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #logic #agents #formal-proofs&lt;/p&gt;</summary>
   </entry>
 </feed>

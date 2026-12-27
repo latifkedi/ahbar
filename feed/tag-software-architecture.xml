@@ -5,53 +5,29 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-software-architecture.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-software-architecture.xml</id>
-  <updated>2026-12-26T06:04:27.757361094+00:00</updated>
+  <updated>2026-12-27T02:39:09.315403682+00:00</updated>
   <entry>
-    <title>3DGameAgentBench measures coding agent performance under changing software requirements</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-01-3dgameagentbench-evaluating-coding-agents-under"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.41291"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-01-3dgameagentbench-evaluating-coding-agents-under</id>
-    <updated>2026-12-24T17:24:14+00:00</updated>
-    <summary type="html">&lt;p&gt;Researchers introduced 3DGameAgentBench, a benchmark containing 65 browser-based 3D games across 529 user requests to evaluate coding agents under evolving requirements. The benchmark tracks request history to dynamically determine test cases and expected outcomes, replaying past tests on new builds to detect regressions. Evaluation of 25 agent configurations revealed that 25 of 53 builds passing final-turn tests actually failed earlier active requirements.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.41291&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #software-architecture #ml-theory #agents&lt;/p&gt;</summary>
+    <title>Project Skymetal details porting the Bazel build system to Rust</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-31-project-skymetal-incrementally-porting-bazel"/>
+    <link rel="related" href="https://github.com/bazelbuild/bazel/issues/32824"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-31-project-skymetal-incrementally-porting-bazel</id>
+    <updated>2026-12-25T19:02:26Z</updated>
+    <summary type="html">&lt;p&gt;This project covers Project Skymetal, an initiative focused on incrementally rewriting the Bazel build system from Java to Rust. It discusses the technical approach to replacing core components while maintaining system stability.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://github.com/bazelbuild/bazel/issues/32824&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #rust #software-architecture&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Daedlock Releases Fast Cross Platform Email Client Hyperbox</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-31-daedlock-hyperbox-hyper-fast-email"/>
-    <link rel="related" href="https://github.com/daedlock/hyperbox"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-31-daedlock-hyperbox-hyper-fast-email</id>
-    <updated>2026-12-25T20:26:59Z</updated>
-    <summary type="html">&lt;p&gt;Daedlock/hyperbox is presented as a high-performance email client compatible with Linux, macOS, and Windows operating systems.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://github.com/daedlock/hyperbox&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #software-architecture&lt;/p&gt;</summary>
+    <title>Static Site Generators Enable Hosting of Git Repositories</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-61-publishing-git-repos-with-a"/>
+    <link rel="related" href="https://alexwlchan.net/2026/static-git/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-61-publishing-git-repos-with-a</id>
+    <updated>2026-12-26T13:41:39+00:00</updated>
+    <summary type="html">&lt;p&gt;This record discusses techniques for publishing Git repositories using static site generators. It covers rendering repository files and commit logs into static HTML pages for simple hosting.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://alexwlchan.net/2026/static-git/&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #software-architecture&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Kiri Text Editor Supports Large Files and SSH Preview</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-41-show-hn-kiri-macos-text"/>
-    <link rel="related" href="https://github.com/ErikHellman/kiri/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-41-show-hn-kiri-macos-text</id>
-    <updated>2026-12-25T17:15:56Z</updated>
-    <summary type="html">&lt;p&gt;Kiri is a text editor designed for macOS supporting gigabyte-scale file loading, remote SSH connections, and real-time Markdown rendering.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://github.com/ErikHellman/kiri/&quot;&gt;Show HN (Trending Repos &amp;amp; Tools)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #trending-repo #software-architecture&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Swift Native framework enables cross platform app development with hot reload</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-51-show-hn-swift-native-ios"/>
-    <link rel="related" href="https://github.com/cl3m/swift-native"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-51-show-hn-swift-native-ios</id>
-    <updated>2026-12-25T14:02:29Z</updated>
-    <summary type="html">&lt;p&gt;This project introduces Swift Native, a developer tool for building iOS and Android applications in Swift featuring hot reload support.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://github.com/cl3m/swift-native&quot;&gt;Show HN (Trending Repos &amp;amp; Tools)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #trending-repo #software-architecture&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Distrobox 2.0 Released Following Full Codebase Rewrite in Go</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-61-distrobox-2-0-0-released"/>
-    <link rel="related" href="https://www.phoronix.com/news/Distrobox-2.0-Released"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-61-distrobox-2-0-0-released</id>
-    <updated>2026-12-25T12:41:56+00:00</updated>
-    <summary type="html">&lt;p&gt;The open-source tool Distrobox has released version 2.0, featuring a complete architectural rewrite in the Go programming language to improve execution performance and container integration within terminal environments.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.phoronix.com/news/Distrobox-2.0-Released&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #software-architecture&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Grug Brained AI Developer text outlines simplistic LLM engineering guidelines</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-52-the-grug-brained-ai-developer"/>
-    <link rel="related" href="https://blog.remote-mcp.com/p/the-grug-brained-ai-developer-an-e3a"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-52-the-grug-brained-ai-developer</id>
-    <updated>2026-12-25T15:10:08+00:00</updated>
-    <summary type="html">&lt;p&gt;This article discusses practical and simplified software engineering principles applied to building large language model applications.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://blog.remote-mcp.com/p/the-grug-brained-ai-developer-an-e3a&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #software-architecture&lt;/p&gt;</summary>
+    <title>CVE Release Timing Across Timezones Affects Vulnerability Dwell Times</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-15-larson-how-does-your-timezone"/>
+    <link rel="related" href="https://lwn.net/Articles/1116171/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-15-larson-how-does-your-timezone</id>
+    <updated>2026-12-23T14:37:56+00:00</updated>
+    <summary type="html">&lt;p&gt;Seth Larson analyzed vulnerability dwell times to measure how publication days impact patch timing across different global time zones. Publishing CVEs late in the week creates disproportionate delays because some regions enter the weekend before responding, making early-to-mid week releases optimal.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1116171/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #python #infosec #software-architecture&lt;/p&gt;</summary>
   </entry>
 </feed>

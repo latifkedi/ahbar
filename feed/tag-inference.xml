@@ -5,13 +5,13 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-inference.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-inference.xml</id>
-  <updated>2026-12-26T06:04:27.757361094+00:00</updated>
+  <updated>2026-12-27T02:39:09.315403682+00:00</updated>
   <entry>
-    <title>Zero-Knowledge Spot Checks Enable On-Chain LLM Verification</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-77-spot-check-proofs-for-llm"/>
-    <link rel="related" href="https://ethresear.ch/t/spot-check-proofs-for-llm-inference-one-random-token-position-proven-whole-checked-on-chain/26523"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-77-spot-check-proofs-for-llm</id>
-    <updated>2026-12-23T06:25:44+00:00</updated>
-    <summary type="html">&lt;p&gt;This research introduces a zero-knowledge proof framework for verifying LLM inference by checking a single, randomly chosen token position across all model layers. Generated in 0.68 seconds on two CPU cores, the 379 KB proof hides weight values and is verified on-chain via an Ethereum smart contract in 7.6 ms. Spot-checking a single position reliably detects model substitution or quantization while imposing low prover overhead relative to standard CPU serving.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/spot-check-proofs-for-llm-inference-one-random-token-position-proven-whole-checked-on-chain/26523&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #zkp #inference #agents&lt;/p&gt;</summary>
+    <title>Cross-layer KV cache compression cuts memory traffic 2.67x without loss</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-02-the-2kb-token-attending-directly"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.40502"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-02-the-2kb-token-attending-directly</id>
+    <updated>2026-12-23T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;This study introduces a shared cross-layer KV cache compression technique that compresses all key-value states of a token into a single 2 KB int4 code. A fused Triton kernel performs direct attention on this compressed code, reading layer-specific cyclic slices without unpacking to float representations. Trained via self-distilled KL healing on a single GPU, the method retains 98.8–99.3% accuracy on 8-task LongBench while enabling up to 64 concurrent 32k sequences on a 24 GB GPU.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40502&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #inference #llm&lt;/p&gt;</summary>
   </entry>
 </feed>

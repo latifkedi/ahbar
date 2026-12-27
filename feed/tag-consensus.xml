@@ -5,37 +5,45 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-consensus.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-consensus.xml</id>
-  <updated>2026-12-26T06:04:27.757361094+00:00</updated>
+  <updated>2026-12-27T02:39:09.315403682+00:00</updated>
   <entry>
-    <title>Zero-Knowledge Spot Checks Enable On-Chain LLM Verification</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-77-spot-check-proofs-for-llm"/>
-    <link rel="related" href="https://ethresear.ch/t/spot-check-proofs-for-llm-inference-one-random-token-position-proven-whole-checked-on-chain/26523"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-77-spot-check-proofs-for-llm</id>
-    <updated>2026-12-23T06:25:44+00:00</updated>
-    <summary type="html">&lt;p&gt;This research introduces a zero-knowledge proof framework for verifying LLM inference by checking a single, randomly chosen token position across all model layers. Generated in 0.68 seconds on two CPU cores, the 379 KB proof hides weight values and is verified on-chain via an Ethereum smart contract in 7.6 ms. Spot-checking a single position reliably detects model substitution or quantization while imposing low prover overhead relative to standard CPU serving.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/spot-check-proofs-for-llm-inference-one-random-token-position-proven-whole-checked-on-chain/26523&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #zkp #inference #agents&lt;/p&gt;</summary>
+    <title>Algebraic Weakness Discovered in Poseidon2 Hash Function External Linear Layer</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-17-two-sided-full-round-erasure"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/3510"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-17-two-sided-full-round-erasure</id>
+    <updated>2026-12-21T13:27:35+00:00</updated>
+    <summary type="html">&lt;p&gt;The authors identify a zero-degree-of-freedom algebraic flaw in the external linear layer of the Poseidon2 hash function. By leveraging single-block binomial erasure and block-difference cancellation, they effectively erase the final S-box layer to break full-round instances deployed in ZK-proving frameworks like Plonky3.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3510&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #consensus&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>SEACAST Delivers Post-Quantum Ethereum Messages Under Tight Latency Limits</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-87-efficient-networking-for-a-post"/>
-    <link rel="related" href="https://ethresear.ch/t/efficient-networking-for-a-post-quantum-slot/26514"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-87-efficient-networking-for-a-post</id>
-    <updated>2026-12-22T12:50:01+00:00</updated>
-    <summary type="html">&lt;p&gt;Post-quantum hash-based signatures on Ethereum significantly increase payload sizes to several megabytes and eliminate low-cost aggregation. Simulating a 1,000-node network across diverse bandwidth tiers revealed that SEACAST successfully delivered all message types to every bandwidth tier within slot deadlines. Other setups, like Gossipsub-Plus, failed to consistently deliver payloads in time to low-bandwidth home nodes.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/efficient-networking-for-a-post-quantum-slot/26514&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #networking #post-quantum&lt;/p&gt;</summary>
+    <title>Native secp256k1 gnark circuits achieve constant decider Nova IVC batch ECDSA verification</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-87-native-secp256k1-r1cs-plonk-circuits"/>
+    <link rel="related" href="https://ethresear.ch/t/native-secp256k1-r1cs-plonk-circuits-451-r1cs-fixed-base-3-888-r1cs-ecdsa-and-o-1-decider-64-sig-nova-ivc-in-gnark-lean-4/26499"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-87-native-secp256k1-r1cs-plonk-circuits</id>
+    <updated>2026-12-21T14:47:29+00:00</updated>
+    <summary type="html">&lt;p&gt;The authors introduce a Lean 4 formalized standalone implementation of native-field secp256k1 arithmetic circuits in gnark v0.16.5. By utilizing a Mixed-Eisenstein Tower prime splitting and Karatsuba divisor compression, the implementation reduces fixed-base R1CS constraints to 451 and full ECDSA verification to 3,888 constraints. The framework supports a secp256k1-secq256k1 Nova IVC pipeline paired with an $O(1)$ BN254 Decider.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/native-secp256k1-r1cs-plonk-circuits-451-r1cs-fixed-base-3-888-r1cs-ecdsa-and-o-1-decider-64-sig-nova-ivc-in-gnark-lean-4/26499&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #compilers #formal-proofs #cryptography&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Post-Quantum Signature Minting Exposes Bottlenecks on X Layer Rollup</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-67-a-dos-with-no-attacker"/>
-    <link rel="related" href="https://ethresear.ch/t/a-dos-with-no-attacker-two-inscription-mints-left-x-layer-128-mb-behind/26545"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-67-a-dos-with-no-attacker</id>
-    <updated>2026-12-25T16:01:32+00:00</updated>
-    <summary type="html">&lt;p&gt;Analysis of post-quantum signature minting on X Layer reveals operational bottlenecks caused by large data availability footprints. Compressed ML-DSA-65 transactions required 26.7 times more data than ECDSA, leading to 128 MB of unposted state data due to sub-optimal L2 fee configuration.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/a-dos-with-no-attacker-two-inscription-mints-left-x-layer-128-mb-behind/26545&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #post-quantum&lt;/p&gt;</summary>
+    <title>Analysis reveals verification cost bounds for frame transactions under EIP-8141</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-77-what-does-a-post-quantum"/>
+    <link rel="related" href="https://ethresear.ch/t/what-does-a-post-quantum-transfer-cost-under-eip-8141-and-how-much-of-it-is-verification/26501"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-77-what-does-a-post-quantum</id>
+    <updated>2026-12-21T17:25:40+00:00</updated>
+    <summary type="html">&lt;p&gt;This empirical evaluation measures execution times and gas costs for signature verification schemes under Ethereum&amp;apos;s proposed EIP-8141 frame transaction model. The benchmark compares standard secp256k1 against post-quantum and alternative curves like leanSPHINCS, P-384, and P-521 across multiple CPU architectures. The analysis shows how gas floor rules absorb smaller verification costs while larger proofs directly drive transaction fees.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/what-does-a-post-quantum-transfer-cost-under-eip-8141-and-how-much-of-it-is-verification/26501&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #rust #post-quantum #cryptography&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>AES integration secures off-chain storage layer for three-tier IoT frameworks</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-47-an-aes-based-secured-off"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.41093"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-47-an-aes-based-secured-off</id>
-    <updated>2026-12-24T15:06:10+00:00</updated>
-    <summary type="html">&lt;p&gt;This study proposes incorporating AES-128/256 encryption in CTR or GCM mode into the Tier 3 off-chain storage layer of IoT-blockchain frameworks. Using existing public-key infrastructure for key management, simulations in ns-3 and Contiki-NG/Cooja show acceptable cryptographic overheads for constrained devices. AES-128 and AES-256 introduce low overhead ranges ($1.7-2.2\%$ and $2.0-2.5\%$ respectively) while securing plaintext payloads.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.41093&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #consensus #infosec&lt;/p&gt;</summary>
+    <title>Codeless Ethereum Account Design Enables Post-Quantum Migration Without Delegation</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-67-post-quantum-codeless-eoas-and"/>
+    <link rel="related" href="https://ethresear.ch/t/post-quantum-codeless-eoas-and-a-simple-clean-migration-path-for-existing-accounts/26508"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-67-post-quantum-codeless-eoas-and</id>
+    <updated>2026-12-21T22:17:31+00:00</updated>
+    <summary type="html">&lt;p&gt;A signature replacement mechanism is proposed for Ethereum to transition Externally Owned Accounts (EOAs) to post-quantum security without using smart contract delegation code. By utilizing frame transactions defined in EIP-8141, signatures are carried within PROOF frames, allowing new addresses to derive directly from post-quantum keys while existing accounts store updated public keys in a protocol keystore. This framework retains compatibility with EIP-7702 delegation mechanisms and maintains support for `ecrecover` workflows across generic post-quantum signature schemes like ML-DSA.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/post-quantum-codeless-eoas-and-a-simple-clean-migration-path-for-existing-accounts/26508&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #post-quantum #smart-contracts&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Hyperledger Fabric and IPFS Secure Decentralized Land Registry Data</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-57-a-permissioned-blockchain-based-decentralised"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.40962"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-57-a-permissioned-blockchain-based-decentralised</id>
+    <updated>2026-12-24T13:23:04+00:00</updated>
+    <summary type="html">&lt;p&gt;This paper presents a permissioned blockchain system designed for land registries by integrating Hyperledger Fabric with IPFS. Large land deed documents are offloaded to IPFS, while their content identifiers (CIDs) and transaction metadata are committed to the Hyperledger Fabric ledger. Formal security analysis and validation tests confirm document integrity and auditability without relying on a centralized database.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40962&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #databases #consensus&lt;/p&gt;</summary>
   </entry>
 </feed>

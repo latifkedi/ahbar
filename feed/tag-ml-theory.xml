@@ -5,53 +5,53 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-ml-theory.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-ml-theory.xml</id>
-  <updated>2026-12-26T06:04:27.757361094+00:00</updated>
+  <updated>2026-12-27T02:39:09.315403682+00:00</updated>
   <entry>
-    <title>3DGameAgentBench measures coding agent performance under changing software requirements</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-01-3dgameagentbench-evaluating-coding-agents-under"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.41291"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-01-3dgameagentbench-evaluating-coding-agents-under</id>
-    <updated>2026-12-24T17:24:14+00:00</updated>
-    <summary type="html">&lt;p&gt;Researchers introduced 3DGameAgentBench, a benchmark containing 65 browser-based 3D games across 529 user requests to evaluate coding agents under evolving requirements. The benchmark tracks request history to dynamically determine test cases and expected outcomes, replaying past tests on new builds to detect regressions. Evaluation of 25 agent configurations revealed that 25 of 53 builds passing final-turn tests actually failed earlier active requirements.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.41291&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #software-architecture #ml-theory #agents&lt;/p&gt;</summary>
+    <title>Invariant Representations Certified for Monotone Set Learning</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-52-certified-monotone-set-learning-via"/>
+    <link rel="related" href="http://jmlr.org/papers/v27/26-1461.html"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-52-certified-monotone-set-learning-via</id>
+    <updated>2026-12-27T02:39:09.315403682+00:00</updated>
+    <summary type="html">&lt;p&gt;The authors study machine learning predictors over multisets ordered by coordinatewise matching, establishing that finite-dimensional invariant encoders cannot simultaneously preserve and reflect matching for dimensions and set sizes $d, n \ge 2$. They prove that continuous nondecreasing readouts constructed from summed point tests uniformly approximate continuous matching-isotone target functions. Padded sorting attains the minimum continuous network width $n$ for scalar inputs, while empirical experiments confirm certified networks maintain guarantees across point insertions.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;http://jmlr.org/papers/v27/26-1461.html&quot;&gt;Journal of Machine Learning Research (JMLR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>LLMs write deterministic loop weights to solve complex maze benchmarks</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-12-looped-weight-space-programming-llm"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.41432"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-12-looped-weight-space-programming-llm</id>
-    <updated>2026-12-23T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;The authors propose looped weight-space programming, where a large language model explicitly writes single algorithmic step operations directly into the weight parameters of a transformer block. A looped transformer repeats this single block dynamically, executing deterministic steps across varying input lengths. On the Maze-Hard benchmark, a written 20K parameter transformer achieves 100% accuracy and generalizes up to $100,000 \times 100,000$ mazes, whereas standard gradient descent training fails completely.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.41432&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #ml-theory&lt;/p&gt;</summary>
+    <title>Lower Bounds Prove Condition Number Dependency Gaps in Bilevel Optimization</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-62-on-the-condition-number-dependency"/>
+    <link rel="related" href="http://jmlr.org/papers/v27/25-2860.html"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-62-on-the-condition-number-dependency</id>
+    <updated>2026-12-27T02:39:09.315403682+00:00</updated>
+    <summary type="html">&lt;p&gt;This paper establishes new oracle complexity lower bounds for first-order methods on nonconvex strongly-convex bilevel optimization problems. The authors prove an $\Omega(\kappa_y^{5/2} \epsilon^{-2})$ lower bound in terms of the lower-level condition number $\kappa_y$, demonstrating a theoretical gap between bilevel and minimax optimization. Extended lower bounds are also proven for second-order, smooth, convex, and stochastic bilevel settings.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;http://jmlr.org/papers/v27/25-2860.html&quot;&gt;Journal of Machine Learning Research (JMLR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #optimization&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>CrossCraft Uncovers Cross-Carrier Composition Vulnerabilities in LLM Agents</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-72-cross-carrier-composition-attacks-a"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.41397"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-72-cross-carrier-composition-attacks-a</id>
-    <updated>2026-12-24T18:37:23+00:00</updated>
-    <summary type="html">&lt;p&gt;Researchers introduced CrossCraft, an automated framework demonstrating cross-carrier composition attacks on pluggable LLM agent harnesses. By combining individually harmless modifications across memory, skills, and tools, attacks succeeded in 50.8% of test runs while evading existing detectors.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.41397&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #ml-theory #llm #agents&lt;/p&gt;</summary>
+    <title>Decentralized Algorithm Achieves Nash Regret Bounds in Markov Potential Games</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-20-fully-online-decentralized-learning-in"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.40623"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-20-fully-online-decentralized-learning-in</id>
+    <updated>2026-12-24T09:00:29+00:00</updated>
+    <summary type="html">&lt;p&gt;This paper presents a fully online, uncoordinated decentralized learning framework for Markov $\alpha$-potential games under single-sample bandit feedback. The algorithm updates policies along visited trajectories using stopping-time and dynamic-tracking techniques. It proves a high-probability time-averaged Nash-gap bound of $\widetilde O(T^{-1/5})$ and a last-iterate bound of $\widetilde O(T^{-1/9})$ without depending on state-space distribution-mismatch constants.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40623&quot;&gt;arXiv Game Theory, Complex Systems &amp;amp; Soc-Phys (cs.GT, nlin.AO, physics.soc-ph)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #decision-theory #agents #optimization&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Disease Foundation Learns Voxel-Level Medical Image Segmentation From Reports</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-82-disease-foundation"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.41372"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-82-disease-foundation</id>
-    <updated>2026-12-24T18:23:35+00:00</updated>
-    <summary type="html">&lt;p&gt;Researchers introduced Disease Foundation, a 3D CT foundation model trained on up to 186k scan-report pairs without manual segmentation masks. The method uses loss functions that convert report disease descriptions into spatial constraints to guide fine-grained disease detection and localization. Evaluation shows a +6% average AUC improvement over larger contrastive models like RADAR across 113 disease detection tasks.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.41372&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-vision #ml-theory&lt;/p&gt;</summary>
+    <title>Proper Scoring Ensemble Filter Approximates Non-Gaussian Bayesian States Accurately</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-42-learning-probabilistic-filters-with-strictly"/>
+    <link rel="related" href="http://jmlr.org/papers/v27/26-2087.html"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-42-learning-probabilistic-filters-with-strictly</id>
+    <updated>2026-12-27T02:39:09.315403682+00:00</updated>
+    <summary type="html">&lt;p&gt;This paper introduces the Proper Scoring Ensemble Filter (PSEF), a transformer-based ensemble data assimilation method trained on synthetic trajectories using strictly proper scoring rules like energy score. The analysis step is modeled as a permutation-equivariant transformer map that rewards probabilistic accuracy across the full distribution without requiring target filtering distributions during training. Numerical experiments demonstrate that PSEF accurately models highly non-Gaussian and multimodal posteriors, outperforming standard MSE-based and classical filtering techniques.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;http://jmlr.org/papers/v27/26-2087.html&quot;&gt;Journal of Machine Learning Research (JMLR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #llm&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Distance-Based Feature Selection Identifies Compact Cancer Biomarker Panels</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-62-distance-based-feature-selection-for"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.41404"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-62-distance-based-feature-selection-for</id>
-    <updated>2026-12-24T18:41:13+00:00</updated>
-    <summary type="html">&lt;p&gt;This study presents a geometry-driven feature selection method for identifying diagnostic microRNA panels in cancer classification. The approach maximizes class separation by comparing within-class and between-class interpoint distance distributions. Across 11 independent tissue datasets, a stabilized bottom-up search strategy extracted small panels of 4–20 miRNAs while maintaining AUC performance on par with LASSO, ElasticNet, and mRMR.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.41404&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #bioinformatics&lt;/p&gt;</summary>
+    <title>Bounded-budget multi-agent recovery quotient hierarchy characterizes fault-support attribution complexity</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-83-exact-information-states-for-bounded"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.40230"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-83-exact-information-states-for-bounded</id>
+    <updated>2026-12-24T03:11:46+00:00</updated>
+    <summary type="html">&lt;p&gt;This study analyzes information states for worst-case recovery and fault-support attribution in asynchronous multi-agent resource revocation models. The authors establish that Level-0 Pareto antichains provide exact representations for recovery, forming a strict $(r+1)$-level hierarchy of quotient states. Computational complexity bounds for infinite-horizon strategy existence range from EXPTIME-complete to 2EXPTIME-complete depending on variable agent counts and budget configurations.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40230&quot;&gt;arXiv CS (Formal Languages, Logic &amp;amp; Verification)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #logic #agents #formal-proofs&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Three-Term Master Law Bounds Quantization Decision Flips in LLMs</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-75-how-many-bits-does-intelligence"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.40897"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-75-how-many-bits-does-intelligence</id>
-    <updated>2026-12-24T12:30:26+00:00</updated>
-    <summary type="html">&lt;p&gt;Researchers decoupled computation drift from representation loss in low-bit LLM quantization using associative fixed-point integer accumulation over columnar Radix-16 INT4 bit-planes. They derived a closed-form Three-Term Master Law that predicts minimum average bit-widths to control per-sample decision flips based on encoding efficiency, Fisher curvature, and margin geometry. Evaluation across six open LLMs demonstrated that exact diagonal Fisher water-filling significantly reduces KL divergence and eliminates performance degradation in 2-slice configurations.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40897&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #computer-architecture #llm&lt;/p&gt;</summary>
+    <title>DiffraCSP reconstructs 3D crystal structures directly from PXRD profiles</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-06-diffracsp-asynchronous-dual-stream-flows"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.41067"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-06-diffracsp-asynchronous-dual-stream-flows</id>
+    <updated>2026-12-24T14:43:06+00:00</updated>
+    <summary type="html">&lt;p&gt;DiffraCSP is a continuous-flow framework using a dual-stream Transformer to determine 3D crystal structures directly from 1D powder X-ray diffraction (PXRD) profiles and composition limits. The model operates without prior space-group assignment or indexing, recovering 51.46% of target structures within 20 candidates on PXRD-Bench benchmark tests. When run unconditioned without PXRD data, the model generates 1,000 candidate structures in 6.4 seconds while maintaining high novelty and stability metrics.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.41067&quot;&gt;arXiv Quantitative Biology &amp;amp; Materials (q-bio, mtrl-sci)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #materials-science&lt;/p&gt;</summary>
   </entry>
 </feed>

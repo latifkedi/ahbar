@@ -5,5 +5,21 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-rust.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-rust.xml</id>
-  <updated>2026-12-26T06:04:27.757361094+00:00</updated>
+  <updated>2026-12-27T02:39:09.315403682+00:00</updated>
+  <entry>
+    <title>Project Skymetal details porting the Bazel build system to Rust</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-31-project-skymetal-incrementally-porting-bazel"/>
+    <link rel="related" href="https://github.com/bazelbuild/bazel/issues/32824"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-31-project-skymetal-incrementally-porting-bazel</id>
+    <updated>2026-12-25T19:02:26Z</updated>
+    <summary type="html">&lt;p&gt;This project covers Project Skymetal, an initiative focused on incrementally rewriting the Bazel build system from Java to Rust. It discusses the technical approach to replacing core components while maintaining system stability.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://github.com/bazelbuild/bazel/issues/32824&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #rust #software-architecture&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Analysis reveals verification cost bounds for frame transactions under EIP-8141</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-77-what-does-a-post-quantum"/>
+    <link rel="related" href="https://ethresear.ch/t/what-does-a-post-quantum-transfer-cost-under-eip-8141-and-how-much-of-it-is-verification/26501"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-77-what-does-a-post-quantum</id>
+    <updated>2026-12-21T17:25:40+00:00</updated>
+    <summary type="html">&lt;p&gt;This empirical evaluation measures execution times and gas costs for signature verification schemes under Ethereum&amp;apos;s proposed EIP-8141 frame transaction model. The benchmark compares standard secp256k1 against post-quantum and alternative curves like leanSPHINCS, P-384, and P-521 across multiple CPU architectures. The analysis shows how gas floor rules absorb smaller verification costs while larger proofs directly drive transaction fees.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/what-does-a-post-quantum-transfer-cost-under-eip-8141-and-how-much-of-it-is-verification/26501&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #rust #post-quantum #cryptography&lt;/p&gt;</summary>
+  </entry>
 </feed>

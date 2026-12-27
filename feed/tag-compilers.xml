@@ -5,21 +5,37 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-compilers.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-compilers.xml</id>
-  <updated>2026-12-26T06:04:27.757361094+00:00</updated>
+  <updated>2026-12-27T02:39:09.315403682+00:00</updated>
   <entry>
-    <title>Quantum programming languages analyzed</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-04-what-makes-a-quantum-programming"/>
-    <link rel="related" href="https://abhamra.com/blog/what-makes-a-quantum-pl/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-04-what-makes-a-quantum-programming</id>
-    <updated>2026-12-25T17:32:22+00:00</updated>
-    <summary type="html">&lt;p&gt;The article discusses the defining characteristics and underlying principles of quantum programming languages. No detailed text was provided in the source input.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://abhamra.com/blog/what-makes-a-quantum-pl/&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #quantum-computing #compilers&lt;/p&gt;</summary>
+    <title>Linux Distributions Release Security Updates for Core System Packages</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-25-security-updates-for-wednesday"/>
+    <link rel="related" href="https://lwn.net/Articles/1116170/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-25-security-updates-for-wednesday</id>
+    <updated>2026-12-23T14:11:12+00:00</updated>
+    <summary type="html">&lt;p&gt;Multiple Linux distributions including AlmaLinux, Debian, and Fedora have published security updates for a broad array of packages. The updates address vulnerabilities in core system software such as glibc, the Linux kernel, httpd, OCaml, and Node.js. System administrators are advised to update affected packages through standard package managers.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1116170/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #python #compilers #databases&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Ruby 4.1 release introduces post-quantum cryptography and ZJIT improvements</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-05-ruby-4-1-released"/>
-    <link rel="related" href="https://lwn.net/Articles/1116502/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-05-ruby-4-1-released</id>
-    <updated>2026-12-25T17:25:31+00:00</updated>
-    <summary type="html">&lt;p&gt;Ruby version 4.1.0 has been released as part of the project&amp;apos;s annual Christmas release cycle. The update features reduced overall memory usage and adds native support for post-quantum cryptography protocols. Additionally, it brings parallel execution enhancements and performance upgrades to ZJIT, the just-in-time compiler originally introduced in Ruby 4.0.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1116502/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #compilers #post-quantum&lt;/p&gt;</summary>
+    <title>Argand Compiler Optimizes Dual-Lane Nonlinear Evaluation in Complex-Packed CKKS FHE</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-27-argand-graph-compilation-and-level"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/3271"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-27-argand-graph-compilation-and-level</id>
+    <updated>2026-12-09T02:16:21+00:00</updated>
+    <summary type="html">&lt;p&gt;The authors introduce Argand, a graph compiler and runtime designed to optimize nonlinear evaluation in complex-packed CKKS fully homomorphic encryption. Argand reformulates dual-lane operations algebraically using specialized primitives such as MergeSquare and MergeLadder to prevent cross-channel interference. At the scheduling layer, it uses dynamic programming and directed $s$-$t$ min-cuts to optimize conjugation reuse and key-switching placement across residue number system (RNS) levels.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3271&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #compilers&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Native secp256k1 gnark circuits achieve constant decider Nova IVC batch ECDSA verification</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-87-native-secp256k1-r1cs-plonk-circuits"/>
+    <link rel="related" href="https://ethresear.ch/t/native-secp256k1-r1cs-plonk-circuits-451-r1cs-fixed-base-3-888-r1cs-ecdsa-and-o-1-decider-64-sig-nova-ivc-in-gnark-lean-4/26499"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-87-native-secp256k1-r1cs-plonk-circuits</id>
+    <updated>2026-12-21T14:47:29+00:00</updated>
+    <summary type="html">&lt;p&gt;The authors introduce a Lean 4 formalized standalone implementation of native-field secp256k1 arithmetic circuits in gnark v0.16.5. By utilizing a Mixed-Eisenstein Tower prime splitting and Karatsuba divisor compression, the implementation reduces fixed-base R1CS constraints to 451 and full ECDSA verification to 3,888 constraints. The framework supports a secp256k1-secq256k1 Nova IVC pipeline paired with an $O(1)$ BN254 Decider.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/native-secp256k1-r1cs-plonk-circuits-451-r1cs-fixed-base-3-888-r1cs-ecdsa-and-o-1-decider-64-sig-nova-ivc-in-gnark-lean-4/26499&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #compilers #formal-proofs #cryptography&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>LPMGen Automates Vectorized NTT Multiplication for Lattice Cryptography</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-47-lpmgen-generating-vectorized-ntt-based"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.41018"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-47-lpmgen-generating-vectorized-ntt-based</id>
+    <updated>2026-12-24T14:07:02+00:00</updated>
+    <summary type="html">&lt;p&gt;LPMGen automatically generates AVX2 and AVX-512 code with C and Jasmin backends for NTT-based polynomial multiplication in post-quantum cryptography. It optimizes coefficient layouts and modular reductions across forward, pointwise, and inverse NTT stages using a joint cost model and an autotuning engine. Across 23 dimension-modulus pairs, the generated code achieves up to 20.4% cycle count reductions relative to handwritten assembly benchmarks for ML-KEM and ML-DSA.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.41018&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #post-quantum #compilers&lt;/p&gt;</summary>
   </entry>
 </feed>

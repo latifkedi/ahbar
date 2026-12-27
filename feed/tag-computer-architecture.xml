@@ -5,21 +5,21 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-computer-architecture.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-computer-architecture.xml</id>
-  <updated>2026-12-26T06:04:27.757361094+00:00</updated>
+  <updated>2026-12-27T02:39:09.315403682+00:00</updated>
   <entry>
-    <title>Three-Term Master Law Bounds Quantization Decision Flips in LLMs</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-75-how-many-bits-does-intelligence"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.40897"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-75-how-many-bits-does-intelligence</id>
-    <updated>2026-12-24T12:30:26+00:00</updated>
-    <summary type="html">&lt;p&gt;Researchers decoupled computation drift from representation loss in low-bit LLM quantization using associative fixed-point integer accumulation over columnar Radix-16 INT4 bit-planes. They derived a closed-form Three-Term Master Law that predicts minimum average bit-widths to control per-sample decision flips based on encoding efficiency, Fisher curvature, and margin geometry. Evaluation across six open LLMs demonstrated that exact diagonal Fisher water-filling significantly reduces KL divergence and eliminates performance degradation in 2-slice configurations.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40897&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #computer-architecture #llm&lt;/p&gt;</summary>
+    <title>28nm tactile processor achieves 4.6ms reaction loop for robotic hands</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-35-a-28nm-tactile-to-control"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.40755"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-35-a-28nm-tactile-to-control</id>
+    <updated>2026-12-24T10:55:09+00:00</updated>
+    <summary type="html">&lt;p&gt;This paper presents a 28nm tactile-to-control processor for low-latency robotic hand control using vision and taxel-array inputs. The architecture combines morphology-aware pruning for 1kHz contact monitoring, reconfigurable streaming-to-sparse dataflow reducing on-chip buffering by 3.3$\times$, and QP-based force control. The prototype achieves a 4.6ms, 1.4mJ control loop at 0.9V/520MHz, yielding 62$\times$ higher energy efficiency than flagship AI MCUs.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40755&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #robotics&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>REFORGE Optimizes KV Management for Generative Recommendation Serving</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-65-reforge-underline-re-thinking-kv"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.40988"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-65-reforge-underline-re-thinking-kv</id>
-    <updated>2026-12-24T13:46:23+00:00</updated>
-    <summary type="html">&lt;p&gt;REFORGE improves generative recommendation serving efficiency by differentiating action-KV and item-KV handling. It reuses action-KVs across local windows, selectively recomputes item-KVs, and optimizes NPU hardware configurations to boost throughput by $3.035\times$.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40988&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #computer-architecture #llm&lt;/p&gt;</summary>
+    <title>SpectraSim Microarchitectural Simulator Accurately Models Modern GPU Ray Tracing</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-45-spectrasim-characterizing-and-modeling-modern"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.40742"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-45-spectrasim-characterizing-and-modeling-modern</id>
+    <updated>2026-12-24T10:45:31+00:00</updated>
+    <summary type="html">&lt;p&gt;This paper presents SpectraSim, a cycle-level microarchitectural simulator designed for NVIDIA L40 GPUs based on model-guided reverse-engineering. The framework revealed key hardware behaviors, such as TPC-shared 16-entry L0 caches, 7-bit virtual-address XOR dual-L1 routing, and live-state overheads. In evaluations across LumiBench scenes, SpectraSim achieved a 100% per-ray hit/miss agreement and reduced warm dispatch-time mean absolute percentage error (MAPE) to 6.72% on non-procedural scenes.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40742&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture&lt;/p&gt;</summary>
   </entry>
 </feed>

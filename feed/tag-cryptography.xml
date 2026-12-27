@@ -5,61 +5,69 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-cryptography.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-cryptography.xml</id>
-  <updated>2026-12-26T06:04:27.757361094+00:00</updated>
+  <updated>2026-12-27T02:39:09.315403682+00:00</updated>
   <entry>
-    <title>CrossCraft Uncovers Cross-Carrier Composition Vulnerabilities in LLM Agents</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-72-cross-carrier-composition-attacks-a"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.41397"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-72-cross-carrier-composition-attacks-a</id>
-    <updated>2026-12-24T18:37:23+00:00</updated>
-    <summary type="html">&lt;p&gt;Researchers introduced CrossCraft, an automated framework demonstrating cross-carrier composition attacks on pluggable LLM agent harnesses. By combining individually harmless modifications across memory, skills, and tools, attacks succeeded in 50.8% of test runs while evading existing detectors.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.41397&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #ml-theory #llm #agents&lt;/p&gt;</summary>
+    <title>Algebraic Weakness Discovered in Poseidon2 Hash Function External Linear Layer</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-17-two-sided-full-round-erasure"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/3510"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-17-two-sided-full-round-erasure</id>
+    <updated>2026-12-21T13:27:35+00:00</updated>
+    <summary type="html">&lt;p&gt;The authors identify a zero-degree-of-freedom algebraic flaw in the external linear layer of the Poseidon2 hash function. By leveraging single-block binomial erasure and block-difference cancellation, they effectively erase the final S-box layer to break full-round instances deployed in ZK-proving frameworks like Plonky3.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3510&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #consensus&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>First flexible setup-free broadcast encryption scheme constructed from plain LWE</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-27-broadcast-encryption-from-plain-learning"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/3383"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-27-broadcast-encryption-from-plain-learning</id>
-    <updated>2026-12-15T06:43:35+00:00</updated>
-    <summary type="html">&lt;p&gt;This paper presents the first broadcast encryption scheme based strictly on the plain Learning With Errors (LWE) assumption. The scheme produces ciphertexts of size $\sqrt{|S|} \cdot \mathsf{poly}(\lambda)$ for user set $S$ and security parameter $\lambda$. It supports flexible setup-free deployment where users generate their own keys without a central trusted authority, achieving adaptive security under standard post-quantum hardness assumptions.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3383&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #post-quantum&lt;/p&gt;</summary>
+    <title>Argand Compiler Optimizes Dual-Lane Nonlinear Evaluation in Complex-Packed CKKS FHE</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-27-argand-graph-compilation-and-level"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/3271"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-27-argand-graph-compilation-and-level</id>
+    <updated>2026-12-09T02:16:21+00:00</updated>
+    <summary type="html">&lt;p&gt;The authors introduce Argand, a graph compiler and runtime designed to optimize nonlinear evaluation in complex-packed CKKS fully homomorphic encryption. Argand reformulates dual-lane operations algebraically using specialized primitives such as MergeSquare and MergeLadder to prevent cross-channel interference. At the scheduling layer, it uses dynamic programming and directed $s$-$t$ min-cuts to optimize conjugation reuse and key-switching placement across residue number system (RNS) levels.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3271&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #compilers&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Fixed-depth Lucas primality test mitigates leakage amplification in RSA prime generation</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-07-fixed-depth-lucas-primality-testing"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/3590"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-07-fixed-depth-lucas-primality-testing</id>
-    <updated>2026-12-23T15:53:25+00:00</updated>
-    <summary type="html">&lt;p&gt;The authors introduce FDLucas and FDTrLucas, primality testing algorithms designed to eliminate side-channel leakage variance caused by fluctuating 2-adic evaluation depths in the Miller--Rabin test. By introducing a global constraint on the Jacobi symbol $(\frac{-D}{n})=-1$, the algorithms fix the evaluation depth to one while maintaining rigorous soundness error bounds. For any composite $n$ with smallest prime factor $p_{\min}(n)\geq 7$, the soundness error bound is proven to be below $1/4+0.91/(p_{\min}(n)-2)$, approaching Miller--Rabin efficiency without its structural vulnerability.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3590&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp&lt;/p&gt;</summary>
+    <title>Native secp256k1 gnark circuits achieve constant decider Nova IVC batch ECDSA verification</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-87-native-secp256k1-r1cs-plonk-circuits"/>
+    <link rel="related" href="https://ethresear.ch/t/native-secp256k1-r1cs-plonk-circuits-451-r1cs-fixed-base-3-888-r1cs-ecdsa-and-o-1-decider-64-sig-nova-ivc-in-gnark-lean-4/26499"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-87-native-secp256k1-r1cs-plonk-circuits</id>
+    <updated>2026-12-21T14:47:29+00:00</updated>
+    <summary type="html">&lt;p&gt;The authors introduce a Lean 4 formalized standalone implementation of native-field secp256k1 arithmetic circuits in gnark v0.16.5. By utilizing a Mixed-Eisenstein Tower prime splitting and Karatsuba divisor compression, the implementation reduces fixed-base R1CS constraints to 451 and full ECDSA verification to 3,888 constraints. The framework supports a secp256k1-secq256k1 Nova IVC pipeline paired with an $O(1)$ BN254 Decider.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/native-secp256k1-r1cs-plonk-circuits-451-r1cs-fixed-base-3-888-r1cs-ecdsa-and-o-1-decider-64-sig-nova-ivc-in-gnark-lean-4/26499&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #compilers #formal-proofs #cryptography&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Meet-in-the-middle attacks reduce classical complexity for full-round AES hashing modes</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-17-meet-in-the-middle-preimage"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/3425"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-17-meet-in-the-middle-preimage</id>
-    <updated>2026-12-17T04:59:11+00:00</updated>
-    <summary type="html">&lt;p&gt;The authors introduce classical meet-in-the-middle (MITM) attacks targeting full-round AES-192 and AES-256 in Davies-Meyer and Matyas-Meyer-Oseas hashing modes, alongside key-recovery attacks on round-reduced AES variants. The technique combines multi-round bijective initial structures, nonlinear Red relations, and zero-Blue cancellation conditions with guess-and-determine enumerations, eschewing online Gaussian elimination and S-box linearization.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3425&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography&lt;/p&gt;</summary>
+    <title>LPMGen Automates Vectorized NTT Multiplication for Lattice Cryptography</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-47-lpmgen-generating-vectorized-ntt-based"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.41018"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-47-lpmgen-generating-vectorized-ntt-based</id>
+    <updated>2026-12-24T14:07:02+00:00</updated>
+    <summary type="html">&lt;p&gt;LPMGen automatically generates AVX2 and AVX-512 code with C and Jasmin backends for NTT-based polynomial multiplication in post-quantum cryptography. It optimizes coefficient layouts and modular reductions across forward, pointwise, and inverse NTT stages using a joint cost model and an autotuning engine. Across 23 dimension-modulus pairs, the generated code achieves up to 20.4% cycle count reductions relative to handwritten assembly benchmarks for ML-KEM and ML-DSA.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.41018&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #post-quantum #compilers&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Controlled Deletion Audit Exposes Persistent Data Residue in Agent Memory</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-57-decomposing-the-residue-of-deletion"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.41075"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-57-decomposing-the-residue-of-deletion</id>
-    <updated>2026-12-24T14:47:52+00:00</updated>
-    <summary type="html">&lt;p&gt;This paper introduces Remnant, an audit framework designed to evaluate data residue following deletion requests in LLM agent memory systems. Using 200 synthetic user profiles on a 27B open-weight model, the authors categorized residual memory into copy, lineage, and inferential components. Results show that complete dependency cascading removes direct copies, but indirect clues allow readers to recover deleted facts in up to 98.5% of cases.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.41075&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #llm&lt;/p&gt;</summary>
+    <title>Post-quantum signature benchmark evaluates candidate performance across AWS instances</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-07-performance-analysis-of-additional-signatures"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/3596"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-07-performance-analysis-of-additional-signatures</id>
+    <updated>2026-12-23T21:26:43+00:00</updated>
+    <summary type="html">&lt;p&gt;This empirical study evaluates NIST Round 3 post-quantum signature candidates across 293 parameter sets using liboqs on AWS EC2 instances. Among primary standards, ML-DSA-44 demonstrated the fastest key generation, ML-DSA-44-extmu achieved the fastest signing, and Falcon-512 held the lowest verification latency. For alternative candidates, MAYO-2 delivered the lowest overall signing and verification execution times.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3596&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #post-quantum #infosec&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>AES integration secures off-chain storage layer for three-tier IoT frameworks</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-47-an-aes-based-secured-off"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.41093"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-47-an-aes-based-secured-off</id>
-    <updated>2026-12-24T15:06:10+00:00</updated>
-    <summary type="html">&lt;p&gt;This study proposes incorporating AES-128/256 encryption in CTR or GCM mode into the Tier 3 off-chain storage layer of IoT-blockchain frameworks. Using existing public-key infrastructure for key management, simulations in ns-3 and Contiki-NG/Cooja show acceptable cryptographic overheads for constrained devices. AES-128 and AES-256 introduce low overhead ranges ($1.7-2.2\%$ and $2.0-2.5\%$ respectively) while securing plaintext payloads.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.41093&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #consensus #infosec&lt;/p&gt;</summary>
+    <title>Analysis reveals verification cost bounds for frame transactions under EIP-8141</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-77-what-does-a-post-quantum"/>
+    <link rel="related" href="https://ethresear.ch/t/what-does-a-post-quantum-transfer-cost-under-eip-8141-and-how-much-of-it-is-verification/26501"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-77-what-does-a-post-quantum</id>
+    <updated>2026-12-21T17:25:40+00:00</updated>
+    <summary type="html">&lt;p&gt;This empirical evaluation measures execution times and gas costs for signature verification schemes under Ethereum&amp;apos;s proposed EIP-8141 frame transaction model. The benchmark compares standard secp256k1 against post-quantum and alternative curves like leanSPHINCS, P-384, and P-521 across multiple CPU architectures. The analysis shows how gas floor rules absorb smaller verification costs while larger proofs directly drive transaction fees.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/what-does-a-post-quantum-transfer-cost-under-eip-8141-and-how-much-of-it-is-verification/26501&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #rust #post-quantum #cryptography&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Hybrid Homomorphic Encryption Secures Cloud Infrastructure Data</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-26&amp;item=2026-12-26-37-securing-public-infrastructure-data-in"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.41204"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-26-37-securing-public-infrastructure-data-in</id>
-    <updated>2026-12-24T16:21:35+00:00</updated>
-    <summary type="html">&lt;p&gt;This forum article evaluates homomorphic encryption (HE) for cloud-based civil infrastructure data processing. It demonstrates how hybrid homomorphic encryption (HHE) reduces communication overhead by offloading secondary computations to the cloud. Using a public water utility case study, the work analyzes deployment challenges and operational trade-offs.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.41204&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography&lt;/p&gt;</summary>
+    <title>LLMs Enhance Accuracy in Identifying Third-Party Domain Owners for Privacy</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-37-proposed-roi-a-novel-tool"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.41037"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-37-proposed-roi-a-novel-tool</id>
+    <updated>2026-12-24T14:17:29+00:00</updated>
+    <summary type="html">&lt;p&gt;This paper presents Proposed ROI-C and ROI-G, novel tools leveraging ChatGPT and Gemini APIs to identify third-party domain owners and data recipients. By using Large Language Models to analyze domain text, the approach increases domain owner identification accuracy on a 300-domain dataset from 67% to 90.72% for ROI-C and 84.00% for ROI-G. Additionally, the models extend support to non-English websites, achieving up to 98% accuracy.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.41037&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #typescript #llm&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Hyperledger Fabric and IPFS Secure Decentralized Land Registry Data</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-57-a-permissioned-blockchain-based-decentralised"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.40962"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-57-a-permissioned-blockchain-based-decentralised</id>
+    <updated>2026-12-24T13:23:04+00:00</updated>
+    <summary type="html">&lt;p&gt;This paper presents a permissioned blockchain system designed for land registries by integrating Hyperledger Fabric with IPFS. Large land deed documents are offloaded to IPFS, while their content identifiers (CIDs) and transaction metadata are committed to the Hyperledger Fabric ledger. Formal security analysis and validation tests confirm document integrity and auditability without relying on a centralized database.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40962&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #databases #consensus&lt;/p&gt;</summary>
   </entry>
 </feed>
