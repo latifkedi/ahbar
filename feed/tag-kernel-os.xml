@@ -5,45 +5,21 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-kernel-os.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-kernel-os.xml</id>
-  <updated>2026-12-27T02:39:09.315403682+00:00</updated>
+  <updated>2026-12-28T02:54:02.019881826+00:00</updated>
   <entry>
-    <title>Glibc implementation of cbrt function lacks mathematical monotonicity</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-81-glibc-cbrt-is-not-monotonic"/>
-    <link rel="related" href="https://nick-black.com/dankwiki/index.php/Glibc_cbrt_is_not_monotonic"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-81-glibc-cbrt-is-not-monotonic</id>
-    <updated>2026-12-26T15:02:29+00:00</updated>
-    <summary type="html">&lt;p&gt;This submission highlights a non-monotonic behavior issue in the GNU C Library (glibc) implementation of the cube root function.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://nick-black.com/dankwiki/index.php/Glibc_cbrt_is_not_monotonic&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os&lt;/p&gt;</summary>
+    <title>Asahi Linux Development Progress Reaches Linux 7 4 Kernel Milestone</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-11-asahi-linux-progress-linux-7"/>
+    <link rel="related" href="https://asahilinux.org/2026/12/progress-report-7-4/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-11-asahi-linux-progress-linux-7</id>
+    <updated>2026-12-27T10:13:54Z</updated>
+    <summary type="html">&lt;p&gt;This update covers recent development progress for Asahi Linux targeting Linux 7.4.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://asahilinux.org/2026/12/progress-report-7-4/&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Linux distributions patch critical security flaws in core system packages</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-05-security-updates-for-thursday"/>
-    <link rel="related" href="https://lwn.net/Articles/1116405/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-05-security-updates-for-thursday</id>
-    <updated>2026-12-24T14:03:54+00:00</updated>
-    <summary type="html">&lt;p&gt;Multiple Linux distributions including AlmaLinux, Debian, Fedora, Mageia, Oracle, SUSE, and Ubuntu have released security updates addressing vulnerabilities in key components. Affected packages include the Linux kernel, glibc, nodejs, python, haproxy, and shadow-utils. System administrators are advised to update affected repositories to mitigate potential exploit vectors across server and desktop environments.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1116405/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #python #databases #infosec&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Linux Distributions Release Security Updates for Core System Packages</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-25-security-updates-for-wednesday"/>
-    <link rel="related" href="https://lwn.net/Articles/1116170/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-25-security-updates-for-wednesday</id>
-    <updated>2026-12-23T14:11:12+00:00</updated>
-    <summary type="html">&lt;p&gt;Multiple Linux distributions including AlmaLinux, Debian, and Fedora have published security updates for a broad array of packages. The updates address vulnerabilities in core system software such as glibc, the Linux kernel, httpd, OCaml, and Node.js. System administrators are advised to update affected packages through standard package managers.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1116170/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #python #compilers #databases&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Rill Reclaims MicroVM Memory and Eliminates Stalls During LLM Agent Pauses</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-55-rill-reclaiming-memory-from-live"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.40713"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-55-rill-reclaiming-memory-from-live</id>
-    <updated>2026-12-24T10:11:46+00:00</updated>
-    <summary type="html">&lt;p&gt;Rill is a host and guest-host memory manager designed for live agent microVMs that idle during language model inference calls. It integrates MGLRU page generations on the host with per-VM activity, invalidates TLB entries in batches, writes compressed cold pages to SSDs via sequential logs, and uses layout-aware guest allocations to maintain intact 2 MiB huge pages. On a 384-CPU Arm server with 768 VMs, Rill cut tool wait times by up to 25.1% while maintaining zero memory stalls.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40713&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #agents&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>CVE Release Timing Across Timezones Affects Vulnerability Dwell Times</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-15-larson-how-does-your-timezone"/>
-    <link rel="related" href="https://lwn.net/Articles/1116171/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-15-larson-how-does-your-timezone</id>
-    <updated>2026-12-23T14:37:56+00:00</updated>
-    <summary type="html">&lt;p&gt;Seth Larson analyzed vulnerability dwell times to measure how publication days impact patch timing across different global time zones. Publishing CVEs late in the week creates disproportionate delays because some regions enter the weekend before responding, making early-to-mid week releases optimal.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1116171/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #python #infosec #software-architecture&lt;/p&gt;</summary>
+    <title>Linux kernels 7.3.11 and 6.18.71 release with stable updates</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-05-two-stable-kernels-to-spread"/>
+    <link rel="related" href="https://lwn.net/Articles/1115828/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-05-two-stable-kernels-to-spread</id>
+    <updated>2026-12-23T14:01:53+00:00</updated>
+    <summary type="html">&lt;p&gt;Greg Kroah-Hartman announced the availability of Linux stable kernel updates 7.3.11 and 6.18.71. Both maintenance releases include minor bug fixes and stability improvements across the source tree. Users are advised to upgrade to the latest versions.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1115828/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os&lt;/p&gt;</summary>
   </entry>
 </feed>

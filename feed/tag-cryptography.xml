@@ -5,69 +5,85 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-cryptography.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-cryptography.xml</id>
-  <updated>2026-12-27T02:39:09.315403682+00:00</updated>
+  <updated>2026-12-28T02:54:02.019881826+00:00</updated>
   <entry>
-    <title>Algebraic Weakness Discovered in Poseidon2 Hash Function External Linear Layer</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-17-two-sided-full-round-erasure"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/3510"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-17-two-sided-full-round-erasure</id>
-    <updated>2026-12-21T13:27:35+00:00</updated>
-    <summary type="html">&lt;p&gt;The authors identify a zero-degree-of-freedom algebraic flaw in the external linear layer of the Poseidon2 hash function. By leveraging single-block binomial erasure and block-difference cancellation, they effectively erase the final S-box layer to break full-round instances deployed in ZK-proving frameworks like Plonky3.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3510&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #consensus&lt;/p&gt;</summary>
+    <title>New collision attacks demonstrated against SHA-512 cryptographic hash function</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-07-new-collision-attacks-on-sha"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/3595"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-07-new-collision-attacks-on-sha</id>
+    <updated>2026-12-27T11:10:56Z</updated>
+    <summary type="html">&lt;p&gt;The title indicates new collision attacks against the SHA-512 cryptographic hash function. No underlying technical paper, detailed attack complexity, or mathematical methodology were provided in the record.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3595&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Argand Compiler Optimizes Dual-Lane Nonlinear Evaluation in Complex-Packed CKKS FHE</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-27-argand-graph-compilation-and-level"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/3271"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-27-argand-graph-compilation-and-level</id>
-    <updated>2026-12-09T02:16:21+00:00</updated>
-    <summary type="html">&lt;p&gt;The authors introduce Argand, a graph compiler and runtime designed to optimize nonlinear evaluation in complex-packed CKKS fully homomorphic encryption. Argand reformulates dual-lane operations algebraically using specialized primitives such as MergeSquare and MergeLadder to prevent cross-channel interference. At the scheduling layer, it uses dynamic programming and directed $s$-$t$ min-cuts to optimize conjugation reuse and key-switching placement across residue number system (RNS) levels.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3271&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #compilers&lt;/p&gt;</summary>
+    <title>Google DeepMind outlines cryptographic evaluation safeguards for Gemini models</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-72-dedicated-cryptanalysis-safeguards-for-gemini"/>
+    <link rel="related" href="https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-72-dedicated-cryptanalysis-safeguards-for-gemini</id>
+    <updated>2026-12-27T14:50:31+00:00</updated>
+    <summary type="html">&lt;p&gt;Google DeepMind introduces specialized evaluation safeguards designed to assess and limit the cryptanalytic capabilities of Gemini AI models. The initiative aims to analyze potential security risks related to automated vulnerability discovery and cryptographic code analysis. Detailed technical specifications are not provided in the summary text.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/&quot;&gt;Google DeepMind Research Blog&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Native secp256k1 gnark circuits achieve constant decider Nova IVC batch ECDSA verification</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-87-native-secp256k1-r1cs-plonk-circuits"/>
-    <link rel="related" href="https://ethresear.ch/t/native-secp256k1-r1cs-plonk-circuits-451-r1cs-fixed-base-3-888-r1cs-ecdsa-and-o-1-decider-64-sig-nova-ivc-in-gnark-lean-4/26499"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-87-native-secp256k1-r1cs-plonk-circuits</id>
-    <updated>2026-12-21T14:47:29+00:00</updated>
-    <summary type="html">&lt;p&gt;The authors introduce a Lean 4 formalized standalone implementation of native-field secp256k1 arithmetic circuits in gnark v0.16.5. By utilizing a Mixed-Eisenstein Tower prime splitting and Karatsuba divisor compression, the implementation reduces fixed-base R1CS constraints to 451 and full ECDSA verification to 3,888 constraints. The framework supports a secp256k1-secq256k1 Nova IVC pipeline paired with an $O(1)$ BN254 Decider.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/native-secp256k1-r1cs-plonk-circuits-451-r1cs-fixed-base-3-888-r1cs-ecdsa-and-o-1-decider-64-sig-nova-ivc-in-gnark-lean-4/26499&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #compilers #formal-proofs #cryptography&lt;/p&gt;</summary>
+    <title>Iris Protocol Optimizes Asymmetric Two-Party Post-Quantum Lattice Signatures</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-27-iris-asymmetric-two-party-ml"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/3589"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-27-iris-asymmetric-two-party-ml</id>
+    <updated>2026-12-23T15:24:34+00:00</updated>
+    <summary type="html">&lt;p&gt;Iris is an asymmetric two-party signature protocol designed for post-quantum ML-DSA (FIPS 204). The protocol utilizes asymmetric hyperspherical sampling and Merkle-tree committed candidate pools to shift rejection sampling computation from the client to a powerful server. A risk-aware selector further reduces failure risks, achieving fast signature generation with minimal client overhead.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3589&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #post-quantum #infosec&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>LPMGen Automates Vectorized NTT Multiplication for Lattice Cryptography</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-47-lpmgen-generating-vectorized-ntt-based"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.41018"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-47-lpmgen-generating-vectorized-ntt-based</id>
-    <updated>2026-12-24T14:07:02+00:00</updated>
-    <summary type="html">&lt;p&gt;LPMGen automatically generates AVX2 and AVX-512 code with C and Jasmin backends for NTT-based polynomial multiplication in post-quantum cryptography. It optimizes coefficient layouts and modular reductions across forward, pointwise, and inverse NTT stages using a joint cost model and an autotuning engine. Across 23 dimension-modulus pairs, the generated code achieves up to 20.4% cycle count reductions relative to handwritten assembly benchmarks for ML-KEM and ML-DSA.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.41018&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #post-quantum #compilers&lt;/p&gt;</summary>
+    <title>Two-server protocol enables exact private Euclidean norm bound verification</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-37-directed-scores-for-exact-private"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/3335"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-37-directed-scores-for-exact-private</id>
+    <updated>2026-12-12T17:42:23+00:00</updated>
+    <summary type="html">&lt;p&gt;Researchers introduced a two-server zero-knowledge protocol designed to verify exact integer Euclidean norm bounds on secret-shared vectors without requiring separate wraparound tests. The technique evaluates a directed score system yielding four times the squared norm inside the target ball using a single shared product per coordinate. Tested on WildChat workloads, the protocol decreased verifier CPU usage by 47.81% and bandwidth by 79.43% compared to baseline PINE implementations.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3335&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Post-quantum signature benchmark evaluates candidate performance across AWS instances</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-07-performance-analysis-of-additional-signatures"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/3596"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-07-performance-analysis-of-additional-signatures</id>
-    <updated>2026-12-23T21:26:43+00:00</updated>
-    <summary type="html">&lt;p&gt;This empirical study evaluates NIST Round 3 post-quantum signature candidates across 293 parameter sets using liboqs on AWS EC2 instances. Among primary standards, ML-DSA-44 demonstrated the fastest key generation, ML-DSA-44-extmu achieved the fastest signing, and Falcon-512 held the lowest verification latency. For alternative candidates, MAYO-2 delivered the lowest overall signing and verification execution times.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3596&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #post-quantum #infosec&lt;/p&gt;</summary>
+    <title>Clone-invariant metric entropy measures DAO decentralization accurately</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-60-beyond-voting-blocs-clone-invariant"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.40031"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-60-beyond-voting-blocs-clone-invariant</id>
+    <updated>2026-12-23T22:03:59+00:00</updated>
+    <summary type="html">&lt;p&gt;This paper presents a continuous metric entropy framework to measure voting decentralization in Decentralized Autonomous Organizations (DAOs). The approach replaces partition-based voting-bloc metrics with mathematical properties that satisfy clone invariance and Lipschitz continuity. The proposed formulation resists Sybil address-splitting and indifference manipulation while accounting for systemic voter apathy across real-world governance datasets.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40031&quot;&gt;arXiv Game Theory, Complex Systems &amp;amp; Soc-Phys (cs.GT, nlin.AO, physics.soc-ph)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #decision-theory #cryptography&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Analysis reveals verification cost bounds for frame transactions under EIP-8141</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-77-what-does-a-post-quantum"/>
-    <link rel="related" href="https://ethresear.ch/t/what-does-a-post-quantum-transfer-cost-under-eip-8141-and-how-much-of-it-is-verification/26501"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-77-what-does-a-post-quantum</id>
-    <updated>2026-12-21T17:25:40+00:00</updated>
-    <summary type="html">&lt;p&gt;This empirical evaluation measures execution times and gas costs for signature verification schemes under Ethereum&amp;apos;s proposed EIP-8141 frame transaction model. The benchmark compares standard secp256k1 against post-quantum and alternative curves like leanSPHINCS, P-384, and P-521 across multiple CPU architectures. The analysis shows how gas floor rules absorb smaller verification costs while larger proofs directly drive transaction fees.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/what-does-a-post-quantum-transfer-cost-under-eip-8141-and-how-much-of-it-is-verification/26501&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #rust #post-quantum #cryptography&lt;/p&gt;</summary>
+    <title>Bounds Derived for Secure Multi-Party Linear Function Aggregation Communication</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-17-communication-limits-and-privacy-guarantees"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/3416"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-17-communication-limits-and-privacy-guarantees</id>
+    <updated>2026-12-16T15:35:32+00:00</updated>
+    <summary type="html">&lt;p&gt;This paper analyzes the communication requirements for releasing linear functions of private client data using public interaction and pairwise independent keys. The authors establish theoretical lower limits on expected client uploads under total variation distance constraints $\delta &amp;lt; 1$. The analysis considers up to $t$ static passive adversarial clients across finite fields where $N-t &amp;gt; 2$.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3416&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>LLMs Enhance Accuracy in Identifying Third-Party Domain Owners for Privacy</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-37-proposed-roi-a-novel-tool"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.41037"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-37-proposed-roi-a-novel-tool</id>
-    <updated>2026-12-24T14:17:29+00:00</updated>
-    <summary type="html">&lt;p&gt;This paper presents Proposed ROI-C and ROI-G, novel tools leveraging ChatGPT and Gemini APIs to identify third-party domain owners and data recipients. By using Large Language Models to analyze domain text, the approach increases domain owner identification accuracy on a 300-domain dataset from 67% to 90.72% for ROI-C and 84.00% for ROI-G. Additionally, the models extend support to non-English websites, achieving up to 98% accuracy.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.41037&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #typescript #llm&lt;/p&gt;</summary>
+    <title>Request-complete protocol preserves authorization and context safety in AI agents</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-67-authorization-preserving-context-for-ai"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.40743"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-67-authorization-preserving-context-for-ai</id>
+    <updated>2026-12-24T10:46:45+00:00</updated>
+    <summary type="html">&lt;p&gt;This paper presents a formal request-complete protocol designed to maintain authorization guarantees across long-horizon AI agent execution flows. The method structures context fragments with explicit source authority, scope boundaries, validity constraints, and cryptographic proof-carrying transformations. Empirical validation using closed-world adapters for Codex CLI and Gemini CLI demonstrated successful state sealing and rejection of 78 invalid mutant traces.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40743&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #ml-theory #agents #formal-proofs&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Hyperledger Fabric and IPFS Secure Decentralized Land Registry Data</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-57-a-permissioned-blockchain-based-decentralised"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.40962"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-57-a-permissioned-blockchain-based-decentralised</id>
-    <updated>2026-12-24T13:23:04+00:00</updated>
-    <summary type="html">&lt;p&gt;This paper presents a permissioned blockchain system designed for land registries by integrating Hyperledger Fabric with IPFS. Large land deed documents are offloaded to IPFS, while their content identifiers (CIDs) and transaction metadata are committed to the Hyperledger Fabric ledger. Formal security analysis and validation tests confirm document integrity and auditability without relying on a centralized database.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40962&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #databases #consensus&lt;/p&gt;</summary>
+    <title>Regev encryption achieves security from worst-case subexponential GapSVP hardness</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-47-public-key-encryption-from-subexponential"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.40922"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-47-public-key-encryption-from-subexponential</id>
+    <updated>2026-12-24T12:44:04+00:00</updated>
+    <summary type="html">&lt;p&gt;This work bases public-key encryption on the worst-case hardness of the NP-complete $n^{1/2-\varepsilon}$-GapSVP problem in the Euclidean norm. Using Regev&amp;apos;s scheme with an exponential modulus, the scheme achieves perfect correctness. Security against polynomial-time adversaries is guaranteed provided classical randomized algorithms cannot solve $n^κ$-GapSVP in subexponential time $2^{n^{1-κ}(\ln n)^{C}}\mathsf{poly}(b)$ for fixed $0&amp;lt;κ&amp;lt;1$.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40922&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>CPS-Edge bounds sensitive location exposures using adaptive conformal inference</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-57-freeze-the-evidence-bounding-sensitive"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.40818"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-57-freeze-the-evidence-bounding-sensitive</id>
+    <updated>2026-12-24T11:32:54+00:00</updated>
+    <summary type="html">&lt;p&gt;This study analyzes sensitive location data disclosure under repeated supervisor requests. The authors introduce CPS-Edge, a framework that associates location records with plausible context sets and restricts release unless every feasible context complies with privacy rules. Using adaptive conformal inference, the system mathematically bounds sensitive disclosures under distribution shifts while evaluating performance on real-world trace datasets.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40818&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>STARK Verifier Validates Falcon-512 Signed Headers Directly on EVM</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-86-verifying-falcon-signed-validator-headers"/>
+    <link rel="related" href="https://ethresear.ch/t/verifying-falcon-signed-validator-headers-on-ethereum-and-base-with-a-custom-stark-verifier-design-gas-measurements-recursive-follow-up-and-staged-l2-rollout/26565"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-86-verifying-falcon-signed-validator-headers</id>
+    <updated>2026-12-27T22:01:07+00:00</updated>
+    <summary type="html">&lt;p&gt;Engineers developed a trust-minimized bridge protocol that validates Falcon-512 signed block headers on Ethereum and Base using a custom STARK verifier. The system uses a two-layer proof architecture where an inner proof aggregates Falcon-512 signatures using a Poseidon hash, and an outer proof executed on the Stark252 field is verified directly in Solidity. Operating over native EVM word sizes without extension fields, the verifier validates 4-of-6 validator signatures while shifting security assumptions entirely to cryptographic primitives.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/verifying-falcon-signed-validator-headers-on-ethereum-and-base-with-a-custom-stark-verifier-design-gas-measurements-recursive-follow-up-and-staged-l2-rollout/26565&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #cryptography #post-quantum&lt;/p&gt;</summary>
   </entry>
 </feed>

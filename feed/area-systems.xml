@@ -5,77 +5,77 @@
   <link href="https://latifkedi.github.io/ahbar/feed/area-systems.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/area-systems.xml</id>
-  <updated>2026-12-27T02:39:09.315403682+00:00</updated>
+  <updated>2026-12-28T02:54:02.019881826+00:00</updated>
   <entry>
-    <title>Linux distributions patch critical security flaws in core system packages</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-05-security-updates-for-thursday"/>
-    <link rel="related" href="https://lwn.net/Articles/1116405/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-05-security-updates-for-thursday</id>
-    <updated>2026-12-24T14:03:54+00:00</updated>
-    <summary type="html">&lt;p&gt;Multiple Linux distributions including AlmaLinux, Debian, Fedora, Mageia, Oracle, SUSE, and Ubuntu have released security updates addressing vulnerabilities in key components. Affected packages include the Linux kernel, glibc, nodejs, python, haproxy, and shadow-utils. System administrators are advised to update affected repositories to mitigate potential exploit vectors across server and desktop environments.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1116405/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #python #databases #infosec&lt;/p&gt;</summary>
+    <title>Contract-Based Agentic Framework Improves Multi-Module RTL Generation</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-15-dertl-decoupling-design-reasoning-from"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.40697"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-15-dertl-decoupling-design-reasoning-from</id>
+    <updated>2026-12-24T09:58:00+00:00</updated>
+    <summary type="html">&lt;p&gt;DeRTL is an agentic framework that decouples natural-language reasoning from Verilog implementation by introducing structural, protocol, and functional contracts. Validated contracts compile into an executable intermediate representation (IR), allowing SMT-driven bounded reachability to generate constrained test vectors. In case of simulation mismatches, DeRTL replays input vectors to isolate errors to specific module logic or inter-module wiring before targeted LLM repair.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40697&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #ml-theory #agents #llm&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Linux Distributions Release Security Updates for Core System Packages</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-25-security-updates-for-wednesday"/>
-    <link rel="related" href="https://lwn.net/Articles/1116170/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-25-security-updates-for-wednesday</id>
-    <updated>2026-12-23T14:11:12+00:00</updated>
-    <summary type="html">&lt;p&gt;Multiple Linux distributions including AlmaLinux, Debian, and Fedora have published security updates for a broad array of packages. The updates address vulnerabilities in core system software such as glibc, the Linux kernel, httpd, OCaml, and Node.js. System administrators are advised to update affected packages through standard package managers.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1116170/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #python #compilers #databases&lt;/p&gt;</summary>
+    <title>O-RAN Framework Optimizes Multi-Timescale Offloading in Vehicular Edge Computing</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-25-handover-enabled-multi-timescale-service"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.40678"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-25-handover-enabled-multi-timescale-service</id>
+    <updated>2026-12-24T09:42:24+00:00</updated>
+    <summary type="html">&lt;p&gt;This paper presents a robust task offloading scheme for vehicular edge computing utilizing the O-RAN architecture&amp;apos;s hierarchical control framework. The method coordinates compute resource allocation, task partitioning, and radio resource allocation across three distinct time scales. Simulations demonstrate that proactive compute allocation effectively mitigates migration overhead while maintaining task deadline constraints.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40678&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #networking&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>28nm tactile processor achieves 4.6ms reaction loop for robotic hands</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-35-a-28nm-tactile-to-control"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.40755"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-35-a-28nm-tactile-to-control</id>
-    <updated>2026-12-24T10:55:09+00:00</updated>
-    <summary type="html">&lt;p&gt;This paper presents a 28nm tactile-to-control processor for low-latency robotic hand control using vision and taxel-array inputs. The architecture combines morphology-aware pruning for 1kHz contact monitoring, reconfigurable streaming-to-sparse dataflow reducing on-chip buffering by 3.3$\times$, and QP-based force control. The prototype achieves a 4.6ms, 1.4mJ control loop at 0.9V/520MHz, yielding 62$\times$ higher energy efficiency than flagship AI MCUs.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40755&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #robotics&lt;/p&gt;</summary>
+    <title>eTorch-QNN Framework Accelerates Low-Bit LLM Inference on Qualcomm NPUs</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-35-etorch-qnn-an-open-and"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.40642"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-35-etorch-qnn-an-open-and</id>
+    <updated>2026-12-24T09:13:56+00:00</updated>
+    <summary type="html">&lt;p&gt;The authors introduce eTorch-QNN, an open deployment framework integrating ExecuTorch with Qualcomm QNN for running low-bit quantized LLMs directly on mobile NPUs. The system executes compressed GPTQ W4 and GGUF FP8 weights using custom HVX and HMX kernel pipelines, graph optimization, and runtime multi-capacity switching. Benchmark results on the Qualcomm SA8797 processor show up to 197.88 tokens/s for multi-process Qwen3-1.7B and a 6.7% decoding throughput speedup for multimodal Qwen3.5-0.8B over native FP16 baselines.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40642&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #inference #llm&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>SpectraSim Microarchitectural Simulator Accurately Models Modern GPU Ray Tracing</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-45-spectrasim-characterizing-and-modeling-modern"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.40742"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-45-spectrasim-characterizing-and-modeling-modern</id>
-    <updated>2026-12-24T10:45:31+00:00</updated>
-    <summary type="html">&lt;p&gt;This paper presents SpectraSim, a cycle-level microarchitectural simulator designed for NVIDIA L40 GPUs based on model-guided reverse-engineering. The framework revealed key hardware behaviors, such as TPC-shared 16-entry L0 caches, 7-bit virtual-address XOR dual-L1 routing, and live-state overheads. In evaluations across LumiBench scenes, SpectraSim achieved a 100% per-ray hit/miss agreement and reduced warm dispatch-time mean absolute percentage error (MAPE) to 6.72% on non-procedural scenes.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40742&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture&lt;/p&gt;</summary>
+    <title>Semiconductor industry pivots to analog compute architectures for energy-efficient LLM processing</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-45-power-hungry-data-centers-welcome"/>
+    <link rel="related" href="https://spectrum.ieee.org/analog-ai-chips"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-45-power-hungry-data-centers-welcome</id>
+    <updated>2026-12-26T15:00:02+00:00</updated>
+    <summary type="html">&lt;p&gt;Chipmakers including Mythic AI and EnCharge AI are developing analog processing hardware to run large language models directly within memory arrays. By executing calculations directly on memory cells, these analog accelerators eliminate von Neumann bus transfer delays and power overheads. If analog noise issues remain controlled, the architecture offers orders-of-magnitude energy efficiency improvements for power-constrained data centers.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://spectrum.ieee.org/analog-ai-chips&quot;&gt;IEEE Spectrum (Semiconductors &amp;amp; Hardware)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #materials-science #semiconductors #hardware&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Rill Reclaims MicroVM Memory and Eliminates Stalls During LLM Agent Pauses</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-55-rill-reclaiming-memory-from-live"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.40713"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-55-rill-reclaiming-memory-from-live</id>
-    <updated>2026-12-24T10:11:46+00:00</updated>
-    <summary type="html">&lt;p&gt;Rill is a host and guest-host memory manager designed for live agent microVMs that idle during language model inference calls. It integrates MGLRU page generations on the host with per-VM activity, invalidates TLB entries in batches, writes compressed cold pages to SSDs via sequential logs, and uses layout-aware guest allocations to maintain intact 2 MiB huge pages. On a 384-CPU Arm server with 768 VMs, Rill cut tool wait times by up to 25.1% while maintaining zero memory stalls.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40713&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #agents&lt;/p&gt;</summary>
+    <title>TEPD Disaggregation Enhances Multimodal LLM Routing and Inference Throughput</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-75-beyond-prefill-decode-scaling-open"/>
+    <link rel="related" href="https://blog.cloudflare.com/tepd-disaggregation/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-75-beyond-prefill-decode-scaling-open</id>
+    <updated>2026-12-23T20:11:04+00:00</updated>
+    <summary type="html">&lt;p&gt;Cloudflare proposed Tokenizer-Encoder-Prefill-Decode (TEPD) disaggregation to scale open-weight multimodal large language models. By isolating the vision encoder and tokenizer into distinct serving components, the system achieves more granular workload routing. This architecture significantly improves throughput and infrastructure utilization over conventional prefill-decode setups.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://blog.cloudflare.com/tepd-disaggregation/&quot;&gt;Cloudflare Systems &amp;amp; Network Engineering&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #inference #llm #distributed-systems&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>HENON CubeSat prepares for deep-space solar storm monitoring mission</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-75-guarding-the-planet-from-solar"/>
-    <link rel="related" href="https://spectrum.ieee.org/guarding-from-solar-storms"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-75-guarding-the-planet-from-solar</id>
-    <updated>2026-12-23T14:00:01+00:00</updated>
-    <summary type="html">&lt;p&gt;European engineers are preparing the HENON CubeSat mission to monitor coronal mass ejections from a distant retrograde orbit around the Sun. The spacecraft will be the first CubeSat to navigate autonomously into deep space using its own propulsion system. Launching aboard Ariane 6, it will provide advanced warnings of severe solar storms to protect infrastructure on Earth.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://spectrum.ieee.org/guarding-from-solar-storms&quot;&gt;IEEE Spectrum (Semiconductors &amp;amp; Hardware)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; &lt;/p&gt;</summary>
+    <title>Autonomous WAF Detects Multi-Request AI Agent Attacks via Temporal Pattern Analysis</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-84-introducing-autonomous-waf-the-attack"/>
+    <link rel="related" href="https://blog.cloudflare.com/autonomous-waf/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-84-introducing-autonomous-waf-the-attack</id>
+    <updated>2026-12-22T20:50:57+00:00</updated>
+    <summary type="html">&lt;p&gt;Cloudflare introduced Autonomous WAF, a system engineered to identify low-severity, distributed application probing initiated by AI agents. The framework continuously evaluates zone-level network telemetry across multi-minute windows to isolate anomalous behavioral signatures and attack campaigns. Upon identifying malicious patterns, it automatically synthesizes and recommends targeted filtering rules to neutralize threats.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://blog.cloudflare.com/autonomous-waf/&quot;&gt;Cloudflare Systems &amp;amp; Network Engineering&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #agents&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Microfluidic flow control optimizes direct-to-chip liquid cooling performance</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-85-can-microfluidics-solve-the-biggest"/>
-    <link rel="related" href="https://spectrum.ieee.org/ai-data-center-microfluidics-cooling"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-85-can-microfluidics-solve-the-biggest</id>
-    <updated>2026-12-23T12:17:45+00:00</updated>
-    <summary type="html">&lt;p&gt;This article analyzes how microfluidic components improve direct-to-chip (D2C) liquid cooling systems for high-density compute environments. By precisely metering and distributing coolant directly to high-temperature regions of chips, microfluidic control prevents thermal throttling and structural shutdowns. The approach helps reduce overall data center Power Usage Effectiveness (PUE) ratios under heavy artificial intelligence workloads.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://spectrum.ieee.org/ai-data-center-microfluidics-cooling&quot;&gt;IEEE Spectrum (Semiconductors &amp;amp; Hardware)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; &lt;/p&gt;</summary>
+    <title>Recurrent neural architectures resurge as resource-efficient alternatives to transformers</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-55-ai-s-next-new-thing"/>
+    <link rel="related" href="https://spectrum.ieee.org/recurrent-neural-network"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-55-ai-s-next-new-thing</id>
+    <updated>2026-12-22T14:00:01+00:00</updated>
+    <summary type="html">&lt;p&gt;The AI field is re-examining recurrent neural network principles to address the high computational costs of transformer architectures. While transformers process all tokens in parallel via self-attention mechanisms, modern recurrent variants maintain sequential state updates to lower memory overhead for long context processing. These architectures aim to retain high model expressivity while scaling linearly with sequence length.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://spectrum.ieee.org/recurrent-neural-network&quot;&gt;IEEE Spectrum (Semiconductors &amp;amp; Hardware)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #ml-theory #databases #agents&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>CVE Release Timing Across Timezones Affects Vulnerability Dwell Times</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-15-larson-how-does-your-timezone"/>
-    <link rel="related" href="https://lwn.net/Articles/1116171/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-15-larson-how-does-your-timezone</id>
-    <updated>2026-12-23T14:37:56+00:00</updated>
-    <summary type="html">&lt;p&gt;Seth Larson analyzed vulnerability dwell times to measure how publication days impact patch timing across different global time zones. Publishing CVEs late in the week creates disproportionate delays because some regions enter the weekend before responding, making early-to-mid week releases optimal.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1116171/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #python #infosec #software-architecture&lt;/p&gt;</summary>
+    <title>IEEE virtual career fair connects 11,000 global engineers across 130 countries</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-65-ieee-virtual-career-fair-connected"/>
+    <link rel="related" href="https://spectrum.ieee.org/career"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-65-ieee-virtual-career-fair-connected</id>
+    <updated>2026-12-21T19:00:02+00:00</updated>
+    <summary type="html">&lt;p&gt;IEEE organized a 27-hour global virtual career fair to bridge geographical limits for engineering professionals across 10 regions. The event brought together over 11,000 job seekers and 150 organizations, hosting more than 700 job listings across 43 countries. The event earned awards in multiple categories from the vFairs Eventeer program.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://spectrum.ieee.org/career&quot;&gt;IEEE Spectrum (Semiconductors &amp;amp; Hardware)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #robotics&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>IEEE Marks 150th Anniversary of Historic Telephone Patent Grant</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-65-ieee-commemorates-150-years-of"/>
-    <link rel="related" href="https://spectrum.ieee.org/ieee-150-years-telephone"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-65-ieee-commemorates-150-years-of</id>
-    <updated>2026-12-24T19:00:03+00:00</updated>
-    <summary type="html">&lt;p&gt;IEEE cohosted a commemorative event at the USPTO headquarters to mark the 150th anniversary of Alexander Graham Bell&amp;apos;s foundational telephone patent. The event featured panel discussions on patent history, debuted virtual museum exhibits, and highlighted Bell&amp;apos;s early contributions to electrical engineering. The proceedings emphasized the historical impact of harmonic telegraphy on modern telecommunications, the internet, and artificial intelligence infrastructure.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://spectrum.ieee.org/ieee-150-years-telephone&quot;&gt;IEEE Spectrum (Semiconductors &amp;amp; Hardware)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; &lt;/p&gt;</summary>
+    <title>Linux kernels 7.3.11 and 6.18.71 release with stable updates</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-05-two-stable-kernels-to-spread"/>
+    <link rel="related" href="https://lwn.net/Articles/1115828/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-05-two-stable-kernels-to-spread</id>
+    <updated>2026-12-23T14:01:53+00:00</updated>
+    <summary type="html">&lt;p&gt;Greg Kroah-Hartman announced the availability of Linux stable kernel updates 7.3.11 and 6.18.71. Both maintenance releases include minor bug fixes and stability improvements across the source tree. Users are advised to upgrade to the latest versions.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1115828/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os&lt;/p&gt;</summary>
   </entry>
 </feed>

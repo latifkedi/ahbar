@@ -5,13 +5,13 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-smart-contracts.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-smart-contracts.xml</id>
-  <updated>2026-12-27T02:39:09.315403682+00:00</updated>
+  <updated>2026-12-28T02:54:02.019881826+00:00</updated>
   <entry>
-    <title>Codeless Ethereum Account Design Enables Post-Quantum Migration Without Delegation</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-67-post-quantum-codeless-eoas-and"/>
-    <link rel="related" href="https://ethresear.ch/t/post-quantum-codeless-eoas-and-a-simple-clean-migration-path-for-existing-accounts/26508"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-67-post-quantum-codeless-eoas-and</id>
-    <updated>2026-12-21T22:17:31+00:00</updated>
-    <summary type="html">&lt;p&gt;A signature replacement mechanism is proposed for Ethereum to transition Externally Owned Accounts (EOAs) to post-quantum security without using smart contract delegation code. By utilizing frame transactions defined in EIP-8141, signatures are carried within PROOF frames, allowing new addresses to derive directly from post-quantum keys while existing accounts store updated public keys in a protocol keystore. This framework retains compatibility with EIP-7702 delegation mechanisms and maintains support for `ecrecover` workflows across generic post-quantum signature schemes like ML-DSA.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/post-quantum-codeless-eoas-and-a-simple-clean-migration-path-for-existing-accounts/26508&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #post-quantum #smart-contracts&lt;/p&gt;</summary>
+    <title>Proof-Carrying Upgrades Allow Smart Contracts to Swap Code Securely</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-77-smart-contracts-immutable-specifications-mutable"/>
+    <link rel="related" href="https://ethresear.ch/t/smart-contracts-immutable-specifications-mutable-implementations/26566"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-77-smart-contracts-immutable-specifications-mutable</id>
+    <updated>2026-12-27T22:35:09+00:00</updated>
+    <summary type="html">&lt;p&gt;This article discusses an architectural paradigm for smart contracts where underlying code implementations can change while mathematical specifications remain fixed. Utilizing proof-carrying smart contracts, new code implementations must include automated or AI-assisted verification proofs that satisfy invariant properties. This decouples logic optimization from safety guarantees, reducing dependence on trusted upgrade multisigs.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/smart-contracts-immutable-specifications-mutable-implementations/26566&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #smart-contracts #agents #formal-proofs&lt;/p&gt;</summary>
   </entry>
 </feed>

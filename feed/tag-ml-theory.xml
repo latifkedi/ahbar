@@ -5,53 +5,69 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-ml-theory.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-ml-theory.xml</id>
-  <updated>2026-12-27T02:39:09.315403682+00:00</updated>
+  <updated>2026-12-28T02:54:02.019881826+00:00</updated>
   <entry>
-    <title>Invariant Representations Certified for Monotone Set Learning</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-52-certified-monotone-set-learning-via"/>
-    <link rel="related" href="http://jmlr.org/papers/v27/26-1461.html"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-52-certified-monotone-set-learning-via</id>
-    <updated>2026-12-27T02:39:09.315403682+00:00</updated>
-    <summary type="html">&lt;p&gt;The authors study machine learning predictors over multisets ordered by coordinatewise matching, establishing that finite-dimensional invariant encoders cannot simultaneously preserve and reflect matching for dimensions and set sizes $d, n \ge 2$. They prove that continuous nondecreasing readouts constructed from summed point tests uniformly approximate continuous matching-isotone target functions. Padded sorting attains the minimum continuous network width $n$ for scalar inputs, while empirical experiments confirm certified networks maintain guarantees across point insertions.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;http://jmlr.org/papers/v27/26-1461.html&quot;&gt;Journal of Machine Learning Research (JMLR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory&lt;/p&gt;</summary>
+    <title>Mean-field analysis establishes global convergence bounds for 2SLS neural network training</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-42-towards-a-unified-analysis-of"/>
+    <link rel="related" href="http://jmlr.org/papers/v27/25-2830.html"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-42-towards-a-unified-analysis-of</id>
+    <updated>2026-12-28T02:54:02.019881826+00:00</updated>
+    <summary type="html">&lt;p&gt;This paper establishes global convergence and generalization bounds for neural networks applied to two-stage least squares (2SLS) in nonparametric instrumental variable regression. By formulating the measure-space bilevel optimization via mean-field Langevin dynamics (MFLD) combined with a value-function penalty gradient approach, the authors derive the first-order F$^2$BMLD algorithm. Empirical tests on offline reinforcement learning datasets validate the theoretical optimization guarantees.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;http://jmlr.org/papers/v27/25-2830.html&quot;&gt;Journal of Machine Learning Research (JMLR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #reinforcement-learning&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Lower Bounds Prove Condition Number Dependency Gaps in Bilevel Optimization</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-62-on-the-condition-number-dependency"/>
-    <link rel="related" href="http://jmlr.org/papers/v27/25-2860.html"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-62-on-the-condition-number-dependency</id>
-    <updated>2026-12-27T02:39:09.315403682+00:00</updated>
-    <summary type="html">&lt;p&gt;This paper establishes new oracle complexity lower bounds for first-order methods on nonconvex strongly-convex bilevel optimization problems. The authors prove an $\Omega(\kappa_y^{5/2} \epsilon^{-2})$ lower bound in terms of the lower-level condition number $\kappa_y$, demonstrating a theoretical gap between bilevel and minimax optimization. Extended lower bounds are also proven for second-order, smooth, convex, and stochastic bilevel settings.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;http://jmlr.org/papers/v27/25-2860.html&quot;&gt;Journal of Machine Learning Research (JMLR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #optimization&lt;/p&gt;</summary>
+    <title>Synergistic learning phenomenon accelerates convergence in nonparametric domain adaptation</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-52-on-a-synergistic-learning-phenomenon"/>
+    <link rel="related" href="http://jmlr.org/papers/v27/25-2678.html"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-52-on-a-synergistic-learning-phenomenon</id>
+    <updated>2026-12-28T02:54:02.019881826+00:00</updated>
+    <summary type="html">&lt;p&gt;This paper reveals a synergistic learning phenomenon in nonparametric regression domain adaptation under squared $L_2$ loss. Contrary to existing theory stating performance is bounded by the better of source or target data alone, combining both datasets can achieve convergence rates strictly faster than using either dataset individually. This speedup occurs when target sample sizes align appropriately with source sample sizes, regression smoothness, and covariate density characteristics.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;http://jmlr.org/papers/v27/25-2678.html&quot;&gt;Journal of Machine Learning Research (JMLR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Decentralized Algorithm Achieves Nash Regret Bounds in Markov Potential Games</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-20-fully-online-decentralized-learning-in"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.40623"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-20-fully-online-decentralized-learning-in</id>
-    <updated>2026-12-24T09:00:29+00:00</updated>
-    <summary type="html">&lt;p&gt;This paper presents a fully online, uncoordinated decentralized learning framework for Markov $\alpha$-potential games under single-sample bandit feedback. The algorithm updates policies along visited trajectories using stopping-time and dynamic-tracking techniques. It proves a high-probability time-averaged Nash-gap bound of $\widetilde O(T^{-1/5})$ and a last-iterate bound of $\widetilde O(T^{-1/9})$ without depending on state-space distribution-mismatch constants.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40623&quot;&gt;arXiv Game Theory, Complex Systems &amp;amp; Soc-Phys (cs.GT, nlin.AO, physics.soc-ph)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #decision-theory #agents #optimization&lt;/p&gt;</summary>
+    <title>Gaussian process expected improvement bounds cumulative regret in optimization</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-62-bayesian-optimization-with-expected-improvement"/>
+    <link rel="related" href="http://jmlr.org/papers/v27/25-2048.html"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-62-bayesian-optimization-with-expected-improvement</id>
+    <updated>2026-12-28T02:54:02.019881826+00:00</updated>
+    <summary type="html">&lt;p&gt;This paper establishes theoretical cumulative regret upper bounds for the noisy Gaussian Process Expected Improvement (GP-EI) acquisition function in Bayesian optimization. The authors examine three incumbent choices: best posterior mean, best sampled posterior mean, and best observation. They prove that GP-EI achieves no-regret convergence under both squared exponential and Matérn kernels when using posterior mean incumbents.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;http://jmlr.org/papers/v27/25-2048.html&quot;&gt;Journal of Machine Learning Research (JMLR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Proper Scoring Ensemble Filter Approximates Non-Gaussian Bayesian States Accurately</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-42-learning-probabilistic-filters-with-strictly"/>
-    <link rel="related" href="http://jmlr.org/papers/v27/26-2087.html"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-42-learning-probabilistic-filters-with-strictly</id>
-    <updated>2026-12-27T02:39:09.315403682+00:00</updated>
-    <summary type="html">&lt;p&gt;This paper introduces the Proper Scoring Ensemble Filter (PSEF), a transformer-based ensemble data assimilation method trained on synthetic trajectories using strictly proper scoring rules like energy score. The analysis step is modeled as a permutation-equivariant transformer map that rewards probabilistic accuracy across the full distribution without requiring target filtering distributions during training. Numerical experiments demonstrate that PSEF accurately models highly non-Gaussian and multimodal posteriors, outperforming standard MSE-based and classical filtering techniques.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;http://jmlr.org/papers/v27/26-2087.html&quot;&gt;Journal of Machine Learning Research (JMLR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #llm&lt;/p&gt;</summary>
+    <title>NC-Sinkhorn algorithm solves non-conservative optimal transport with dissipation efficiently</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-38-non-conservative-sinkhorn-optimal-transport"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.40052"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-38-non-conservative-sinkhorn-optimal-transport</id>
+    <updated>2026-12-23T22:42:32+00:00</updated>
+    <summary type="html">&lt;p&gt;This study introduces NC-Sinkhorn, a solver for discrete non-conservative optimal transport (NC-OT) where mass dissipates along edges via preservation maps $m_{ij} \le 1$. To handle the breakdown of rank-one factorization, the method enforces a dual consistency condition using coupled Newton steps that maintain $O(NM)$ per-iteration complexity. Experiments demonstrate speedups exceeding 600x compared to traditional linear programming solvers for portfolio rebalancing and Mixture-of-Experts routing.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40052&quot;&gt;arXiv Quantitative Finance (q-fin.ST, q-fin.MF, q-fin.TR, q-fin.EC)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #quant-finance #ml-theory #optimization&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Bounded-budget multi-agent recovery quotient hierarchy characterizes fault-support attribution complexity</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-83-exact-information-states-for-bounded"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.40230"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-83-exact-information-states-for-bounded</id>
-    <updated>2026-12-24T03:11:46+00:00</updated>
-    <summary type="html">&lt;p&gt;This study analyzes information states for worst-case recovery and fault-support attribution in asynchronous multi-agent resource revocation models. The authors establish that Level-0 Pareto antichains provide exact representations for recovery, forming a strict $(r+1)$-level hierarchy of quotient states. Computational complexity bounds for infinite-horizon strategy existence range from EXPTIME-complete to 2EXPTIME-complete depending on variable agent counts and budget configurations.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40230&quot;&gt;arXiv CS (Formal Languages, Logic &amp;amp; Verification)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #logic #agents #formal-proofs&lt;/p&gt;</summary>
+    <title>Request-complete protocol preserves authorization and context safety in AI agents</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-67-authorization-preserving-context-for-ai"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.40743"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-67-authorization-preserving-context-for-ai</id>
+    <updated>2026-12-24T10:46:45+00:00</updated>
+    <summary type="html">&lt;p&gt;This paper presents a formal request-complete protocol designed to maintain authorization guarantees across long-horizon AI agent execution flows. The method structures context fragments with explicit source authority, scope boundaries, validity constraints, and cryptographic proof-carrying transformations. Empirical validation using closed-world adapters for Codex CLI and Gemini CLI demonstrated successful state sealing and rejection of 78 invalid mutant traces.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40743&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #ml-theory #agents #formal-proofs&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>DiffraCSP reconstructs 3D crystal structures directly from PXRD profiles</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-06-diffracsp-asynchronous-dual-stream-flows"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.41067"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-06-diffracsp-asynchronous-dual-stream-flows</id>
-    <updated>2026-12-24T14:43:06+00:00</updated>
-    <summary type="html">&lt;p&gt;DiffraCSP is a continuous-flow framework using a dual-stream Transformer to determine 3D crystal structures directly from 1D powder X-ray diffraction (PXRD) profiles and composition limits. The model operates without prior space-group assignment or indexing, recovering 51.46% of target structures within 20 candidates on PXRD-Bench benchmark tests. When run unconditioned without PXRD data, the model generates 1,000 candidate structures in 6.4 seconds while maintaining high novelty and stability metrics.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.41067&quot;&gt;arXiv Quantitative Biology &amp;amp; Materials (q-bio, mtrl-sci)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #materials-science&lt;/p&gt;</summary>
+    <title>Contract-Based Agentic Framework Improves Multi-Module RTL Generation</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-15-dertl-decoupling-design-reasoning-from"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.40697"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-15-dertl-decoupling-design-reasoning-from</id>
+    <updated>2026-12-24T09:58:00+00:00</updated>
+    <summary type="html">&lt;p&gt;DeRTL is an agentic framework that decouples natural-language reasoning from Verilog implementation by introducing structural, protocol, and functional contracts. Validated contracts compile into an executable intermediate representation (IR), allowing SMT-driven bounded reachability to generate constrained test vectors. In case of simulation mismatches, DeRTL replays input vectors to isolate errors to specific module logic or inter-module wiring before targeted LLM repair.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40697&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #ml-theory #agents #llm&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Parallelized Hierarchical Connectome restores expressivity to diagonal state-space models</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-06-bringing-back-state-to-state"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.41031"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-06-bringing-back-state-to-state</id>
+    <updated>2026-12-24T14:12:55+00:00</updated>
+    <summary type="html">&lt;p&gt;The Parallelized Hierarchical Connectome (PHC) framework incorporates Multi-Transmission Loops and synaptic delays into diagonal state-space models (SSMs) to solve state-tracking limitations. This architecture allows parallel training to remain mathematically equivalent to serial execution while tracking non-solvable group states. Single-layer PHC models successfully learn the A5 word problem, extrapolate up to 64 times training length, and show improved real-world performance on quadrotor flight and gene sequence benchmarks.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.41031&quot;&gt;arXiv Quantitative Biology &amp;amp; Materials (q-bio, mtrl-sci)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #neuroscience #ml-theory&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Recurrent neural architectures resurge as resource-efficient alternatives to transformers</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-55-ai-s-next-new-thing"/>
+    <link rel="related" href="https://spectrum.ieee.org/recurrent-neural-network"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-55-ai-s-next-new-thing</id>
+    <updated>2026-12-22T14:00:01+00:00</updated>
+    <summary type="html">&lt;p&gt;The AI field is re-examining recurrent neural network principles to address the high computational costs of transformer architectures. While transformers process all tokens in parallel via self-attention mechanisms, modern recurrent variants maintain sequential state updates to lower memory overhead for long context processing. These architectures aim to retain high model expressivity while scaling linearly with sequence length.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://spectrum.ieee.org/recurrent-neural-network&quot;&gt;IEEE Spectrum (Semiconductors &amp;amp; Hardware)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #ml-theory #databases #agents&lt;/p&gt;</summary>
   </entry>
 </feed>

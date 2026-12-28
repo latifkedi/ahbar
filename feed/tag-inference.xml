@@ -5,13 +5,21 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-inference.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-inference.xml</id>
-  <updated>2026-12-27T02:39:09.315403682+00:00</updated>
+  <updated>2026-12-28T02:54:02.019881826+00:00</updated>
   <entry>
-    <title>Cross-layer KV cache compression cuts memory traffic 2.67x without loss</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-02-the-2kb-token-attending-directly"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.40502"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-02-the-2kb-token-attending-directly</id>
-    <updated>2026-12-23T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;This study introduces a shared cross-layer KV cache compression technique that compresses all key-value states of a token into a single 2 KB int4 code. A fused Triton kernel performs direct attention on this compressed code, reading layer-specific cyclic slices without unpacking to float representations. Trained via self-distilled KL healing on a single GPU, the method retains 98.8–99.3% accuracy on 8-task LongBench while enabling up to 64 concurrent 32k sequences on a 24 GB GPU.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40502&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #inference #llm&lt;/p&gt;</summary>
+    <title>eTorch-QNN Framework Accelerates Low-Bit LLM Inference on Qualcomm NPUs</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-35-etorch-qnn-an-open-and"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.40642"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-35-etorch-qnn-an-open-and</id>
+    <updated>2026-12-24T09:13:56+00:00</updated>
+    <summary type="html">&lt;p&gt;The authors introduce eTorch-QNN, an open deployment framework integrating ExecuTorch with Qualcomm QNN for running low-bit quantized LLMs directly on mobile NPUs. The system executes compressed GPTQ W4 and GGUF FP8 weights using custom HVX and HMX kernel pipelines, graph optimization, and runtime multi-capacity switching. Benchmark results on the Qualcomm SA8797 processor show up to 197.88 tokens/s for multi-process Qwen3-1.7B and a 6.7% decoding throughput speedup for multimodal Qwen3.5-0.8B over native FP16 baselines.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40642&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #inference #llm&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>TEPD Disaggregation Enhances Multimodal LLM Routing and Inference Throughput</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-75-beyond-prefill-decode-scaling-open"/>
+    <link rel="related" href="https://blog.cloudflare.com/tepd-disaggregation/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-75-beyond-prefill-decode-scaling-open</id>
+    <updated>2026-12-23T20:11:04+00:00</updated>
+    <summary type="html">&lt;p&gt;Cloudflare proposed Tokenizer-Encoder-Prefill-Decode (TEPD) disaggregation to scale open-weight multimodal large language models. By isolating the vision encoder and tokenizer into distinct serving components, the system achieves more granular workload routing. This architecture significantly improves throughput and infrastructure utilization over conventional prefill-decode setups.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://blog.cloudflare.com/tepd-disaggregation/&quot;&gt;Cloudflare Systems &amp;amp; Network Engineering&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #inference #llm #distributed-systems&lt;/p&gt;</summary>
   </entry>
 </feed>

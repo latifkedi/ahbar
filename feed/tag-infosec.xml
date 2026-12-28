@@ -5,29 +5,29 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-infosec.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-infosec.xml</id>
-  <updated>2026-12-27T02:39:09.315403682+00:00</updated>
+  <updated>2026-12-28T02:54:02.019881826+00:00</updated>
   <entry>
-    <title>Linux distributions patch critical security flaws in core system packages</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-05-security-updates-for-thursday"/>
-    <link rel="related" href="https://lwn.net/Articles/1116405/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-05-security-updates-for-thursday</id>
-    <updated>2026-12-24T14:03:54+00:00</updated>
-    <summary type="html">&lt;p&gt;Multiple Linux distributions including AlmaLinux, Debian, Fedora, Mageia, Oracle, SUSE, and Ubuntu have released security updates addressing vulnerabilities in key components. Affected packages include the Linux kernel, glibc, nodejs, python, haproxy, and shadow-utils. System administrators are advised to update affected repositories to mitigate potential exploit vectors across server and desktop environments.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1116405/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #python #databases #infosec&lt;/p&gt;</summary>
+    <title>Iris Protocol Optimizes Asymmetric Two-Party Post-Quantum Lattice Signatures</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-27-iris-asymmetric-two-party-ml"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/3589"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-27-iris-asymmetric-two-party-ml</id>
+    <updated>2026-12-23T15:24:34+00:00</updated>
+    <summary type="html">&lt;p&gt;Iris is an asymmetric two-party signature protocol designed for post-quantum ML-DSA (FIPS 204). The protocol utilizes asymmetric hyperspherical sampling and Merkle-tree committed candidate pools to shift rejection sampling computation from the client to a powerful server. A risk-aware selector further reduces failure risks, achieving fast signature generation with minimal client overhead.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3589&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #post-quantum #infosec&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Post-quantum signature benchmark evaluates candidate performance across AWS instances</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-07-performance-analysis-of-additional-signatures"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/3596"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-07-performance-analysis-of-additional-signatures</id>
-    <updated>2026-12-23T21:26:43+00:00</updated>
-    <summary type="html">&lt;p&gt;This empirical study evaluates NIST Round 3 post-quantum signature candidates across 293 parameter sets using liboqs on AWS EC2 instances. Among primary standards, ML-DSA-44 demonstrated the fastest key generation, ML-DSA-44-extmu achieved the fastest signing, and Falcon-512 held the lowest verification latency. For alternative candidates, MAYO-2 delivered the lowest overall signing and verification execution times.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3596&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #post-quantum #infosec&lt;/p&gt;</summary>
+    <title>Autonomous WAF Detects Multi-Request AI Agent Attacks via Temporal Pattern Analysis</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-84-introducing-autonomous-waf-the-attack"/>
+    <link rel="related" href="https://blog.cloudflare.com/autonomous-waf/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-84-introducing-autonomous-waf-the-attack</id>
+    <updated>2026-12-22T20:50:57+00:00</updated>
+    <summary type="html">&lt;p&gt;Cloudflare introduced Autonomous WAF, a system engineered to identify low-severity, distributed application probing initiated by AI agents. The framework continuously evaluates zone-level network telemetry across multi-minute windows to isolate anomalous behavioral signatures and attack campaigns. Upon identifying malicious patterns, it automatically synthesizes and recommends targeted filtering rules to neutralize threats.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://blog.cloudflare.com/autonomous-waf/&quot;&gt;Cloudflare Systems &amp;amp; Network Engineering&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #agents&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>CVE Release Timing Across Timezones Affects Vulnerability Dwell Times</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-27&amp;item=2026-12-27-15-larson-how-does-your-timezone"/>
-    <link rel="related" href="https://lwn.net/Articles/1116171/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-27-15-larson-how-does-your-timezone</id>
-    <updated>2026-12-23T14:37:56+00:00</updated>
-    <summary type="html">&lt;p&gt;Seth Larson analyzed vulnerability dwell times to measure how publication days impact patch timing across different global time zones. Publishing CVEs late in the week creates disproportionate delays because some regions enter the weekend before responding, making early-to-mid week releases optimal.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1116171/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #python #infosec #software-architecture&lt;/p&gt;</summary>
+    <title>Thai Military Action Fails to Disrupt Cambodian Border Cyberscam Operations</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-79-what-did-thailand-s-war"/>
+    <link rel="related" href="https://thediplomat.com/2026/12/what-did-thailands-war-on-cambodian-scams-achieve/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-79-what-did-thailand-s-war</id>
+    <updated>2026-12-26T01:11:00+00:00</updated>
+    <summary type="html">&lt;p&gt;Thailand&amp;apos;s short 2025 military conflict and subsequent occupation of border facilities targeted at Cambodian scam operations failed to dismantle the criminal ecosystem. The illicit cyberfraud industry demonstrated high adaptability by restructuring networks and shifting locations. Consequently, transnational scam operations continue to persist across regional border zones.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://thediplomat.com/2026/12/what-did-thailands-war-on-cambodian-scams-achieve/&quot;&gt;The Diplomat&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #geopolitics #infosec&lt;/p&gt;</summary>
   </entry>
 </feed>
