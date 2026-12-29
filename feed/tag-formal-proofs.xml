@@ -5,29 +5,45 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-formal-proofs.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-formal-proofs.xml</id>
-  <updated>2026-12-28T02:54:02.019881826+00:00</updated>
+  <updated>2026-12-29T04:40:48.832705318+00:00</updated>
   <entry>
-    <title>Joint Proceedings Published for 14th and 15th ThEdu Workshops</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-82-proceedings-14th-and-15th-international"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.39040"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-82-proceedings-14th-and-15th-international</id>
-    <updated>2026-12-23T12:57:38+00:00</updated>
-    <summary type="html">&lt;p&gt;The joint proceedings aggregate contributions presented at both ThEdu&amp;apos;25 in Stuttgart and ThEdu&amp;apos;26 in Lisbon. The volume consolidates papers on automated deduction and theorem-proving components developed for educational software tools. Due to limited submissions in 2025, papers from both workshop editions were compiled together.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.39040&quot;&gt;arXiv CS (Formal Languages, Logic &amp;amp; Verification)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #logic #formal-proofs&lt;/p&gt;</summary>
+    <title>Hybrid grounded arithmetic unifies constructive reasoning with set theory and dependent types</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-33-grounded-arithmetic-coexists-with-classical"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.42469"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-33-grounded-arithmetic-coexists-with-classical</id>
+    <updated>2026-12-26T01:47:03+00:00</updated>
+    <summary type="html">&lt;p&gt;This paper presents Hybrid Grounded Arithmetic (HGA), a unified formal calculus integrating paracomplete proof-grounded arithmetic with classical ZFC set theory and Martin-Löf dependent type theory. HGA embeds ZFC theorems via coded formulas and interprets dependent product and sum types while preserving arithmetic consistency under an inaccessible limit cardinal model hypothesis. A secondary computable extensions framework shows that proof-grounding can be retained when strict rule-implications are added over constant tables.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.42469&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #logic #compilers #formal-proofs&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Request-complete protocol preserves authorization and context safety in AI agents</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-67-authorization-preserving-context-for-ai"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.40743"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-67-authorization-preserving-context-for-ai</id>
-    <updated>2026-12-24T10:46:45+00:00</updated>
-    <summary type="html">&lt;p&gt;This paper presents a formal request-complete protocol designed to maintain authorization guarantees across long-horizon AI agent execution flows. The method structures context fragments with explicit source authority, scope boundaries, validity constraints, and cryptographic proof-carrying transformations. Empirical validation using closed-world adapters for Codex CLI and Gemini CLI demonstrated successful state sealing and rejection of 78 invalid mutant traces.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40743&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #ml-theory #agents #formal-proofs&lt;/p&gt;</summary>
+    <title>AI-assisted Lean 4 framework automates proof completion for floating-point hardware</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-43-hybrid-formal-verification-of-floating"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.42169"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-43-hybrid-formal-verification-of-floating</id>
+    <updated>2026-12-25T14:17:17+00:00</updated>
+    <summary type="html">&lt;p&gt;The authors present a modernized hybrid verification methodology that combines bit-level model checking with interactive theorem proving in Lean 4 to verify IEEE-754 floating-point hardware designs. The approach stages artificial intelligence models to automatically complete the complex real-number mathematical proofs required for functional correctness. The methodology was demonstrated by verifying the formal correctness of a floating-point square root hardware design from RTL.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.42169&quot;&gt;arXiv CS (Formal Languages, Logic &amp;amp; Verification)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #logic #formal-proofs&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Proof-Carrying Upgrades Allow Smart Contracts to Swap Code Securely</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-77-smart-contracts-immutable-specifications-mutable"/>
-    <link rel="related" href="https://ethresear.ch/t/smart-contracts-immutable-specifications-mutable-implementations/26566"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-77-smart-contracts-immutable-specifications-mutable</id>
-    <updated>2026-12-27T22:35:09+00:00</updated>
-    <summary type="html">&lt;p&gt;This article discusses an architectural paradigm for smart contracts where underlying code implementations can change while mathematical specifications remain fixed. Utilizing proof-carrying smart contracts, new code implementations must include automated or AI-assisted verification proofs that satisfy invariant properties. This decouples logic optimization from safety guarantees, reducing dependence on trusted upgrade multisigs.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/smart-contracts-immutable-specifications-mutable-implementations/26566&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #smart-contracts #agents #formal-proofs&lt;/p&gt;</summary>
+    <title>Hardened Secp256k1 ECDSA and Batch-PLUME Nullifiers Formally Verified in Gnark</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-77-cve-hardened-101k-r1cs-secp256k1"/>
+    <link rel="related" href="https://ethresear.ch/t/cve-hardened-101k-r1cs-secp256k1-ecdsa-and-poseidon2-glv-rlc-batch-plume-k-8-in-2-21-plonk-fft-on-bn254-in-gnark-lean-4/26568"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-77-cve-hardened-101k-r1cs-secp256k1</id>
+    <updated>2026-12-28T10:11:19+00:00</updated>
+    <summary type="html">&lt;p&gt;This work releases an MIT-licensed implementation of hardened secp256k1 ECDSA and Poseidon2 GLV-RLC Batch-PLUME nullifiers in gnark, verified with Lean 4 formal proofs. The hardening remedies critical vulnerabilities (CVE-2025-57801 and GHSA-7fx8-hmgc-82jp) while keeping circuits inside reduced FFT domains. It also implements a universal 5-curve $j=0$ Hash-to-Curve gadget using a kernel-shifted Velu 3-isogeny.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/cve-hardened-101k-r1cs-secp256k1-ecdsa-and-poseidon2-glv-rlc-batch-plume-k-8-in-2-21-plonk-fft-on-bn254-in-gnark-lean-4/26568&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #formal-proofs #cryptography&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Level Synchronized Tree Automata Automate Quantum Protocol Verification</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-84-verifying-repeat-until-success-protocols"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.42239"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-84-verifying-repeat-until-success-protocols</id>
+    <updated>2026-12-25T15:50:30+00:00</updated>
+    <summary type="html">&lt;p&gt;This paper presents an automated verification framework for Repeat-until-Success (RUS) quantum protocols using level-synchronized tree automata (LSTAs). The authors formalize sets of quantum states as tree languages where choice-sequence semantics enable relational verification across infinite state spaces. A three-test theorem is proved, reducing protocol functional correctness verification to testing a finite set of inputs and enabling automated invariant synthesis.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.42239&quot;&gt;arXiv CS (Formal Languages, Logic &amp;amp; Verification)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #logic #quantum-computing #formal-proofs&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>EIP-7702 and Groth16 Proofs Enable Anonymous Sponsored ERC20 Stealth Sweeps</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-87-sponsored-eip-7702-stealth-sweeps"/>
+    <link rel="related" href="https://ethresear.ch/t/sponsored-eip-7702-stealth-sweeps-with-an-optional-groth16-proof-of-innocence/26561"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-87-sponsored-eip-7702-stealth-sweeps</id>
+    <updated>2026-12-27T18:41:35+00:00</updated>
+    <summary type="html">&lt;p&gt;This work introduces StealthSweepPOI7702, a smart contract proof-of-concept for clearing ERC-20 assets from temporary stealth addresses without revealing the owner&amp;apos;s funding link or main identity. By leveraging EIP-7702 account delegation and EIP-712 offline signatures, a third-party sponsor submits transactions and pays ETH gas fees. To protect against malicious actors while maintaining privacy, the system optionally integrates a Groth16 zero-knowledge Proof of Innocence (POI) using the 0xbow Privacy Pools withdrawal circuit to verify membership in an approved association set.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/sponsored-eip-7702-stealth-sweeps-with-an-optional-groth16-proof-of-innocence/26561&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #post-quantum #formal-proofs #cryptography&lt;/p&gt;</summary>
   </entry>
 </feed>

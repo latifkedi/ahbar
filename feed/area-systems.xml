@@ -5,77 +5,77 @@
   <link href="https://latifkedi.github.io/ahbar/feed/area-systems.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/area-systems.xml</id>
-  <updated>2026-12-28T02:54:02.019881826+00:00</updated>
+  <updated>2026-12-29T04:40:48.832705318+00:00</updated>
   <entry>
-    <title>Contract-Based Agentic Framework Improves Multi-Module RTL Generation</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-15-dertl-decoupling-design-reasoning-from"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.40697"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-15-dertl-decoupling-design-reasoning-from</id>
-    <updated>2026-12-24T09:58:00+00:00</updated>
-    <summary type="html">&lt;p&gt;DeRTL is an agentic framework that decouples natural-language reasoning from Verilog implementation by introducing structural, protocol, and functional contracts. Validated contracts compile into an executable intermediate representation (IR), allowing SMT-driven bounded reachability to generate constrained test vectors. In case of simulation mismatches, DeRTL replays input vectors to isolate errors to specific module logic or inter-module wiring before targeted LLM repair.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40697&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #ml-theory #agents #llm&lt;/p&gt;</summary>
+    <title>DNSMiner Framework Discovers Unreported Botnet Command Servers</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-05-from-seeds-to-leads-identifying"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.42476"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-05-from-seeds-to-leads-identifying</id>
+    <updated>2026-12-26T02:08:13+00:00</updated>
+    <summary type="html">&lt;p&gt;DNSMiner is a systematic framework for discovering botnet command-and-control (C2) server IP addresses via automated, recursive DNS lookup expansion. The framework works bidirectionally, pivoting between reported malicious domains and associated IP addresses while integrating active lookups and historical DNS data. A dual-feature scoring mechanism ranks candidate IPs based on temporal resolution patterns and subnetwork reputation, successfully discovering over 50,000 previously unknown C2 servers.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.42476&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #networking #cryptography #infosec&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>O-RAN Framework Optimizes Multi-Timescale Offloading in Vehicular Edge Computing</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-25-handover-enabled-multi-timescale-service"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.40678"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-25-handover-enabled-multi-timescale-service</id>
-    <updated>2026-12-24T09:42:24+00:00</updated>
-    <summary type="html">&lt;p&gt;This paper presents a robust task offloading scheme for vehicular edge computing utilizing the O-RAN architecture&amp;apos;s hierarchical control framework. The method coordinates compute resource allocation, task partitioning, and radio resource allocation across three distinct time scales. Simulations demonstrate that proactive compute allocation effectively mitigates migration overhead while maintaining task deadline constraints.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40678&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #networking&lt;/p&gt;</summary>
+    <title>Reconfigurable 65nm Keccak ASIC Accelerator Boosts Post-Quantum Cryptography Performance</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-15-reconfigurable-keccak-implementation-in-65nm"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.41766"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-15-reconfigurable-keccak-implementation-in-65nm</id>
+    <updated>2026-12-25T04:47:51+00:00</updated>
+    <summary type="html">&lt;p&gt;Engineers designed a PQC-aware reconfigurable ASIC hardware accelerator for the Keccak-f[1600] permutation used in SHA-3 and SHAKE hashing algorithms. Fabricated using a 65nm CMOS process, the design incorporates integrated padding logic, input/output alignment, and multi-squeeze state reuse across four sequential permutation configurations (24, 12, 8, and 6 cycles). The ASIC operates between 414.2 MHz and 556.5 MHz within a compact footprint of $0.0488\text{ mm}^2$ to $0.1007\text{ mm}^2$, delivering up to a 59.54x execution speed-up compared to software implementations.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.41766&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #cryptography #post-quantum #hardware&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>eTorch-QNN Framework Accelerates Low-Bit LLM Inference on Qualcomm NPUs</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-35-etorch-qnn-an-open-and"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.40642"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-35-etorch-qnn-an-open-and</id>
-    <updated>2026-12-24T09:13:56+00:00</updated>
-    <summary type="html">&lt;p&gt;The authors introduce eTorch-QNN, an open deployment framework integrating ExecuTorch with Qualcomm QNN for running low-bit quantized LLMs directly on mobile NPUs. The system executes compressed GPTQ W4 and GGUF FP8 weights using custom HVX and HMX kernel pipelines, graph optimization, and runtime multi-capacity switching. Benchmark results on the Qualcomm SA8797 processor show up to 197.88 tokens/s for multi-process Qwen3-1.7B and a 6.7% decoding throughput speedup for multimodal Qwen3.5-0.8B over native FP16 baselines.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40642&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #inference #llm&lt;/p&gt;</summary>
+    <title>ResiSpec-CIM Accelerates Speculative Inference via Co-Designed Memory Architecture</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-25-resispec-cim-co-designing-sram"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.42243"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-25-resispec-cim-co-designing-sram</id>
+    <updated>2026-12-25T15:58:33+00:00</updated>
+    <summary type="html">&lt;p&gt;The authors introduce ResiSpec-CIM, a hardware accelerator architecture combining SRAM compute-in-memory (CIM) and 3D near-memory processing (NMP) for speculative LLM decoding. The system resolves memory bank contention using co-activation-aware placement and utilizes a 64-slice engine to commit recurrent state updates efficiently. Prototype evaluations demonstrate throughput speeds up to 1.84x higher than standard autoregressive decoding.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.42243&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #llm #hardware&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Semiconductor industry pivots to analog compute architectures for energy-efficient LLM processing</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-45-power-hungry-data-centers-welcome"/>
-    <link rel="related" href="https://spectrum.ieee.org/analog-ai-chips"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-45-power-hungry-data-centers-welcome</id>
-    <updated>2026-12-26T15:00:02+00:00</updated>
-    <summary type="html">&lt;p&gt;Chipmakers including Mythic AI and EnCharge AI are developing analog processing hardware to run large language models directly within memory arrays. By executing calculations directly on memory cells, these analog accelerators eliminate von Neumann bus transfer delays and power overheads. If analog noise issues remain controlled, the architecture offers orders-of-magnitude energy efficiency improvements for power-constrained data centers.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://spectrum.ieee.org/analog-ai-chips&quot;&gt;IEEE Spectrum (Semiconductors &amp;amp; Hardware)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #materials-science #semiconductors #hardware&lt;/p&gt;</summary>
+    <title>Linux man-pages maintenance halts indefinitely due to lack of financial support</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-35-a-pause-for-man-pages"/>
+    <link rel="related" href="https://lwn.net/Articles/1116771/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-35-a-pause-for-man-pages</id>
+    <updated>2026-12-28T20:09:02+00:00</updated>
+    <summary type="html">&lt;p&gt;The primary maintainer of the Linux man-pages and shadow projects has announced an indefinite suspension of maintenance activity due to a lack of funding. The project requires new financial backing before active development and updates can resume.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1116771/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #open-source&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>TEPD Disaggregation Enhances Multimodal LLM Routing and Inference Throughput</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-75-beyond-prefill-decode-scaling-open"/>
-    <link rel="related" href="https://blog.cloudflare.com/tepd-disaggregation/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-75-beyond-prefill-decode-scaling-open</id>
-    <updated>2026-12-23T20:11:04+00:00</updated>
-    <summary type="html">&lt;p&gt;Cloudflare proposed Tokenizer-Encoder-Prefill-Decode (TEPD) disaggregation to scale open-weight multimodal large language models. By isolating the vision encoder and tokenizer into distinct serving components, the system achieves more granular workload routing. This architecture significantly improves throughput and infrastructure utilization over conventional prefill-decode setups.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://blog.cloudflare.com/tepd-disaggregation/&quot;&gt;Cloudflare Systems &amp;amp; Network Engineering&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #inference #llm #distributed-systems&lt;/p&gt;</summary>
+    <title>MIT Technology Review Outlines Milestones for Upcoming 2027 Space Anniversary</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-75-what-s-next-in-space"/>
+    <link rel="related" href="https://www.technologyreview.com/2026/12/28/1154199/whats-next-in-space-for-2027/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-75-what-s-next-in-space</id>
+    <updated>2026-12-28T10:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;The article discusses upcoming milestones in space exploration as the world approaches the 70th anniversary of the Sputnik 1 launch in 2027.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.technologyreview.com/2026/12/28/1154199/whats-next-in-space-for-2027/&quot;&gt;MIT Technology Review&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; &lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Autonomous WAF Detects Multi-Request AI Agent Attacks via Temporal Pattern Analysis</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-84-introducing-autonomous-waf-the-attack"/>
-    <link rel="related" href="https://blog.cloudflare.com/autonomous-waf/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-84-introducing-autonomous-waf-the-attack</id>
-    <updated>2026-12-22T20:50:57+00:00</updated>
-    <summary type="html">&lt;p&gt;Cloudflare introduced Autonomous WAF, a system engineered to identify low-severity, distributed application probing initiated by AI agents. The framework continuously evaluates zone-level network telemetry across multi-minute windows to isolate anomalous behavioral signatures and attack campaigns. Upon identifying malicious patterns, it automatically synthesizes and recommends targeted filtering rules to neutralize threats.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://blog.cloudflare.com/autonomous-waf/&quot;&gt;Cloudflare Systems &amp;amp; Network Engineering&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #agents&lt;/p&gt;</summary>
+    <title>OpenSSH 10.7 releases with post-quantum algorithms and security updates</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-55-openssh-10-7-released"/>
+    <link rel="related" href="https://lwn.net/Articles/1116736/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-55-openssh-10-7-released</id>
+    <updated>2026-12-28T15:12:20+00:00</updated>
+    <summary type="html">&lt;p&gt;OpenSSH 10.7 addresses security concerns regarding classical Finite Field and 256-bit prime field Elliptic Curve cryptography. The release accelerates the deprecation of vulnerable classical algorithms while introducing post-quantum cryptographic options and interim algorithms with higher security margins. It also incorporates numerous bug fixes and security hardening measures across the suite.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1116736/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #post-quantum #infosec&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Recurrent neural architectures resurge as resource-efficient alternatives to transformers</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-55-ai-s-next-new-thing"/>
-    <link rel="related" href="https://spectrum.ieee.org/recurrent-neural-network"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-55-ai-s-next-new-thing</id>
-    <updated>2026-12-22T14:00:01+00:00</updated>
-    <summary type="html">&lt;p&gt;The AI field is re-examining recurrent neural network principles to address the high computational costs of transformer architectures. While transformers process all tokens in parallel via self-attention mechanisms, modern recurrent variants maintain sequential state updates to lower memory overhead for long context processing. These architectures aim to retain high model expressivity while scaling linearly with sequence length.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://spectrum.ieee.org/recurrent-neural-network&quot;&gt;IEEE Spectrum (Semiconductors &amp;amp; Hardware)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #ml-theory #databases #agents&lt;/p&gt;</summary>
+    <title>Linux kernel proposal introduces file descriptor seals for granular access control</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-45-file-descriptors-with-strings-attached"/>
+    <link rel="related" href="https://lwn.net/Articles/1114754/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-45-file-descriptors-with-strings-attached</id>
+    <updated>2026-12-28T16:15:06+00:00</updated>
+    <summary type="html">&lt;p&gt;A proposed patch set for the Linux kernel introduces a sealing mechanism for file descriptors to restrict actions available to process recipients. While file descriptors normally grant reading, writing, mode re-opening, socket rebinding, and ioctl operations, the new mechanism enables descriptor creators to selectively strip specific capabilities before passing them across process boundaries.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1114754/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>IEEE virtual career fair connects 11,000 global engineers across 130 countries</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-65-ieee-virtual-career-fair-connected"/>
-    <link rel="related" href="https://spectrum.ieee.org/career"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-65-ieee-virtual-career-fair-connected</id>
-    <updated>2026-12-21T19:00:02+00:00</updated>
-    <summary type="html">&lt;p&gt;IEEE organized a 27-hour global virtual career fair to bridge geographical limits for engineering professionals across 10 regions. The event brought together over 11,000 job seekers and 150 organizations, hosting more than 700 job listings across 43 countries. The event earned awards in multiple categories from the vFairs Eventeer program.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://spectrum.ieee.org/career&quot;&gt;IEEE Spectrum (Semiconductors &amp;amp; Hardware)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #robotics&lt;/p&gt;</summary>
+    <title>Commercial Neuromorphic Microcontrollers Enter Consumer Products in 2027</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-85-brain-like-computing-is-coming"/>
+    <link rel="related" href="https://spectrum.ieee.org/neuromorphic-gadgets"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-85-brain-like-computing-is-coming</id>
+    <updated>2026-12-28T15:00:03+00:00</updated>
+    <summary type="html">&lt;p&gt;Neuromorphic hardware is moving from experimental labs into commercial edge-AI consumer devices. Startup Innatera has developed the Pulsar microcontroller, an event-driven architecture that processes data using artificial synaptic spikes to drastically reduce power consumption. Device manufacturer Joya Design plans to integrate this chip into a smart consumer baby monitor in 2027 for real-time audio detection.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://spectrum.ieee.org/neuromorphic-gadgets&quot;&gt;IEEE Spectrum (Semiconductors &amp;amp; Hardware)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #neuroscience #materials-science #robotics&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Linux kernels 7.3.11 and 6.18.71 release with stable updates</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-05-two-stable-kernels-to-spread"/>
-    <link rel="related" href="https://lwn.net/Articles/1115828/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-05-two-stable-kernels-to-spread</id>
-    <updated>2026-12-23T14:01:53+00:00</updated>
-    <summary type="html">&lt;p&gt;Greg Kroah-Hartman announced the availability of Linux stable kernel updates 7.3.11 and 6.18.71. Both maintenance releases include minor bug fixes and stability improvements across the source tree. Users are advised to upgrade to the latest versions.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1115828/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os&lt;/p&gt;</summary>
+    <title>Ultraviolet light technologies studied to neutralize airborne viruses indoor</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-65-this-invisible-light-could-make"/>
+    <link rel="related" href="https://www.technologyreview.com/2026/12/28/1151713/far-uvc-invisible-light-makes-indoor-air-safer/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-65-this-invisible-light-could-make</id>
+    <updated>2026-12-28T10:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;The article describes the application of far-UVC light technology to disinfect indoor air from airborne pathogens like influenza. By targeting microscale respiratory droplets, short-wavelength ultraviolet light inactivates viruses in real-time without harming human tissue. The system functions alongside traditional ventilation and filtration methods to reduce pathogen transmission.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.technologyreview.com/2026/12/28/1151713/far-uvc-invisible-light-makes-indoor-air-safer/&quot;&gt;MIT Technology Review&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; &lt;/p&gt;</summary>
   </entry>
 </feed>

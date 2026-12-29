@@ -5,29 +5,29 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-quant-finance.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-quant-finance.xml</id>
-  <updated>2026-12-28T02:54:02.019881826+00:00</updated>
+  <updated>2026-12-29T04:40:48.832705318+00:00</updated>
   <entry>
-    <title>NC-Sinkhorn algorithm solves non-conservative optimal transport with dissipation efficiently</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-38-non-conservative-sinkhorn-optimal-transport"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.40052"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-38-non-conservative-sinkhorn-optimal-transport</id>
-    <updated>2026-12-23T22:42:32+00:00</updated>
-    <summary type="html">&lt;p&gt;This study introduces NC-Sinkhorn, a solver for discrete non-conservative optimal transport (NC-OT) where mass dissipates along edges via preservation maps $m_{ij} \le 1$. To handle the breakdown of rank-one factorization, the method enforces a dual consistency condition using coupled Newton steps that maintain $O(NM)$ per-iteration complexity. Experiments demonstrate speedups exceeding 600x compared to traditional linear programming solvers for portfolio rebalancing and Mixture-of-Experts routing.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40052&quot;&gt;arXiv Quantitative Finance (q-fin.ST, q-fin.MF, q-fin.TR, q-fin.EC)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #quant-finance #ml-theory #optimization&lt;/p&gt;</summary>
+    <title>Data feed order flaws artificially inflate algorithmic market making backtests</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-58-when-backtests-lie-execution-assumptions"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.42444"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-58-when-backtests-lie-execution-assumptions</id>
+    <updated>2026-12-26T00:23:48+00:00</updated>
+    <summary type="html">&lt;p&gt;This study evaluates algorithmic market-making policies on 95 market-by-order (MBO) sessions of E-mini S&amp;amp;P 500 futures data. It demonstrates that standard backtest simulators misinterpret aggressing fill records printed before order removal, creating phantom fills that falsely turn negative strategies into profitable ones (e.g., from -$2.3k to +$4.8k per day). Correcting this execution model reveals that no tested passive strategy maintains a positive gross edge under true FIFO queue dynamics.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.42444&quot;&gt;arXiv Quantitative Finance (q-fin.ST, q-fin.MF, q-fin.TR, q-fin.EC)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #quant-finance #ml-theory&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Local-time identity characterizes loss-versus-rebalancing for proprietary AMMs</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-58-loss-versus-rebalancing-for-proprietary"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.39489"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-58-loss-versus-rebalancing-for-proprietary</id>
-    <updated>2026-12-23T16:49:33+00:00</updated>
-    <summary type="html">&lt;p&gt;This research analyzes loss-versus-rebalancing (LVR) in proprietary automated market makers (PropAMMs) compared to constant-function market makers (CFMMs). The authors express LVR using price local time integrated against the pool&amp;apos;s depth measure. They demonstrate that while CFMM LVR scales constantly with price volatility regardless of block times, PropAMM LVR depends directly on the information lag between the market maker and informed traders.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.39489&quot;&gt;arXiv Quantitative Finance (q-fin.ST, q-fin.MF, q-fin.TR, q-fin.EC)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #quant-finance #probability-stats #consensus&lt;/p&gt;</summary>
+    <title>Sign-guided Lasso reduces false sign assignment in correlated factor regressions</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-48-a-sign-guided-lasso-for"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.42943"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-48-a-sign-guided-lasso-for</id>
+    <updated>2026-12-26T17:21:54+00:00</updated>
+    <summary type="html">&lt;p&gt;The authors introduce the sign-guided Lasso to estimate asset returns on correlated factor models in short sample sizes. The method uses a pooling gate across asset clusters to impose directional sign constraints when evidence is strong and zero constraints when weak, followed by a sparse-group Lasso refit. Exact Gaussian risk calculations and ETF empirical backtests demonstrate that single-factor heuristics assign wrong signs in 58% of conflicting cases compared to 0.06% for the proposed gate.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.42943&quot;&gt;arXiv Quantitative Finance (q-fin.ST, q-fin.MF, q-fin.TR, q-fin.EC)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #quant-finance #econometrics&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Active Ethereum wallets use stablecoins primarily for settlement, empirical study shows</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-48-store-of-value-or-settlement"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.39882"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-48-store-of-value-or-settlement</id>
-    <updated>2026-12-23T19:35:37+00:00</updated>
-    <summary type="html">&lt;p&gt;The authors analyzed stablecoin circulation across 1,000 highly active Ethereum addresses from 2020 to 2024 using generalized linear mixed models and holding-time reconstructions. In 70.2% of active weekly observations, inflows matched outflows closely, and 76.3% of incoming value exited the wallet within 24 hours. The patterns demonstrate that high-activity wallets utilize stablecoins predominantly as transient settlement assets rather than long-term stores of value.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.39882&quot;&gt;arXiv Quantitative Finance (q-fin.ST, q-fin.MF, q-fin.TR, q-fin.EC)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #quant-finance #consensus&lt;/p&gt;</summary>
+    <title>Identity-based state-conditional models improve Uniswap v3 order flow forecasts</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-68-state-conditional-trading-behavior-across"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.41768"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-68-state-conditional-trading-behavior-across</id>
+    <updated>2026-12-25T04:55:26+00:00</updated>
+    <summary type="html">&lt;p&gt;This study models Uniswap v3 swap order flow by incorporating address-level identity features and market states. Two state-conditional models—one using a shared response to lagged market state and another using a latent class model—were evaluated against standard baselines. The latent class model improved held-out log scores by 0.108 nats per swap, demonstrating that trader identities exhibit distinct conditional behavior.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.41768&quot;&gt;arXiv Quantitative Finance (q-fin.ST, q-fin.MF, q-fin.TR, q-fin.EC)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #quant-finance&lt;/p&gt;</summary>
   </entry>
 </feed>

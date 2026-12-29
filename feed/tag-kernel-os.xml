@@ -5,21 +5,37 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-kernel-os.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-kernel-os.xml</id>
-  <updated>2026-12-28T02:54:02.019881826+00:00</updated>
+  <updated>2026-12-29T04:40:48.832705318+00:00</updated>
   <entry>
-    <title>Asahi Linux Development Progress Reaches Linux 7 4 Kernel Milestone</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-11-asahi-linux-progress-linux-7"/>
-    <link rel="related" href="https://asahilinux.org/2026/12/progress-report-7-4/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-11-asahi-linux-progress-linux-7</id>
-    <updated>2026-12-27T10:13:54Z</updated>
-    <summary type="html">&lt;p&gt;This update covers recent development progress for Asahi Linux targeting Linux 7.4.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://asahilinux.org/2026/12/progress-report-7-4/&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os&lt;/p&gt;</summary>
+    <title>Linux Man-Pages Maintenance Halts Due to Lack of Funding</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-11-linux-man-pages-are-no"/>
+    <link rel="related" href="https://lwn.net/ml/all/ay2sbs7hA4yy04_x@devuan/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-11-linux-man-pages-are-no</id>
+    <updated>2026-12-28T20:16:25Z</updated>
+    <summary type="html">&lt;p&gt;The Linux man-pages project is no longer maintained due to a lack of funding. The entry provides no further details regarding mitigation efforts or future project status.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/ml/all/ay2sbs7hA4yy04_x@devuan/&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #open-source&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Linux kernels 7.3.11 and 6.18.71 release with stable updates</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-05-two-stable-kernels-to-spread"/>
-    <link rel="related" href="https://lwn.net/Articles/1115828/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-05-two-stable-kernels-to-spread</id>
-    <updated>2026-12-23T14:01:53+00:00</updated>
-    <summary type="html">&lt;p&gt;Greg Kroah-Hartman announced the availability of Linux stable kernel updates 7.3.11 and 6.18.71. Both maintenance releases include minor bug fixes and stability improvements across the source tree. Users are advised to upgrade to the latest versions.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1115828/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os&lt;/p&gt;</summary>
+    <title>Linux man-pages maintenance halts indefinitely due to lack of financial support</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-35-a-pause-for-man-pages"/>
+    <link rel="related" href="https://lwn.net/Articles/1116771/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-35-a-pause-for-man-pages</id>
+    <updated>2026-12-28T20:09:02+00:00</updated>
+    <summary type="html">&lt;p&gt;The primary maintainer of the Linux man-pages and shadow projects has announced an indefinite suspension of maintenance activity due to a lack of funding. The project requires new financial backing before active development and updates can resume.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1116771/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #open-source&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>OpenSSH 10.7 releases with post-quantum algorithms and security updates</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-55-openssh-10-7-released"/>
+    <link rel="related" href="https://lwn.net/Articles/1116736/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-55-openssh-10-7-released</id>
+    <updated>2026-12-28T15:12:20+00:00</updated>
+    <summary type="html">&lt;p&gt;OpenSSH 10.7 addresses security concerns regarding classical Finite Field and 256-bit prime field Elliptic Curve cryptography. The release accelerates the deprecation of vulnerable classical algorithms while introducing post-quantum cryptographic options and interim algorithms with higher security margins. It also incorporates numerous bug fixes and security hardening measures across the suite.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1116736/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #post-quantum #infosec&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Linux kernel proposal introduces file descriptor seals for granular access control</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-45-file-descriptors-with-strings-attached"/>
+    <link rel="related" href="https://lwn.net/Articles/1114754/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-45-file-descriptors-with-strings-attached</id>
+    <updated>2026-12-28T16:15:06+00:00</updated>
+    <summary type="html">&lt;p&gt;A proposed patch set for the Linux kernel introduces a sealing mechanism for file descriptors to restrict actions available to process recipients. While file descriptors normally grant reading, writing, mode re-opening, socket rebinding, and ioctl operations, the new mechanism enables descriptor creators to selectively strip specific capabilities before passing them across process boundaries.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1114754/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os&lt;/p&gt;</summary>
   </entry>
 </feed>

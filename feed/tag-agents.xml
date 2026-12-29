@@ -5,61 +5,37 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-agents.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-agents.xml</id>
-  <updated>2026-12-28T02:54:02.019881826+00:00</updated>
+  <updated>2026-12-29T04:40:48.832705318+00:00</updated>
   <entry>
-    <title>Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-81-from-prompt-to-action-agentic"/>
-    <link rel="related" href="https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-81-from-prompt-to-action-agentic</id>
-    <updated>2026-12-21T17:08:49+00:00</updated>
-    <summary type="html">&lt;p&gt;This article demonstrates agentic control of Microduck using Isaac Sim and the Jetson Orin Nano hardware platform.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck&quot;&gt;Hugging Face Engineering &amp;amp; Open Models Blog&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ai-models #agents #robotics&lt;/p&gt;</summary>
+    <title>SteerGen Corrects LLM Action Sequences Using Temporal Data Logic</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-22-don-t-just-flag-errors"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.39241"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-22-don-t-just-flag-errors</id>
+    <updated>2026-12-22T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;The authors introduce SteerGen, a framework that uses Write-Once Temporal Data Logic (WO-TDL) to steer LLM agents through complex multi-tool policy constraints. Instead of merely blocking invalid tool calls, SteerGen precomputes policy checks and generates explicit, actionable corrective feedback. Evaluated on benchmarks like $\tau^2$-bench and MANTRA, it achieves up to an 18.4 percentage point gain in task completion accuracy.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.39241&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #agents #llm #reinforcement-learning&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Cost-Sensitive Item Sharing Bounds Restore Maximin Share Fairness Guarantees</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-30-possibilities-and-barriers-in-restoring"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.40088"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-30-possibilities-and-barriers-in-restoring</id>
-    <updated>2026-12-23T23:53:41+00:00</updated>
-    <summary type="html">&lt;p&gt;The paper characterizes the existence bounds of exact maximin share (MMS) allocations in cost-sensitive item-sharing environments with additive utilities. It proves that pairwise sharing ($k=2$) with costs up to $1/3$ guarantees exact MMS allocations, and equal-share pairwise sharing restores exact MMS for three agents. However, it proves that for $n \ge 4$ agents, limited sharing ($k \le \sqrt{n}-1$) fails to universally guarantee exact MMS under equal-share costs.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40088&quot;&gt;arXiv Game Theory, Complex Systems &amp;amp; Soc-Phys (cs.GT, nlin.AO, physics.soc-ph)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #decision-theory #agents&lt;/p&gt;</summary>
+    <title>Prompt Optimization Disrupts Algorithmic Pricing Monocultures in AI Markets</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-08-buyer-agents-against-ai-pricing"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.41794"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-08-buyer-agents-against-ai-pricing</id>
+    <updated>2026-12-25T05:36:19+00:00</updated>
+    <summary type="html">&lt;p&gt;This economic modeling study demonstrates how autonomous buyer agents can break algorithmic pricing collusion among sellers using shared AI foundation models. By strategically optimizing prompt structures submitted to seller interfaces before obtaining binding quotes, buyer agents alter the training signal fed back into the sellers&amp;apos; underlying model. The results show that wide adoption of prompt-optimizing buyer agents systematically destabilizes high-price equilibria without altering underlying transaction facts.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.41794&quot;&gt;arXiv Economics (econ.EM, econ.GN, econ.TH)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #market-design #decision-theory #agents&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Request-complete protocol preserves authorization and context safety in AI agents</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-67-authorization-preserving-context-for-ai"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.40743"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-67-authorization-preserving-context-for-ai</id>
-    <updated>2026-12-24T10:46:45+00:00</updated>
-    <summary type="html">&lt;p&gt;This paper presents a formal request-complete protocol designed to maintain authorization guarantees across long-horizon AI agent execution flows. The method structures context fragments with explicit source authority, scope boundaries, validity constraints, and cryptographic proof-carrying transformations. Empirical validation using closed-world adapters for Codex CLI and Gemini CLI demonstrated successful state sealing and rejection of 78 invalid mutant traces.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40743&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #ml-theory #agents #formal-proofs&lt;/p&gt;</summary>
+    <title>Local First Model Escalation Reduces Agentic Task Costs Across Benchmarks</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-82-the-intelligence-control-plane-optimizing"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.42955"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-82-the-intelligence-control-plane-optimizing</id>
+    <updated>2026-12-26T17:47:36+00:00</updated>
+    <summary type="html">&lt;p&gt;This paper evaluates multi-turn AI agentic task execution using an &amp;apos;Intelligence Control Plane&amp;apos; framework that measures dollar and energy costs per completed task. Across benchmarks like TerminalBench V2.1 and SWE-bench Verified, a local-first escalation strategy attempts tasks on a local machine before escalating failures to open-weight models on owned hardware, and finally to closed-source provider APIs. This local-first structure achieved 86.3% accuracy on TerminalBench V2.1 while reducing dollar costs by 53x compared to the Claude Fable 5.1 benchmark.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.42955&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #distributed-systems #ml-theory #agents&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Contract-Based Agentic Framework Improves Multi-Module RTL Generation</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-15-dertl-decoupling-design-reasoning-from"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.40697"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-15-dertl-decoupling-design-reasoning-from</id>
-    <updated>2026-12-24T09:58:00+00:00</updated>
-    <summary type="html">&lt;p&gt;DeRTL is an agentic framework that decouples natural-language reasoning from Verilog implementation by introducing structural, protocol, and functional contracts. Validated contracts compile into an executable intermediate representation (IR), allowing SMT-driven bounded reachability to generate constrained test vectors. In case of simulation mismatches, DeRTL replays input vectors to isolate errors to specific module logic or inter-module wiring before targeted LLM repair.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40697&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #ml-theory #agents #llm&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Autonomous WAF Detects Multi-Request AI Agent Attacks via Temporal Pattern Analysis</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-84-introducing-autonomous-waf-the-attack"/>
-    <link rel="related" href="https://blog.cloudflare.com/autonomous-waf/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-84-introducing-autonomous-waf-the-attack</id>
-    <updated>2026-12-22T20:50:57+00:00</updated>
-    <summary type="html">&lt;p&gt;Cloudflare introduced Autonomous WAF, a system engineered to identify low-severity, distributed application probing initiated by AI agents. The framework continuously evaluates zone-level network telemetry across multi-minute windows to isolate anomalous behavioral signatures and attack campaigns. Upon identifying malicious patterns, it automatically synthesizes and recommends targeted filtering rules to neutralize threats.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://blog.cloudflare.com/autonomous-waf/&quot;&gt;Cloudflare Systems &amp;amp; Network Engineering&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #agents&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Proof-Carrying Upgrades Allow Smart Contracts to Swap Code Securely</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-77-smart-contracts-immutable-specifications-mutable"/>
-    <link rel="related" href="https://ethresear.ch/t/smart-contracts-immutable-specifications-mutable-implementations/26566"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-77-smart-contracts-immutable-specifications-mutable</id>
-    <updated>2026-12-27T22:35:09+00:00</updated>
-    <summary type="html">&lt;p&gt;This article discusses an architectural paradigm for smart contracts where underlying code implementations can change while mathematical specifications remain fixed. Utilizing proof-carrying smart contracts, new code implementations must include automated or AI-assisted verification proofs that satisfy invariant properties. This decouples logic optimization from safety guarantees, reducing dependence on trusted upgrade multisigs.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/smart-contracts-immutable-specifications-mutable-implementations/26566&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #smart-contracts #agents #formal-proofs&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Recurrent neural architectures resurge as resource-efficient alternatives to transformers</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-55-ai-s-next-new-thing"/>
-    <link rel="related" href="https://spectrum.ieee.org/recurrent-neural-network"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-55-ai-s-next-new-thing</id>
-    <updated>2026-12-22T14:00:01+00:00</updated>
-    <summary type="html">&lt;p&gt;The AI field is re-examining recurrent neural network principles to address the high computational costs of transformer architectures. While transformers process all tokens in parallel via self-attention mechanisms, modern recurrent variants maintain sequential state updates to lower memory overhead for long context processing. These architectures aim to retain high model expressivity while scaling linearly with sequence length.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://spectrum.ieee.org/recurrent-neural-network&quot;&gt;IEEE Spectrum (Semiconductors &amp;amp; Hardware)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #ml-theory #databases #agents&lt;/p&gt;</summary>
+    <title>OnKoLoop Identifies Claim Extraction Bottlenecks in Automated Oncology Research</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-26-onkoloop-a-multi-agent-framework"/>
+    <link rel="related" href="https://www.biorxiv.org/content/10.64898/2026.12.27.777024v1?rss=1"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-26-onkoloop-a-multi-agent-framework</id>
+    <updated>2026-12-28T00:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;The authors created OnKoLoop, a multi-agent AI framework designed to generate evidence-backed cancer research hypotheses and analyze failures in reasoning chains. Testing across 14 LLMs revealed that while falsifiability scores were consistently high, overall evidential support was weak across all models. The empirical findings indicate that initial claim extraction accuracy directly dictates final hypothesis validity ($r = 0.80$).&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.biorxiv.org/content/10.64898/2026.12.27.777024v1?rss=1&quot;&gt;bioRxiv Bioinformatics Preprints&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #bioinformatics #agents #llm&lt;/p&gt;</summary>
   </entry>
 </feed>

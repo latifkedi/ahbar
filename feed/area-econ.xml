@@ -5,77 +5,77 @@
   <link href="https://latifkedi.github.io/ahbar/feed/area-econ.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/area-econ.xml</id>
-  <updated>2026-12-28T02:54:02.019881826+00:00</updated>
+  <updated>2026-12-29T04:40:48.832705318+00:00</updated>
   <entry>
-    <title>NC-Sinkhorn algorithm solves non-conservative optimal transport with dissipation efficiently</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-38-non-conservative-sinkhorn-optimal-transport"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.40052"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-38-non-conservative-sinkhorn-optimal-transport</id>
-    <updated>2026-12-23T22:42:32+00:00</updated>
-    <summary type="html">&lt;p&gt;This study introduces NC-Sinkhorn, a solver for discrete non-conservative optimal transport (NC-OT) where mass dissipates along edges via preservation maps $m_{ij} \le 1$. To handle the breakdown of rank-one factorization, the method enforces a dual consistency condition using coupled Newton steps that maintain $O(NM)$ per-iteration complexity. Experiments demonstrate speedups exceeding 600x compared to traditional linear programming solvers for portfolio rebalancing and Mixture-of-Experts routing.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40052&quot;&gt;arXiv Quantitative Finance (q-fin.ST, q-fin.MF, q-fin.TR, q-fin.EC)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #quant-finance #ml-theory #optimization&lt;/p&gt;</summary>
+    <title>Prompt Optimization Disrupts Algorithmic Pricing Monocultures in AI Markets</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-08-buyer-agents-against-ai-pricing"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.41794"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-08-buyer-agents-against-ai-pricing</id>
+    <updated>2026-12-25T05:36:19+00:00</updated>
+    <summary type="html">&lt;p&gt;This economic modeling study demonstrates how autonomous buyer agents can break algorithmic pricing collusion among sellers using shared AI foundation models. By strategically optimizing prompt structures submitted to seller interfaces before obtaining binding quotes, buyer agents alter the training signal fed back into the sellers&amp;apos; underlying model. The results show that wide adoption of prompt-optimizing buyer agents systematically destabilizes high-price equilibria without altering underlying transaction facts.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.41794&quot;&gt;arXiv Economics (econ.EM, econ.GN, econ.TH)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #market-design #decision-theory #agents&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Local-time identity characterizes loss-versus-rebalancing for proprietary AMMs</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-58-loss-versus-rebalancing-for-proprietary"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.39489"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-58-loss-versus-rebalancing-for-proprietary</id>
-    <updated>2026-12-23T16:49:33+00:00</updated>
-    <summary type="html">&lt;p&gt;This research analyzes loss-versus-rebalancing (LVR) in proprietary automated market makers (PropAMMs) compared to constant-function market makers (CFMMs). The authors express LVR using price local time integrated against the pool&amp;apos;s depth measure. They demonstrate that while CFMM LVR scales constantly with price volatility regardless of block times, PropAMM LVR depends directly on the information lag between the market maker and informed traders.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.39489&quot;&gt;arXiv Quantitative Finance (q-fin.ST, q-fin.MF, q-fin.TR, q-fin.EC)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #quant-finance #probability-stats #consensus&lt;/p&gt;</summary>
+    <title>Data feed order flaws artificially inflate algorithmic market making backtests</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-58-when-backtests-lie-execution-assumptions"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.42444"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-58-when-backtests-lie-execution-assumptions</id>
+    <updated>2026-12-26T00:23:48+00:00</updated>
+    <summary type="html">&lt;p&gt;This study evaluates algorithmic market-making policies on 95 market-by-order (MBO) sessions of E-mini S&amp;amp;P 500 futures data. It demonstrates that standard backtest simulators misinterpret aggressing fill records printed before order removal, creating phantom fills that falsely turn negative strategies into profitable ones (e.g., from -$2.3k to +$4.8k per day). Correcting this execution model reveals that no tested passive strategy maintains a positive gross edge under true FIFO queue dynamics.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.42444&quot;&gt;arXiv Quantitative Finance (q-fin.ST, q-fin.MF, q-fin.TR, q-fin.EC)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #quant-finance #ml-theory&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Subordinated Loan Structuring Tradeoffs Modeled for Philanthropic Impact Foundations</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-18-grant-or-loan-allocating-impact"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.40709"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-18-grant-or-loan-allocating-impact</id>
-    <updated>2026-12-24T10:06:01+00:00</updated>
-    <summary type="html">&lt;p&gt;This study analyzes how impact foundations should allocate capital between grants and subordinated loans when commercial lenders impose strict total-debt covenants. The authors derive exact analytical conditions showing that a small repayable loan component superiorly leverages foundation capital compared to pure grants when headroom is unconstrained. However, stricter covenant accounting by senior lenders reduces immediate capital deployment efficiency.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40709&quot;&gt;arXiv Economics (econ.EM, econ.GN, econ.TH)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #macroeconomics&lt;/p&gt;</summary>
+    <title>Sign-guided Lasso reduces false sign assignment in correlated factor regressions</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-48-a-sign-guided-lasso-for"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.42943"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-48-a-sign-guided-lasso-for</id>
+    <updated>2026-12-26T17:21:54+00:00</updated>
+    <summary type="html">&lt;p&gt;The authors introduce the sign-guided Lasso to estimate asset returns on correlated factor models in short sample sizes. The method uses a pooling gate across asset clusters to impose directional sign constraints when evidence is strong and zero constraints when weak, followed by a sparse-group Lasso refit. Exact Gaussian risk calculations and ETF empirical backtests demonstrate that single-factor heuristics assign wrong signs in 58% of conflicting cases compared to 0.06% for the proposed gate.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.42943&quot;&gt;arXiv Quantitative Finance (q-fin.ST, q-fin.MF, q-fin.TR, q-fin.EC)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #quant-finance #econometrics&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Active Ethereum wallets use stablecoins primarily for settlement, empirical study shows</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-48-store-of-value-or-settlement"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.39882"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-48-store-of-value-or-settlement</id>
-    <updated>2026-12-23T19:35:37+00:00</updated>
-    <summary type="html">&lt;p&gt;The authors analyzed stablecoin circulation across 1,000 highly active Ethereum addresses from 2020 to 2024 using generalized linear mixed models and holding-time reconstructions. In 70.2% of active weekly observations, inflows matched outflows closely, and 76.3% of incoming value exited the wallet within 24 hours. The patterns demonstrate that high-activity wallets utilize stablecoins predominantly as transient settlement assets rather than long-term stores of value.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.39882&quot;&gt;arXiv Quantitative Finance (q-fin.ST, q-fin.MF, q-fin.TR, q-fin.EC)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #quant-finance #consensus&lt;/p&gt;</summary>
+    <title>Interview Survey Reveals AI Complements Tasks Rather Than Fully Automating Jobs</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-18-the-reach-of-ai-at"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.42986"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-18-the-reach-of-ai-at</id>
+    <updated>2026-12-26T18:56:06+00:00</updated>
+    <summary type="html">&lt;p&gt;A large-scale study utilizing AI-led conversational interviews evaluated workplace AI adoption across major US occupational sectors. The data demonstrates that while AI usage is widespread, over half of workers apply AI to no more than 10% of their core workplace tasks. AI functions primarily as an assistive tool to improve output quality or fill knowledge gaps rather than replacing human labor entirely, with physical constraints, interaction needs, and policy limits cited as main adoption barriers.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.42986&quot;&gt;arXiv Economics (econ.EM, econ.GN, econ.TH)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #macroeconomics&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Sequential ABC with Neural Surrogates Accelerates Nonlinear DSGE Estimation</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-28-sequential-abcs-to-estimate-nonlinear"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.40644"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-28-sequential-abcs-to-estimate-nonlinear</id>
-    <updated>2026-12-24T09:14:59+00:00</updated>
-    <summary type="html">&lt;p&gt;This study combines sequential Monte Carlo approximate Bayesian computation (ABC) with neural network surrogates to solve and estimate nonlinear DSGE models efficiently. The neural network covers the full prior parameter space so that the DSGE equations are solved only once, while the adaptive sequential ABC algorithm prevents likelihood instability. Demonstrations on an irreversible investment model confirm the computational savings and accuracy of the approach.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40644&quot;&gt;arXiv Economics (econ.EM, econ.GN, econ.TH)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #econometrics&lt;/p&gt;</summary>
+    <title>ARMAX-GARCH framework detects strategic bidding anomalies in day-ahead energy markets</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-28-detecting-strategic-bidding-and-market"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.42985"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-28-detecting-strategic-bidding-and-market</id>
+    <updated>2026-12-26T18:56:04+00:00</updated>
+    <summary type="html">&lt;p&gt;This study develops an integrated ARMAX-GARCH anomaly-detection model that separates fundamental-driven price shifts from strategic bidding behavior in electricity markets. Applied to Türkiye&amp;apos;s day-ahead market, the framework reveals that price anomalies systematically cluster during low-liquidity periods and external stress events. The results indicate that higher system capacity and expanded renewable generation significantly reduce the probability of anomalous price outcomes.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.42985&quot;&gt;arXiv Economics (econ.EM, econ.GN, econ.TH)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #macroeconomics #econometrics&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Economic model identifies institutional welfare tradeoffs in funding social projects</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-08-financing-social-value-private-philanthropic"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.40729"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-08-financing-social-value-private-philanthropic</id>
-    <updated>2026-12-24T10:23:40+00:00</updated>
-    <summary type="html">&lt;p&gt;This study analyzes the choice between private investors, endowed foundations, and state financing for socially valuable projects subject to post-investment reallocation. The authors link contract adjustments to social welfare outcomes, establishing conditions where private investors reduce protection, thereby lowering overall social welfare. The model shows how philanthropic commitment limits shift optimal capital provision toward foundations or state funding near protection withdrawal boundaries.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40729&quot;&gt;arXiv Economics (econ.EM, econ.GN, econ.TH)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #macroeconomics&lt;/p&gt;</summary>
+    <title>Identity-based state-conditional models improve Uniswap v3 order flow forecasts</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-68-state-conditional-trading-behavior-across"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.41768"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-68-state-conditional-trading-behavior-across</id>
+    <updated>2026-12-25T04:55:26+00:00</updated>
+    <summary type="html">&lt;p&gt;This study models Uniswap v3 swap order flow by incorporating address-level identity features and market states. Two state-conditional models—one using a shared response to lagged market state and another using a latent class model—were evaluated against standard baselines. The latent class model improved held-out log scores by 0.108 nats per swap, demonstrating that trader identities exhibit distinct conditional behavior.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.41768&quot;&gt;arXiv Quantitative Finance (q-fin.ST, q-fin.MF, q-fin.TR, q-fin.EC)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #quant-finance&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>French Fiscal Instability Threatens Eurozone Sovereign Bond Market Spreads</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-78-if-markets-turn-on-france"/>
-    <link rel="related" href="https://www.piie.com/blogs/realtime-economics/2026/if-markets-turn-france-hard-choices-eurozone"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-78-if-markets-turn-on-france</id>
-    <updated>2026-12-22T15:41:00+00:00</updated>
-    <summary type="html">&lt;p&gt;This assessment highlights economic risks associated with France&amp;apos;s sustained fiscal deficit and political gridlock. If market pressure fails to prompt credible budget reductions, escalating French bond yields could trigger systemic financial strain across Eurozone member states. The paper outlines potential policy options and trade-offs for European institutions facing sovereign market volatility.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.piie.com/blogs/realtime-economics/2026/if-markets-turn-france-hard-choices-eurozone&quot;&gt;Peterson Institute for International Economics (PIIE)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #macroeconomics&lt;/p&gt;</summary>
+    <title>Regulatory and administrative hurdles block internal labour mobility across Europe</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-38-building-a-single-european-labour"/>
+    <link rel="related" href="https://cepr.org/multimedia/building-single-european-labour-market"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-38-building-a-single-european-labour</id>
+    <updated>2026-12-28T00:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;An analysis of European labour mobility highlights that only 4% of EU citizens live outside their birth country compared to over a third of US citizens moving across state lines. The study identifies occupational licensing requirements, non-portable social security rights, and un-transferable credit histories as the primary systemic barriers to a unified European labour market.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://cepr.org/multimedia/building-single-european-labour-market&quot;&gt;VoxEU / CEPR Economic Policy Research&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; &lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>PIIE Releases Updated Timeline Tracking US Trade Policy Changes</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-87-trump-s-trade-war-timeline"/>
-    <link rel="related" href="https://www.piie.com/blogs/realtime-economics/2025/trumps-trade-war-timeline-20-date-guide"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-87-trump-s-trade-war-timeline</id>
-    <updated>2026-12-21T20:02:00+00:00</updated>
-    <summary type="html">&lt;p&gt;The Peterson Institute for International Economics published a dynamic timeline resource documenting strategic US trade policy shifts during President Donald Trump&amp;apos;s second term. The repository tracks major executive decisions, tariff announcements, and foreign retaliatory measures. It integrates available international trade data alongside policy analyses to evaluate global economic impacts.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.piie.com/blogs/realtime-economics/2025/trumps-trade-war-timeline-20-date-guide&quot;&gt;Peterson Institute for International Economics (PIIE)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; &lt;/p&gt;</summary>
+    <title>Monetizing Public Data Assets Threatens Financial Stability in Chinese Municipalities</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-78-can-data-assets-rescue-china"/>
+    <link rel="related" href="https://www.piie.com/blogs/realtime-economics/2026/can-data-assets-rescue-chinas-cash-strapped-local-governments"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-78-can-data-assets-rescue-china</id>
+    <updated>2026-12-28T14:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;This analysis investigates Chinese local governments&amp;apos; efforts to generate revenue by categorizing public service data as state assets. The report warns that attempting to resolve fiscal deficits through data assetization risks creating asset bubbles and misrepresenting local public balance sheets.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.piie.com/blogs/realtime-economics/2026/can-data-assets-rescue-chinas-cash-strapped-local-governments&quot;&gt;Peterson Institute for International Economics (PIIE)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; &lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>PIIE highlights most read global economic analysis publications of 2026</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-68-piie-s-most-read-pieces"/>
-    <link rel="related" href="https://www.piie.com/blogs/realtime-economics/2026/piies-most-read-pieces-2026"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-68-piie-s-most-read-pieces</id>
-    <updated>2026-12-23T14:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;The Peterson Institute for International Economics published a roundup of its most read economic analyses for the year 2026. Featured topics include US-China trade dynamics, tariff revenues, legal challenges to trade policies, and long-term GDP estimation data. The collection highlights policy-oriented research on key international macroeconomic and trade developments.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.piie.com/blogs/realtime-economics/2026/piies-most-read-pieces-2026&quot;&gt;Peterson Institute for International Economics (PIIE)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; &lt;/p&gt;</summary>
+    <title>Macroeconomic Impact of Potential AI Bubble Bursting Remains Limited</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-88-what-if-the-ai-boom"/>
+    <link rel="related" href="https://www.piie.com/publications/working-papers/2026/what-if-ai-boom-bubble-and-it-bursts"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-88-what-if-the-ai-boom</id>
+    <updated>2026-12-21T12:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;This policy analysis evaluates the potential macroeconomic impact on the US economy if current artificial intelligence investment collapses. The author argues that an AI market crash would not mirror the 2000 dot-com or 2008 financial crises because current AI infrastructure capital expenditure relies heavily on imports and low labor intensity. Consequently, falling imports would absorb much of the economic shock, while broad equity valuations reflect actual corporate revenue growth rather than pure speculation.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.piie.com/publications/working-papers/2026/what-if-ai-boom-bubble-and-it-bursts&quot;&gt;Peterson Institute for International Economics (PIIE)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #macroeconomics&lt;/p&gt;</summary>
   </entry>
 </feed>

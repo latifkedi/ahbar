@@ -5,77 +5,77 @@
   <link href="https://latifkedi.github.io/ahbar/feed/area-crypto.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/area-crypto.xml</id>
-  <updated>2026-12-28T02:54:02.019881826+00:00</updated>
+  <updated>2026-12-29T04:40:48.832705318+00:00</updated>
   <entry>
-    <title>New collision attacks demonstrated against SHA-512 cryptographic hash function</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-07-new-collision-attacks-on-sha"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/3595"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-07-new-collision-attacks-on-sha</id>
-    <updated>2026-12-27T11:10:56Z</updated>
-    <summary type="html">&lt;p&gt;The title indicates new collision attacks against the SHA-512 cryptographic hash function. No underlying technical paper, detailed attack complexity, or mathematical methodology were provided in the record.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3595&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography&lt;/p&gt;</summary>
+    <title>Greedy Algorithm Optimizes Key-Recovery Steps in Block Cipher Attacks</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-07-how-to-guess-in-key"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/3633"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-07-how-to-guess-in-key</id>
+    <updated>2026-12-25T13:17:53+00:00</updated>
+    <summary type="html">&lt;p&gt;This paper presents a general automated framework for optimizing key-guessing routines in differential and pair-based cryptanalytic attacks. By extending linear mask propagation to ciphertext-plaintext pairs under explicit key schedules, the framework determines necessary key bits and constructs bit-level guessing orders using a fast greedy algorithm. The authors apply their tool to reveal critical flaws and missing complexity costs in existing key-recovery attacks against PRESENT-80 and ARADI.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3633&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Iris Protocol Optimizes Asymmetric Two-Party Post-Quantum Lattice Signatures</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-27-iris-asymmetric-two-party-ml"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/3589"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-27-iris-asymmetric-two-party-ml</id>
-    <updated>2026-12-23T15:24:34+00:00</updated>
-    <summary type="html">&lt;p&gt;Iris is an asymmetric two-party signature protocol designed for post-quantum ML-DSA (FIPS 204). The protocol utilizes asymmetric hyperspherical sampling and Merkle-tree committed candidate pools to shift rejection sampling computation from the client to a powerful server. A risk-aware selector further reduces failure risks, achieving fast signature generation with minimal client overhead.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3589&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #post-quantum #infosec&lt;/p&gt;</summary>
+    <title>Secret-Key CP-ABE for Unbounded Circuits Built from Standard LWE Assumption</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-17-secret-key-cp-abe-for"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/3530"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-17-secret-key-cp-abe-for</id>
+    <updated>2026-12-22T09:47:21+00:00</updated>
+    <summary type="html">&lt;p&gt;Cryptographers established the first secret-key ciphertext-policy attribute-based encryption (CP-ABE) scheme for circuits of arbitrary depth, width, and input length based on standard Learning With Errors (LWE). The construction achieves selective security with adaptive queries while keeping the secret attribute key size polynomial strictly in the security parameter. A core technical contribution is a novel shift-hiding pseudorandom function (PRF) for unbounded circuits, which also yields function-hiding reusable garbling scheme with input encoding times independent of circuit size.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3530&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Two-server protocol enables exact private Euclidean norm bound verification</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-37-directed-scores-for-exact-private"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/3335"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-37-directed-scores-for-exact-private</id>
-    <updated>2026-12-12T17:42:23+00:00</updated>
-    <summary type="html">&lt;p&gt;Researchers introduced a two-server zero-knowledge protocol designed to verify exact integer Euclidean norm bounds on secret-shared vectors without requiring separate wraparound tests. The technique evaluates a directed score system yielding four times the squared norm inside the target ball using a single shared product per coordinate. Tested on WildChat workloads, the protocol decreased verifier CPU usage by 47.81% and bandwidth by 79.43% compared to baseline PINE implementations.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3335&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography&lt;/p&gt;</summary>
+    <title>Binius64+1 Proves QROM Security With Reduced Proof Sizes</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-27-binius64-1-zero-knowledge-and"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/3591"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-27-binius64-1-zero-knowledge-and</id>
+    <updated>2026-12-23T16:22:12+00:00</updated>
+    <summary type="html">&lt;p&gt;This paper presents Binius64+1, a modified binary-field succinct argument protocol with formal QROM statistical zero-knowledge and straight-line extraction proofs. The modifications include explicit coordinate padding, stream-extended transcripts, and canonical Merkle multiproof optimizations. Benchmark results show that Binius64+1 yields proofs up to 61% smaller while accelerating proving and verification times significantly.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3591&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #post-quantum&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Bounds Derived for Secure Multi-Party Linear Function Aggregation Communication</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-17-communication-limits-and-privacy-guarantees"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/3416"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-17-communication-limits-and-privacy-guarantees</id>
-    <updated>2026-12-16T15:35:32+00:00</updated>
-    <summary type="html">&lt;p&gt;This paper analyzes the communication requirements for releasing linear functions of private client data using public interaction and pairwise independent keys. The authors establish theoretical lower limits on expected client uploads under total variation distance constraints $\delta &amp;lt; 1$. The analysis considers up to $t$ static passive adversarial clients across finite fields where $N-t &amp;gt; 2$.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3416&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography&lt;/p&gt;</summary>
+    <title>Csirmaz conjecture disproved as duality increases secret sharing entropy complexity</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-47-duality-can-increase-the-complexity"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.42440"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-47-duality-can-increase-the-complexity</id>
+    <updated>2026-12-26T00:03:05+00:00</updated>
+    <summary type="html">&lt;p&gt;This study disproves Csirmaz&amp;apos;s first conjecture on secret sharing duality by exhibiting a connected access structure on 175 participants. While the original access structure has a secret sharing entropy ratio infimum of 1, its dual infimum is at least $1926/1925$. The construction relies on representing linear access structures from loopless almost-entropic matroids of positive rank and applying Tverberg&amp;apos;s theorem to partition share tuples while preserving privacy.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.42440&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Request-complete protocol preserves authorization and context safety in AI agents</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-67-authorization-preserving-context-for-ai"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.40743"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-67-authorization-preserving-context-for-ai</id>
-    <updated>2026-12-24T10:46:45+00:00</updated>
-    <summary type="html">&lt;p&gt;This paper presents a formal request-complete protocol designed to maintain authorization guarantees across long-horizon AI agent execution flows. The method structures context fragments with explicit source authority, scope boundaries, validity constraints, and cryptographic proof-carrying transformations. Empirical validation using closed-world adapters for Codex CLI and Gemini CLI demonstrated successful state sealing and rejection of 78 invalid mutant traces.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40743&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #ml-theory #agents #formal-proofs&lt;/p&gt;</summary>
+    <title>Hardened Secp256k1 ECDSA and Batch-PLUME Nullifiers Formally Verified in Gnark</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-77-cve-hardened-101k-r1cs-secp256k1"/>
+    <link rel="related" href="https://ethresear.ch/t/cve-hardened-101k-r1cs-secp256k1-ecdsa-and-poseidon2-glv-rlc-batch-plume-k-8-in-2-21-plonk-fft-on-bn254-in-gnark-lean-4/26568"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-77-cve-hardened-101k-r1cs-secp256k1</id>
+    <updated>2026-12-28T10:11:19+00:00</updated>
+    <summary type="html">&lt;p&gt;This work releases an MIT-licensed implementation of hardened secp256k1 ECDSA and Poseidon2 GLV-RLC Batch-PLUME nullifiers in gnark, verified with Lean 4 formal proofs. The hardening remedies critical vulnerabilities (CVE-2025-57801 and GHSA-7fx8-hmgc-82jp) while keeping circuits inside reduced FFT domains. It also implements a universal 5-curve $j=0$ Hash-to-Curve gadget using a kernel-shifted Velu 3-isogeny.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/cve-hardened-101k-r1cs-secp256k1-ecdsa-and-poseidon2-glv-rlc-batch-plume-k-8-in-2-21-plonk-fft-on-bn254-in-gnark-lean-4/26568&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #formal-proofs #cryptography&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Regev encryption achieves security from worst-case subexponential GapSVP hardness</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-47-public-key-encryption-from-subexponential"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.40922"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-47-public-key-encryption-from-subexponential</id>
-    <updated>2026-12-24T12:44:04+00:00</updated>
-    <summary type="html">&lt;p&gt;This work bases public-key encryption on the worst-case hardness of the NP-complete $n^{1/2-\varepsilon}$-GapSVP problem in the Euclidean norm. Using Regev&amp;apos;s scheme with an exponential modulus, the scheme achieves perfect correctness. Security against polynomial-time adversaries is guaranteed provided classical randomized algorithms cannot solve $n^κ$-GapSVP in subexponential time $2^{n^{1-κ}(\ln n)^{C}}\mathsf{poly}(b)$ for fixed $0&amp;lt;κ&amp;lt;1$.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40922&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography&lt;/p&gt;</summary>
+    <title>Lower bounds established for share entropy in cyclic secret sharing schemes</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-57-finite-share-sizes-in-cyclic"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.42429"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-57-finite-share-sizes-in-cyclic</id>
+    <updated>2026-12-25T23:23:02+00:00</updated>
+    <summary type="html">&lt;p&gt;This work analyzes finite perfect secret sharing schemes where any five consecutive participants out of seven in a circle can reconstruct the secret. The authors prove that the average share entropy strictly exceeds $50/33$ times the secret entropy for every finite perfect scheme. For linear schemes with full support over a finite field $K$, the minimum largest share width is constrained to $\lceil 8d/5\rceil$ field symbols for a secret in $K^d$.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.42429&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>CPS-Edge bounds sensitive location exposures using adaptive conformal inference</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-57-freeze-the-evidence-bounding-sensitive"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.40818"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-57-freeze-the-evidence-bounding-sensitive</id>
-    <updated>2026-12-24T11:32:54+00:00</updated>
-    <summary type="html">&lt;p&gt;This study analyzes sensitive location data disclosure under repeated supervisor requests. The authors introduce CPS-Edge, a framework that associates location records with plausible context sets and restricts release unless every feasible context complies with privacy rules. Using adaptive conformal inference, the system mathematically bounds sensitive disclosures under distribution shifts while evaluating performance on real-world trace datasets.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40818&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography&lt;/p&gt;</summary>
+    <title>BinVulGen generates certified vulnerable codebase datasets using LLMs and differential fuzzing</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-37-binvulgen-automatic-generation-of-vulnerability"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.42463"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-37-binvulgen-automatic-generation-of-vulnerability</id>
+    <updated>2026-12-26T01:37:14+00:00</updated>
+    <summary type="html">&lt;p&gt;BinVulGen automates the creation of compilable, realistic vulnerability datasets by using large language models to inject defects into real-world C codebases. It verifies that the injected code contains valid vulnerabilities through differential fuzzing between original and mutated versions, producing a benchmark of 5,402 verified samples across six CWE classes in both source and binary forms.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.42463&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #infosec #llm&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>STARK Verifier Validates Falcon-512 Signed Headers Directly on EVM</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-86-verifying-falcon-signed-validator-headers"/>
-    <link rel="related" href="https://ethresear.ch/t/verifying-falcon-signed-validator-headers-on-ethereum-and-base-with-a-custom-stark-verifier-design-gas-measurements-recursive-follow-up-and-staged-l2-rollout/26565"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-86-verifying-falcon-signed-validator-headers</id>
-    <updated>2026-12-27T22:01:07+00:00</updated>
-    <summary type="html">&lt;p&gt;Engineers developed a trust-minimized bridge protocol that validates Falcon-512 signed block headers on Ethereum and Base using a custom STARK verifier. The system uses a two-layer proof architecture where an inner proof aggregates Falcon-512 signatures using a Poseidon hash, and an outer proof executed on the Stark252 field is verified directly in Solidity. Operating over native EVM word sizes without extension fields, the verifier validates 4-of-6 validator signatures while shifting security assumptions entirely to cryptographic primitives.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/verifying-falcon-signed-validator-headers-on-ethereum-and-base-with-a-custom-stark-verifier-design-gas-measurements-recursive-follow-up-and-staged-l2-rollout/26565&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #cryptography #post-quantum&lt;/p&gt;</summary>
+    <title>EIP-7702 and Groth16 Proofs Enable Anonymous Sponsored ERC20 Stealth Sweeps</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-87-sponsored-eip-7702-stealth-sweeps"/>
+    <link rel="related" href="https://ethresear.ch/t/sponsored-eip-7702-stealth-sweeps-with-an-optional-groth16-proof-of-innocence/26561"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-87-sponsored-eip-7702-stealth-sweeps</id>
+    <updated>2026-12-27T18:41:35+00:00</updated>
+    <summary type="html">&lt;p&gt;This work introduces StealthSweepPOI7702, a smart contract proof-of-concept for clearing ERC-20 assets from temporary stealth addresses without revealing the owner&amp;apos;s funding link or main identity. By leveraging EIP-7702 account delegation and EIP-712 offline signatures, a third-party sponsor submits transactions and pays ETH gas fees. To protect against malicious actors while maintaining privacy, the system optionally integrates a Groth16 zero-knowledge Proof of Innocence (POI) using the 0xbow Privacy Pools withdrawal circuit to verify membership in an approved association set.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/sponsored-eip-7702-stealth-sweeps-with-an-optional-groth16-proof-of-innocence/26561&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #post-quantum #formal-proofs #cryptography&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Proof-Carrying Upgrades Allow Smart Contracts to Swap Code Securely</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-77-smart-contracts-immutable-specifications-mutable"/>
-    <link rel="related" href="https://ethresear.ch/t/smart-contracts-immutable-specifications-mutable-implementations/26566"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-77-smart-contracts-immutable-specifications-mutable</id>
-    <updated>2026-12-27T22:35:09+00:00</updated>
-    <summary type="html">&lt;p&gt;This article discusses an architectural paradigm for smart contracts where underlying code implementations can change while mathematical specifications remain fixed. Utilizing proof-carrying smart contracts, new code implementations must include automated or AI-assisted verification proofs that satisfy invariant properties. This decouples logic optimization from safety guarantees, reducing dependence on trusted upgrade multisigs.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/smart-contracts-immutable-specifications-mutable-implementations/26566&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #smart-contracts #agents #formal-proofs&lt;/p&gt;</summary>
+    <title>Decoupled architecture proposed for intent-based EVM smart contract logic</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-67-intent-based-pq-smart-contracts"/>
+    <link rel="related" href="https://ethresear.ch/t/intent-based-pq-smart-contracts/26571"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-67-intent-based-pq-smart-contracts</id>
+    <updated>2026-12-28T22:26:47+00:00</updated>
+    <summary type="html">&lt;p&gt;The proposal introduces an architecture separating smart contract implementation, admin privileges, and intent validation using post-quantum considerations. A immutable intent contract checks state transitions (storage slots, balances, call traces) generated by a mutable logic contract before execution is committed. If state changes violate the predefined intent rules, the protocol automatically reverts the transaction.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/intent-based-pq-smart-contracts/26571&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #python #post-quantum #smart-contracts&lt;/p&gt;</summary>
   </entry>
 </feed>

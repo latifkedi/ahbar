@@ -5,29 +5,53 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-genomics-proteins.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-genomics-proteins.xml</id>
-  <updated>2026-12-28T02:54:02.019881826+00:00</updated>
+  <updated>2026-12-29T04:40:48.832705318+00:00</updated>
   <entry>
-    <title>Single-Gene Knockouts Fail to Validate Metabolic Growth-Coupling Database Predictions</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-26-what-single-deletion-metabolomics-can"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.40985"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-26-what-single-deletion-metabolomics-can</id>
-    <updated>2026-12-24T13:45:32+00:00</updated>
-    <summary type="html">&lt;p&gt;This study evaluates whether single-gene-deletion metabolomics datasets can validate predicted metabolic growth-coupling strategies. By performing higher-order singular value decomposition (HOSVD) on a 3,784-strain tensor, the authors show that single deletions move metabolomes in non-canceling directions. However, single-deletion additive responses fail to confirm target accumulation for any of the 166 tested target metabolites.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40985&quot;&gt;arXiv Quantitative Biology &amp;amp; Materials (q-bio, mtrl-sci)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #genomics-proteins #databases #bioinformatics&lt;/p&gt;</summary>
+    <title>Encoder-heavy MoE architecture optimizes encoder-decoder protein language models</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-52-encoder-heavy-and-sparse-allocating"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.43002"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-52-encoder-heavy-and-sparse-allocating</id>
+    <updated>2026-12-26T19:44:07+00:00</updated>
+    <summary type="html">&lt;p&gt;This study systematic evaluates capacity allocation in encoder-decoder protein language models across 120 model configurations spanning 40M to 1B active parameters and up to 128B tokens. Allocating five-sixths of total layers to the encoder improves zero-shot fitness prediction on ProteinGym by 0.068 Spearman correlation for dense models and 0.090 for sparse Mixture-of-Experts (MoE) models while using 7-10% fewer active parameters. Combining an encoder-heavy ratio with sparse MoE layers yields an average overall improvement of 0.125 Spearman correlation over symmetric dense baselines.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.43002&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #genomics-proteins #databases&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Update protocol impacts protein language model edits more than location choice</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-46-plm-editbench-disentangling-where-to"/>
-    <link rel="related" href="https://www.biorxiv.org/content/10.64898/2026.12.18.775061v1?rss=1"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-46-plm-editbench-disentangling-where-to</id>
-    <updated>2026-12-25T00:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;Researchers introduced PLM-EditBench to evaluate how large language models (LLMs) choose parameter edit locations and update rules across four protein language models and 20 non-generative prediction tasks. On 18 primary tasks, LLM-designed updates followed by 32 gradient steps improved mean performance by 2.248 percentage points over fixed gradient baselines. The results show that the chosen update protocol influences overall edit performance more significantly than the target parameter location.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.biorxiv.org/content/10.64898/2026.12.18.775061v1?rss=1&quot;&gt;bioRxiv Bioinformatics Preprints&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #bioinformatics #genomics-proteins #llm #performance&lt;/p&gt;</summary>
+    <title>SPIN-BO enables efficient protein interaction discovery via source-guided Bayesian optimization</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-42-spin-bo-source-guided-protein"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.42104"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-42-spin-bo-source-guided-protein</id>
+    <updated>2026-12-25T12:36:25+00:00</updated>
+    <summary type="html">&lt;p&gt;SPIN-BO optimizes mutational libraries against new target proteins under tight experimental assay budgets by transferring knowledge from related source targets. It combines an adaptively calibrated source-response mean with a source-supervised protein-pair representation derived from language model embeddings within a Gaussian process residual framework. Across 54 human bZIP interaction tasks, SPIN-BO achieved a 95.0% mean optimum-success rate at 200 assays.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.42104&quot;&gt;arXiv Statistical Machine Learning (stat.ML)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #genomics-proteins&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>ProteomeFlow Enables Interactive Visual Analysis for Complex Proteomics</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-36-proteomeflow-interactive-visual-analysis-of"/>
-    <link rel="related" href="https://www.biorxiv.org/content/10.64898/2026.12.17.771069v1?rss=1"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-36-proteomeflow-interactive-visual-analysis-of</id>
-    <updated>2026-12-27T00:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;ProteomeFlow is an open-source local desktop application designed for visual analysis and downstream processing of complex mass spectrometry proteomics datasets. It integrates a node-tree editing workflow with statistics and customizable data visualization tools to streamline analysis for non-experts while supporting multi-factorial experiment designs. The software improves reproducibility and accessibility in handling large-scale protein quantification outputs.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.biorxiv.org/content/10.64898/2026.12.17.771069v1?rss=1&quot;&gt;bioRxiv Bioinformatics Preprints&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #bioinformatics #genomics-proteins&lt;/p&gt;</summary>
+    <title>Python Library cdot Resolves Legacy and Invalid HGVS Variant Identifiers</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-16-cdot-resolving-as-many-real"/>
+    <link rel="related" href="https://www.biorxiv.org/content/10.64898/2026.12.27.777047v1?rss=1"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-16-cdot-resolving-as-many-real</id>
+    <updated>2026-12-28T00:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;Developers released `cdot`, an open-source Python library designed to parse and align legacy or malformed HGVS transcript strings against genomic data. By aggregating 2.4 million transcript/genome alignments across 35 RefSeq and 41 Ensembl releases, `cdot` expands database coverage to 6.2 times that of UTA. Validated against 3.3 million historic ClinVar records, the library correctly matched 99.8% of variants and improved automated cleaning parsing rates from 92.2% to 97.6% while running significantly faster than existing public REST services.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.biorxiv.org/content/10.64898/2026.12.27.777047v1?rss=1&quot;&gt;bioRxiv Bioinformatics Preprints&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #bioinformatics #python #genomics-proteins&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Double-knotted protein unfolding revealed via force spectroscopy and dynamics</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-66-multi-barrier-unfolding-of-the"/>
+    <link rel="related" href="https://elifesciences.org/articles/108823"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-66-multi-barrier-unfolding-of-the</id>
+    <updated>2026-12-22T00:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;Researchers studied the mechanical and thermal stability of the double-knotted protein TrmD-Tm1570 using optical tweezers and structure-based coarse-grained molecular dynamics simulations. The findings show that native contacts alone are insufficient for self-folding of the double-knotted topology, unlike single-knotted proteins. Four distinct mechanical unfolding pathways were identified, demonstrating that complete knotting likely requires molecular chaperones.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://elifesciences.org/articles/108823&quot;&gt;eLife (latest research)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #genomics-proteins&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Epigenetic H3K4me3 Density Drives Leukemogenic NUP98 Fusion Condensates</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-86-preferential-formation-of-nup98-kdm5a"/>
+    <link rel="related" href="https://elifesciences.org/articles/111922"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-86-preferential-formation-of-nup98-kdm5a</id>
+    <updated>2026-12-22T00:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;This study demonstrates how the oncogenic fusion protein NUP98::KDM5A forms sub-diffraction-limited, gel-like condensates via interactions with H3K4me3 histone marks. Using cellular imaging, in vitro reconstitution, and genomic profiling, the authors identified a quantitative targeting mechanism where high local H3K4me3 density selectively drives condensate assembly at leukemic gene sites like the HOX cluster. Single-cell patient data confirms that local H3K4me3 concentration correlates directly with transcriptional activation in leukemia.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://elifesciences.org/articles/111922&quot;&gt;eLife (latest research)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #genomics-proteins&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>ProtT5 embeddings and random forest improve protein-ligand affinity prediction</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-56-enhanced-binding-affinity-prediction-via"/>
+    <link rel="related" href="https://www.biorxiv.org/content/10.64898/2026.12.27.777000v1?rss=1"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-56-enhanced-binding-affinity-prediction-via</id>
+    <updated>2026-12-28T00:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;A novel hybrid ensemble learning model combines ProtT5 transformer embeddings for protein sequences with 2,048-bit Morgan fingerprints for ligand structures. Using a hyperparameter-tuned offline frozen Random Forest regressor, the architecture processes raw protein sequences and SMILES strings to output affinity predictions. On the Davis benchmark dataset, the model achieved an MSE of 0.5678, $R^2$ of 0.6062, MAE of 0.3246, and a Pearson correlation of 0.7787.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.biorxiv.org/content/10.64898/2026.12.27.777000v1?rss=1&quot;&gt;bioRxiv Bioinformatics Preprints&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #bioinformatics #genomics-proteins&lt;/p&gt;</summary>
   </entry>
 </feed>

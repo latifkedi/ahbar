@@ -5,37 +5,29 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-bioinformatics.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-bioinformatics.xml</id>
-  <updated>2026-12-28T02:54:02.019881826+00:00</updated>
+  <updated>2026-12-29T04:40:48.832705318+00:00</updated>
   <entry>
-    <title>UniScFlow processes raw single-cell RNA-seq reads for cross-study atlasing</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-56-uniscflow-interprets-raw-reads-to"/>
-    <link rel="related" href="https://www.biorxiv.org/content/10.64898/2026.12.16.774425v1?rss=1"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-56-uniscflow-interprets-raw-reads-to</id>
-    <updated>2026-12-23T00:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;UniScFlow is an automated computational pipeline designed to reprocess public single-cell RNA-seq raw reads into ambient-RNA-corrected cell matrices. Tested across hundreds of public projects, it enables standardized generation of raw and filtered matrices across major sequencing platforms. Applying the workflow yielded a 1.26-million-cell aging mouse brain atlas and a 2.61-million-nucleus human brain atlas, revealing cross-study gene expression shifts and cell contamination patterns.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.biorxiv.org/content/10.64898/2026.12.16.774425v1?rss=1&quot;&gt;bioRxiv Bioinformatics Preprints&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #bioinformatics&lt;/p&gt;</summary>
+    <title>Python Library cdot Resolves Legacy and Invalid HGVS Variant Identifiers</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-16-cdot-resolving-as-many-real"/>
+    <link rel="related" href="https://www.biorxiv.org/content/10.64898/2026.12.27.777047v1?rss=1"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-16-cdot-resolving-as-many-real</id>
+    <updated>2026-12-28T00:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;Developers released `cdot`, an open-source Python library designed to parse and align legacy or malformed HGVS transcript strings against genomic data. By aggregating 2.4 million transcript/genome alignments across 35 RefSeq and 41 Ensembl releases, `cdot` expands database coverage to 6.2 times that of UTA. Validated against 3.3 million historic ClinVar records, the library correctly matched 99.8% of variants and improved automated cleaning parsing rates from 92.2% to 97.6% while running significantly faster than existing public REST services.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.biorxiv.org/content/10.64898/2026.12.27.777047v1?rss=1&quot;&gt;bioRxiv Bioinformatics Preprints&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #bioinformatics #python #genomics-proteins&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Single-Gene Knockouts Fail to Validate Metabolic Growth-Coupling Database Predictions</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-26-what-single-deletion-metabolomics-can"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.40985"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-26-what-single-deletion-metabolomics-can</id>
-    <updated>2026-12-24T13:45:32+00:00</updated>
-    <summary type="html">&lt;p&gt;This study evaluates whether single-gene-deletion metabolomics datasets can validate predicted metabolic growth-coupling strategies. By performing higher-order singular value decomposition (HOSVD) on a 3,784-strain tensor, the authors show that single deletions move metabolomes in non-canceling directions. However, single-deletion additive responses fail to confirm target accumulation for any of the 166 tested target metabolites.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40985&quot;&gt;arXiv Quantitative Biology &amp;amp; Materials (q-bio, mtrl-sci)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #genomics-proteins #databases #bioinformatics&lt;/p&gt;</summary>
+    <title>OnKoLoop Identifies Claim Extraction Bottlenecks in Automated Oncology Research</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-26-onkoloop-a-multi-agent-framework"/>
+    <link rel="related" href="https://www.biorxiv.org/content/10.64898/2026.12.27.777024v1?rss=1"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-26-onkoloop-a-multi-agent-framework</id>
+    <updated>2026-12-28T00:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;The authors created OnKoLoop, a multi-agent AI framework designed to generate evidence-backed cancer research hypotheses and analyze failures in reasoning chains. Testing across 14 LLMs revealed that while falsifiability scores were consistently high, overall evidential support was weak across all models. The empirical findings indicate that initial claim extraction accuracy directly dictates final hypothesis validity ($r = 0.80$).&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.biorxiv.org/content/10.64898/2026.12.27.777024v1?rss=1&quot;&gt;bioRxiv Bioinformatics Preprints&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #bioinformatics #agents #llm&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Update protocol impacts protein language model edits more than location choice</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-46-plm-editbench-disentangling-where-to"/>
-    <link rel="related" href="https://www.biorxiv.org/content/10.64898/2026.12.18.775061v1?rss=1"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-46-plm-editbench-disentangling-where-to</id>
-    <updated>2026-12-25T00:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;Researchers introduced PLM-EditBench to evaluate how large language models (LLMs) choose parameter edit locations and update rules across four protein language models and 20 non-generative prediction tasks. On 18 primary tasks, LLM-designed updates followed by 32 gradient steps improved mean performance by 2.248 percentage points over fixed gradient baselines. The results show that the chosen update protocol influences overall edit performance more significantly than the target parameter location.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.biorxiv.org/content/10.64898/2026.12.18.775061v1?rss=1&quot;&gt;bioRxiv Bioinformatics Preprints&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #bioinformatics #genomics-proteins #llm #performance&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>ProteomeFlow Enables Interactive Visual Analysis for Complex Proteomics</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-36-proteomeflow-interactive-visual-analysis-of"/>
-    <link rel="related" href="https://www.biorxiv.org/content/10.64898/2026.12.17.771069v1?rss=1"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-36-proteomeflow-interactive-visual-analysis-of</id>
-    <updated>2026-12-27T00:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;ProteomeFlow is an open-source local desktop application designed for visual analysis and downstream processing of complex mass spectrometry proteomics datasets. It integrates a node-tree editing workflow with statistics and customizable data visualization tools to streamline analysis for non-experts while supporting multi-factorial experiment designs. The software improves reproducibility and accessibility in handling large-scale protein quantification outputs.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.biorxiv.org/content/10.64898/2026.12.17.771069v1?rss=1&quot;&gt;bioRxiv Bioinformatics Preprints&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #bioinformatics #genomics-proteins&lt;/p&gt;</summary>
+    <title>ProtT5 embeddings and random forest improve protein-ligand affinity prediction</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-56-enhanced-binding-affinity-prediction-via"/>
+    <link rel="related" href="https://www.biorxiv.org/content/10.64898/2026.12.27.777000v1?rss=1"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-56-enhanced-binding-affinity-prediction-via</id>
+    <updated>2026-12-28T00:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;A novel hybrid ensemble learning model combines ProtT5 transformer embeddings for protein sequences with 2,048-bit Morgan fingerprints for ligand structures. Using a hyperparameter-tuned offline frozen Random Forest regressor, the architecture processes raw protein sequences and SMILES strings to output affinity predictions. On the Davis benchmark dataset, the model achieved an MSE of 0.5678, $R^2$ of 0.6062, MAE of 0.3246, and a Pearson correlation of 0.7787.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.biorxiv.org/content/10.64898/2026.12.27.777000v1?rss=1&quot;&gt;bioRxiv Bioinformatics Preprints&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #bioinformatics #genomics-proteins&lt;/p&gt;</summary>
   </entry>
 </feed>

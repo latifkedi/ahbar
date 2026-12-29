@@ -5,21 +5,45 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-post-quantum.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-post-quantum.xml</id>
-  <updated>2026-12-28T02:54:02.019881826+00:00</updated>
+  <updated>2026-12-29T04:40:48.832705318+00:00</updated>
   <entry>
-    <title>Iris Protocol Optimizes Asymmetric Two-Party Post-Quantum Lattice Signatures</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-27-iris-asymmetric-two-party-ml"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/3589"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-27-iris-asymmetric-two-party-ml</id>
-    <updated>2026-12-23T15:24:34+00:00</updated>
-    <summary type="html">&lt;p&gt;Iris is an asymmetric two-party signature protocol designed for post-quantum ML-DSA (FIPS 204). The protocol utilizes asymmetric hyperspherical sampling and Merkle-tree committed candidate pools to shift rejection sampling computation from the client to a powerful server. A risk-aware selector further reduces failure risks, achieving fast signature generation with minimal client overhead.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3589&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #post-quantum #infosec&lt;/p&gt;</summary>
+    <title>Reconfigurable 65nm Keccak ASIC Accelerator Boosts Post-Quantum Cryptography Performance</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-15-reconfigurable-keccak-implementation-in-65nm"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.41766"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-15-reconfigurable-keccak-implementation-in-65nm</id>
+    <updated>2026-12-25T04:47:51+00:00</updated>
+    <summary type="html">&lt;p&gt;Engineers designed a PQC-aware reconfigurable ASIC hardware accelerator for the Keccak-f[1600] permutation used in SHA-3 and SHAKE hashing algorithms. Fabricated using a 65nm CMOS process, the design incorporates integrated padding logic, input/output alignment, and multi-squeeze state reuse across four sequential permutation configurations (24, 12, 8, and 6 cycles). The ASIC operates between 414.2 MHz and 556.5 MHz within a compact footprint of $0.0488\text{ mm}^2$ to $0.1007\text{ mm}^2$, delivering up to a 59.54x execution speed-up compared to software implementations.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.41766&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #cryptography #post-quantum #hardware&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>STARK Verifier Validates Falcon-512 Signed Headers Directly on EVM</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-86-verifying-falcon-signed-validator-headers"/>
-    <link rel="related" href="https://ethresear.ch/t/verifying-falcon-signed-validator-headers-on-ethereum-and-base-with-a-custom-stark-verifier-design-gas-measurements-recursive-follow-up-and-staged-l2-rollout/26565"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-86-verifying-falcon-signed-validator-headers</id>
-    <updated>2026-12-27T22:01:07+00:00</updated>
-    <summary type="html">&lt;p&gt;Engineers developed a trust-minimized bridge protocol that validates Falcon-512 signed block headers on Ethereum and Base using a custom STARK verifier. The system uses a two-layer proof architecture where an inner proof aggregates Falcon-512 signatures using a Poseidon hash, and an outer proof executed on the Stark252 field is verified directly in Solidity. Operating over native EVM word sizes without extension fields, the verifier validates 4-of-6 validator signatures while shifting security assumptions entirely to cryptographic primitives.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/verifying-falcon-signed-validator-headers-on-ethereum-and-base-with-a-custom-stark-verifier-design-gas-measurements-recursive-follow-up-and-staged-l2-rollout/26565&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #cryptography #post-quantum&lt;/p&gt;</summary>
+    <title>Binius64+1 Proves QROM Security With Reduced Proof Sizes</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-27-binius64-1-zero-knowledge-and"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/3591"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-27-binius64-1-zero-knowledge-and</id>
+    <updated>2026-12-23T16:22:12+00:00</updated>
+    <summary type="html">&lt;p&gt;This paper presents Binius64+1, a modified binary-field succinct argument protocol with formal QROM statistical zero-knowledge and straight-line extraction proofs. The modifications include explicit coordinate padding, stream-extended transcripts, and canonical Merkle multiproof optimizations. Benchmark results show that Binius64+1 yields proofs up to 61% smaller while accelerating proving and verification times significantly.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3591&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp #post-quantum&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>OpenSSH 10.7 releases with post-quantum algorithms and security updates</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-55-openssh-10-7-released"/>
+    <link rel="related" href="https://lwn.net/Articles/1116736/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-55-openssh-10-7-released</id>
+    <updated>2026-12-28T15:12:20+00:00</updated>
+    <summary type="html">&lt;p&gt;OpenSSH 10.7 addresses security concerns regarding classical Finite Field and 256-bit prime field Elliptic Curve cryptography. The release accelerates the deprecation of vulnerable classical algorithms while introducing post-quantum cryptographic options and interim algorithms with higher security margins. It also incorporates numerous bug fixes and security hardening measures across the suite.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1116736/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #post-quantum #infosec&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>EIP-7702 and Groth16 Proofs Enable Anonymous Sponsored ERC20 Stealth Sweeps</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-87-sponsored-eip-7702-stealth-sweeps"/>
+    <link rel="related" href="https://ethresear.ch/t/sponsored-eip-7702-stealth-sweeps-with-an-optional-groth16-proof-of-innocence/26561"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-87-sponsored-eip-7702-stealth-sweeps</id>
+    <updated>2026-12-27T18:41:35+00:00</updated>
+    <summary type="html">&lt;p&gt;This work introduces StealthSweepPOI7702, a smart contract proof-of-concept for clearing ERC-20 assets from temporary stealth addresses without revealing the owner&amp;apos;s funding link or main identity. By leveraging EIP-7702 account delegation and EIP-712 offline signatures, a third-party sponsor submits transactions and pays ETH gas fees. To protect against malicious actors while maintaining privacy, the system optionally integrates a Groth16 zero-knowledge Proof of Innocence (POI) using the 0xbow Privacy Pools withdrawal circuit to verify membership in an approved association set.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/sponsored-eip-7702-stealth-sweeps-with-an-optional-groth16-proof-of-innocence/26561&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #post-quantum #formal-proofs #cryptography&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Decoupled architecture proposed for intent-based EVM smart contract logic</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-67-intent-based-pq-smart-contracts"/>
+    <link rel="related" href="https://ethresear.ch/t/intent-based-pq-smart-contracts/26571"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-67-intent-based-pq-smart-contracts</id>
+    <updated>2026-12-28T22:26:47+00:00</updated>
+    <summary type="html">&lt;p&gt;The proposal introduces an architecture separating smart contract implementation, admin privileges, and intent validation using post-quantum considerations. A immutable intent contract checks state transitions (storage slots, balances, call traces) generated by a mutable logic contract before execution is committed. If state changes violate the predefined intent rules, the protocol automatically reverts the transaction.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/intent-based-pq-smart-contracts/26571&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #python #post-quantum #smart-contracts&lt;/p&gt;</summary>
   </entry>
 </feed>

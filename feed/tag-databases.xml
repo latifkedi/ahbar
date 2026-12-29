@@ -5,21 +5,13 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-databases.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-databases.xml</id>
-  <updated>2026-12-28T02:54:02.019881826+00:00</updated>
+  <updated>2026-12-29T04:40:48.832705318+00:00</updated>
   <entry>
-    <title>Single-Gene Knockouts Fail to Validate Metabolic Growth-Coupling Database Predictions</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-26-what-single-deletion-metabolomics-can"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.40985"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-26-what-single-deletion-metabolomics-can</id>
-    <updated>2026-12-24T13:45:32+00:00</updated>
-    <summary type="html">&lt;p&gt;This study evaluates whether single-gene-deletion metabolomics datasets can validate predicted metabolic growth-coupling strategies. By performing higher-order singular value decomposition (HOSVD) on a 3,784-strain tensor, the authors show that single deletions move metabolomes in non-canceling directions. However, single-deletion additive responses fail to confirm target accumulation for any of the 166 tested target metabolites.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.40985&quot;&gt;arXiv Quantitative Biology &amp;amp; Materials (q-bio, mtrl-sci)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #genomics-proteins #databases #bioinformatics&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Recurrent neural architectures resurge as resource-efficient alternatives to transformers</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-28&amp;item=2026-12-28-55-ai-s-next-new-thing"/>
-    <link rel="related" href="https://spectrum.ieee.org/recurrent-neural-network"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-28-55-ai-s-next-new-thing</id>
-    <updated>2026-12-22T14:00:01+00:00</updated>
-    <summary type="html">&lt;p&gt;The AI field is re-examining recurrent neural network principles to address the high computational costs of transformer architectures. While transformers process all tokens in parallel via self-attention mechanisms, modern recurrent variants maintain sequential state updates to lower memory overhead for long context processing. These architectures aim to retain high model expressivity while scaling linearly with sequence length.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://spectrum.ieee.org/recurrent-neural-network&quot;&gt;IEEE Spectrum (Semiconductors &amp;amp; Hardware)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #ml-theory #databases #agents&lt;/p&gt;</summary>
+    <title>Encoder-heavy MoE architecture optimizes encoder-decoder protein language models</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-52-encoder-heavy-and-sparse-allocating"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.43002"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-52-encoder-heavy-and-sparse-allocating</id>
+    <updated>2026-12-26T19:44:07+00:00</updated>
+    <summary type="html">&lt;p&gt;This study systematic evaluates capacity allocation in encoder-decoder protein language models across 120 model configurations spanning 40M to 1B active parameters and up to 128B tokens. Allocating five-sixths of total layers to the encoder improves zero-shot fitness prediction on ProteinGym by 0.068 Spearman correlation for dense models and 0.090 for sparse Mixture-of-Experts (MoE) models while using 7-10% fewer active parameters. Combining an encoder-heavy ratio with sparse MoE layers yields an average overall improvement of 0.125 Spearman correlation over symmetric dense baselines.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.43002&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #genomics-proteins #databases&lt;/p&gt;</summary>
   </entry>
 </feed>
