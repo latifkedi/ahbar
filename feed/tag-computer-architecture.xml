@@ -5,29 +5,5 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-computer-architecture.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-computer-architecture.xml</id>
-  <updated>2026-12-29T04:40:48.832705318+00:00</updated>
-  <entry>
-    <title>Reconfigurable 65nm Keccak ASIC Accelerator Boosts Post-Quantum Cryptography Performance</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-15-reconfigurable-keccak-implementation-in-65nm"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.41766"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-15-reconfigurable-keccak-implementation-in-65nm</id>
-    <updated>2026-12-25T04:47:51+00:00</updated>
-    <summary type="html">&lt;p&gt;Engineers designed a PQC-aware reconfigurable ASIC hardware accelerator for the Keccak-f[1600] permutation used in SHA-3 and SHAKE hashing algorithms. Fabricated using a 65nm CMOS process, the design incorporates integrated padding logic, input/output alignment, and multi-squeeze state reuse across four sequential permutation configurations (24, 12, 8, and 6 cycles). The ASIC operates between 414.2 MHz and 556.5 MHz within a compact footprint of $0.0488\text{ mm}^2$ to $0.1007\text{ mm}^2$, delivering up to a 59.54x execution speed-up compared to software implementations.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.41766&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #cryptography #post-quantum #hardware&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>ResiSpec-CIM Accelerates Speculative Inference via Co-Designed Memory Architecture</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-25-resispec-cim-co-designing-sram"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.42243"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-25-resispec-cim-co-designing-sram</id>
-    <updated>2026-12-25T15:58:33+00:00</updated>
-    <summary type="html">&lt;p&gt;The authors introduce ResiSpec-CIM, a hardware accelerator architecture combining SRAM compute-in-memory (CIM) and 3D near-memory processing (NMP) for speculative LLM decoding. The system resolves memory bank contention using co-activation-aware placement and utilizes a 64-slice engine to commit recurrent state updates efficiently. Prototype evaluations demonstrate throughput speeds up to 1.84x higher than standard autoregressive decoding.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.42243&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #llm #hardware&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>AI-assisted Lean 4 framework automates proof completion for floating-point hardware</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-43-hybrid-formal-verification-of-floating"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.42169"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-43-hybrid-formal-verification-of-floating</id>
-    <updated>2026-12-25T14:17:17+00:00</updated>
-    <summary type="html">&lt;p&gt;The authors present a modernized hybrid verification methodology that combines bit-level model checking with interactive theorem proving in Lean 4 to verify IEEE-754 floating-point hardware designs. The approach stages artificial intelligence models to automatically complete the complex real-number mathematical proofs required for functional correctness. The methodology was demonstrated by verifying the formal correctness of a floating-point square root hardware design from RTL.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.42169&quot;&gt;arXiv CS (Formal Languages, Logic &amp;amp; Verification)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #logic #formal-proofs&lt;/p&gt;</summary>
-  </entry>
+  <updated>2026-12-30T09:27:04.741553026+00:00</updated>
 </feed>

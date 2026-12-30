@@ -5,13 +5,37 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-networking.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-networking.xml</id>
-  <updated>2026-12-29T04:40:48.832705318+00:00</updated>
+  <updated>2026-12-30T09:27:04.741553026+00:00</updated>
   <entry>
-    <title>DNSMiner Framework Discovers Unreported Botnet Command Servers</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-05-from-seeds-to-leads-identifying"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.42476"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-05-from-seeds-to-leads-identifying</id>
-    <updated>2026-12-26T02:08:13+00:00</updated>
-    <summary type="html">&lt;p&gt;DNSMiner is a systematic framework for discovering botnet command-and-control (C2) server IP addresses via automated, recursive DNS lookup expansion. The framework works bidirectionally, pivoting between reported malicious domains and associated IP addresses while integrating active lookups and historical DNS data. A dual-feature scoring mechanism ranks candidate IPs based on temporal resolution patterns and subnetwork reputation, successfully discovering over 50,000 previously unknown C2 servers.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.42476&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #networking #cryptography #infosec&lt;/p&gt;</summary>
+    <title>ARISE Framework Enables Efficient Infrastructure Sharing for AI-RAN Workloads</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-82-arise-ai-ran-infrastructure-sharing"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.47152"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-82-arise-ai-ran-infrastructure-sharing</id>
+    <updated>2026-12-29T18:45:40+00:00</updated>
+    <summary type="html">&lt;p&gt;ARISE addresses the tension between radio access network (RAN) reliability and AI resource utilization by introducing a full-stack resource management framework for edge clusters. The system incorporates modular lifecycle orchestration, isolation-aware fine-grained GPU multiplexing, and a near-optimal energy-efficient allocation algorithm. Experimental evaluation on a private 5G testbed with commercial radios shows that ARISE expands co-located LLM KV cache size by $6.3\times$ and supports 64 concurrent inference users without degrading RAN performance, while cutting power usage by $28$--$44\%$.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.47152&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #distributed-systems #networking #llm&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Benchmark evaluation flaws falsely alter network intrusion detector performance rankings</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-15-benchmark-choices-can-reverse-detector"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.46376"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-15-benchmark-choices-can-reverse-detector</id>
+    <updated>2026-12-29T10:47:02+00:00</updated>
+    <summary type="html">&lt;p&gt;An empirical analysis of 12,869 NIDS papers reveals widespread inconsistencies in benchmark evaluation practices that obscure model comparisons. The authors showed that replacing random data splits with chronological splits reverses relative algorithm performance rankings, while baseline classifiers can distinguish benign background traffic between datasets with a Macro-F1 of 0.995. They emphasize that proper evaluation requires explicit reporting of data boundaries, temporal splits, and class-specific error trade-offs.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.46376&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #networking #infosec&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>KIRANE Refines Network Security Intentions Using Dynamic Threat Intelligence</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-05-knowledge-driven-security-policy-refinement"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.46614"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-05-knowledge-driven-security-policy-refinement</id>
+    <updated>2026-12-29T13:46:13+00:00</updated>
+    <summary type="html">&lt;p&gt;This paper presents KIRANE, a knowledge-driven framework that separates general security policy refinement logic from intent-interpretation models and security control capabilities. By deriving interpretation rules directly from evolving cyber threat intelligence, the system automatically determines where and how to deploy firewall and policy rules across heterogeneous networks. The framework maintains operational provenance to preserve active protections during context changes, reallocations, and policy revocations.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.46614&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #networking #infosec&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>ATLAS dual-loop controller reduces satellite IoT uplink transmission energy</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-75-atlas-per-terminal-agentic-uplink"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.47128"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-75-atlas-per-terminal-agentic-uplink</id>
+    <updated>2026-12-29T18:31:11+00:00</updated>
+    <summary type="html">&lt;p&gt;ATLAS is proposed as an agentic dual-loop uplink scheduling controller for direct-to-satellite IoT networks. It utilizes a predictive world model combining orbital geometry and estimated terminal trajectories to evaluate reception probabilities and pick tailored access rules or multi-pass plans. Simulations show that ATLAS saves 6-9% energy per delivered message under blockage or high mobility compared to static access rules.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.47128&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #networking #agents #embedded&lt;/p&gt;</summary>
   </entry>
 </feed>

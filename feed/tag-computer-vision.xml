@@ -5,21 +5,29 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-computer-vision.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-computer-vision.xml</id>
-  <updated>2026-12-29T04:40:48.832705318+00:00</updated>
+  <updated>2026-12-30T09:27:04.741553026+00:00</updated>
   <entry>
-    <title>Native MLLM Uspace Unifies Streaming Spatial Reasoning and 3D Reconstruction</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-02-one-native-mllm-to-unify"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.41456"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-02-one-native-mllm-to-unify</id>
-    <updated>2026-12-23T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Uspace is a single multimodal LLM designed to simultaneously perform 3D scene reconstruction and real-time spatial reasoning from video streams. It uses StreamLink to link video frames early in the encoder and decodes dense depth and camera poses directly from the model&amp;apos;s hidden states during single-pass causal execution. On benchmarks, Uspace-4B processes frames in 33 ms, achieving 74.2 on VSI-Bench and matching specialized geometric models like CUT3R.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.41456&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #computer-vision&lt;/p&gt;</summary>
+    <title>LLM Code Execution Directly Generates Physically Consistent Video Pixels</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-02-pixelworld-physically-consistent-video-generation"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.47147"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-02-pixelworld-physically-consistent-video-generation</id>
+    <updated>2026-12-28T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;PixelWorld replaces external physics engines and diffusion models by prompting LLMs to write and execute Python code that directly computes physical dynamics and outputs raw RGB frames. Evaluated across 9 benchmarks covering physical video, embodied video, and image tasks, the framework uses models such as GPT-6.3-Astra and GPT-6.2-Sol to eliminate 3D geometry distortion and motion alteration. The system outperforms diffusion and hybrid baselines on primary metrics, maintaining high physical consistency even without visual tokens.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.47147&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #python #computer-vision #llm&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Global Asset Mapping Optimizes Photovoltaic Recycling and Reduces Waste</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-06-global-technology-resolved-mapping-enables"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.42275"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-06-global-technology-resolved-mapping-enables</id>
-    <updated>2026-12-25T16:41:17+00:00</updated>
-    <summary type="html">&lt;p&gt;Researchers built a global asset inventory of 37,545 utility-scale solar photovoltaic (PV) plants to model technology-specific waste flows through 2050. The model projects cumulative waste reaching up to 277.4 Mt, containing $380 billion in recoverable materials under a net-zero trajectory. By mapping specific module technologies to locations, the approach increases thin-film waste recovery targeting from 60.6% to 97.7%, reducing search costs and guiding optimal placement for 12 global recycling hubs.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.42275&quot;&gt;arXiv Quantitative Biology &amp;amp; Materials (q-bio, mtrl-sci)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-vision #materials-science&lt;/p&gt;</summary>
+    <title>YiMu model streams interactive real-time video avatars using causal distillation</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-22-yimu-direct-your-avatar-in"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.45409"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-22-yimu-direct-your-avatar-in</id>
+    <updated>2026-12-27T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;YiMu v1 provides real-time audiovisual avatar generation conditioned on dynamic user prompts, audio references, and temporal action instructions. The model adapts the MiniMax-H3 architecture to causal autoregressive generation via a two-stage teacher forcing process combined with causal ODE and windowed distribution matching distillation. The system produces 768p video at 24 frames per second with a 900 ms latency to the initial frame while avoiding drift over long interaction sequences.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.45409&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-vision&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Log-Sobolev inequalities bound essential noise levels for discrete diffusion models</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-42-which-noise-levels-matter-in"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.47148"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-42-which-noise-levels-matter-in</id>
+    <updated>2026-12-29T18:44:15+00:00</updated>
+    <summary type="html">&lt;p&gt;This paper establishes theoretical guarantees for learning and sampling in discrete sequence diffusion using log-Sobolev inequalities (LSI) with constant $C$. It proves that score errors integrated over a finite band control KL divergence, with upper endpoints stopping at single-letter scales independent of sequence length. Under Gaussian convolutions and uniform replacement noise, the analysis provides optimal truncation costs and reveals that high-dimensional discrete laws couple at single-letter noise scales.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.47148&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #probability-stats #computer-vision&lt;/p&gt;</summary>
   </entry>
 </feed>

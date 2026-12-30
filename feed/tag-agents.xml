@@ -5,37 +5,37 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-agents.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-agents.xml</id>
-  <updated>2026-12-29T04:40:48.832705318+00:00</updated>
+  <updated>2026-12-30T09:27:04.741553026+00:00</updated>
   <entry>
-    <title>SteerGen Corrects LLM Action Sequences Using Temporal Data Logic</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-22-don-t-just-flag-errors"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.39241"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-22-don-t-just-flag-errors</id>
-    <updated>2026-12-22T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;The authors introduce SteerGen, a framework that uses Write-Once Temporal Data Logic (WO-TDL) to steer LLM agents through complex multi-tool policy constraints. Instead of merely blocking invalid tool calls, SteerGen precomputes policy checks and generates explicit, actionable corrective feedback. Evaluated on benchmarks like $\tau^2$-bench and MANTRA, it achieves up to an 18.4 percentage point gain in task completion accuracy.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.39241&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #agents #llm #reinforcement-learning&lt;/p&gt;</summary>
+    <title>LLM agents improve performance by directly editing model weights</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-12-when-agents-can-rewrite-model"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.44245"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-12-when-agents-can-rewrite-model</id>
+    <updated>2026-12-27T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;This study demonstrates that modern LLM agents can edit model weights directly without gradients to fix bugs, optimize architectures, and enforce formatting constraints. GPT-6.3 achieved 95.6% mean compliance across five output rules and recovered 78.2% of lost performance in damaged RL runs. Additionally, targeted edits of approximately one thousand weights in an 800M model eliminated post-answer restart loops.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.44245&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #agents #llm&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Prompt Optimization Disrupts Algorithmic Pricing Monocultures in AI Markets</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-08-buyer-agents-against-ai-pricing"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.41794"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-08-buyer-agents-against-ai-pricing</id>
-    <updated>2026-12-25T05:36:19+00:00</updated>
-    <summary type="html">&lt;p&gt;This economic modeling study demonstrates how autonomous buyer agents can break algorithmic pricing collusion among sellers using shared AI foundation models. By strategically optimizing prompt structures submitted to seller interfaces before obtaining binding quotes, buyer agents alter the training signal fed back into the sellers&amp;apos; underlying model. The results show that wide adoption of prompt-optimizing buyer agents systematically destabilizes high-price equilibria without altering underlying transaction facts.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.41794&quot;&gt;arXiv Economics (econ.EM, econ.GN, econ.TH)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #market-design #decision-theory #agents&lt;/p&gt;</summary>
+    <title>Upgrading pricing agent information risks severe seller revenue losses</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-18-safe-to-adopt-risky-to"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.45325"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-18-safe-to-adopt-risky-to</id>
+    <updated>2026-12-28T18:33:33+00:00</updated>
+    <summary type="html">&lt;p&gt;This theoretical study models delegated pricing to an AI agent that optimizes profit combined with a weighted share $\beta$ of buyer surplus. Providing the agent with superior information structures can eliminate expected personalization gains and cause significant profit losses, bounded by $\min\{s-M,\frac{\beta}{1-\beta}(G-s)\}$. However, replacing static price floors with finite price menus bounds profit losses to $O(\sqrt{\delta})$ based on total variation shifts $\delta$.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.45325&quot;&gt;arXiv Economics (econ.EM, econ.GN, econ.TH)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #market-design #decision-theory #agents&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Local First Model Escalation Reduces Agentic Task Costs Across Benchmarks</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-82-the-intelligence-control-plane-optimizing"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.42955"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-82-the-intelligence-control-plane-optimizing</id>
-    <updated>2026-12-26T17:47:36+00:00</updated>
-    <summary type="html">&lt;p&gt;This paper evaluates multi-turn AI agentic task execution using an &amp;apos;Intelligence Control Plane&amp;apos; framework that measures dollar and energy costs per completed task. Across benchmarks like TerminalBench V2.1 and SWE-bench Verified, a local-first escalation strategy attempts tasks on a local machine before escalating failures to open-weight models on owned hardware, and finally to closed-source provider APIs. This local-first structure achieved 86.3% accuracy on TerminalBench V2.1 while reducing dollar costs by 53x compared to the Claude Fable 5.1 benchmark.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.42955&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #distributed-systems #ml-theory #agents&lt;/p&gt;</summary>
+    <title>ATLAS dual-loop controller reduces satellite IoT uplink transmission energy</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-75-atlas-per-terminal-agentic-uplink"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.47128"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-75-atlas-per-terminal-agentic-uplink</id>
+    <updated>2026-12-29T18:31:11+00:00</updated>
+    <summary type="html">&lt;p&gt;ATLAS is proposed as an agentic dual-loop uplink scheduling controller for direct-to-satellite IoT networks. It utilizes a predictive world model combining orbital geometry and estimated terminal trajectories to evaluate reception probabilities and pick tailored access rules or multi-pass plans. Simulations show that ATLAS saves 6-9% energy per delivered message under blockage or high mobility compared to static access rules.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.47128&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #networking #agents #embedded&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>OnKoLoop Identifies Claim Extraction Bottlenecks in Automated Oncology Research</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-26-onkoloop-a-multi-agent-framework"/>
-    <link rel="related" href="https://www.biorxiv.org/content/10.64898/2026.12.27.777024v1?rss=1"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-26-onkoloop-a-multi-agent-framework</id>
-    <updated>2026-12-28T00:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;The authors created OnKoLoop, a multi-agent AI framework designed to generate evidence-backed cancer research hypotheses and analyze failures in reasoning chains. Testing across 14 LLMs revealed that while falsifiability scores were consistently high, overall evidential support was weak across all models. The empirical findings indicate that initial claim extraction accuracy directly dictates final hypothesis validity ($r = 0.80$).&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.biorxiv.org/content/10.64898/2026.12.27.777024v1?rss=1&quot;&gt;bioRxiv Bioinformatics Preprints&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #bioinformatics #agents #llm&lt;/p&gt;</summary>
+    <title>Machine-Checkable Rule Verification Replaces Allowlists in Execution Platforms</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-87-the-3-party-problem"/>
+    <link rel="related" href="https://ethresear.ch/t/the-3-party-problem/26578"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-87-the-3-party-problem</id>
+    <updated>2026-12-30T09:09:29+00:00</updated>
+    <summary type="html">&lt;p&gt;This post proposes replacing manual allowlists and risky execution in multi-party smart contract platforms with machine-checkable rule verifications. Platforms specify declarative rules and execution environment parameters as cryptographic hashes. Developers then submit light, independent proofs of code compliance that can be verified automatically in seconds prior to execution.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/the-3-party-problem/26578&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #agents #llm #smart-contracts&lt;/p&gt;</summary>
   </entry>
 </feed>

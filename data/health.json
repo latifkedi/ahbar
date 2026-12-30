@@ -6,8 +6,8 @@
     "url": "https://export.arxiv.org/api/query?search_query=cat:cs.PL+OR+cat:cs.SE+OR+cat:cs.DB+OR+cat:cs.DC+OR+cat:cs.DS&sortBy=submittedDate&sortOrder=descending&max_results=30",
     "status": "ok",
     "items_fetched": 30,
-    "latency_ms": 404,
-    "last_checked": "2026-12-29T04:40:48.832980711+00:00"
+    "latency_ms": 325,
+    "last_checked": "2026-12-30T09:27:04.741816767+00:00"
   },
   {
     "id": "arxiv-cs-fl-lo",
@@ -16,8 +16,8 @@
     "url": "https://export.arxiv.org/api/query?search_query=cat:cs.FL+OR+cat:cs.LO+OR+cat:cs.SC&sortBy=submittedDate&sortOrder=descending&max_results=20",
     "status": "ok",
     "items_fetched": 20,
-    "latency_ms": 232,
-    "last_checked": "2026-12-29T04:40:58.541405811+00:00"
+    "latency_ms": 178,
+    "last_checked": "2026-12-30T09:27:08.069196760+00:00"
   },
   {
     "id": "hacker-news-top",
@@ -25,9 +25,9 @@
     "area": "cs",
     "url": "https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=35",
     "status": "ok",
-    "items_fetched": 28,
-    "latency_ms": 307,
-    "last_checked": "2026-12-29T04:40:48.833486296+00:00"
+    "items_fetched": 27,
+    "latency_ms": 533,
+    "last_checked": "2026-12-30T09:27:04.741942407+00:00"
   },
   {
     "id": "hn-show",
@@ -36,8 +36,8 @@
     "url": "https://hn.algolia.com/api/v1/search_by_date?tags=show_hn&numericFilters=points%3E%3D40&hitsPerPage=30",
     "status": "ok",
     "items_fetched": 30,
-    "latency_ms": 421,
-    "last_checked": "2026-12-29T04:40:48.834241786+00:00"
+    "latency_ms": 1288,
+    "last_checked": "2026-12-30T09:27:04.741823194+00:00"
   },
   {
     "id": "github-blog",
@@ -46,8 +46,8 @@
     "url": "https://github.blog/feed/",
     "status": "ok",
     "items_fetched": 10,
-    "latency_ms": 186,
-    "last_checked": "2026-12-29T04:40:48.834291467+00:00"
+    "latency_ms": 128,
+    "last_checked": "2026-12-30T09:27:04.741987799+00:00"
   },
   {
     "id": "lobsters",
@@ -56,8 +56,8 @@
     "url": "https://lobste.rs/rss",
     "status": "ok",
     "items_fetched": 25,
-    "latency_ms": 315,
-    "last_checked": "2026-12-29T04:40:48.834345082+00:00"
+    "latency_ms": 213,
+    "last_checked": "2026-12-30T09:27:04.742652279+00:00"
   },
   {
     "id": "rust-blog",
@@ -66,8 +66,8 @@
     "url": "https://blog.rust-lang.org/feed.xml",
     "status": "ok",
     "items_fetched": 10,
-    "latency_ms": 158,
-    "last_checked": "2026-12-29T04:40:48.832988712+00:00"
+    "latency_ms": 136,
+    "last_checked": "2026-12-30T09:27:04.742691194+00:00"
   },
   {
     "id": "go-blog",
@@ -76,8 +76,8 @@
     "url": "https://go.dev/blog/feed.atom",
     "status": "ok",
     "items_fetched": 10,
-    "latency_ms": 195,
-    "last_checked": "2026-12-29T04:40:48.833131408+00:00"
+    "latency_ms": 335,
+    "last_checked": "2026-12-30T09:27:04.742724437+00:00"
   },
   {
     "id": "jepsen-io",
@@ -86,8 +86,8 @@
     "url": "https://jepsen.io/blog.rss",
     "status": "ok",
     "items_fetched": 32,
-    "latency_ms": 298,
-    "last_checked": "2026-12-29T04:40:48.833364450+00:00"
+    "latency_ms": 300,
+    "last_checked": "2026-12-30T09:27:04.742755130+00:00"
   },
   {
     "id": "kleppmann-blog",
@@ -96,8 +96,8 @@
     "url": "https://feeds.feedburner.com/martinkl?format=xml",
     "status": "ok",
     "items_fetched": 10,
-    "latency_ms": 178,
-    "last_checked": "2026-12-29T04:40:48.833429543+00:00"
+    "latency_ms": 390,
+    "last_checked": "2026-12-30T09:27:04.741844981+00:00"
   },
   {
     "id": "stripe-eng",
@@ -106,8 +106,8 @@
     "url": "https://stripe.com/blog/feed.rss",
     "status": "ok",
     "items_fetched": 10,
-    "latency_ms": 171,
-    "last_checked": "2026-12-29T04:40:48.834652407+00:00"
+    "latency_ms": 120,
+    "last_checked": "2026-12-30T09:27:04.742034797+00:00"
   },
   {
     "id": "discord-eng",
@@ -116,8 +116,8 @@
     "url": "https://discord.com/blog/rss.xml",
     "status": "ok",
     "items_fetched": 35,
-    "latency_ms": 125,
-    "last_checked": "2026-12-29T04:40:48.834722235+00:00"
+    "latency_ms": 68,
+    "last_checked": "2026-12-30T09:27:04.742379834+00:00"
   },
   {
     "id": "hf-daily-papers",
@@ -126,8 +126,8 @@
     "url": "https://huggingface.co/api/daily_papers",
     "status": "ok",
     "items_fetched": 25,
-    "latency_ms": 190,
-    "last_checked": "2026-12-29T04:40:48.834844336+00:00"
+    "latency_ms": 89,
+    "last_checked": "2026-12-30T09:27:04.742425470+00:00"
   },
   {
     "id": "hf-blog",
@@ -136,8 +136,8 @@
     "url": "https://huggingface.co/blog/feed.xml",
     "status": "ok",
     "items_fetched": 35,
-    "latency_ms": 126,
-    "last_checked": "2026-12-29T04:40:48.835444941+00:00"
+    "latency_ms": 63,
+    "last_checked": "2026-12-30T09:27:04.742464985+00:00"
   },
   {
     "id": "ollama-blog",
@@ -146,8 +146,8 @@
     "url": "https://ollama.com/blog/rss.xml",
     "status": "ok",
     "items_fetched": 35,
-    "latency_ms": 187,
-    "last_checked": "2026-12-29T04:40:48.835513326+00:00"
+    "latency_ms": 150,
+    "last_checked": "2026-12-30T09:27:04.742508874+00:00"
   },
   {
     "id": "arxiv-ai-ml",
@@ -156,8 +156,8 @@
     "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.LG+OR+cat:cs.CL+OR+cat:cs.CV+OR+cat:cs.RO&sortBy=submittedDate&sortOrder=descending&max_results=35",
     "status": "ok",
     "items_fetched": 35,
-    "latency_ms": 244,
-    "last_checked": "2026-12-29T04:40:52.239395860+00:00"
+    "latency_ms": 266,
+    "last_checked": "2026-12-30T09:27:14.511488868+00:00"
   },
   {
     "id": "arxiv-stat-ml",
@@ -166,8 +166,8 @@
     "url": "https://export.arxiv.org/api/query?search_query=cat:stat.ML&sortBy=submittedDate&sortOrder=descending&max_results=25",
     "status": "ok",
     "items_fetched": 25,
-    "latency_ms": 54,
-    "last_checked": "2026-12-29T04:40:55.485106016+00:00"
+    "latency_ms": 18,
+    "last_checked": "2026-12-30T09:27:17.778756045+00:00"
   },
   {
     "id": "jmlr-papers",
@@ -176,8 +176,8 @@
     "url": "https://www.jmlr.org/jmlr.xml",
     "status": "ok",
     "items_fetched": 35,
-    "latency_ms": 251,
-    "last_checked": "2026-12-29T04:40:48.833012539+00:00"
+    "latency_ms": 196,
+    "last_checked": "2026-12-30T09:27:04.742541777+00:00"
   },
   {
     "id": "bair-blog",
@@ -186,8 +186,8 @@
     "url": "https://bair.berkeley.edu/blog/feed.xml",
     "status": "ok",
     "items_fetched": 10,
-    "latency_ms": 463,
-    "last_checked": "2026-12-29T04:40:48.833255321+00:00"
+    "latency_ms": 723,
+    "last_checked": "2026-12-30T09:27:04.742572463+00:00"
   },
   {
     "id": "lilian-weng",
@@ -196,8 +196,8 @@
     "url": "https://lilianweng.github.io/index.xml",
     "status": "ok",
     "items_fetched": 35,
-    "latency_ms": 66,
-    "last_checked": "2026-12-29T04:40:48.833320242+00:00"
+    "latency_ms": 117,
+    "last_checked": "2026-12-30T09:27:04.743098269+00:00"
   },
   {
     "id": "simon-willison",
@@ -206,8 +206,8 @@
     "url": "https://simonwillison.net/atom/entries/",
     "status": "ok",
     "items_fetched": 15,
-    "latency_ms": 180,
-    "last_checked": "2026-12-29T04:40:48.833574750+00:00"
+    "latency_ms": 126,
+    "last_checked": "2026-12-30T09:27:04.741889603+00:00"
   },
   {
     "id": "the-gradient",
@@ -216,19 +216,18 @@
     "url": "https://thegradient.pub/rss/",
     "status": "ok",
     "items_fetched": 15,
-    "latency_ms": 758,
-    "last_checked": "2026-12-29T04:40:48.833634765+00:00"
+    "latency_ms": 823,
+    "last_checked": "2026-12-30T09:27:04.742075114+00:00"
   },
   {
     "id": "nature-mach-intell",
     "name": "Nature Machine Intelligence",
     "area": "ai",
     "url": "https://www.nature.com/natmachintell.rss",
-    "status": "http_503",
-    "items_fetched": 0,
-    "latency_ms": 74,
-    "last_checked": "2026-12-29T04:40:58.985468128+00:00",
-    "error": "HTTP 503 Service Unavailable"
+    "status": "ok",
+    "items_fetched": 8,
+    "latency_ms": 179,
+    "last_checked": "2026-12-30T09:27:04.742834826+00:00"
   },
   {
     "id": "deepmind-blog",
@@ -237,8 +236,8 @@
     "url": "https://deepmind.google/blog/rss.xml",
     "status": "ok",
     "items_fetched": 35,
-    "latency_ms": 238,
-    "last_checked": "2026-12-29T04:40:48.833712668+00:00"
+    "latency_ms": 178,
+    "last_checked": "2026-12-30T09:27:04.742870464+00:00"
   },
   {
     "id": "openai-research",
@@ -247,8 +246,8 @@
     "url": "https://openai.com/news/rss.xml",
     "status": "ok",
     "items_fetched": 35,
-    "latency_ms": 181,
-    "last_checked": "2026-12-29T04:40:48.833759315+00:00"
+    "latency_ms": 95,
+    "last_checked": "2026-12-30T09:27:04.742908365+00:00"
   },
   {
     "id": "arxiv-math-pure",
@@ -257,8 +256,8 @@
     "url": "https://export.arxiv.org/api/query?search_query=cat:math.NT+OR+cat:math.CO+OR+cat:math.AG+OR+cat:math.LO+OR+cat:math.AT+OR+cat:math.GR&sortBy=submittedDate&sortOrder=descending&max_results=30",
     "status": "ok",
     "items_fetched": 30,
-    "latency_ms": 235,
-    "last_checked": "2026-12-29T04:41:01.774978200+00:00"
+    "latency_ms": 204,
+    "last_checked": "2026-12-30T09:27:20.798451011+00:00"
   },
   {
     "id": "arxiv-math-applied",
@@ -267,8 +266,8 @@
     "url": "https://export.arxiv.org/api/query?search_query=cat:math.AP+OR+cat:math.PR+OR+cat:math.NA+OR+cat:math.OC+OR+cat:math.DS&sortBy=submittedDate&sortOrder=descending&max_results=25",
     "status": "ok",
     "items_fetched": 25,
-    "latency_ms": 259,
-    "last_checked": "2026-12-29T04:41:05.011688626+00:00"
+    "latency_ms": 222,
+    "last_checked": "2026-12-30T09:27:24.003664437+00:00"
   },
   {
     "id": "quanta-math",
@@ -277,8 +276,8 @@
     "url": "https://www.quantamagazine.org/mathematics/feed/",
     "status": "ok",
     "items_fetched": 5,
-    "latency_ms": 145,
-    "last_checked": "2026-12-29T04:40:48.833022231+00:00"
+    "latency_ms": 128,
+    "last_checked": "2026-12-30T09:27:04.742941629+00:00"
   },
   {
     "id": "terence-tao",
@@ -287,8 +286,8 @@
     "url": "https://terrytao.wordpress.com/feed/",
     "status": "ok",
     "items_fetched": 10,
-    "latency_ms": 112,
-    "last_checked": "2026-12-29T04:40:48.833181530+00:00"
+    "latency_ms": 111,
+    "last_checked": "2026-12-30T09:27:04.742984520+00:00"
   },
   {
     "id": "lean-community",
@@ -297,8 +296,8 @@
     "url": "https://leanprover-community.github.io/blog/rss.xml",
     "status": "ok",
     "items_fetched": 10,
-    "latency_ms": 107,
-    "last_checked": "2026-12-29T04:40:48.833394215+00:00"
+    "latency_ms": 128,
+    "last_checked": "2026-12-30T09:27:04.744122338+00:00"
   },
   {
     "id": "tim-gowers",
@@ -307,8 +306,8 @@
     "url": "https://gowers.wordpress.com/feed/",
     "status": "ok",
     "items_fetched": 25,
-    "latency_ms": 150,
-    "last_checked": "2026-12-29T04:40:48.833534876+00:00"
+    "latency_ms": 192,
+    "last_checked": "2026-12-30T09:27:04.744166919+00:00"
   },
   {
     "id": "gil-kalai",
@@ -317,8 +316,8 @@
     "url": "https://gilkalai.wordpress.com/feed/",
     "status": "ok",
     "items_fetched": 10,
-    "latency_ms": 91,
-    "last_checked": "2026-12-29T04:40:48.834048555+00:00"
+    "latency_ms": 120,
+    "last_checked": "2026-12-30T09:27:04.744215073+00:00"
   },
   {
     "id": "ams-math",
@@ -327,8 +326,8 @@
     "url": "https://www.ams.org/cgi-bin/content/news_items.cgi?rss=1",
     "status": "ok",
     "items_fetched": 10,
-    "latency_ms": 501,
-    "last_checked": "2026-12-29T04:40:48.834133018+00:00"
+    "latency_ms": 484,
+    "last_checked": "2026-12-30T09:27:04.744253346+00:00"
   },
   {
     "id": "arxiv-physics-quantum",
@@ -337,8 +336,8 @@
     "url": "https://export.arxiv.org/api/query?search_query=cat:quant-ph+OR+cat:cond-mat.supr-con+OR+cat:cond-mat.mes-hall+OR+cat:cond-mat.str-el&sortBy=submittedDate&sortOrder=descending&max_results=30",
     "status": "ok",
     "items_fetched": 30,
-    "latency_ms": 277,
-    "last_checked": "2026-12-29T04:41:08.272770483+00:00"
+    "latency_ms": 223,
+    "last_checked": "2026-12-30T09:27:33.470313454+00:00"
   },
   {
     "id": "arxiv-physics-hep-astro",
@@ -347,8 +346,8 @@
     "url": "https://export.arxiv.org/api/query?search_query=cat:hep-th+OR+cat:gr-qc+OR+cat:astro-ph.CO+OR+cat:astro-ph.HE+OR+cat:physics.optics&sortBy=submittedDate&sortOrder=descending&max_results=25",
     "status": "ok",
     "items_fetched": 25,
-    "latency_ms": 240,
-    "last_checked": "2026-12-29T04:41:11.551299129+00:00"
+    "latency_ms": 263,
+    "last_checked": "2026-12-30T09:27:36.694908165+00:00"
   },
   {
     "id": "quanta-physics",
@@ -357,8 +356,8 @@
     "url": "https://www.quantamagazine.org/physics/feed/",
     "status": "ok",
     "items_fetched": 5,
-    "latency_ms": 157,
-    "last_checked": "2026-12-29T04:40:48.834199843+00:00"
+    "latency_ms": 126,
+    "last_checked": "2026-12-30T09:27:04.744294285+00:00"
   },
   {
     "id": "aps-physics",
@@ -367,19 +366,18 @@
     "url": "https://feeds.aps.org/rss/recent/physics.xml",
     "status": "ok",
     "items_fetched": 35,
-    "latency_ms": 184,
-    "last_checked": "2026-12-29T04:40:48.835489594+00:00"
+    "latency_ms": 270,
+    "last_checked": "2026-12-30T09:27:04.745245362+00:00"
   },
   {
     "id": "nature-physics",
     "name": "Nature Physics",
     "area": "physics",
     "url": "https://www.nature.com/nphys.rss",
-    "status": "http_503",
-    "items_fetched": 0,
-    "latency_ms": 16,
-    "last_checked": "2026-12-29T04:40:58.977219695+00:00",
-    "error": "HTTP 503 Service Unavailable"
+    "status": "ok",
+    "items_fetched": 8,
+    "latency_ms": 1146,
+    "last_checked": "2026-12-30T09:27:04.745309377+00:00"
   },
   {
     "id": "quantum-journal",
@@ -388,8 +386,8 @@
     "url": "https://quantum-journal.org/feed/",
     "status": "ok",
     "items_fetched": 30,
-    "latency_ms": 1475,
-    "last_checked": "2026-12-29T04:40:48.835583596+00:00"
+    "latency_ms": 1489,
+    "last_checked": "2026-12-30T09:27:04.745664+00:00"
   },
   {
     "id": "scott-aaronson",
@@ -398,8 +396,8 @@
     "url": "https://scottaaronson.blog/?feed=rss2",
     "status": "ok",
     "items_fetched": 10,
-    "latency_ms": 92,
-    "last_checked": "2026-12-29T04:40:48.833819651+00:00"
+    "latency_ms": 274,
+    "last_checked": "2026-12-30T09:27:04.745798028+00:00"
   },
   {
     "id": "cern-news",
@@ -408,8 +406,8 @@
     "url": "https://cerncourier.com/feed/",
     "status": "ok",
     "items_fetched": 35,
-    "latency_ms": 1780,
-    "last_checked": "2026-12-29T04:40:48.833877971+00:00"
+    "latency_ms": 1523,
+    "last_checked": "2026-12-30T09:27:04.745879725+00:00"
   },
   {
     "id": "phys-org-quantum",
@@ -418,8 +416,8 @@
     "url": "https://phys.org/rss-feed/physics-news/quantum-physics/",
     "status": "ok",
     "items_fetched": 30,
-    "latency_ms": 223,
-    "last_checked": "2026-12-29T04:40:48.833937103+00:00"
+    "latency_ms": 149,
+    "last_checked": "2026-12-30T09:27:04.742114087+00:00"
   },
   {
     "id": "arstechnica-tech",
@@ -428,8 +426,8 @@
     "url": "https://feeds.arstechnica.com/arstechnica/technology-lab",
     "status": "ok",
     "items_fetched": 20,
-    "latency_ms": 146,
-    "last_checked": "2026-12-29T04:40:48.833992908+00:00"
+    "latency_ms": 151,
+    "last_checked": "2026-12-30T09:27:04.742159603+00:00"
   },
   {
     "id": "mit-tech-review",
@@ -438,8 +436,8 @@
     "url": "https://www.technologyreview.com/feed/",
     "status": "ok",
     "items_fetched": 10,
-    "latency_ms": 85,
-    "last_checked": "2026-12-29T04:40:48.834484737+00:00"
+    "latency_ms": 97,
+    "last_checked": "2026-12-30T09:27:04.742229964+00:00"
   },
   {
     "id": "arxiv-systems-arch",
@@ -448,8 +446,8 @@
     "url": "https://export.arxiv.org/api/query?search_query=cat:cs.OS+OR+cat:cs.AR+OR+cat:cs.NI+OR+cat:cs.PF&sortBy=submittedDate&sortOrder=descending&max_results=25",
     "status": "ok",
     "items_fetched": 25,
-    "latency_ms": 216,
-    "last_checked": "2026-12-29T04:41:14.792794816+00:00"
+    "latency_ms": 262,
+    "last_checked": "2026-12-30T09:27:11.247558723+00:00"
   },
   {
     "id": "lwn-net",
@@ -458,8 +456,8 @@
     "url": "https://lwn.net/headlines/rss",
     "status": "ok",
     "items_fetched": 15,
-    "latency_ms": 216,
-    "last_checked": "2026-12-29T04:40:48.834555799+00:00"
+    "latency_ms": 176,
+    "last_checked": "2026-12-30T09:27:04.742280283+00:00"
   },
   {
     "id": "project-zero",
@@ -468,8 +466,8 @@
     "url": "https://googleprojectzero.blogspot.com/feeds/posts/default?alt=rss",
     "status": "ok",
     "items_fetched": 10,
-    "latency_ms": 347,
-    "last_checked": "2026-12-29T04:40:48.834605635+00:00"
+    "latency_ms": 538,
+    "last_checked": "2026-12-30T09:27:04.742328723+00:00"
   },
   {
     "id": "trail-of-bits",
@@ -478,8 +476,8 @@
     "url": "https://blog.trailofbits.com/feed/",
     "status": "ok",
     "items_fetched": 20,
-    "latency_ms": 577,
-    "last_checked": "2026-12-29T04:40:48.834898710+00:00"
+    "latency_ms": 286,
+    "last_checked": "2026-12-30T09:27:04.742792196+00:00"
   },
   {
     "id": "chips-and-cheese",
@@ -488,8 +486,8 @@
     "url": "https://chipsandcheese.com/feed/",
     "status": "ok",
     "items_fetched": 20,
-    "latency_ms": 206,
-    "last_checked": "2026-12-29T04:40:48.834985888+00:00"
+    "latency_ms": 155,
+    "last_checked": "2026-12-30T09:27:04.743047715+00:00"
   },
   {
     "id": "phoronix",
@@ -498,8 +496,8 @@
     "url": "https://www.phoronix.com/rss.php",
     "status": "ok",
     "items_fetched": 32,
-    "latency_ms": 131,
-    "last_checked": "2026-12-29T04:40:48.835031921+00:00"
+    "latency_ms": 143,
+    "last_checked": "2026-12-30T09:27:04.743112343+00:00"
   },
   {
     "id": "cloudflare-blog",
@@ -508,8 +506,8 @@
     "url": "https://blog.cloudflare.com/rss/",
     "status": "ok",
     "items_fetched": 20,
-    "latency_ms": 130,
-    "last_checked": "2026-12-29T04:40:48.835080410+00:00"
+    "latency_ms": 66,
+    "last_checked": "2026-12-30T09:27:04.743521092+00:00"
   },
   {
     "id": "brendan-gregg",
@@ -518,8 +516,8 @@
     "url": "https://www.brendangregg.com/blog/rss.xml",
     "status": "ok",
     "items_fetched": 10,
-    "latency_ms": 347,
-    "last_checked": "2026-12-29T04:40:48.835145034+00:00"
+    "latency_ms": 518,
+    "last_checked": "2026-12-30T09:27:04.743729377+00:00"
   },
   {
     "id": "krebs-security",
@@ -528,8 +526,8 @@
     "url": "https://krebsonsecurity.com/feed/",
     "status": "ok",
     "items_fetched": 10,
-    "latency_ms": 208,
-    "last_checked": "2026-12-29T04:40:48.835236244+00:00"
+    "latency_ms": 730,
+    "last_checked": "2026-12-30T09:27:04.743787403+00:00"
   },
   {
     "id": "ieee-spectrum",
@@ -538,8 +536,8 @@
     "url": "https://spectrum.ieee.org/feeds/feed.rss",
     "status": "ok",
     "items_fetched": 30,
-    "latency_ms": 314,
-    "last_checked": "2026-12-29T04:40:48.835389585+00:00"
+    "latency_ms": 291,
+    "last_checked": "2026-12-30T09:27:04.743828448+00:00"
   },
   {
     "id": "arxiv-qbio",
@@ -548,30 +546,28 @@
     "url": "https://export.arxiv.org/api/query?search_query=cat:q-bio.QM+OR+cat:q-bio.GN+OR+cat:q-bio.NC+OR+cat:q-bio.BM+OR+cat:cond-mat.mtrl-sci&sortBy=submittedDate&sortOrder=descending&max_results=25",
     "status": "ok",
     "items_fetched": 25,
-    "latency_ms": 236,
-    "last_checked": "2026-12-29T04:41:30.940493255+00:00"
+    "latency_ms": 222,
+    "last_checked": "2026-12-30T09:27:30.246231613+00:00"
   },
   {
     "id": "nature-bt-comp",
     "name": "Nature Computational Science",
     "area": "bio",
     "url": "https://www.nature.com/natcomputsci.rss",
-    "status": "http_503",
-    "items_fetched": 0,
-    "latency_ms": 60,
-    "last_checked": "2026-12-29T04:40:58.988548438+00:00",
-    "error": "HTTP 503 Service Unavailable"
+    "status": "ok",
+    "items_fetched": 8,
+    "latency_ms": 1073,
+    "last_checked": "2026-12-30T09:27:04.743877386+00:00"
   },
   {
     "id": "nature-biotech",
     "name": "Nature Biotechnology",
     "area": "bio",
     "url": "https://www.nature.com/nbt.rss",
-    "status": "http_503",
-    "items_fetched": 0,
-    "latency_ms": 17,
-    "last_checked": "2026-12-29T04:40:58.985423370+00:00",
-    "error": "HTTP 503 Service Unavailable"
+    "status": "ok",
+    "items_fetched": 8,
+    "latency_ms": 182,
+    "last_checked": "2026-12-30T09:27:04.743945418+00:00"
   },
   {
     "id": "quanta-biology",
@@ -580,8 +576,8 @@
     "url": "https://www.quantamagazine.org/biology/feed/",
     "status": "ok",
     "items_fetched": 5,
-    "latency_ms": 157,
-    "last_checked": "2026-12-29T04:40:48.835729599+00:00"
+    "latency_ms": 130,
+    "last_checked": "2026-12-30T09:27:04.743167463+00:00"
   },
   {
     "id": "in-the-pipeline",
@@ -590,8 +586,8 @@
     "url": "https://www.science.org/blogs/pipeline/feed",
     "status": "ok",
     "items_fetched": 35,
-    "latency_ms": 5596,
-    "last_checked": "2026-12-29T04:40:48.835767697+00:00"
+    "latency_ms": 6158,
+    "last_checked": "2026-12-30T09:27:04.743224131+00:00"
   },
   {
     "id": "biorxiv-bioinfo",
@@ -600,8 +596,8 @@
     "url": "https://connect.biorxiv.org/biorxiv_xml.php?subject=bioinformatics",
     "status": "ok",
     "items_fetched": 30,
-    "latency_ms": 434,
-    "last_checked": "2026-12-29T04:40:48.835809178+00:00"
+    "latency_ms": 395,
+    "last_checked": "2026-12-30T09:27:04.743268059+00:00"
   },
   {
     "id": "iacr-eprint",
@@ -610,8 +606,8 @@
     "url": "https://eprint.iacr.org/rss/rss.xml",
     "status": "ok",
     "items_fetched": 35,
-    "latency_ms": 419,
-    "last_checked": "2026-12-29T04:40:48.835845865+00:00"
+    "latency_ms": 556,
+    "last_checked": "2026-12-30T09:27:04.743305528+00:00"
   },
   {
     "id": "arxiv-crypto",
@@ -620,8 +616,8 @@
     "url": "https://export.arxiv.org/api/query?search_query=cat:cs.CR&sortBy=submittedDate&sortOrder=descending&max_results=25",
     "status": "ok",
     "items_fetched": 25,
-    "latency_ms": 64,
-    "last_checked": "2026-12-29T04:41:18.010660324+00:00"
+    "latency_ms": 17,
+    "last_checked": "2026-12-30T09:27:27.227110433+00:00"
   },
   {
     "id": "cryptography-engineering",
@@ -630,8 +626,8 @@
     "url": "https://blog.cryptographyengineering.com/feed/",
     "status": "ok",
     "items_fetched": 10,
-    "latency_ms": 215,
-    "last_checked": "2026-12-29T04:40:48.835879875+00:00"
+    "latency_ms": 222,
+    "last_checked": "2026-12-30T09:27:04.743342474+00:00"
   },
   {
     "id": "ethresearch",
@@ -640,8 +636,8 @@
     "url": "https://ethresear.ch/latest.rss",
     "status": "ok",
     "items_fetched": 30,
-    "latency_ms": 2126,
-    "last_checked": "2026-12-29T04:40:48.835923756+00:00"
+    "latency_ms": 1687,
+    "last_checked": "2026-12-30T09:27:04.743381961+00:00"
   },
   {
     "id": "vitalik-blog",
@@ -650,8 +646,8 @@
     "url": "https://vitalik.eth.limo/feed.xml",
     "status": "ok",
     "items_fetched": 35,
-    "latency_ms": 461,
-    "last_checked": "2026-12-29T04:40:48.835973046+00:00"
+    "latency_ms": 566,
+    "last_checked": "2026-12-30T09:27:04.743416467+00:00"
   },
   {
     "id": "a16z-crypto-research",
@@ -660,8 +656,8 @@
     "url": "https://a16zcrypto.com/feed/",
     "status": "ok",
     "items_fetched": 30,
-    "latency_ms": 278,
-    "last_checked": "2026-12-29T04:40:48.836012537+00:00"
+    "latency_ms": 215,
+    "last_checked": "2026-12-30T09:27:04.743458169+00:00"
   },
   {
     "id": "arxiv-econ",
@@ -670,8 +666,8 @@
     "url": "https://export.arxiv.org/api/query?search_query=cat:econ.EM+OR+cat:econ.GN+OR+cat:econ.TH&sortBy=submittedDate&sortOrder=descending&max_results=25",
     "status": "ok",
     "items_fetched": 25,
-    "latency_ms": 426,
-    "last_checked": "2026-12-29T04:41:21.076504773+00:00"
+    "latency_ms": 157,
+    "last_checked": "2026-12-30T09:27:43.161738188+00:00"
   },
   {
     "id": "arxiv-qfin",
@@ -680,8 +676,8 @@
     "url": "https://export.arxiv.org/api/query?search_query=cat:q-fin.ST+OR+cat:q-fin.MF+OR+cat:q-fin.TR+OR+cat:q-fin.CP+OR+cat:q-fin.EC&sortBy=submittedDate&sortOrder=descending&max_results=25",
     "status": "ok",
     "items_fetched": 25,
-    "latency_ms": 217,
-    "last_checked": "2026-12-29T04:41:24.504060257+00:00"
+    "latency_ms": 240,
+    "last_checked": "2026-12-30T09:27:46.319746574+00:00"
   },
   {
     "id": "voxeu-cepr",
@@ -690,8 +686,8 @@
     "url": "https://cepr.org/rss/vox-content",
     "status": "ok",
     "items_fetched": 35,
-    "latency_ms": 115,
-    "last_checked": "2026-12-29T04:40:48.836053662+00:00"
+    "latency_ms": 261,
+    "last_checked": "2026-12-30T09:27:04.744883144+00:00"
   },
   {
     "id": "bis-research",
@@ -700,8 +696,8 @@
     "url": "https://www.bis.org/doclist/bis_fsi_publs.rss",
     "status": "ok",
     "items_fetched": 20,
-    "latency_ms": 1484,
-    "last_checked": "2026-12-29T04:40:48.836093375+00:00"
+    "latency_ms": 352,
+    "last_checked": "2026-12-30T09:27:04.743585826+00:00"
   },
   {
     "id": "ecb-publications",
@@ -710,8 +706,8 @@
     "url": "https://www.ecb.europa.eu/rss/pub.html",
     "status": "ok",
     "items_fetched": 15,
-    "latency_ms": 1110,
-    "last_checked": "2026-12-29T04:40:48.836170530+00:00"
+    "latency_ms": 600,
+    "last_checked": "2026-12-30T09:27:04.743634575+00:00"
   },
   {
     "id": "fed-liberty-street",
@@ -720,8 +716,8 @@
     "url": "https://libertystreeteconomics.newyorkfed.org/feed/",
     "status": "ok",
     "items_fetched": 35,
-    "latency_ms": 300,
-    "last_checked": "2026-12-29T04:40:48.836229660+00:00"
+    "latency_ms": 249,
+    "last_checked": "2026-12-30T09:27:04.743669858+00:00"
   },
   {
     "id": "piie-econ",
@@ -730,8 +726,8 @@
     "url": "https://www.piie.com/rss/update.xml",
     "status": "ok",
     "items_fetched": 10,
-    "latency_ms": 147,
-    "last_checked": "2026-12-29T04:40:48.836267199+00:00"
+    "latency_ms": 266,
+    "last_checked": "2026-12-30T09:27:04.744076921+00:00"
   },
   {
     "id": "mahfi-egilmez",
@@ -740,8 +736,8 @@
     "url": "https://www.mahfiegilmez.com/feeds/posts/default?alt=rss",
     "status": "ok",
     "items_fetched": 25,
-    "latency_ms": 452,
-    "last_checked": "2026-12-29T04:40:48.836306395+00:00"
+    "latency_ms": 577,
+    "last_checked": "2026-12-30T09:27:04.744333647+00:00"
   },
   {
     "id": "foreign-affairs",
@@ -750,8 +746,8 @@
     "url": "https://www.foreignaffairs.com/rss.xml",
     "status": "ok",
     "items_fetched": 20,
-    "latency_ms": 110,
-    "last_checked": "2026-12-29T04:40:48.836353739+00:00"
+    "latency_ms": 119,
+    "last_checked": "2026-12-30T09:27:04.744380591+00:00"
   },
   {
     "id": "atlantic-council",
@@ -760,8 +756,8 @@
     "url": "https://www.atlanticcouncil.org/feed/",
     "status": "ok",
     "items_fetched": 35,
-    "latency_ms": 212,
-    "last_checked": "2026-12-29T04:40:48.836390548+00:00"
+    "latency_ms": 179,
+    "last_checked": "2026-12-30T09:27:04.744424795+00:00"
   },
   {
     "id": "war-on-the-rocks",
@@ -770,8 +766,8 @@
     "url": "https://warontherocks.com/feed/",
     "status": "ok",
     "items_fetched": 35,
-    "latency_ms": 253,
-    "last_checked": "2026-12-29T04:40:48.836445254+00:00"
+    "latency_ms": 256,
+    "last_checked": "2026-12-30T09:27:04.744462270+00:00"
   },
   {
     "id": "ecfr-eu",
@@ -780,8 +776,8 @@
     "url": "https://ecfr.eu/feed/",
     "status": "ok",
     "items_fetched": 25,
-    "latency_ms": 157,
-    "last_checked": "2026-12-29T04:40:48.836487338+00:00"
+    "latency_ms": 350,
+    "last_checked": "2026-12-30T09:27:04.744502320+00:00"
   },
   {
     "id": "sipri-research",
@@ -790,8 +786,8 @@
     "url": "https://www.sipri.org/rss/combined.xml",
     "status": "ok",
     "items_fetched": 10,
-    "latency_ms": 844,
-    "last_checked": "2026-12-29T04:40:48.836538491+00:00"
+    "latency_ms": 789,
+    "last_checked": "2026-12-30T09:27:04.744536416+00:00"
   },
   {
     "id": "chatham-house",
@@ -800,8 +796,8 @@
     "url": "https://www.chathamhouse.org/path/whatsnew.xml",
     "status": "ok",
     "items_fetched": 35,
-    "latency_ms": 183,
-    "last_checked": "2026-12-29T04:40:48.836578594+00:00"
+    "latency_ms": 243,
+    "last_checked": "2026-12-30T09:27:04.744574437+00:00"
   },
   {
     "id": "meduza-en",
@@ -810,8 +806,8 @@
     "url": "https://meduza.io/rss/en/all",
     "status": "ok",
     "items_fetched": 30,
-    "latency_ms": 137,
-    "last_checked": "2026-12-29T04:40:48.836613651+00:00"
+    "latency_ms": 150,
+    "last_checked": "2026-12-30T09:27:04.744622636+00:00"
   },
   {
     "id": "uik-panorama",
@@ -820,8 +816,8 @@
     "url": "https://www.uikpanorama.com/feed/",
     "status": "ok",
     "items_fetched": 12,
-    "latency_ms": 1102,
-    "last_checked": "2026-12-29T04:40:48.836652198+00:00"
+    "latency_ms": 904,
+    "last_checked": "2026-12-30T09:27:04.744689882+00:00"
   },
   {
     "id": "arxiv-gt-complex",
@@ -830,8 +826,8 @@
     "url": "https://export.arxiv.org/api/query?search_query=cat:cs.GT+OR+cat:nlin.AO+OR+cat:physics.soc-ph+OR+cat:physics.hist-ph&sortBy=submittedDate&sortOrder=descending&max_results=25",
     "status": "ok",
     "items_fetched": 25,
-    "latency_ms": 216,
-    "last_checked": "2026-12-29T04:41:27.722553760+00:00"
+    "latency_ms": 201,
+    "last_checked": "2026-12-30T09:27:39.959403622+00:00"
   },
   {
     "id": "stanford-encyclopedia",
@@ -840,8 +836,8 @@
     "url": "https://plato.stanford.edu/rss/sep.xml",
     "status": "ok",
     "items_fetched": 15,
-    "latency_ms": 249,
-    "last_checked": "2026-12-29T04:40:48.836708697+00:00"
+    "latency_ms": 406,
+    "last_checked": "2026-12-30T09:27:04.744732011+00:00"
   },
   {
     "id": "aeon-essays",
@@ -850,8 +846,8 @@
     "url": "https://aeon.co/feed.rss",
     "status": "ok",
     "items_fetched": 20,
-    "latency_ms": 195,
-    "last_checked": "2026-12-29T04:40:48.836748003+00:00"
+    "latency_ms": 109,
+    "last_checked": "2026-12-30T09:27:04.744774721+00:00"
   },
   {
     "id": "daily-nous",
@@ -860,8 +856,8 @@
     "url": "https://dailynous.com/feed/",
     "status": "ok",
     "items_fetched": 10,
-    "latency_ms": 715,
-    "last_checked": "2026-12-29T04:40:48.836790004+00:00"
+    "latency_ms": 570,
+    "last_checked": "2026-12-30T09:27:04.744819193+00:00"
   },
   {
     "id": "mit-press-reader",
@@ -870,8 +866,8 @@
     "url": "https://thereader.mitpress.mit.edu/feed/",
     "status": "ok",
     "items_fetched": 20,
-    "latency_ms": 402,
-    "last_checked": "2026-12-29T04:40:48.836844485+00:00"
+    "latency_ms": 324,
+    "last_checked": "2026-12-30T09:27:04.745284178+00:00"
   },
   {
     "id": "santa-fe-institute",
@@ -880,8 +876,8 @@
     "url": "https://www.santafe.edu/news-center/feed/",
     "status": "ok",
     "items_fetched": 6,
-    "latency_ms": 223,
-    "last_checked": "2026-12-29T04:40:48.836898213+00:00"
+    "latency_ms": 365,
+    "last_checked": "2026-12-30T09:27:04.745359100+00:00"
   },
   {
     "id": "jvns-blog",
@@ -890,8 +886,8 @@
     "url": "https://jvns.ca/atom.xml",
     "status": "ok",
     "items_fetched": 20,
-    "latency_ms": 408,
-    "last_checked": "2026-12-29T04:40:48.836965742+00:00"
+    "latency_ms": 260,
+    "last_checked": "2026-12-30T09:27:04.745400294+00:00"
   },
   {
     "id": "mozilla-hacks",
@@ -900,8 +896,8 @@
     "url": "https://hacks.mozilla.org/feed/",
     "status": "ok",
     "items_fetched": 20,
-    "latency_ms": 255,
-    "last_checked": "2026-12-29T04:40:48.837006346+00:00"
+    "latency_ms": 267,
+    "last_checked": "2026-12-30T09:27:04.745431286+00:00"
   },
   {
     "id": "google-research-blog",
@@ -910,8 +906,8 @@
     "url": "https://research.google/blog/rss/",
     "status": "ok",
     "items_fetched": 35,
-    "latency_ms": 329,
-    "last_checked": "2026-12-29T04:40:48.837055540+00:00"
+    "latency_ms": 386,
+    "last_checked": "2026-12-30T09:27:04.744941791+00:00"
   },
   {
     "id": "physics-world",
@@ -920,8 +916,8 @@
     "url": "https://physicsworld.com/feed/",
     "status": "ok",
     "items_fetched": 35,
-    "latency_ms": 1074,
-    "last_checked": "2026-12-29T04:40:48.837099292+00:00"
+    "latency_ms": 893,
+    "last_checked": "2026-12-30T09:27:04.745013270+00:00"
   },
   {
     "id": "nasa-news",
@@ -930,8 +926,8 @@
     "url": "https://www.nasa.gov/news-release/feed/",
     "status": "ok",
     "items_fetched": 10,
-    "latency_ms": 256,
-    "last_checked": "2026-12-29T04:40:48.837136366+00:00"
+    "latency_ms": 83,
+    "last_checked": "2026-12-30T09:27:04.745135831+00:00"
   },
   {
     "id": "the-register",
@@ -940,8 +936,8 @@
     "url": "https://api.theregister.com/api/v1/article?orderBy=published&site_id=2&remapper=rss&content=node",
     "status": "ok",
     "items_fetched": 35,
-    "latency_ms": 440,
-    "last_checked": "2026-12-29T04:40:48.837175686+00:00"
+    "latency_ms": 307,
+    "last_checked": "2026-12-30T09:27:04.745190428+00:00"
   },
   {
     "id": "elife-recent",
@@ -950,8 +946,8 @@
     "url": "https://elifesciences.org/rss/recent.xml",
     "status": "ok",
     "items_fetched": 35,
-    "latency_ms": 471,
-    "last_checked": "2026-12-29T04:40:48.837238225+00:00"
+    "latency_ms": 294,
+    "last_checked": "2026-12-30T09:27:04.745148236+00:00"
   },
   {
     "id": "stat-news",
@@ -960,8 +956,8 @@
     "url": "https://www.statnews.com/feed/",
     "status": "ok",
     "items_fetched": 20,
-    "latency_ms": 111,
-    "last_checked": "2026-12-29T04:40:48.837289517+00:00"
+    "latency_ms": 89,
+    "last_checked": "2026-12-30T09:27:04.745710+00:00"
   },
   {
     "id": "schneier-security",
@@ -970,8 +966,8 @@
     "url": "https://www.schneier.com/feed/atom/",
     "status": "ok",
     "items_fetched": 10,
-    "latency_ms": 80,
-    "last_checked": "2026-12-29T04:40:48.837329703+00:00"
+    "latency_ms": 129,
+    "last_checked": "2026-12-30T09:27:04.746026786+00:00"
   },
   {
     "id": "bitcoin-optech",
@@ -980,8 +976,8 @@
     "url": "https://bitcoinops.org/feed.xml",
     "status": "ok",
     "items_fetched": 10,
-    "latency_ms": 490,
-    "last_checked": "2026-12-29T04:40:48.837370530+00:00"
+    "latency_ms": 694,
+    "last_checked": "2026-12-30T09:27:04.745491227+00:00"
   },
   {
     "id": "marginal-revolution",
@@ -990,8 +986,8 @@
     "url": "https://marginalrevolution.com/feed",
     "status": "ok",
     "items_fetched": 15,
-    "latency_ms": 240,
-    "last_checked": "2026-12-29T04:40:48.837410460+00:00"
+    "latency_ms": 154,
+    "last_checked": "2026-12-30T09:27:04.745567527+00:00"
   },
   {
     "id": "the-diplomat",
@@ -1000,8 +996,8 @@
     "url": "https://thediplomat.com/feed/",
     "status": "ok",
     "items_fetched": 35,
-    "latency_ms": 183,
-    "last_checked": "2026-12-29T04:40:48.837471423+00:00"
+    "latency_ms": 117,
+    "last_checked": "2026-12-30T09:27:04.745711511+00:00"
   },
   {
     "id": "nautilus",
@@ -1010,8 +1006,8 @@
     "url": "https://nautil.us/feed/",
     "status": "ok",
     "items_fetched": 10,
-    "latency_ms": 158,
-    "last_checked": "2026-12-29T04:40:48.837511140+00:00"
+    "latency_ms": 538,
+    "last_checked": "2026-12-30T09:27:04.745938791+00:00"
   },
   {
     "id": "psyche-essays",
@@ -1020,7 +1016,7 @@
     "url": "https://psyche.co/feed",
     "status": "ok",
     "items_fetched": 20,
-    "latency_ms": 296,
-    "last_checked": "2026-12-29T04:40:48.837563527+00:00"
+    "latency_ms": 131,
+    "last_checked": "2026-12-30T09:27:04.745978951+00:00"
   }
 ]

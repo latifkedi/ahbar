@@ -5,13 +5,37 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-algorithms.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-algorithms.xml</id>
-  <updated>2026-12-29T04:40:48.832705318+00:00</updated>
+  <updated>2026-12-30T09:27:04.741553026+00:00</updated>
   <entry>
-    <title>Query bound algorithm reduces LLM and cloud costs at fixed quality levels</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-32-query-limits-for-cost-reduction"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.42993"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-32-query-limits-for-cost-reduction</id>
-    <updated>2026-12-26T19:10:59+00:00</updated>
-    <summary type="html">&lt;p&gt;This paper establishes fundamental query bounds for optimizing dynamic action selection in AI routers and cloud schedulers under varying prices. The theoretical analysis shows that at most $t+1$ black-box queries are required to guarantee cost reductions while maintaining $t$ mean quality metrics. Empirically, adding a second query to probability-reporting LLM routers reduces costs by 1.5% to 9.0% on benchmark tasks without compromising accuracy.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.42993&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #algorithms #decision-theory #optimization&lt;/p&gt;</summary>
+    <title>Deterministic Algorithm Solves Strongly Regular Graph Isomorphism in $n^{O(\log\log n)}$ Time</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-33-an-n-o-log-log"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.47054"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-33-an-n-o-log-log</id>
+    <updated>2026-12-29T17:55:46+00:00</updated>
+    <summary type="html">&lt;p&gt;The authors present a deterministic algorithm that decides isomorphism for strongly regular graphs on $n$ vertices in $n^{O(\log\log n)}$ time. The approach utilizes a Restriction-or-Linear-Structure dichotomy to partition vertex blocks and establish linear transformations between classes. Statistical physics techniques are incorporated to bound conditional entropy via overlapping independent sampling during candidate search.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.47054&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #algorithms #combinatorics&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Majorization proof establishes LPT bounds under round-robin constraints</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-43-balancing-a-decreasing-sequence-under"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.46879"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-43-balancing-a-decreasing-sequence-under</id>
+    <updated>2026-12-29T16:17:49+00:00</updated>
+    <summary type="html">&lt;p&gt;This work proves that Graham&amp;apos;s LPT allocation rule majorizes the round-robin constrained greedy rule (RLPT/LD) after every item for any number of players $n$. The concise proof utilizes an invariant state relation tracking elements across consecutive blocks of items. The paper proves RLPT is the worst-performing algorithm among a broad class of quota-respecting rules and solves bounds for block-spread profiles while disproving a conjecture by Diaz.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.46879&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #decision-theory #algorithms #combinatorics #formal-proofs&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Matching Lower Bounds Established for High-Dimensional Online Forecaster Calibration</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-50-sharp-bounds-for-high-dimensional"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.46695"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-50-sharp-bounds-for-high-dimensional</id>
+    <updated>2026-12-29T14:31:05+00:00</updated>
+    <summary type="html">&lt;p&gt;Optimal round complexity bounds were established for calibrating online forecasters against high-dimensional adversarial vectors. For $d$ events, the tight optimal round count is $d^{(1+o(1))/\varepsilon}$, whereas for the Euclidean unit ball it is $\Theta(e^{\pi/\varepsilon})$. The proofs demonstrate that exponential complexity in $1/\varepsilon$ is unavoidable even when outcomes are selected prior to the first round.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.46695&quot;&gt;arXiv Game Theory, Complex Systems &amp;amp; Soc-Phys (cs.GT, nlin.AO, physics.soc-ph)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #algorithms #decision-theory&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Collision-Map CFTP Achieves Exact Sampling at Target Probability Scale</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-83-exact-probability-powering-from-samples"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.47133"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-83-exact-probability-powering-from-samples</id>
+    <updated>2026-12-29T18:33:56+00:00</updated>
+    <summary type="html">&lt;p&gt;This study introduces Collision-map CFTP, an algorithm that draws exact samples proportional to $p_i^k$ for unknown discrete distributions without requiring explicit probability evaluation. The method constructs a random map using the first $k$-fold collision and preceding outcomes, composing independent maps backward in time via Coupling From The Past. The expected sample complexity matches the fundamental lower bound derived from expected $k$-fold collision waiting times up to a factor depending only on $k$, and all theorems are verified in Lean 4.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.47133&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #algorithms #formal-proofs #probability-stats&lt;/p&gt;</summary>
   </entry>
 </feed>

@@ -5,37 +5,21 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-optimization.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-optimization.xml</id>
-  <updated>2026-12-29T04:40:48.832705318+00:00</updated>
+  <updated>2026-12-30T09:27:04.741553026+00:00</updated>
   <entry>
-    <title>Angle-Scheduled Muon Optimizes Neural Network Training via Explicit Angular Schedules</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-12-angle-scheduled-muon-replacing-implicit"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.34357"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-12-angle-scheduled-muon-replacing-implicit</id>
-    <updated>2026-12-20T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Researchers introduced Angle-Scheduled Muon (ASM) to address implicit step decay in the Muon optimizer, where growing weight norms cause angular step sizes to shrink regardless of learning rate schedules. ASM replaces implicit decay by explicitly setting update lengths to a fixed fraction of the current weight norm while retaining Muon&amp;apos;s orthogonalized update directions. The method requires only basic norm calculations without additional orthogonalization or gradient computations, yielding consistent accuracy improvements in language modeling and image classification tasks.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.34357&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #optimization #ml-theory&lt;/p&gt;</summary>
+    <title>Clew predicts independent compiler flag effects to shrink binary code sizes</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-71-clew-using-predicted-flag-effects"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.47047"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-71-clew-using-predicted-flag-effects</id>
+    <updated>2026-12-29T17:53:42+00:00</updated>
+    <summary type="html">&lt;p&gt;Researchers presented Clew, an automated compiler flag selector for GCC designed to minimize compiled binary size. Clew assumes near-additive effects of individual flag modifications relative to the `-Oz` baseline, selecting flag configurations independently without requiring iterative program builds. Across 91 C programs, Clew generated code 1.03% smaller than `-Oz` on the first build attempt, outperforming ten existing machine-learning selector models that averaged worse results than baseline `-Oz`.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.47047&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #ml-theory #software-architecture #optimization&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Query bound algorithm reduces LLM and cloud costs at fixed quality levels</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-32-query-limits-for-cost-reduction"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.42993"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-32-query-limits-for-cost-reduction</id>
-    <updated>2026-12-26T19:10:59+00:00</updated>
-    <summary type="html">&lt;p&gt;This paper establishes fundamental query bounds for optimizing dynamic action selection in AI routers and cloud schedulers under varying prices. The theoretical analysis shows that at most $t+1$ black-box queries are required to guarantee cost reductions while maintaining $t$ mean quality metrics. Empirically, adding a second query to probability-reporting LLM routers reduces costs by 1.5% to 9.0% on benchmark tasks without compromising accuracy.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.42993&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #algorithms #decision-theory #optimization&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Gradient descent proven query-optimal for smooth nonconvex optimization in dimension six</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-62-finding-stationary-points-in-fixed"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.42959"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-62-finding-stationary-points-in-fixed</id>
-    <updated>2026-12-26T17:50:45+00:00</updated>
-    <summary type="html">&lt;p&gt;This paper resolves query complexity bounds for finding $\eps$-stationary points of smooth nonconvex functions in fixed dimensions $d$. The authors establish a randomized lower bound of $\widetilde\Omega(\eps^{-2})$ for all fixed $d \ge 6$, matching the upper bound of standard gradient descent up to polylogarithmic factors. For dimensions $d \in \{3, 4, 5\}$, randomized algorithms achieve strictly smaller exponents, whereas deterministic algorithms require an exponent of two for all $d \ge 4$.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.42959&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #optimization #ml-theory&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Convex Program Proves Unique Utilities for Capped Lindahl Equilibria</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-23-lindahl-equilibrium-with-caps-theory"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.42971"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-23-lindahl-equilibrium-with-caps-theory</id>
-    <updated>2026-12-26T18:19:11+00:00</updated>
-    <summary type="html">&lt;p&gt;This work settles an open question regarding the uniqueness of agent utilities in Lindahl equilibria with funding caps using a convex programming formulation. The authors show that optimal solutions yield unique, multiplicatively separable price-to-value ratios derived from dual multipliers. Additionally, they introduce a hybrid first-order algorithm using mirror descent and Newton&amp;apos;s method that dramatically speeds up computational convergence.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.42971&quot;&gt;arXiv Analysis, PDEs &amp;amp; Probability (AP, PR, NA, OC)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #decision-theory #optimization&lt;/p&gt;</summary>
+    <title>Non-Markovian linear path feature parameterization solves stochastic control problems directly</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-23-stochastic-control-without-dynamic-programming"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.47177"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-23-stochastic-control-without-dynamic-programming</id>
+    <updated>2026-12-29T18:56:14+00:00</updated>
+    <summary type="html">&lt;p&gt;This study introduces a non-Markovian stochastic control formulation that parameterizes process trajectories directly via linear combinations of exogenous path features. By proving asymptotic optimality over dense feature subspaces, the framework reformulates optimal steering into a convex optimization problem. Convex forward-backward splitting yields an explicit $\mathcal{O}(\varepsilon^{-1})$ convergence rate for smooth running and terminal costs without constructing dynamic programming equations.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.47177&quot;&gt;arXiv Analysis, PDEs &amp;amp; Probability (AP, PR, NA, OC)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #optimization #quant-finance #reinforcement-learning&lt;/p&gt;</summary>
   </entry>
 </feed>

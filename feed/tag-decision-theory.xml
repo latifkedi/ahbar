@@ -5,45 +5,69 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-decision-theory.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-decision-theory.xml</id>
-  <updated>2026-12-29T04:40:48.832705318+00:00</updated>
+  <updated>2026-12-30T09:27:04.741553026+00:00</updated>
   <entry>
-    <title>Query bound algorithm reduces LLM and cloud costs at fixed quality levels</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-32-query-limits-for-cost-reduction"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.42993"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-32-query-limits-for-cost-reduction</id>
-    <updated>2026-12-26T19:10:59+00:00</updated>
-    <summary type="html">&lt;p&gt;This paper establishes fundamental query bounds for optimizing dynamic action selection in AI routers and cloud schedulers under varying prices. The theoretical analysis shows that at most $t+1$ black-box queries are required to guarantee cost reductions while maintaining $t$ mean quality metrics. Empirically, adding a second query to probability-reporting LLM routers reduces costs by 1.5% to 9.0% on benchmark tasks without compromising accuracy.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.42993&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #algorithms #decision-theory #optimization&lt;/p&gt;</summary>
+    <title>Majorization proof establishes LPT bounds under round-robin constraints</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-43-balancing-a-decreasing-sequence-under"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.46879"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-43-balancing-a-decreasing-sequence-under</id>
+    <updated>2026-12-29T16:17:49+00:00</updated>
+    <summary type="html">&lt;p&gt;This work proves that Graham&amp;apos;s LPT allocation rule majorizes the round-robin constrained greedy rule (RLPT/LD) after every item for any number of players $n$. The concise proof utilizes an invariant state relation tracking elements across consecutive blocks of items. The paper proves RLPT is the worst-performing algorithm among a broad class of quota-respecting rules and solves bounds for block-spread profiles while disproving a conjecture by Diaz.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.46879&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #decision-theory #algorithms #combinatorics #formal-proofs&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Prompt Optimization Disrupts Algorithmic Pricing Monocultures in AI Markets</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-08-buyer-agents-against-ai-pricing"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.41794"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-08-buyer-agents-against-ai-pricing</id>
-    <updated>2026-12-25T05:36:19+00:00</updated>
-    <summary type="html">&lt;p&gt;This economic modeling study demonstrates how autonomous buyer agents can break algorithmic pricing collusion among sellers using shared AI foundation models. By strategically optimizing prompt structures submitted to seller interfaces before obtaining binding quotes, buyer agents alter the training signal fed back into the sellers&amp;apos; underlying model. The results show that wide adoption of prompt-optimizing buyer agents systematically destabilizes high-price equilibria without altering underlying transaction facts.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.41794&quot;&gt;arXiv Economics (econ.EM, econ.GN, econ.TH)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #market-design #decision-theory #agents&lt;/p&gt;</summary>
+    <title>Universal Draft Sequences Guarantee Envy-Freeness in Resource Allocation</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-08-beyond-borda-universal-fairness-in"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.45489"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-08-beyond-borda-universal-fairness-in</id>
+    <updated>2026-12-28T19:48:55+00:00</updated>
+    <summary type="html">&lt;p&gt;This paper analyzes universal sequential drafts where sincere picking guarantees envy-freeness up to any good (EFX/EF1) across unknown agent preference scoring rules. The authors establish that when score gaps weakly increase towards bottom ranks, a single snake draft order guarantees fairness for all such rules at length $2n$. When gaps weakly decrease and bottom scores equal zero, snake drafts only hold for standard Borda multiples, though high powers of Borda enable universal fairness under alternative round sequences.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.45489&quot;&gt;arXiv Economics (econ.EM, econ.GN, econ.TH)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #combinatorics #decision-theory #market-design&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Convex Program Proves Unique Utilities for Capped Lindahl Equilibria</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-23-lindahl-equilibrium-with-caps-theory"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.42971"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-23-lindahl-equilibrium-with-caps-theory</id>
-    <updated>2026-12-26T18:19:11+00:00</updated>
-    <summary type="html">&lt;p&gt;This work settles an open question regarding the uniqueness of agent utilities in Lindahl equilibria with funding caps using a convex programming formulation. The authors show that optimal solutions yield unique, multiplicatively separable price-to-value ratios derived from dual multipliers. Additionally, they introduce a hybrid first-order algorithm using mirror descent and Newton&amp;apos;s method that dramatically speeds up computational convergence.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.42971&quot;&gt;arXiv Analysis, PDEs &amp;amp; Probability (AP, PR, NA, OC)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #decision-theory #optimization&lt;/p&gt;</summary>
+    <title>Upgrading pricing agent information risks severe seller revenue losses</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-18-safe-to-adopt-risky-to"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.45325"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-18-safe-to-adopt-risky-to</id>
+    <updated>2026-12-28T18:33:33+00:00</updated>
+    <summary type="html">&lt;p&gt;This theoretical study models delegated pricing to an AI agent that optimizes profit combined with a weighted share $\beta$ of buyer surplus. Providing the agent with superior information structures can eliminate expected personalization gains and cause significant profit losses, bounded by $\min\{s-M,\frac{\beta}{1-\beta}(G-s)\}$. However, replacing static price floors with finite price menus bounds profit losses to $O(\sqrt{\delta})$ based on total variation shifts $\delta$.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.45325&quot;&gt;arXiv Economics (econ.EM, econ.GN, econ.TH)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #market-design #decision-theory #agents&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Optimization algorithm guarantees quarter anyprice share for XOS fair item allocation</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-30-approximate-aps-allocations-for-xos"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.42896"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-30-approximate-aps-allocations-for-xos</id>
-    <updated>2026-12-26T15:50:10+00:00</updated>
-    <summary type="html">&lt;p&gt;The authors study the fair allocation of indivisible goods to agents with XOS valuations and arbitrary entitlements. They prove that an allocation granting every agent at least 1/4 of their anyprice share (APS) always exists, improving upon the previous best bound of 1/6. The proof establishes this lower bound by maximizing an objective function parameterized by item prices and minimum unacceptable bundle removal costs.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.42896&quot;&gt;arXiv Game Theory, Complex Systems &amp;amp; Soc-Phys (cs.GT, nlin.AO, physics.soc-ph)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #decision-theory&lt;/p&gt;</summary>
+    <title>Decentralization Framework Explores Knowledge Incentives and Resource Delegation Bounds</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-28-sok-economics-for-decentralization"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.45046"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-28-sok-economics-for-decentralization</id>
+    <updated>2026-12-28T15:51:01+00:00</updated>
+    <summary type="html">&lt;p&gt;This study analyzes institutional decentralization where knowledge distribution, action incentives, and control rights are co-determined. Using mechanism design and organizational economics, the paper maps trade-offs in blockchain networks, data exchanges, and decentralized AI systems. The results show how access to order flow, data arrival sequencing, and challenge markets dictate where market power concentrates.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.45046&quot;&gt;arXiv Economics (econ.EM, econ.GN, econ.TH)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #decision-theory #ml-theory #cryptography #distributed-systems&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>LLM agents form coordination traps and show semantic sensitivity in simulations</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-50-attributing-coordination-in-llm-social"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.42537"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-50-attributing-coordination-in-llm-social</id>
-    <updated>2026-12-26T04:48:24+00:00</updated>
-    <summary type="html">&lt;p&gt;This study evaluates Claude LLM agents in a game-theoretic policy simulation where five middle powers choose frontier AI oversight investments alongside the US and China across 7,776 policy profiles. The authors identify three pure-strategy Nash equilibria, demonstrating that agent coordination trap escapes occur in the first round. Furthermore, framing the scenario with real-world terms yields a 90% regulatory specialization rate for a market bloc, whereas swapping player roles degrades performance to 0%.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.42537&quot;&gt;arXiv Game Theory, Complex Systems &amp;amp; Soc-Phys (cs.GT, nlin.AO, physics.soc-ph)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #decision-theory #llm&lt;/p&gt;</summary>
+    <title>Matching Lower Bounds Established for High-Dimensional Online Forecaster Calibration</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-50-sharp-bounds-for-high-dimensional"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.46695"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-50-sharp-bounds-for-high-dimensional</id>
+    <updated>2026-12-29T14:31:05+00:00</updated>
+    <summary type="html">&lt;p&gt;Optimal round complexity bounds were established for calibrating online forecasters against high-dimensional adversarial vectors. For $d$ events, the tight optimal round count is $d^{(1+o(1))/\varepsilon}$, whereas for the Euclidean unit ball it is $\Theta(e^{\pi/\varepsilon})$. The proofs demonstrate that exponential complexity in $1/\varepsilon$ is unavoidable even when outcomes are selected prior to the first round.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.46695&quot;&gt;arXiv Game Theory, Complex Systems &amp;amp; Soc-Phys (cs.GT, nlin.AO, physics.soc-ph)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #algorithms #decision-theory&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Prediction Error Bounds Reduce Autobidding Trial Complexity Across Multiple Platforms</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-30-trial-complexity-of-multi-platform"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.46923"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-30-trial-complexity-of-multi-platform</id>
+    <updated>2026-12-29T16:48:09+00:00</updated>
+    <summary type="html">&lt;p&gt;This paper investigates multi-platform autobidding when advertisers utilize predictions and aggregate feedback subject to budget and ROI constraints. The authors identify a threshold for prediction error bounds linked to value loss tolerance that reduces trial complexity from quadratic to linear in the number of platforms. They further prove that testing the minimum allowable number of platforms optimizes trial count for platforms offering multiple nonzero bid levels.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.46923&quot;&gt;arXiv Game Theory, Complex Systems &amp;amp; Soc-Phys (cs.GT, nlin.AO, physics.soc-ph)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #decision-theory #ml-theory&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Joint learning enables optimal repeated linear contracting under unknown actions</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-40-repeated-linear-contract-under-joint"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.46752"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-40-repeated-linear-contract-under-joint</id>
+    <updated>2026-12-29T15:00:27+00:00</updated>
+    <summary type="html">&lt;p&gt;This study establishes a repeated linear contracting framework where both the principal and agent simultaneously learn action qualities from stochastic interaction. The agent uses a no-regret learning algorithm while the principal attempts to identify inducibility regions and target actions. The authors prove that the principal learns near-optimal contracts in finite steps while the agent maintains sublinear regret.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.46752&quot;&gt;arXiv Game Theory, Complex Systems &amp;amp; Soc-Phys (cs.GT, nlin.AO, physics.soc-ph)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #decision-theory #ml-theory&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Anthropologist Discusses Deep Time Perspectives for Future Human Societies</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-90-an-anthropologist-on-a-new"/>
+    <link rel="related" href="https://nautil.us/an-anthropologist-on-a-new-way-to-slow-down-and-change-how-we-live-1287973/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-90-an-anthropologist-on-a-new</id>
+    <updated>2026-12-29T16:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;This interview features anthropologist Vincent Ialenti discussing the concept of deep time and its applications for long-term societal planning. The conversation explores methods for incorporating long-range temporal frameworks into modern decision-making to address generational challenges.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://nautil.us/an-anthropologist-on-a-new-way-to-slow-down-and-change-how-we-live-1287973/&quot;&gt;Nautilus&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #decision-theory&lt;/p&gt;</summary>
   </entry>
 </feed>

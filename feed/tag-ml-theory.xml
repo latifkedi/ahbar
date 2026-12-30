@@ -5,85 +5,101 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-ml-theory.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-ml-theory.xml</id>
-  <updated>2026-12-29T04:40:48.832705318+00:00</updated>
+  <updated>2026-12-30T09:27:04.741553026+00:00</updated>
   <entry>
-    <title>Angle-Scheduled Muon Optimizes Neural Network Training via Explicit Angular Schedules</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-12-angle-scheduled-muon-replacing-implicit"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.34357"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-12-angle-scheduled-muon-replacing-implicit</id>
-    <updated>2026-12-20T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Researchers introduced Angle-Scheduled Muon (ASM) to address implicit step decay in the Muon optimizer, where growing weight norms cause angular step sizes to shrink regardless of learning rate schedules. ASM replaces implicit decay by explicitly setting update lengths to a fixed fraction of the current weight norm while retaining Muon&amp;apos;s orthogonalized update directions. The method requires only basic norm calculations without additional orthogonalization or gradient computations, yielding consistent accuracy improvements in language modeling and image classification tasks.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.34357&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #optimization #ml-theory&lt;/p&gt;</summary>
+    <title>Video Demonstrates Building Small Custom Language Models From Scratch</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-32-small-quirky-needy-building-language"/>
+    <link rel="related" href="https://media.ccc.de/v/40c3-3594-small-quirky-needy-building-language-models-from-scratch"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-32-small-quirky-needy-building-language</id>
+    <updated>2026-12-29T16:30:26Z</updated>
+    <summary type="html">&lt;p&gt;A educational video presentation detailing the end-to-end process of constructing custom small language models from scratch.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://media.ccc.de/v/40c3-3594-small-quirky-needy-building-language-models-from-scratch&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Query bound algorithm reduces LLM and cloud costs at fixed quality levels</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-32-query-limits-for-cost-reduction"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.42993"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-32-query-limits-for-cost-reduction</id>
-    <updated>2026-12-26T19:10:59+00:00</updated>
-    <summary type="html">&lt;p&gt;This paper establishes fundamental query bounds for optimizing dynamic action selection in AI routers and cloud schedulers under varying prices. The theoretical analysis shows that at most $t+1$ black-box queries are required to guarantee cost reductions while maintaining $t$ mean quality metrics. Empirically, adding a second query to probability-reporting LLM routers reduces costs by 1.5% to 9.0% on benchmark tasks without compromising accuracy.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.42993&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #algorithms #decision-theory #optimization&lt;/p&gt;</summary>
+    <title>Log-Sobolev inequalities bound essential noise levels for discrete diffusion models</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-42-which-noise-levels-matter-in"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.47148"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-42-which-noise-levels-matter-in</id>
+    <updated>2026-12-29T18:44:15+00:00</updated>
+    <summary type="html">&lt;p&gt;This paper establishes theoretical guarantees for learning and sampling in discrete sequence diffusion using log-Sobolev inequalities (LSI) with constant $C$. It proves that score errors integrated over a finite band control KL divergence, with upper endpoints stopping at single-letter scales independent of sequence length. Under Gaussian convolutions and uniform replacement noise, the analysis provides optimal truncation costs and reveals that high-dimensional discrete laws couple at single-letter noise scales.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.47148&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #probability-stats #computer-vision&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Gradient descent proven query-optimal for smooth nonconvex optimization in dimension six</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-62-finding-stationary-points-in-fixed"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.42959"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-62-finding-stationary-points-in-fixed</id>
-    <updated>2026-12-26T17:50:45+00:00</updated>
-    <summary type="html">&lt;p&gt;This paper resolves query complexity bounds for finding $\eps$-stationary points of smooth nonconvex functions in fixed dimensions $d$. The authors establish a randomized lower bound of $\widetilde\Omega(\eps^{-2})$ for all fixed $d \ge 6$, matching the upper bound of standard gradient descent up to polylogarithmic factors. For dimensions $d \in \{3, 4, 5\}$, randomized algorithms achieve strictly smaller exponents, whereas deterministic algorithms require an exponent of two for all $d \ge 4$.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.42959&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #optimization #ml-theory&lt;/p&gt;</summary>
+    <title>Clew predicts independent compiler flag effects to shrink binary code sizes</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-71-clew-using-predicted-flag-effects"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.47047"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-71-clew-using-predicted-flag-effects</id>
+    <updated>2026-12-29T17:53:42+00:00</updated>
+    <summary type="html">&lt;p&gt;Researchers presented Clew, an automated compiler flag selector for GCC designed to minimize compiled binary size. Clew assumes near-additive effects of individual flag modifications relative to the `-Oz` baseline, selecting flag configurations independently without requiring iterative program builds. Across 91 C programs, Clew generated code 1.03% smaller than `-Oz` on the first build attempt, outperforming ten existing machine-learning selector models that averaged worse results than baseline `-Oz`.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.47047&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #ml-theory #software-architecture #optimization&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Encoder-heavy MoE architecture optimizes encoder-decoder protein language models</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-52-encoder-heavy-and-sparse-allocating"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.43002"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-52-encoder-heavy-and-sparse-allocating</id>
-    <updated>2026-12-26T19:44:07+00:00</updated>
-    <summary type="html">&lt;p&gt;This study systematic evaluates capacity allocation in encoder-decoder protein language models across 120 model configurations spanning 40M to 1B active parameters and up to 128B tokens. Allocating five-sixths of total layers to the encoder improves zero-shot fitness prediction on ProteinGym by 0.068 Spearman correlation for dense models and 0.090 for sparse Mixture-of-Experts (MoE) models while using 7-10% fewer active parameters. Combining an encoder-heavy ratio with sparse MoE layers yields an average overall improvement of 0.125 Spearman correlation over symmetric dense baselines.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.43002&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #genomics-proteins #databases&lt;/p&gt;</summary>
+    <title>Theoretical analysis proves exact conditional flow matching memorization boundaries</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-72-which-interventions-leave-the-training"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.47173"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-72-which-interventions-leave-the-training</id>
+    <updated>2026-12-29T18:54:34+00:00</updated>
+    <summary type="html">&lt;p&gt;This work analyzes when modifications to exact conditional flow matching fields—such as classifier-free guidance, label noise, or compositional generation—escape training data memorization. The authors prove that fixed positive mixtures or affine combinations of two fields only alter example output frequencies without generating off-dataset endpoints unless three or more fields are combined with subtraction. They derive exact conditions under which class conjunctions yield midpoint blending and note that current neural velocity networks fail to replicate these theoretical guidance thresholds.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.47173&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #analysis-pde&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>SPIN-BO enables efficient protein interaction discovery via source-guided Bayesian optimization</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-42-spin-bo-source-guided-protein"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.42104"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-42-spin-bo-source-guided-protein</id>
-    <updated>2026-12-25T12:36:25+00:00</updated>
-    <summary type="html">&lt;p&gt;SPIN-BO optimizes mutational libraries against new target proteins under tight experimental assay budgets by transferring knowledge from related source targets. It combines an adaptively calibrated source-response mean with a source-supervised protein-pair representation derived from language model embeddings within a Gaussian process residual framework. Across 54 human bZIP interaction tasks, SPIN-BO achieved a 95.0% mean optimum-success rate at 200 assays.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.42104&quot;&gt;arXiv Statistical Machine Learning (stat.ML)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #genomics-proteins&lt;/p&gt;</summary>
+    <title>Bipartite Stochastic Block Models Outperform Tensorial Alternatives in Network Modeling</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-52-tensorial-block-models-are-typically"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.46471"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-52-tensorial-block-models-are-typically</id>
+    <updated>2026-12-29T12:06:09+00:00</updated>
+    <summary type="html">&lt;p&gt;Nonparametric Bayesian tensorial stochastic block models were compared against standard bipartite stochastic block models on 593 empirical networks using description length. Results show tensorial models are overparameterized, offering shorter descriptions in only a minority of cases. Simple bipartite stochastic block models remain preferable due to lower parameter complexity and comparable compression performance.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.46471&quot;&gt;arXiv Statistical Machine Learning (stat.ML)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #complex-systems&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Local First Model Escalation Reduces Agentic Task Costs Across Benchmarks</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-82-the-intelligence-control-plane-optimizing"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.42955"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-82-the-intelligence-control-plane-optimizing</id>
-    <updated>2026-12-26T17:47:36+00:00</updated>
-    <summary type="html">&lt;p&gt;This paper evaluates multi-turn AI agentic task execution using an &amp;apos;Intelligence Control Plane&amp;apos; framework that measures dollar and energy costs per completed task. Across benchmarks like TerminalBench V2.1 and SWE-bench Verified, a local-first escalation strategy attempts tasks on a local machine before escalating failures to open-weight models on owned hardware, and finally to closed-source provider APIs. This local-first structure achieved 86.3% accuracy on TerminalBench V2.1 while reducing dollar costs by 53x compared to the Claude Fable 5.1 benchmark.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.42955&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #distributed-systems #ml-theory #agents&lt;/p&gt;</summary>
+    <title>Decentralization Framework Explores Knowledge Incentives and Resource Delegation Bounds</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-28-sok-economics-for-decentralization"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.45046"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-28-sok-economics-for-decentralization</id>
+    <updated>2026-12-28T15:51:01+00:00</updated>
+    <summary type="html">&lt;p&gt;This study analyzes institutional decentralization where knowledge distribution, action incentives, and control rights are co-determined. Using mechanism design and organizational economics, the paper maps trade-offs in blockchain networks, data exchanges, and decentralized AI systems. The results show how access to order flow, data arrival sequencing, and challenge markets dictate where market power concentrates.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.45046&quot;&gt;arXiv Economics (econ.EM, econ.GN, econ.TH)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #decision-theory #ml-theory #cryptography #distributed-systems&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Machine learning utility in quantum computing optimization critically reviewed</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-72-what-machine-learning-contributes-to"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.42902"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-72-what-machine-learning-contributes-to</id>
-    <updated>2026-12-26T16:01:35+00:00</updated>
-    <summary type="html">&lt;p&gt;This review evaluates the role of machine learning in quantum circuit design, hardware operation, and measurement interpretation. The authors assess whether ML-driven improvements stem from better utilization of existing data or fundamental information gains. They find that while ML reaches theoretical accuracy limits for specific tasks, its net benefit over classical optimization algorithms remains uncertain due to uncounted computational overheads.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.42902&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #quantum-computing #ml-theory #llm&lt;/p&gt;</summary>
+    <title>Matching Lower Bounds Established for High-Dimensional Online Forecaster Calibration</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-50-sharp-bounds-for-high-dimensional"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.46695"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-50-sharp-bounds-for-high-dimensional</id>
+    <updated>2026-12-29T14:31:05+00:00</updated>
+    <summary type="html">&lt;p&gt;Optimal round complexity bounds were established for calibrating online forecasters against high-dimensional adversarial vectors. For $d$ events, the tight optimal round count is $d^{(1+o(1))/\varepsilon}$, whereas for the Euclidean unit ball it is $\Theta(e^{\pi/\varepsilon})$. The proofs demonstrate that exponential complexity in $1/\varepsilon$ is unavoidable even when outcomes are selected prior to the first round.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.46695&quot;&gt;arXiv Game Theory, Complex Systems &amp;amp; Soc-Phys (cs.GT, nlin.AO, physics.soc-ph)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #algorithms #decision-theory&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Data feed order flaws artificially inflate algorithmic market making backtests</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-58-when-backtests-lie-execution-assumptions"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.42444"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-58-when-backtests-lie-execution-assumptions</id>
-    <updated>2026-12-26T00:23:48+00:00</updated>
-    <summary type="html">&lt;p&gt;This study evaluates algorithmic market-making policies on 95 market-by-order (MBO) sessions of E-mini S&amp;amp;P 500 futures data. It demonstrates that standard backtest simulators misinterpret aggressing fill records printed before order removal, creating phantom fills that falsely turn negative strategies into profitable ones (e.g., from -$2.3k to +$4.8k per day). Correcting this execution model reveals that no tested passive strategy maintains a positive gross edge under true FIFO queue dynamics.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.42444&quot;&gt;arXiv Quantitative Finance (q-fin.ST, q-fin.MF, q-fin.TR, q-fin.EC)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #quant-finance #ml-theory&lt;/p&gt;</summary>
+    <title>TickSSM 4 Improves Financial Microstructure Forecasting With Bounded Oscillatory Architecture</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-48-tickssm-4-bounded-drive-oscillatory"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.47039"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-48-tickssm-4-bounded-drive-oscillatory</id>
+    <updated>2026-12-29T17:49:21+00:00</updated>
+    <summary type="html">&lt;p&gt;TickSSM 4 integrates a scale-invariant 10-level limit order book spatial encoder with a bounded-drive oscillatory block and Log-HAR anchoring. The model guarantees bounded state norms under unseen assets, reducing peak state norm by 10.1x. Across out-of-sample financial datasets, TickSSM 4 Base achieved positive 60s net-of-spread PnL under extreme market stress where standard baselines failed.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.47039&quot;&gt;arXiv Quantitative Finance (q-fin.ST, q-fin.MF, q-fin.TR, q-fin.EC)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #quant-finance #ml-theory&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Coherent optical detection achieves 500 Gbps physical random bit generation</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-54-coherent-photonic-random-number-generation"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.42893"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-54-coherent-photonic-random-number-generation</id>
-    <updated>2026-12-26T15:48:45+00:00</updated>
-    <summary type="html">&lt;p&gt;This study demonstrates physical random number generation using optical coherent detection to extract both real and imaginary components of the complex electric-field amplitude from a chaotic semiconductor laser. The reconstructed phase and complex field components display higher min-entropy per sample compared to traditional direct intensity detection. By interleaving real and imaginary parts combined with delayed XOR post-processing, the system achieves an aggregate parallel random generation rate of 500 Gb/s passing standard statistical tests.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.42893&quot;&gt;arXiv High-Energy, Astrophysics &amp;amp; Optics (hep-th, astro-ph, optics)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #optics-photonics #cryptography #ml-theory #semiconductors&lt;/p&gt;</summary>
+    <title>Neural network predicts XPS inelastic background without manual calibration</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-56-learning-the-inelastic-background-of"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.47000"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-56-learning-the-inelastic-background-of</id>
+    <updated>2026-12-29T17:30:07+00:00</updated>
+    <summary type="html">&lt;p&gt;Researchers trained a 1D U-Net called bg-NN on SESSA electron-transport simulations to predict inelastic background noise in XPS spectra without human intervention. The model processes spectra with blanked peaks and achieves a mean under-peak error of $2.2 \times 10^{-3}$ of the spectrum maximum on 16 blind simulated materials. On noisy spectrum channels, bg-NN achieves an error 1.9 to 4.7 times lower than straight-line interpolation baseline methods.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.47000&quot;&gt;arXiv Quantitative Biology &amp;amp; Materials (q-bio, mtrl-sci)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #materials-science #ml-theory&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>LLM agents form coordination traps and show semantic sensitivity in simulations</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-50-attributing-coordination-in-llm-social"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.42537"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-50-attributing-coordination-in-llm-social</id>
-    <updated>2026-12-26T04:48:24+00:00</updated>
-    <summary type="html">&lt;p&gt;This study evaluates Claude LLM agents in a game-theoretic policy simulation where five middle powers choose frontier AI oversight investments alongside the US and China across 7,776 policy profiles. The authors identify three pure-strategy Nash equilibria, demonstrating that agent coordination trap escapes occur in the first round. Furthermore, framing the scenario with real-world terms yields a 90% regulatory specialization rate for a market bloc, whereas swapping player roles degrades performance to 0%.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.42537&quot;&gt;arXiv Game Theory, Complex Systems &amp;amp; Soc-Phys (cs.GT, nlin.AO, physics.soc-ph)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #decision-theory #llm&lt;/p&gt;</summary>
+    <title>MnemBound benchmark reveals cross-tenant memory hallucination in multi-tenant AI agents</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-67-mnembound-fragment-faithful-event-false"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.46914"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-67-mnembound-fragment-faithful-event-false</id>
+    <updated>2026-12-29T16:43:44+00:00</updated>
+    <summary type="html">&lt;p&gt;This study identifies a security issue in multi-tenant agent memory systems termed &amp;apos;fragment-faithful, event-false recall,&amp;apos; where generated facts are faithful to retrieved fragments but aggregate into fabricated events across tenant boundaries. Evaluating 14,400 model responses showed that cross-boundary evidence retrieval leads to a 99.1% boundary-invalid recall rate across instruction-tuned open-weights models. Neither cautious prompting nor block rendering solves the problem, but providing a trusted boundary-sharing signal enables robust verification.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.46914&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #ml-theory #infosec&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Prediction Error Bounds Reduce Autobidding Trial Complexity Across Multiple Platforms</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-30-trial-complexity-of-multi-platform"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.46923"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-30-trial-complexity-of-multi-platform</id>
+    <updated>2026-12-29T16:48:09+00:00</updated>
+    <summary type="html">&lt;p&gt;This paper investigates multi-platform autobidding when advertisers utilize predictions and aggregate feedback subject to budget and ROI constraints. The authors identify a threshold for prediction error bounds linked to value loss tolerance that reduces trial complexity from quadratic to linear in the number of platforms. They further prove that testing the minimum allowable number of platforms optimizes trial count for platforms offering multiple nonzero bid levels.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.46923&quot;&gt;arXiv Game Theory, Complex Systems &amp;amp; Soc-Phys (cs.GT, nlin.AO, physics.soc-ph)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #decision-theory #ml-theory&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Joint learning enables optimal repeated linear contracting under unknown actions</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-40-repeated-linear-contract-under-joint"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.46752"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-40-repeated-linear-contract-under-joint</id>
+    <updated>2026-12-29T15:00:27+00:00</updated>
+    <summary type="html">&lt;p&gt;This study establishes a repeated linear contracting framework where both the principal and agent simultaneously learn action qualities from stochastic interaction. The agent uses a no-regret learning algorithm while the principal attempts to identify inducibility regions and target actions. The authors prove that the principal learns near-optimal contracts in finite steps while the agent maintains sublinear regret.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.46752&quot;&gt;arXiv Game Theory, Complex Systems &amp;amp; Soc-Phys (cs.GT, nlin.AO, physics.soc-ph)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #decision-theory #ml-theory&lt;/p&gt;</summary>
   </entry>
 </feed>

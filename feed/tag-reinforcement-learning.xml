@@ -5,13 +5,13 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-reinforcement-learning.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-reinforcement-learning.xml</id>
-  <updated>2026-12-29T04:40:48.832705318+00:00</updated>
+  <updated>2026-12-30T09:27:04.741553026+00:00</updated>
   <entry>
-    <title>SteerGen Corrects LLM Action Sequences Using Temporal Data Logic</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-22-don-t-just-flag-errors"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.39241"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-22-don-t-just-flag-errors</id>
-    <updated>2026-12-22T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;The authors introduce SteerGen, a framework that uses Write-Once Temporal Data Logic (WO-TDL) to steer LLM agents through complex multi-tool policy constraints. Instead of merely blocking invalid tool calls, SteerGen precomputes policy checks and generates explicit, actionable corrective feedback. Evaluated on benchmarks like $\tau^2$-bench and MANTRA, it achieves up to an 18.4 percentage point gain in task completion accuracy.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.39241&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #agents #llm #reinforcement-learning&lt;/p&gt;</summary>
+    <title>Non-Markovian linear path feature parameterization solves stochastic control problems directly</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-23-stochastic-control-without-dynamic-programming"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.47177"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-23-stochastic-control-without-dynamic-programming</id>
+    <updated>2026-12-29T18:56:14+00:00</updated>
+    <summary type="html">&lt;p&gt;This study introduces a non-Markovian stochastic control formulation that parameterizes process trajectories directly via linear combinations of exogenous path features. By proving asymptotic optimality over dense feature subspaces, the framework reformulates optimal steering into a convex optimization problem. Convex forward-backward splitting yields an explicit $\mathcal{O}(\varepsilon^{-1})$ convergence rate for smooth running and terminal costs without constructing dynamic programming equations.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.47177&quot;&gt;arXiv Analysis, PDEs &amp;amp; Probability (AP, PR, NA, OC)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #optimization #quant-finance #reinforcement-learning&lt;/p&gt;</summary>
   </entry>
 </feed>

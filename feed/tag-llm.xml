@@ -5,77 +5,45 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-llm.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-llm.xml</id>
-  <updated>2026-12-29T04:40:48.832705318+00:00</updated>
+  <updated>2026-12-30T09:27:04.741553026+00:00</updated>
   <entry>
-    <title>Native MLLM Uspace Unifies Streaming Spatial Reasoning and 3D Reconstruction</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-02-one-native-mllm-to-unify"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.41456"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-02-one-native-mllm-to-unify</id>
-    <updated>2026-12-23T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Uspace is a single multimodal LLM designed to simultaneously perform 3D scene reconstruction and real-time spatial reasoning from video streams. It uses StreamLink to link video frames early in the encoder and decodes dense depth and camera poses directly from the model&amp;apos;s hidden states during single-pass causal execution. On benchmarks, Uspace-4B processes frames in 33 ms, achieving 74.2 on VSI-Bench and matching specialized geometric models like CUT3R.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.41456&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #computer-vision&lt;/p&gt;</summary>
+    <title>LLM Code Execution Directly Generates Physically Consistent Video Pixels</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-02-pixelworld-physically-consistent-video-generation"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.47147"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-02-pixelworld-physically-consistent-video-generation</id>
+    <updated>2026-12-28T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;PixelWorld replaces external physics engines and diffusion models by prompting LLMs to write and execute Python code that directly computes physical dynamics and outputs raw RGB frames. Evaluated across 9 benchmarks covering physical video, embodied video, and image tasks, the framework uses models such as GPT-6.3-Astra and GPT-6.2-Sol to eliminate 3D geometry distortion and motion alteration. The system outperforms diffusion and hybrid baselines on primary metrics, maintaining high physical consistency even without visual tokens.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.47147&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #python #computer-vision #llm&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>SteerGen Corrects LLM Action Sequences Using Temporal Data Logic</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-22-don-t-just-flag-errors"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.39241"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-22-don-t-just-flag-errors</id>
-    <updated>2026-12-22T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;The authors introduce SteerGen, a framework that uses Write-Once Temporal Data Logic (WO-TDL) to steer LLM agents through complex multi-tool policy constraints. Instead of merely blocking invalid tool calls, SteerGen precomputes policy checks and generates explicit, actionable corrective feedback. Evaluated on benchmarks like $\tau^2$-bench and MANTRA, it achieves up to an 18.4 percentage point gain in task completion accuracy.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.39241&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #agents #llm #reinforcement-learning&lt;/p&gt;</summary>
+    <title>LLM agents improve performance by directly editing model weights</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-12-when-agents-can-rewrite-model"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.44245"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-12-when-agents-can-rewrite-model</id>
+    <updated>2026-12-27T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;This study demonstrates that modern LLM agents can edit model weights directly without gradients to fix bugs, optimize architectures, and enforce formatting constraints. GPT-6.3 achieved 95.6% mean compliance across five output rules and recovered 78.2% of lost performance in damaged RL runs. Additionally, targeted edits of approximately one thousand weights in an 800M model eliminated post-answer restart loops.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.44245&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #agents #llm&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Local First Model Escalation Reduces Agentic Task Costs Across Benchmarks</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-82-the-intelligence-control-plane-optimizing"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.42955"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-82-the-intelligence-control-plane-optimizing</id>
-    <updated>2026-12-26T17:47:36+00:00</updated>
-    <summary type="html">&lt;p&gt;This paper evaluates multi-turn AI agentic task execution using an &amp;apos;Intelligence Control Plane&amp;apos; framework that measures dollar and energy costs per completed task. Across benchmarks like TerminalBench V2.1 and SWE-bench Verified, a local-first escalation strategy attempts tasks on a local machine before escalating failures to open-weight models on owned hardware, and finally to closed-source provider APIs. This local-first structure achieved 86.3% accuracy on TerminalBench V2.1 while reducing dollar costs by 53x compared to the Claude Fable 5.1 benchmark.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.42955&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #distributed-systems #ml-theory #agents&lt;/p&gt;</summary>
+    <title>ARISE Framework Enables Efficient Infrastructure Sharing for AI-RAN Workloads</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-82-arise-ai-ran-infrastructure-sharing"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.47152"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-82-arise-ai-ran-infrastructure-sharing</id>
+    <updated>2026-12-29T18:45:40+00:00</updated>
+    <summary type="html">&lt;p&gt;ARISE addresses the tension between radio access network (RAN) reliability and AI resource utilization by introducing a full-stack resource management framework for edge clusters. The system incorporates modular lifecycle orchestration, isolation-aware fine-grained GPU multiplexing, and a near-optimal energy-efficient allocation algorithm. Experimental evaluation on a private 5G testbed with commercial radios shows that ARISE expands co-located LLM KV cache size by $6.3\times$ and supports 64 concurrent inference users without degrading RAN performance, while cutting power usage by $28$--$44\%$.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.47152&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #distributed-systems #networking #llm&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Machine learning utility in quantum computing optimization critically reviewed</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-72-what-machine-learning-contributes-to"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.42902"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-72-what-machine-learning-contributes-to</id>
-    <updated>2026-12-26T16:01:35+00:00</updated>
-    <summary type="html">&lt;p&gt;This review evaluates the role of machine learning in quantum circuit design, hardware operation, and measurement interpretation. The authors assess whether ML-driven improvements stem from better utilization of existing data or fundamental information gains. They find that while ML reaches theoretical accuracy limits for specific tasks, its net benefit over classical optimization algorithms remains uncertain due to uncounted computational overheads.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.42902&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #quantum-computing #ml-theory #llm&lt;/p&gt;</summary>
+    <title>Open embedding model outperforms standard industry codes for peer search</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-58-companysim-beyond-industry-taxonomies-with"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.46667"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-58-companysim-beyond-industry-taxonomies-with</id>
+    <updated>2026-12-29T14:21:36+00:00</updated>
+    <summary type="html">&lt;p&gt;This paper presents CompanySim, an open-weight 8B parameter embedding model designed to retrieve economically comparable companies beyond fixed industry codes. By training on a joint objective of compensation peers, descriptions in English and German, and classification taxonomies, the model avoids accuracy degradation from industry-only signals. CompanySim boosted compensation-peer NDCG@10 from 21.9% to 35.5% on US firm benchmarks and outperformed baseline models on M&amp;amp;A peer retrieval and return comovement.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.46667&quot;&gt;arXiv Quantitative Finance (q-fin.ST, q-fin.MF, q-fin.TR, q-fin.EC)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #quant-finance #rag #llm&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>ResiSpec-CIM Accelerates Speculative Inference via Co-Designed Memory Architecture</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-25-resispec-cim-co-designing-sram"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.42243"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-25-resispec-cim-co-designing-sram</id>
-    <updated>2026-12-25T15:58:33+00:00</updated>
-    <summary type="html">&lt;p&gt;The authors introduce ResiSpec-CIM, a hardware accelerator architecture combining SRAM compute-in-memory (CIM) and 3D near-memory processing (NMP) for speculative LLM decoding. The system resolves memory bank contention using co-activation-aware placement and utilizes a 64-slice engine to commit recurrent state updates efficiently. Prototype evaluations demonstrate throughput speeds up to 1.84x higher than standard autoregressive decoding.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.42243&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #llm #hardware&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>OnKoLoop Identifies Claim Extraction Bottlenecks in Automated Oncology Research</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-26-onkoloop-a-multi-agent-framework"/>
-    <link rel="related" href="https://www.biorxiv.org/content/10.64898/2026.12.27.777024v1?rss=1"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-26-onkoloop-a-multi-agent-framework</id>
-    <updated>2026-12-28T00:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;The authors created OnKoLoop, a multi-agent AI framework designed to generate evidence-backed cancer research hypotheses and analyze failures in reasoning chains. Testing across 14 LLMs revealed that while falsifiability scores were consistently high, overall evidential support was weak across all models. The empirical findings indicate that initial claim extraction accuracy directly dictates final hypothesis validity ($r = 0.80$).&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.biorxiv.org/content/10.64898/2026.12.27.777024v1?rss=1&quot;&gt;bioRxiv Bioinformatics Preprints&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #bioinformatics #agents #llm&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Chatbot model releases drive rapid compositional shifts in scientific abstract vocabulary</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-40-scientific-abstracts-changed-course-as"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.42680"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-40-scientific-abstracts-changed-course-as</id>
-    <updated>2026-12-26T09:45:37+00:00</updated>
-    <summary type="html">&lt;p&gt;An analysis of scientific abstracts from 2021 to 2026 reveals that the usage frequency of function words shifted at a pace matching two decades of pre-AI stylistic evolution. The study tracks how abstract vocabulary adopted specific phrasing habits characteristic of 2024 LLM generations, then rapidly discarded them in favor of styles introduced by subsequent model iterations.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.42680&quot;&gt;arXiv Game Theory, Complex Systems &amp;amp; Soc-Phys (cs.GT, nlin.AO, physics.soc-ph)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #complex-systems #llm&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>BinVulGen generates certified vulnerable codebase datasets using LLMs and differential fuzzing</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-37-binvulgen-automatic-generation-of-vulnerability"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.42463"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-37-binvulgen-automatic-generation-of-vulnerability</id>
-    <updated>2026-12-26T01:37:14+00:00</updated>
-    <summary type="html">&lt;p&gt;BinVulGen automates the creation of compilable, realistic vulnerability datasets by using large language models to inject defects into real-world C codebases. It verifies that the injected code contains valid vulnerabilities through differential fuzzing between original and mutated versions, producing a benchmark of 5,402 verified samples across six CWE classes in both source and binary forms.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.42463&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #infosec #llm&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>LLM agents form coordination traps and show semantic sensitivity in simulations</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-50-attributing-coordination-in-llm-social"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.42537"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-50-attributing-coordination-in-llm-social</id>
-    <updated>2026-12-26T04:48:24+00:00</updated>
-    <summary type="html">&lt;p&gt;This study evaluates Claude LLM agents in a game-theoretic policy simulation where five middle powers choose frontier AI oversight investments alongside the US and China across 7,776 policy profiles. The authors identify three pure-strategy Nash equilibria, demonstrating that agent coordination trap escapes occur in the first round. Furthermore, framing the scenario with real-world terms yields a 90% regulatory specialization rate for a market bloc, whereas swapping player roles degrades performance to 0%.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.42537&quot;&gt;arXiv Game Theory, Complex Systems &amp;amp; Soc-Phys (cs.GT, nlin.AO, physics.soc-ph)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #decision-theory #llm&lt;/p&gt;</summary>
+    <title>Machine-Checkable Rule Verification Replaces Allowlists in Execution Platforms</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-87-the-3-party-problem"/>
+    <link rel="related" href="https://ethresear.ch/t/the-3-party-problem/26578"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-87-the-3-party-problem</id>
+    <updated>2026-12-30T09:09:29+00:00</updated>
+    <summary type="html">&lt;p&gt;This post proposes replacing manual allowlists and risky execution in multi-party smart contract platforms with machine-checkable rule verifications. Platforms specify declarative rules and execution environment parameters as cryptographic hashes. Developers then submit light, independent proofs of code compliance that can be verified automatically in seconds prior to execution.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/the-3-party-problem/26578&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #agents #llm #smart-contracts&lt;/p&gt;</summary>
   </entry>
 </feed>

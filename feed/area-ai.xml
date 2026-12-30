@@ -5,77 +5,77 @@
   <link href="https://latifkedi.github.io/ahbar/feed/area-ai.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/area-ai.xml</id>
-  <updated>2026-12-29T04:40:48.832705318+00:00</updated>
+  <updated>2026-12-30T09:27:04.741553026+00:00</updated>
   <entry>
-    <title>Native MLLM Uspace Unifies Streaming Spatial Reasoning and 3D Reconstruction</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-02-one-native-mllm-to-unify"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.41456"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-02-one-native-mllm-to-unify</id>
-    <updated>2026-12-23T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Uspace is a single multimodal LLM designed to simultaneously perform 3D scene reconstruction and real-time spatial reasoning from video streams. It uses StreamLink to link video frames early in the encoder and decodes dense depth and camera poses directly from the model&amp;apos;s hidden states during single-pass causal execution. On benchmarks, Uspace-4B processes frames in 33 ms, achieving 74.2 on VSI-Bench and matching specialized geometric models like CUT3R.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.41456&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #computer-vision&lt;/p&gt;</summary>
+    <title>LLM Code Execution Directly Generates Physically Consistent Video Pixels</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-02-pixelworld-physically-consistent-video-generation"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.47147"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-02-pixelworld-physically-consistent-video-generation</id>
+    <updated>2026-12-28T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;PixelWorld replaces external physics engines and diffusion models by prompting LLMs to write and execute Python code that directly computes physical dynamics and outputs raw RGB frames. Evaluated across 9 benchmarks covering physical video, embodied video, and image tasks, the framework uses models such as GPT-6.3-Astra and GPT-6.2-Sol to eliminate 3D geometry distortion and motion alteration. The system outperforms diffusion and hybrid baselines on primary metrics, maintaining high physical consistency even without visual tokens.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.47147&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #python #computer-vision #llm&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Angle-Scheduled Muon Optimizes Neural Network Training via Explicit Angular Schedules</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-12-angle-scheduled-muon-replacing-implicit"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.34357"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-12-angle-scheduled-muon-replacing-implicit</id>
-    <updated>2026-12-20T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Researchers introduced Angle-Scheduled Muon (ASM) to address implicit step decay in the Muon optimizer, where growing weight norms cause angular step sizes to shrink regardless of learning rate schedules. ASM replaces implicit decay by explicitly setting update lengths to a fixed fraction of the current weight norm while retaining Muon&amp;apos;s orthogonalized update directions. The method requires only basic norm calculations without additional orthogonalization or gradient computations, yielding consistent accuracy improvements in language modeling and image classification tasks.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.34357&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #optimization #ml-theory&lt;/p&gt;</summary>
+    <title>LLM agents improve performance by directly editing model weights</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-12-when-agents-can-rewrite-model"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.44245"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-12-when-agents-can-rewrite-model</id>
+    <updated>2026-12-27T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;This study demonstrates that modern LLM agents can edit model weights directly without gradients to fix bugs, optimize architectures, and enforce formatting constraints. GPT-6.3 achieved 95.6% mean compliance across five output rules and recovered 78.2% of lost performance in damaged RL runs. Additionally, targeted edits of approximately one thousand weights in an 800M model eliminated post-answer restart loops.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.44245&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #agents #llm&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>SteerGen Corrects LLM Action Sequences Using Temporal Data Logic</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-22-don-t-just-flag-errors"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.39241"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-22-don-t-just-flag-errors</id>
-    <updated>2026-12-22T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;The authors introduce SteerGen, a framework that uses Write-Once Temporal Data Logic (WO-TDL) to steer LLM agents through complex multi-tool policy constraints. Instead of merely blocking invalid tool calls, SteerGen precomputes policy checks and generates explicit, actionable corrective feedback. Evaluated on benchmarks like $\tau^2$-bench and MANTRA, it achieves up to an 18.4 percentage point gain in task completion accuracy.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.39241&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #agents #llm #reinforcement-learning&lt;/p&gt;</summary>
+    <title>YiMu model streams interactive real-time video avatars using causal distillation</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-22-yimu-direct-your-avatar-in"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.45409"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-22-yimu-direct-your-avatar-in</id>
+    <updated>2026-12-27T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;YiMu v1 provides real-time audiovisual avatar generation conditioned on dynamic user prompts, audio references, and temporal action instructions. The model adapts the MiniMax-H3 architecture to causal autoregressive generation via a two-stage teacher forcing process combined with causal ODE and windowed distribution matching distillation. The system produces 768p video at 24 frames per second with a 900 ms latency to the initial frame while avoiding drift over long interaction sequences.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.45409&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-vision&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Query bound algorithm reduces LLM and cloud costs at fixed quality levels</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-32-query-limits-for-cost-reduction"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.42993"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-32-query-limits-for-cost-reduction</id>
-    <updated>2026-12-26T19:10:59+00:00</updated>
-    <summary type="html">&lt;p&gt;This paper establishes fundamental query bounds for optimizing dynamic action selection in AI routers and cloud schedulers under varying prices. The theoretical analysis shows that at most $t+1$ black-box queries are required to guarantee cost reductions while maintaining $t$ mean quality metrics. Empirically, adding a second query to probability-reporting LLM routers reduces costs by 1.5% to 9.0% on benchmark tasks without compromising accuracy.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.42993&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #algorithms #decision-theory #optimization&lt;/p&gt;</summary>
+    <title>Video Demonstrates Building Small Custom Language Models From Scratch</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-32-small-quirky-needy-building-language"/>
+    <link rel="related" href="https://media.ccc.de/v/40c3-3594-small-quirky-needy-building-language-models-from-scratch"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-32-small-quirky-needy-building-language</id>
+    <updated>2026-12-29T16:30:26Z</updated>
+    <summary type="html">&lt;p&gt;A educational video presentation detailing the end-to-end process of constructing custom small language models from scratch.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://media.ccc.de/v/40c3-3594-small-quirky-needy-building-language-models-from-scratch&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Gradient descent proven query-optimal for smooth nonconvex optimization in dimension six</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-62-finding-stationary-points-in-fixed"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.42959"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-62-finding-stationary-points-in-fixed</id>
-    <updated>2026-12-26T17:50:45+00:00</updated>
-    <summary type="html">&lt;p&gt;This paper resolves query complexity bounds for finding $\eps$-stationary points of smooth nonconvex functions in fixed dimensions $d$. The authors establish a randomized lower bound of $\widetilde\Omega(\eps^{-2})$ for all fixed $d \ge 6$, matching the upper bound of standard gradient descent up to polylogarithmic factors. For dimensions $d \in \{3, 4, 5\}$, randomized algorithms achieve strictly smaller exponents, whereas deterministic algorithms require an exponent of two for all $d \ge 4$.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.42959&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #optimization #ml-theory&lt;/p&gt;</summary>
+    <title>Log-Sobolev inequalities bound essential noise levels for discrete diffusion models</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-42-which-noise-levels-matter-in"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.47148"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-42-which-noise-levels-matter-in</id>
+    <updated>2026-12-29T18:44:15+00:00</updated>
+    <summary type="html">&lt;p&gt;This paper establishes theoretical guarantees for learning and sampling in discrete sequence diffusion using log-Sobolev inequalities (LSI) with constant $C$. It proves that score errors integrated over a finite band control KL divergence, with upper endpoints stopping at single-letter scales independent of sequence length. Under Gaussian convolutions and uniform replacement noise, the analysis provides optimal truncation costs and reveals that high-dimensional discrete laws couple at single-letter noise scales.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.47148&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #probability-stats #computer-vision&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Encoder-heavy MoE architecture optimizes encoder-decoder protein language models</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-52-encoder-heavy-and-sparse-allocating"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.43002"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-52-encoder-heavy-and-sparse-allocating</id>
-    <updated>2026-12-26T19:44:07+00:00</updated>
-    <summary type="html">&lt;p&gt;This study systematic evaluates capacity allocation in encoder-decoder protein language models across 120 model configurations spanning 40M to 1B active parameters and up to 128B tokens. Allocating five-sixths of total layers to the encoder improves zero-shot fitness prediction on ProteinGym by 0.068 Spearman correlation for dense models and 0.090 for sparse Mixture-of-Experts (MoE) models while using 7-10% fewer active parameters. Combining an encoder-heavy ratio with sparse MoE layers yields an average overall improvement of 0.125 Spearman correlation over symmetric dense baselines.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.43002&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #genomics-proteins #databases&lt;/p&gt;</summary>
+    <title>Theoretical analysis proves exact conditional flow matching memorization boundaries</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-72-which-interventions-leave-the-training"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.47173"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-72-which-interventions-leave-the-training</id>
+    <updated>2026-12-29T18:54:34+00:00</updated>
+    <summary type="html">&lt;p&gt;This work analyzes when modifications to exact conditional flow matching fields—such as classifier-free guidance, label noise, or compositional generation—escape training data memorization. The authors prove that fixed positive mixtures or affine combinations of two fields only alter example output frequencies without generating off-dataset endpoints unless three or more fields are combined with subtraction. They derive exact conditions under which class conjunctions yield midpoint blending and note that current neural velocity networks fail to replicate these theoretical guidance thresholds.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.47173&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #analysis-pde&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>SPIN-BO enables efficient protein interaction discovery via source-guided Bayesian optimization</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-42-spin-bo-source-guided-protein"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.42104"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-42-spin-bo-source-guided-protein</id>
-    <updated>2026-12-25T12:36:25+00:00</updated>
-    <summary type="html">&lt;p&gt;SPIN-BO optimizes mutational libraries against new target proteins under tight experimental assay budgets by transferring knowledge from related source targets. It combines an adaptively calibrated source-response mean with a source-supervised protein-pair representation derived from language model embeddings within a Gaussian process residual framework. Across 54 human bZIP interaction tasks, SPIN-BO achieved a 95.0% mean optimum-success rate at 200 assays.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.42104&quot;&gt;arXiv Statistical Machine Learning (stat.ML)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #genomics-proteins&lt;/p&gt;</summary>
+    <title>ARISE Framework Enables Efficient Infrastructure Sharing for AI-RAN Workloads</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-82-arise-ai-ran-infrastructure-sharing"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.47152"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-82-arise-ai-ran-infrastructure-sharing</id>
+    <updated>2026-12-29T18:45:40+00:00</updated>
+    <summary type="html">&lt;p&gt;ARISE addresses the tension between radio access network (RAN) reliability and AI resource utilization by introducing a full-stack resource management framework for edge clusters. The system incorporates modular lifecycle orchestration, isolation-aware fine-grained GPU multiplexing, and a near-optimal energy-efficient allocation algorithm. Experimental evaluation on a private 5G testbed with commercial radios shows that ARISE expands co-located LLM KV cache size by $6.3\times$ and supports 64 concurrent inference users without degrading RAN performance, while cutting power usage by $28$--$44\%$.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.47152&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #distributed-systems #networking #llm&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Local First Model Escalation Reduces Agentic Task Costs Across Benchmarks</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-82-the-intelligence-control-plane-optimizing"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.42955"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-82-the-intelligence-control-plane-optimizing</id>
-    <updated>2026-12-26T17:47:36+00:00</updated>
-    <summary type="html">&lt;p&gt;This paper evaluates multi-turn AI agentic task execution using an &amp;apos;Intelligence Control Plane&amp;apos; framework that measures dollar and energy costs per completed task. Across benchmarks like TerminalBench V2.1 and SWE-bench Verified, a local-first escalation strategy attempts tasks on a local machine before escalating failures to open-weight models on owned hardware, and finally to closed-source provider APIs. This local-first structure achieved 86.3% accuracy on TerminalBench V2.1 while reducing dollar costs by 53x compared to the Claude Fable 5.1 benchmark.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.42955&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #distributed-systems #ml-theory #agents&lt;/p&gt;</summary>
+    <title>Bipartite Stochastic Block Models Outperform Tensorial Alternatives in Network Modeling</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-52-tensorial-block-models-are-typically"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.46471"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-52-tensorial-block-models-are-typically</id>
+    <updated>2026-12-29T12:06:09+00:00</updated>
+    <summary type="html">&lt;p&gt;Nonparametric Bayesian tensorial stochastic block models were compared against standard bipartite stochastic block models on 593 empirical networks using description length. Results show tensorial models are overparameterized, offering shorter descriptions in only a minority of cases. Simple bipartite stochastic block models remain preferable due to lower parameter complexity and comparable compression performance.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.46471&quot;&gt;arXiv Statistical Machine Learning (stat.ML)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #complex-systems&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Machine learning utility in quantum computing optimization critically reviewed</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-72-what-machine-learning-contributes-to"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.42902"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-72-what-machine-learning-contributes-to</id>
-    <updated>2026-12-26T16:01:35+00:00</updated>
-    <summary type="html">&lt;p&gt;This review evaluates the role of machine learning in quantum circuit design, hardware operation, and measurement interpretation. The authors assess whether ML-driven improvements stem from better utilization of existing data or fundamental information gains. They find that while ML reaches theoretical accuracy limits for specific tasks, its net benefit over classical optimization algorithms remains uncertain due to uncounted computational overheads.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.42902&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #quantum-computing #ml-theory #llm&lt;/p&gt;</summary>
+    <title>Multi-metric framework exposes structured regularities in 3D movement variability</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-62-revealing-structure-in-movement-variability"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.47174"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-62-revealing-structure-in-movement-variability</id>
+    <updated>2026-12-29T18:54:39+00:00</updated>
+    <summary type="html">&lt;p&gt;This study analyzes 3D motion capture data from 31 participants performing spatial target transport tasks to structure upper-limb movement variability. By establishing a multi-metric framework combining movement plane angles, peak velocity, and velocity profile asymmetry, researchers raised target discriminative separability from 72.6% to 76.4%. The findings show that while trajectories vary predictably across directions, individual variability profiles remain highly consistent across trials.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.47174&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #neuroscience #robotics&lt;/p&gt;</summary>
   </entry>
 </feed>

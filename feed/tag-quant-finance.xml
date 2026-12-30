@@ -5,29 +5,37 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-quant-finance.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-quant-finance.xml</id>
-  <updated>2026-12-29T04:40:48.832705318+00:00</updated>
+  <updated>2026-12-30T09:27:04.741553026+00:00</updated>
   <entry>
-    <title>Data feed order flaws artificially inflate algorithmic market making backtests</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-58-when-backtests-lie-execution-assumptions"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.42444"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-58-when-backtests-lie-execution-assumptions</id>
-    <updated>2026-12-26T00:23:48+00:00</updated>
-    <summary type="html">&lt;p&gt;This study evaluates algorithmic market-making policies on 95 market-by-order (MBO) sessions of E-mini S&amp;amp;P 500 futures data. It demonstrates that standard backtest simulators misinterpret aggressing fill records printed before order removal, creating phantom fills that falsely turn negative strategies into profitable ones (e.g., from -$2.3k to +$4.8k per day). Correcting this execution model reveals that no tested passive strategy maintains a positive gross edge under true FIFO queue dynamics.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.42444&quot;&gt;arXiv Quantitative Finance (q-fin.ST, q-fin.MF, q-fin.TR, q-fin.EC)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #quant-finance #ml-theory&lt;/p&gt;</summary>
+    <title>Non-Markovian linear path feature parameterization solves stochastic control problems directly</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-23-stochastic-control-without-dynamic-programming"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.47177"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-23-stochastic-control-without-dynamic-programming</id>
+    <updated>2026-12-29T18:56:14+00:00</updated>
+    <summary type="html">&lt;p&gt;This study introduces a non-Markovian stochastic control formulation that parameterizes process trajectories directly via linear combinations of exogenous path features. By proving asymptotic optimality over dense feature subspaces, the framework reformulates optimal steering into a convex optimization problem. Convex forward-backward splitting yields an explicit $\mathcal{O}(\varepsilon^{-1})$ convergence rate for smooth running and terminal costs without constructing dynamic programming equations.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.47177&quot;&gt;arXiv Analysis, PDEs &amp;amp; Probability (AP, PR, NA, OC)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #optimization #quant-finance #reinforcement-learning&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Sign-guided Lasso reduces false sign assignment in correlated factor regressions</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-48-a-sign-guided-lasso-for"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.42943"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-48-a-sign-guided-lasso-for</id>
-    <updated>2026-12-26T17:21:54+00:00</updated>
-    <summary type="html">&lt;p&gt;The authors introduce the sign-guided Lasso to estimate asset returns on correlated factor models in short sample sizes. The method uses a pooling gate across asset clusters to impose directional sign constraints when evidence is strong and zero constraints when weak, followed by a sparse-group Lasso refit. Exact Gaussian risk calculations and ETF empirical backtests demonstrate that single-factor heuristics assign wrong signs in 58% of conflicting cases compared to 0.06% for the proposed gate.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.42943&quot;&gt;arXiv Quantitative Finance (q-fin.ST, q-fin.MF, q-fin.TR, q-fin.EC)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #quant-finance #econometrics&lt;/p&gt;</summary>
+    <title>TickSSM 4 Improves Financial Microstructure Forecasting With Bounded Oscillatory Architecture</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-48-tickssm-4-bounded-drive-oscillatory"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.47039"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-48-tickssm-4-bounded-drive-oscillatory</id>
+    <updated>2026-12-29T17:49:21+00:00</updated>
+    <summary type="html">&lt;p&gt;TickSSM 4 integrates a scale-invariant 10-level limit order book spatial encoder with a bounded-drive oscillatory block and Log-HAR anchoring. The model guarantees bounded state norms under unseen assets, reducing peak state norm by 10.1x. Across out-of-sample financial datasets, TickSSM 4 Base achieved positive 60s net-of-spread PnL under extreme market stress where standard baselines failed.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.47039&quot;&gt;arXiv Quantitative Finance (q-fin.ST, q-fin.MF, q-fin.TR, q-fin.EC)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #quant-finance #ml-theory&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Identity-based state-conditional models improve Uniswap v3 order flow forecasts</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-68-state-conditional-trading-behavior-across"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.41768"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-68-state-conditional-trading-behavior-across</id>
-    <updated>2026-12-25T04:55:26+00:00</updated>
-    <summary type="html">&lt;p&gt;This study models Uniswap v3 swap order flow by incorporating address-level identity features and market states. Two state-conditional models—one using a shared response to lagged market state and another using a latent class model—were evaluated against standard baselines. The latent class model improved held-out log scores by 0.108 nats per swap, demonstrating that trader identities exhibit distinct conditional behavior.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.41768&quot;&gt;arXiv Quantitative Finance (q-fin.ST, q-fin.MF, q-fin.TR, q-fin.EC)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #quant-finance&lt;/p&gt;</summary>
+    <title>Open embedding model outperforms standard industry codes for peer search</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-58-companysim-beyond-industry-taxonomies-with"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.46667"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-58-companysim-beyond-industry-taxonomies-with</id>
+    <updated>2026-12-29T14:21:36+00:00</updated>
+    <summary type="html">&lt;p&gt;This paper presents CompanySim, an open-weight 8B parameter embedding model designed to retrieve economically comparable companies beyond fixed industry codes. By training on a joint objective of compensation peers, descriptions in English and German, and classification taxonomies, the model avoids accuracy degradation from industry-only signals. CompanySim boosted compensation-peer NDCG@10 from 21.9% to 35.5% on US firm benchmarks and outperformed baseline models on M&amp;amp;A peer retrieval and return comovement.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.46667&quot;&gt;arXiv Quantitative Finance (q-fin.ST, q-fin.MF, q-fin.TR, q-fin.EC)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #quant-finance #rag #llm&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Cumulant analysis explains multibranch multifractal spectra folding in heterogeneous time series</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-68-multibranch-multifractal-spectra-in-heterogeneous"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.46322"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-68-multibranch-multifractal-spectra-in-heterogeneous</id>
+    <updated>2026-12-29T10:03:07+00:00</updated>
+    <summary type="html">&lt;p&gt;This study investigates how multibranch spectra form in Multifractal Detrended Fluctuation Analysis (MFDFA) due to scale-dependent fluctuation distributions. By analyzing logarithmic cumulants, the authors show that homogeneous series exhibit linear scale dependence and single-branched spectra, whereas heterogeneous series exhibit non-linear scale variations and multi-branched spectra. Empirical validation on Nifty Bank index returns confirms that lower-order cumulants effectively approximate folded spectral branches during high-volatility periods.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.46322&quot;&gt;arXiv Quantitative Finance (q-fin.ST, q-fin.MF, q-fin.TR, q-fin.EC)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #quant-finance #econometrics&lt;/p&gt;</summary>
   </entry>
 </feed>

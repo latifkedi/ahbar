@@ -5,45 +5,29 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-formal-proofs.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-formal-proofs.xml</id>
-  <updated>2026-12-29T04:40:48.832705318+00:00</updated>
+  <updated>2026-12-30T09:27:04.741553026+00:00</updated>
   <entry>
-    <title>Hybrid grounded arithmetic unifies constructive reasoning with set theory and dependent types</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-33-grounded-arithmetic-coexists-with-classical"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.42469"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-33-grounded-arithmetic-coexists-with-classical</id>
-    <updated>2026-12-26T01:47:03+00:00</updated>
-    <summary type="html">&lt;p&gt;This paper presents Hybrid Grounded Arithmetic (HGA), a unified formal calculus integrating paracomplete proof-grounded arithmetic with classical ZFC set theory and Martin-Löf dependent type theory. HGA embeds ZFC theorems via coded formulas and interprets dependent product and sum types while preserving arithmetic consistency under an inaccessible limit cardinal model hypothesis. A secondary computable extensions framework shows that proof-grounding can be retained when strict rule-implications are added over constant tables.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.42469&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #logic #compilers #formal-proofs&lt;/p&gt;</summary>
+    <title>Majorization proof establishes LPT bounds under round-robin constraints</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-43-balancing-a-decreasing-sequence-under"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.46879"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-43-balancing-a-decreasing-sequence-under</id>
+    <updated>2026-12-29T16:17:49+00:00</updated>
+    <summary type="html">&lt;p&gt;This work proves that Graham&amp;apos;s LPT allocation rule majorizes the round-robin constrained greedy rule (RLPT/LD) after every item for any number of players $n$. The concise proof utilizes an invariant state relation tracking elements across consecutive blocks of items. The paper proves RLPT is the worst-performing algorithm among a broad class of quota-respecting rules and solves bounds for block-spread profiles while disproving a conjecture by Diaz.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.46879&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #decision-theory #algorithms #combinatorics #formal-proofs&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>AI-assisted Lean 4 framework automates proof completion for floating-point hardware</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-43-hybrid-formal-verification-of-floating"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.42169"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-43-hybrid-formal-verification-of-floating</id>
-    <updated>2026-12-25T14:17:17+00:00</updated>
-    <summary type="html">&lt;p&gt;The authors present a modernized hybrid verification methodology that combines bit-level model checking with interactive theorem proving in Lean 4 to verify IEEE-754 floating-point hardware designs. The approach stages artificial intelligence models to automatically complete the complex real-number mathematical proofs required for functional correctness. The methodology was demonstrated by verifying the formal correctness of a floating-point square root hardware design from RTL.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.42169&quot;&gt;arXiv CS (Formal Languages, Logic &amp;amp; Verification)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #logic #formal-proofs&lt;/p&gt;</summary>
+    <title>Policy-bound vault mandate constrains autonomous agent spending on-chain</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-17-policy-bound-mandates-for-autonomous"/>
+    <link rel="related" href="https://ethresear.ch/t/policy-bound-mandates-for-autonomous-agents-commitment-backed-spend-caps-payee-bound-allowlists-and-epoch-kill-switches/26575"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-17-policy-bound-mandates-for-autonomous</id>
+    <updated>2026-12-29T13:01:37+00:00</updated>
+    <summary type="html">&lt;p&gt;This work introduces a smart contract vault mechanism enforcing commitment-backed spending bounds for AI agents. The design maintains policy caps, counterparty allowlists, and immediate epoch revocation mechanisms without storing confidential policy variables in public contract storage. On-chain validation guarantees spending limits are enforced even if the agent&amp;apos;s private keys are compromised.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/policy-bound-mandates-for-autonomous-agents-commitment-backed-spend-caps-payee-bound-allowlists-and-epoch-kill-switches/26575&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #infosec #typescript #formal-proofs&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Hardened Secp256k1 ECDSA and Batch-PLUME Nullifiers Formally Verified in Gnark</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-77-cve-hardened-101k-r1cs-secp256k1"/>
-    <link rel="related" href="https://ethresear.ch/t/cve-hardened-101k-r1cs-secp256k1-ecdsa-and-poseidon2-glv-rlc-batch-plume-k-8-in-2-21-plonk-fft-on-bn254-in-gnark-lean-4/26568"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-77-cve-hardened-101k-r1cs-secp256k1</id>
-    <updated>2026-12-28T10:11:19+00:00</updated>
-    <summary type="html">&lt;p&gt;This work releases an MIT-licensed implementation of hardened secp256k1 ECDSA and Poseidon2 GLV-RLC Batch-PLUME nullifiers in gnark, verified with Lean 4 formal proofs. The hardening remedies critical vulnerabilities (CVE-2025-57801 and GHSA-7fx8-hmgc-82jp) while keeping circuits inside reduced FFT domains. It also implements a universal 5-curve $j=0$ Hash-to-Curve gadget using a kernel-shifted Velu 3-isogeny.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/cve-hardened-101k-r1cs-secp256k1-ecdsa-and-poseidon2-glv-rlc-batch-plume-k-8-in-2-21-plonk-fft-on-bn254-in-gnark-lean-4/26568&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #formal-proofs #cryptography&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Level Synchronized Tree Automata Automate Quantum Protocol Verification</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-84-verifying-repeat-until-success-protocols"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.42239"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-84-verifying-repeat-until-success-protocols</id>
-    <updated>2026-12-25T15:50:30+00:00</updated>
-    <summary type="html">&lt;p&gt;This paper presents an automated verification framework for Repeat-until-Success (RUS) quantum protocols using level-synchronized tree automata (LSTAs). The authors formalize sets of quantum states as tree languages where choice-sequence semantics enable relational verification across infinite state spaces. A three-test theorem is proved, reducing protocol functional correctness verification to testing a finite set of inputs and enabling automated invariant synthesis.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.42239&quot;&gt;arXiv CS (Formal Languages, Logic &amp;amp; Verification)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #logic #quantum-computing #formal-proofs&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>EIP-7702 and Groth16 Proofs Enable Anonymous Sponsored ERC20 Stealth Sweeps</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-29&amp;item=2026-12-29-87-sponsored-eip-7702-stealth-sweeps"/>
-    <link rel="related" href="https://ethresear.ch/t/sponsored-eip-7702-stealth-sweeps-with-an-optional-groth16-proof-of-innocence/26561"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-29-87-sponsored-eip-7702-stealth-sweeps</id>
-    <updated>2026-12-27T18:41:35+00:00</updated>
-    <summary type="html">&lt;p&gt;This work introduces StealthSweepPOI7702, a smart contract proof-of-concept for clearing ERC-20 assets from temporary stealth addresses without revealing the owner&amp;apos;s funding link or main identity. By leveraging EIP-7702 account delegation and EIP-712 offline signatures, a third-party sponsor submits transactions and pays ETH gas fees. To protect against malicious actors while maintaining privacy, the system optionally integrates a Groth16 zero-knowledge Proof of Innocence (POI) using the 0xbow Privacy Pools withdrawal circuit to verify membership in an approved association set.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/sponsored-eip-7702-stealth-sweeps-with-an-optional-groth16-proof-of-innocence/26561&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #post-quantum #formal-proofs #cryptography&lt;/p&gt;</summary>
+    <title>Collision-Map CFTP Achieves Exact Sampling at Target Probability Scale</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-83-exact-probability-powering-from-samples"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.47133"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-83-exact-probability-powering-from-samples</id>
+    <updated>2026-12-29T18:33:56+00:00</updated>
+    <summary type="html">&lt;p&gt;This study introduces Collision-map CFTP, an algorithm that draws exact samples proportional to $p_i^k$ for unknown discrete distributions without requiring explicit probability evaluation. The method constructs a random map using the first $k$-fold collision and preceding outcomes, composing independent maps backward in time via Coupling From The Past. The expected sample complexity matches the fundamental lower bound derived from expected $k$-fold collision waiting times up to a factor depending only on $k$, and all theorems are verified in Lean 4.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.47133&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #algorithms #formal-proofs #probability-stats&lt;/p&gt;</summary>
   </entry>
 </feed>
