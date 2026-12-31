@@ -5,29 +5,29 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-bioinformatics.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-bioinformatics.xml</id>
-  <updated>2026-12-30T09:27:04.741553026+00:00</updated>
+  <updated>2026-12-31T06:38:29.602284177+00:00</updated>
   <entry>
-    <title>triMGE framework classifies phage-plasmids using alignment-free k-mer frequency features</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-26-trimge-multiclass-prediction-of-mobile"/>
-    <link rel="related" href="https://www.biorxiv.org/content/10.64898/2026.12.18.775205v1?rss=1"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-26-trimge-multiclass-prediction-of-mobile</id>
-    <updated>2026-12-29T00:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;Researchers introduced triMGE, a machine learning tool that classifies mobile genetic elements into three distinct groups: phages, plasmids, and phage-plasmids. Utilizing nucleotide 5-mer frequencies without computationally expensive gene prediction, the support vector machine classifier achieved 91.4% accuracy on benchmark sequences. The tool also effectively sorts phage-plasmids into 15 specific biological sub-types based on sequence patterns.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.biorxiv.org/content/10.64898/2026.12.18.775205v1?rss=1&quot;&gt;bioRxiv Bioinformatics Preprints&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #bioinformatics&lt;/p&gt;</summary>
+    <title>mitoCollab: a collaborative platform for proofreading mitochondria in volume electron microscopy with AI assistance</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-06-mitocollab-a-collaborative-platform-for"/>
+    <link rel="related" href="https://www.biorxiv.org/content/10.64898/2026.12.18.775222v1?rss=1"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-06-mitocollab-a-collaborative-platform-for</id>
+    <updated>2026-12-30T00:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;Quantitative analysis of mitochondria in volume electron microscopy (EM) needs an accurate 3D label for every mitochondrion. Automatic segmentation still makes many errors on mitochondria with complex shapes or close contacts, so the labels must be proofread by people.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.biorxiv.org/content/10.64898/2026.12.18.775222v1?rss=1&quot;&gt;bioRxiv Bioinformatics Preprints&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #bioinformatics #neuroscience&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Phylo-Framework Unifies B-Cell Lineage Reconstruction and Inspection Tools</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-06-phylo-framework-a-web-platform"/>
-    <link rel="related" href="https://www.biorxiv.org/content/10.64898/2026.12.18.775197v1?rss=1"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-06-phylo-framework-a-web-platform</id>
-    <updated>2026-12-29T00:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;Phylo-Framework is a containerized web platform that integrates four B-cell receptor lineage reconstruction tools: GCtree, ClonalTree, Dowser, and BrepPhylo. Built with Docker Compose, the platform allows users to upload repertoire data once, standardizes inputs, manages task queues, and visualizes phylogenetic trees in a single interface. Experiments across 12 dataset-method configurations confirmed that generated trees match standalone runs in topology and branch lengths within $10^{-6}$ numerical tolerance, with zero false passes on malformed data.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.biorxiv.org/content/10.64898/2026.12.18.775197v1?rss=1&quot;&gt;bioRxiv Bioinformatics Preprints&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #bioinformatics #topology&lt;/p&gt;</summary>
+    <title>PA-ConST framework improves virtual spatial transcriptomics accuracy and calibration</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-16-pa-const-predictability-aware-gradient"/>
+    <link rel="related" href="https://www.biorxiv.org/content/10.64898/2026.12.25.776771v1?rss=1"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-16-pa-const-predictability-aware-gradient</id>
+    <updated>2026-12-30T00:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;PA-ConST addresses negative transfer and unreliable uncertainty bounds in predicting spatial gene expression from H&amp;amp;E histology images. The framework incorporates training-fold GMRF-EPS estimation, straight-through gradient gating, and morphology-localized conformal calibration. Benchmarking across 61 whole-slide sections demonstrates improved cross-patient transcript correlation when scaling to large vision foundation models.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.biorxiv.org/content/10.64898/2026.12.25.776771v1?rss=1&quot;&gt;bioRxiv Bioinformatics Preprints&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #bioinformatics #python&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Pyntegrate enables scalable out-of-core multi-omic sequencing data integration</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-16-pyntegrate-a-scalable-python-framework"/>
-    <link rel="related" href="https://www.biorxiv.org/content/10.64898/2026.12.18.775207v1?rss=1"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-16-pyntegrate-a-scalable-python-framework</id>
-    <updated>2026-12-29T00:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;Pyntegrate is an open-source Python framework designed for scalable, integrated analysis of RNA-seq, ChIP-seq, and ATAC-seq data using memory-mapped arrays for out-of-core computation. Re-analysis of a published human multi-omic dataset successfully reproduced key biological findings while reducing processing runtime from hours to minutes on a standard workstation.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.biorxiv.org/content/10.64898/2026.12.18.775207v1?rss=1&quot;&gt;bioRxiv Bioinformatics Preprints&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #bioinformatics #python #genomics-proteins&lt;/p&gt;</summary>
+    <title>tclock Tool Quantifies Transcriptional Timing Shifts at Donor Level</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-26-tclock-donor-level-inference-for"/>
+    <link rel="related" href="https://www.biorxiv.org/content/10.64898/2026.12.28.777173v1?rss=1"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-26-tclock-donor-level-inference-for</id>
+    <updated>2026-12-30T00:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;The Python tool tclock estimates timing shifts in bulk RNA-seq data by placing paired control and perturbed donor samples onto a shared reference time course. Using a donor-level interval and an exact statistical test, it avoids false positives caused by treating paired samples as independent. In validation testing, tclock correctly recovered artificial time offsets and detected a 2.8-hour delay in monocytes exposed to a hypoxia mimetic ($P = 0.016$).&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.biorxiv.org/content/10.64898/2026.12.28.777173v1?rss=1&quot;&gt;bioRxiv Bioinformatics Preprints&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #bioinformatics #python&lt;/p&gt;</summary>
   </entry>
 </feed>

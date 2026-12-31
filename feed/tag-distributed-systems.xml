@@ -5,37 +5,13 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-distributed-systems.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-distributed-systems.xml</id>
-  <updated>2026-12-30T09:27:04.741553026+00:00</updated>
+  <updated>2026-12-31T06:38:29.602284177+00:00</updated>
   <entry>
-    <title>ARISE Framework Enables Efficient Infrastructure Sharing for AI-RAN Workloads</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-82-arise-ai-ran-infrastructure-sharing"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.47152"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-82-arise-ai-ran-infrastructure-sharing</id>
-    <updated>2026-12-29T18:45:40+00:00</updated>
-    <summary type="html">&lt;p&gt;ARISE addresses the tension between radio access network (RAN) reliability and AI resource utilization by introducing a full-stack resource management framework for edge clusters. The system incorporates modular lifecycle orchestration, isolation-aware fine-grained GPU multiplexing, and a near-optimal energy-efficient allocation algorithm. Experimental evaluation on a private 5G testbed with commercial radios shows that ARISE expands co-located LLM KV cache size by $6.3\times$ and supports 64 concurrent inference users without degrading RAN performance, while cutting power usage by $28$--$44\%$.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.47152&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #distributed-systems #networking #llm&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Parallel Jellyfish Merkle Tree Cuts Blockchain State Root Commit Time</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-07-parallel-jellyfish-merkle-tree-construction"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.47003"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-07-parallel-jellyfish-merkle-tree-construction</id>
-    <updated>2026-12-29T17:31:46+00:00</updated>
-    <summary type="html">&lt;p&gt;This paper presents the parallel Jellyfish Merkle Tree (pJMT), a root-construction engine designed to remove state Merkleization bottlenecks in blockchain execution. By parallelizing batched updates up to a configurable cutoff depth $d$, pJMT generates up to $16^d$ independent subtrees and distributes state storage across 16 database shards. Evaluated on 25,000 Ethereum mainnet blocks, pJMT constructed Merkle roots $41.1\times$ faster than Reth&amp;apos;s sequential MPT and $13.8\times$ faster than a sequential JMT, reducing total end-to-end block processing time by $3.18\times$.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.47003&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #distributed-systems #cryptography #databases #consensus&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Decentralization Framework Explores Knowledge Incentives and Resource Delegation Bounds</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-28-sok-economics-for-decentralization"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.45046"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-28-sok-economics-for-decentralization</id>
-    <updated>2026-12-28T15:51:01+00:00</updated>
-    <summary type="html">&lt;p&gt;This study analyzes institutional decentralization where knowledge distribution, action incentives, and control rights are co-determined. Using mechanism design and organizational economics, the paper maps trade-offs in blockchain networks, data exchanges, and decentralized AI systems. The results show how access to order flow, data arrival sequencing, and challenge markets dictate where market power concentrates.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.45046&quot;&gt;arXiv Economics (econ.EM, econ.GN, econ.TH)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #decision-theory #ml-theory #cryptography #distributed-systems&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Linux distributions release multiple security updates for core packages</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-45-security-updates-for-monday"/>
-    <link rel="related" href="https://lwn.net/Articles/1116733/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-45-security-updates-for-monday</id>
-    <updated>2026-12-28T14:12:43+00:00</updated>
-    <summary type="html">&lt;p&gt;Multiple Linux distributions including AlmaLinux, Debian, Fedora, Mageia, Slackware, SUSE, and Ubuntu have issued security updates for various system packages and libraries.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1116733/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #python #distributed-systems #infosec&lt;/p&gt;</summary>
+    <title>Intel-AMX-Ozaki-FP64 Accelerates Double-Precision Matrix Computation via INT8 Hardware Units</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-33-boosting-fp64-linear-algebra-on"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.49098"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-33-boosting-fp64-linear-algebra-on</id>
+    <updated>2026-12-30T18:46:11+00:00</updated>
+    <summary type="html">&lt;p&gt;The authors present Intel-AMX-Ozaki-FP64, a library that adapts the Ozaki-II scheme to compute double-precision (FP64) matrix operations on Intel AMX INT8 hardware. By fusing Barrett modular reduction in assembly on AVX-512 units alongside AMX execution and applying cache-aware blocking, the implementation reduces overhead and memory bottlenecks. Real DGEMM achieves 12.99 TFLOPS (3.21x over oneMKL) and complex ZGEMM reaches 22.86 TFLOPS (5.05x) on two Xeon 6548Y+ processors.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49098&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #distributed-systems&lt;/p&gt;</summary>
   </entry>
 </feed>

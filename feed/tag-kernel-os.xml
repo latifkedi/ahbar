@@ -5,29 +5,29 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-kernel-os.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-kernel-os.xml</id>
-  <updated>2026-12-30T09:27:04.741553026+00:00</updated>
+  <updated>2026-12-31T06:38:29.602284177+00:00</updated>
   <entry>
-    <title>KVM Forum 2026 highlights in-place memory conversion for confidential VMs</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-25-in-place-memory-conversion-for"/>
-    <link rel="related" href="https://lwn.net/Articles/1113887/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-25-in-place-memory-conversion-for</id>
-    <updated>2026-12-29T14:20:37+00:00</updated>
-    <summary type="html">&lt;p&gt;This technical article summarizes KVM Forum 2026 presentations on in-place page state conversion between private and shared memory for confidential virtual machines. It details kernel state-tracking implementations and ongoing efforts in QEMU software integration.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1113887/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os&lt;/p&gt;</summary>
+    <title>Three stable kernels for Wednesday</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-55-three-stable-kernels-for-wednesday"/>
+    <link rel="related" href="https://lwn.net/Articles/1117028/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-55-three-stable-kernels-for-wednesday</id>
+    <updated>2026-12-30T13:59:55+00:00</updated>
+    <summary type="html">&lt;p&gt;Greg Kroah-Hartman has announced the release of the 6.12.124 , 6.6.167 , and 6.1.197 stable kernels. He has also explained why there was no -rc announcement ahead of their release: I was trying to take it a bit easy over the holiday break, but the constant &amp;quot;why isn&amp;apos;t this CVE fix in this older LTS kernel release yet&amp;quot; emails finally wore me down.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1117028/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Linux Distributions Patch Vulnerabilities Across Core Enterprise System Packages</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-35-security-updates-for-tuesday"/>
-    <link rel="related" href="https://lwn.net/Articles/1116900/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-35-security-updates-for-tuesday</id>
-    <updated>2026-12-29T14:10:09+00:00</updated>
-    <summary type="html">&lt;p&gt;Debian, Fedora, Mageia, Red Hat, SUSE, and Ubuntu have released official security advisories and software patches for multiple core packages.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1116900/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #python #infosec&lt;/p&gt;</summary>
+    <title>Security updates for Wednesday</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-65-security-updates-for-wednesday"/>
+    <link rel="related" href="https://lwn.net/Articles/1117027/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-65-security-updates-for-wednesday</id>
+    <updated>2026-12-30T13:50:41+00:00</updated>
+    <summary type="html">&lt;p&gt;Security updates have been issued by Debian (exim4, ruby-mustache, and samba), Fedora (baresip, buildstream, libdigidocpp, libre, perl-Cache-Cache, proftpd, prometheus-podman-exporter, prosody, qdigidoc, relval, and seamonkey), Gentoo (glibc), Mageia (aide, armagetron, graphicsmagick, imagemagick, oath-toolkit, openssl, plexus-utils, webkit2, and zoneminder), Slackware (glibc and openssh), SUSE (blosc2-devel…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1117027/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #python&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Linux distributions release multiple security updates for core packages</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-45-security-updates-for-monday"/>
-    <link rel="related" href="https://lwn.net/Articles/1116733/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-45-security-updates-for-monday</id>
-    <updated>2026-12-28T14:12:43+00:00</updated>
-    <summary type="html">&lt;p&gt;Multiple Linux distributions including AlmaLinux, Debian, Fedora, Mageia, Slackware, SUSE, and Ubuntu have issued security updates for various system packages and libraries.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1116733/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #python #distributed-systems #infosec&lt;/p&gt;</summary>
+    <title>Paperless-ngx advances automated open-source document management</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-45-paperless-ngx-a-document-management"/>
+    <link rel="related" href="https://lwn.net/Articles/1107829/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-45-paperless-ngx-a-document-management</id>
+    <updated>2026-12-30T14:55:28+00:00</updated>
+    <summary type="html">&lt;p&gt;Paperless-ngx provides an open-source document management platform for converting physical documents into indexed digital archives. It integrates optical character recognition (OCR), automated tagging, full-text search, and event-based workflow automation. The system enables bulk ingestion of scanned documents with minimal human intervention.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1107829/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #open-source&lt;/p&gt;</summary>
   </entry>
 </feed>

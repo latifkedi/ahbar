@@ -5,45 +5,69 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-llm.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-llm.xml</id>
-  <updated>2026-12-30T09:27:04.741553026+00:00</updated>
+  <updated>2026-12-31T06:38:29.602284177+00:00</updated>
   <entry>
-    <title>LLM Code Execution Directly Generates Physically Consistent Video Pixels</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-02-pixelworld-physically-consistent-video-generation"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.47147"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-02-pixelworld-physically-consistent-video-generation</id>
-    <updated>2026-12-28T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;PixelWorld replaces external physics engines and diffusion models by prompting LLMs to write and execute Python code that directly computes physical dynamics and outputs raw RGB frames. Evaluated across 9 benchmarks covering physical video, embodied video, and image tasks, the framework uses models such as GPT-6.3-Astra and GPT-6.2-Sol to eliminate 3D geometry distortion and motion alteration. The system outperforms diffusion and hybrid baselines on primary metrics, maintaining high physical consistency even without visual tokens.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.47147&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #python #computer-vision #llm&lt;/p&gt;</summary>
+    <title>Guide Explains Large Language Model Operations Intuitively</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-12-how-llms-work-an-intuitive"/>
+    <link rel="related" href="https://www.jonathanlhuang.com/llms/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-12-how-llms-work-an-intuitive</id>
+    <updated>2026-12-30T16:38:29Z</updated>
+    <summary type="html">&lt;p&gt;An intuitive and visual guide detailing the inner workings of Large Language Models. No additional technical text is provided in the source record.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.jonathanlhuang.com/llms/&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>LLM agents improve performance by directly editing model weights</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-12-when-agents-can-rewrite-model"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.44245"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-12-when-agents-can-rewrite-model</id>
-    <updated>2026-12-27T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;This study demonstrates that modern LLM agents can edit model weights directly without gradients to fix bugs, optimize architectures, and enforce formatting constraints. GPT-6.3 achieved 95.6% mean compliance across five output rules and recovered 78.2% of lost performance in damaged RL runs. Additionally, targeted edits of approximately one thousand weights in an 800M model eliminated post-answer restart loops.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.44245&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #agents #llm&lt;/p&gt;</summary>
+    <title>AGAM introduces alignment-gated momentum to optimize deep learning training</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-42-agam-alignment-gated-momentum-for"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.49043"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-42-agam-alignment-gated-momentum-for</id>
+    <updated>2026-12-30T18:25:05+00:00</updated>
+    <summary type="html">&lt;p&gt;AGAM introduces a state-preserving gating mechanism designed to address gradient misalignment caused by changing loss geometry and mini-batch noise. The method transiently attenuates historical momentum contributions via a tensor-wise, alignment-adaptive gating coefficient without adding extra hyperparameters. Empirical evaluations across ResNet classification, MAE ViT pre-training, and LLM fine-tuning show consistent improvements over baseline optimizers.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49043&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #optimization #llm&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>ARISE Framework Enables Efficient Infrastructure Sharing for AI-RAN Workloads</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-82-arise-ai-ran-infrastructure-sharing"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.47152"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-82-arise-ai-ran-infrastructure-sharing</id>
-    <updated>2026-12-29T18:45:40+00:00</updated>
-    <summary type="html">&lt;p&gt;ARISE addresses the tension between radio access network (RAN) reliability and AI resource utilization by introducing a full-stack resource management framework for edge clusters. The system incorporates modular lifecycle orchestration, isolation-aware fine-grained GPU multiplexing, and a near-optimal energy-efficient allocation algorithm. Experimental evaluation on a private 5G testbed with commercial radios shows that ARISE expands co-located LLM KV cache size by $6.3\times$ and supports 64 concurrent inference users without degrading RAN performance, while cutting power usage by $28$--$44\%$.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.47152&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #distributed-systems #networking #llm&lt;/p&gt;</summary>
+    <title>When Labels Are Scarce: Synthetic Supervision for Financial Text Analysis</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-72-when-labels-are-scarce-synthetic"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.48738"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-72-when-labels-are-scarce-synthetic</id>
+    <updated>2026-12-30T16:07:57+00:00</updated>
+    <summary type="html">&lt;p&gt;We examine whether synthetic training data can help researchers construct economically informative measures from financial text when human-labelled data are scarce, costly to obtain, or proprietary. We develop a generate-tag-consensus procedure that uses generative language models to construct labelled financial text across six classification tasks.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.48738&quot;&gt;arXiv Statistical Machine Learning (stat.ML)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #llm #quant-finance&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Open embedding model outperforms standard industry codes for peer search</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-58-companysim-beyond-industry-taxonomies-with"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.46667"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-58-companysim-beyond-industry-taxonomies-with</id>
-    <updated>2026-12-29T14:21:36+00:00</updated>
-    <summary type="html">&lt;p&gt;This paper presents CompanySim, an open-weight 8B parameter embedding model designed to retrieve economically comparable companies beyond fixed industry codes. By training on a joint objective of compensation peers, descriptions in English and German, and classification taxonomies, the model avoids accuracy degradation from industry-only signals. CompanySim boosted compensation-peer NDCG@10 from 21.9% to 35.5% on US firm benchmarks and outperformed baseline models on M&amp;amp;A peer retrieval and return comovement.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.46667&quot;&gt;arXiv Quantitative Finance (q-fin.ST, q-fin.MF, q-fin.TR, q-fin.EC)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #quant-finance #rag #llm&lt;/p&gt;</summary>
+    <title>UniCoMark co-design achieves robust multi-bit LLM watermarking without quality loss</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-17-unicomark-unbiased-and-robust-multi"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.48677"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-17-unicomark-unbiased-and-robust-multi</id>
+    <updated>2026-12-30T15:38:37+00:00</updated>
+    <summary type="html">&lt;p&gt;UniCoMark introduces a co-designed multi-bit watermarking framework for large language models that couples linear coding soft-information decoding with an optimal transport sampling rule. The design enforces an unbiasedness constraint to protect generation quality while establishing rigorous recovery bounds. Experiments show UniCoMark reaches 94.9% accuracy on 32-bit payloads over 256 tokens and maintains over 87% accuracy under severe editing attacks.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.48677&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #llm&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Machine-Checkable Rule Verification Replaces Allowlists in Execution Platforms</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-87-the-3-party-problem"/>
-    <link rel="related" href="https://ethresear.ch/t/the-3-party-problem/26578"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-87-the-3-party-problem</id>
-    <updated>2026-12-30T09:09:29+00:00</updated>
-    <summary type="html">&lt;p&gt;This post proposes replacing manual allowlists and risky execution in multi-party smart contract platforms with machine-checkable rule verifications. Platforms specify declarative rules and execution environment parameters as cryptographic hashes. Developers then submit light, independent proofs of code compliance that can be verified automatically in seconds prior to execution.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/the-3-party-problem/26578&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #agents #llm #smart-contracts&lt;/p&gt;</summary>
+    <title>SafetyFusion Blocks Indic Language Jailbreaks via Soft Prompts and Routing</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-27-contrastive-strategy-geometry-soft-prompt"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.48416"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-27-contrastive-strategy-geometry-soft-prompt</id>
+    <updated>2026-12-30T13:13:58+00:00</updated>
+    <summary type="html">&lt;p&gt;SafetyFusion introduces a defense framework for Indic language jailbreaks using a Contrastive Safety Encoder, soft-prompt projection, and fail-closed routing. The system achieves a perfect 1.00 Safety Score on the LingualSafety benchmark with a 99.44% harmful reasoning classification rate. However, it exhibits a high over-refusal rate of 70.93% due to retrieval bleed, missing router tags, and benign classification priors.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.48416&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #ml-theory #llm&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>What the Trading Desk Knows: Knowledge and Practice Gaps in LLM Option Valuation</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-78-what-the-trading-desk-knows"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.47398"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-78-what-the-trading-desk-knows</id>
+    <updated>2026-12-29T21:52:23+00:00</updated>
+    <summary type="html">&lt;p&gt;Adding a reference document to the prompt is a common way to fix a language model&amp;apos;s errors on technical calculations. We ask what such a document must contain to help.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.47398&quot;&gt;arXiv Quantitative Finance (q-fin.ST, q-fin.MF, q-fin.TR, q-fin.EC)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #quant-finance #ml-theory #llm&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>NL2QConfig: Translating Non-Functional Requirements into Quantum Settings</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-64-nl2qconfig-translating-non-functional-requirements"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.48808"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-64-nl2qconfig-translating-non-functional-requirements</id>
+    <updated>2026-12-30T16:37:25+00:00</updated>
+    <summary type="html">&lt;p&gt;Quantum programs can execute successfully yet consume unnecessary resources or deliver insufficient sampling precision. As large language models (LLMs) increasingly assist quantum software development, can they translate human priorities into appropriate execution settings?&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.48808&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #software-architecture #compilers #llm&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>The Price of Proof: A Pilot Study of API Cost and Verifier Acceptance in LLM Generation of Formally Verified Code</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-83-the-price-of-proof-a"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.49132"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-83-the-price-of-proof-a</id>
+    <updated>2026-12-30T18:54:52+00:00</updated>
+    <summary type="html">&lt;p&gt;Formal verification gives LLM-generated code something rare: machine-checked evidence that the code satisfies a fixed specification. A family of benchmarks now reports how often models earn that evidence.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49132&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #software-architecture #formal-proofs #llm&lt;/p&gt;</summary>
   </entry>
 </feed>

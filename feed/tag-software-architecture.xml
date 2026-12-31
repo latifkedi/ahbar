@@ -5,13 +5,37 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-software-architecture.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-software-architecture.xml</id>
-  <updated>2026-12-30T09:27:04.741553026+00:00</updated>
+  <updated>2026-12-31T06:38:29.602284177+00:00</updated>
   <entry>
-    <title>Clew predicts independent compiler flag effects to shrink binary code sizes</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-71-clew-using-predicted-flag-effects"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.47047"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-71-clew-using-predicted-flag-effects</id>
-    <updated>2026-12-29T17:53:42+00:00</updated>
-    <summary type="html">&lt;p&gt;Researchers presented Clew, an automated compiler flag selector for GCC designed to minimize compiled binary size. Clew assumes near-additive effects of individual flag modifications relative to the `-Oz` baseline, selecting flag configurations independently without requiring iterative program builds. Across 91 C programs, Clew generated code 1.03% smaller than `-Oz` on the first build attempt, outperforming ten existing machine-learning selector models that averaged worse results than baseline `-Oz`.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.47047&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #ml-theory #software-architecture #optimization&lt;/p&gt;</summary>
+    <title>Chorus Review Provides Multimodal Platform to Resolve Code Review Bottlenecks</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-41-show-hn-chorus-review-multimodal"/>
+    <link rel="related" href="https://buildwithchorus.com/review"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-41-show-hn-chorus-review-multimodal</id>
+    <updated>2026-12-29T03:15:26Z</updated>
+    <summary type="html">&lt;p&gt;Chorus Review is presented as a multimodal code review tool built to alleviate developer review bottlenecks. The project provides alternative modes for reviewing code changes beyond traditional text interfaces.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://buildwithchorus.com/review&quot;&gt;Show HN (Trending Repos &amp;amp; Tools)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #trending-repo #software-architecture&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>FocusBranch 2: Fast Few-Pixel Robustness Verification on GPUs</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-61-focusbranch-2-fast-few-pixel"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.49125"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-61-focusbranch-2-fast-few-pixel</id>
+    <updated>2026-12-30T18:52:48+00:00</updated>
+    <summary type="html">&lt;p&gt;Changing a few pixels can be enough to flip an image classifier&amp;apos;s prediction. Proving that no such perturbation exists is a combinatorial problem: even for five pixels, an MNIST image has over $10^{12}$ sets of pixels to rule out.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49125&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #logic #software-architecture #combinatorics&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>NL2QConfig: Translating Non-Functional Requirements into Quantum Settings</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-64-nl2qconfig-translating-non-functional-requirements"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.48808"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-64-nl2qconfig-translating-non-functional-requirements</id>
+    <updated>2026-12-30T16:37:25+00:00</updated>
+    <summary type="html">&lt;p&gt;Quantum programs can execute successfully yet consume unnecessary resources or deliver insufficient sampling precision. As large language models (LLMs) increasingly assist quantum software development, can they translate human priorities into appropriate execution settings?&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.48808&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #software-architecture #compilers #llm&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>The Price of Proof: A Pilot Study of API Cost and Verifier Acceptance in LLM Generation of Formally Verified Code</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-83-the-price-of-proof-a"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.49132"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-83-the-price-of-proof-a</id>
+    <updated>2026-12-30T18:54:52+00:00</updated>
+    <summary type="html">&lt;p&gt;Formal verification gives LLM-generated code something rare: machine-checked evidence that the code satisfies a fixed specification. A family of benchmarks now reports how often models earn that evidence.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49132&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #software-architecture #formal-proofs #llm&lt;/p&gt;</summary>
   </entry>
 </feed>

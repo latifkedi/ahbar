@@ -5,101 +5,85 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-ml-theory.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-ml-theory.xml</id>
-  <updated>2026-12-30T09:27:04.741553026+00:00</updated>
+  <updated>2026-12-31T06:38:29.602284177+00:00</updated>
   <entry>
-    <title>Video Demonstrates Building Small Custom Language Models From Scratch</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-32-small-quirky-needy-building-language"/>
-    <link rel="related" href="https://media.ccc.de/v/40c3-3594-small-quirky-needy-building-language-models-from-scratch"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-32-small-quirky-needy-building-language</id>
-    <updated>2026-12-29T16:30:26Z</updated>
-    <summary type="html">&lt;p&gt;A educational video presentation detailing the end-to-end process of constructing custom small language models from scratch.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://media.ccc.de/v/40c3-3594-small-quirky-needy-building-language-models-from-scratch&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory&lt;/p&gt;</summary>
+    <title>FocusBranch 2: Fast Few-Pixel Robustness Verification on GPUs</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-61-focusbranch-2-fast-few-pixel"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.49125"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-61-focusbranch-2-fast-few-pixel</id>
+    <updated>2026-12-30T18:52:48+00:00</updated>
+    <summary type="html">&lt;p&gt;Changing a few pixels can be enough to flip an image classifier&amp;apos;s prediction. Proving that no such perturbation exists is a combinatorial problem: even for five pixels, an MNIST image has over $10^{12}$ sets of pixels to rule out.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49125&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #logic #software-architecture #combinatorics&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Log-Sobolev inequalities bound essential noise levels for discrete diffusion models</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-42-which-noise-levels-matter-in"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.47148"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-42-which-noise-levels-matter-in</id>
-    <updated>2026-12-29T18:44:15+00:00</updated>
-    <summary type="html">&lt;p&gt;This paper establishes theoretical guarantees for learning and sampling in discrete sequence diffusion using log-Sobolev inequalities (LSI) with constant $C$. It proves that score errors integrated over a finite band control KL divergence, with upper endpoints stopping at single-letter scales independent of sequence length. Under Gaussian convolutions and uniform replacement noise, the analysis provides optimal truncation costs and reveals that high-dimensional discrete laws couple at single-letter noise scales.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.47148&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #probability-stats #computer-vision&lt;/p&gt;</summary>
+    <title>AGAM introduces alignment-gated momentum to optimize deep learning training</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-42-agam-alignment-gated-momentum-for"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.49043"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-42-agam-alignment-gated-momentum-for</id>
+    <updated>2026-12-30T18:25:05+00:00</updated>
+    <summary type="html">&lt;p&gt;AGAM introduces a state-preserving gating mechanism designed to address gradient misalignment caused by changing loss geometry and mini-batch noise. The method transiently attenuates historical momentum contributions via a tensor-wise, alignment-adaptive gating coefficient without adding extra hyperparameters. Empirical evaluations across ResNet classification, MAE ViT pre-training, and LLM fine-tuning show consistent improvements over baseline optimizers.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49043&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #optimization #llm&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Clew predicts independent compiler flag effects to shrink binary code sizes</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-71-clew-using-predicted-flag-effects"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.47047"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-71-clew-using-predicted-flag-effects</id>
-    <updated>2026-12-29T17:53:42+00:00</updated>
-    <summary type="html">&lt;p&gt;Researchers presented Clew, an automated compiler flag selector for GCC designed to minimize compiled binary size. Clew assumes near-additive effects of individual flag modifications relative to the `-Oz` baseline, selecting flag configurations independently without requiring iterative program builds. Across 91 C programs, Clew generated code 1.03% smaller than `-Oz` on the first build attempt, outperforming ten existing machine-learning selector models that averaged worse results than baseline `-Oz`.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.47047&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #compilers #ml-theory #software-architecture #optimization&lt;/p&gt;</summary>
+    <title>Gaussian Process Covariances for the Prediction Error of Boosted Trees</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-62-gaussian-process-covariances-for-the"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.48777"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-62-gaussian-process-covariances-for-the</id>
+    <updated>2026-12-30T16:23:32+00:00</updated>
+    <summary type="html">&lt;p&gt;Gradient-boosted trees do not report how far a prediction may be from the regression function or how errors at different inputs are related. We model the error of a fitted boosted model as a Gaussian process whose mean is the boosted prediction, whose scale comes from held-out residuals after a noise variance is removed, and whose covariance shape is supplied separately.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.48777&quot;&gt;arXiv Statistical Machine Learning (stat.ML)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #quant-finance&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Theoretical analysis proves exact conditional flow matching memorization boundaries</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-72-which-interventions-leave-the-training"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.47173"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-72-which-interventions-leave-the-training</id>
-    <updated>2026-12-29T18:54:34+00:00</updated>
-    <summary type="html">&lt;p&gt;This work analyzes when modifications to exact conditional flow matching fields—such as classifier-free guidance, label noise, or compositional generation—escape training data memorization. The authors prove that fixed positive mixtures or affine combinations of two fields only alter example output frequencies without generating off-dataset endpoints unless three or more fields are combined with subtraction. They derive exact conditions under which class conjunctions yield midpoint blending and note that current neural velocity networks fail to replicate these theoretical guidance thresholds.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.47173&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #analysis-pde&lt;/p&gt;</summary>
+    <title>When Labels Are Scarce: Synthetic Supervision for Financial Text Analysis</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-72-when-labels-are-scarce-synthetic"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.48738"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-72-when-labels-are-scarce-synthetic</id>
+    <updated>2026-12-30T16:07:57+00:00</updated>
+    <summary type="html">&lt;p&gt;We examine whether synthetic training data can help researchers construct economically informative measures from financial text when human-labelled data are scarce, costly to obtain, or proprietary. We develop a generate-tag-consensus procedure that uses generative language models to construct labelled financial text across six classification tasks.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.48738&quot;&gt;arXiv Statistical Machine Learning (stat.ML)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #llm #quant-finance&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Bipartite Stochastic Block Models Outperform Tensorial Alternatives in Network Modeling</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-52-tensorial-block-models-are-typically"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.46471"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-52-tensorial-block-models-are-typically</id>
-    <updated>2026-12-29T12:06:09+00:00</updated>
-    <summary type="html">&lt;p&gt;Nonparametric Bayesian tensorial stochastic block models were compared against standard bipartite stochastic block models on 593 empirical networks using description length. Results show tensorial models are overparameterized, offering shorter descriptions in only a minority of cases. Simple bipartite stochastic block models remain preferable due to lower parameter complexity and comparable compression performance.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.46471&quot;&gt;arXiv Statistical Machine Learning (stat.ML)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #complex-systems&lt;/p&gt;</summary>
+    <title>In-context calibration enables universal motor decoding across individuals, tasks and species</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-82-in-context-calibration-enables-universal"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.49156"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-82-in-context-calibration-enables-universal</id>
+    <updated>2026-12-30T18:59:37+00:00</updated>
+    <summary type="html">&lt;p&gt;Motor decoders translate brain activity into movement, yet recorded neural populations rarely share a fixed correspondence across individuals or remain stable over time. As a result, even large pretrained motor decoders require fine-tuning or new unit embeddings whenever a subject, task or session changes.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49156&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #neuroscience #ml-theory&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Decentralization Framework Explores Knowledge Incentives and Resource Delegation Bounds</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-28-sok-economics-for-decentralization"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.45046"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-28-sok-economics-for-decentralization</id>
-    <updated>2026-12-28T15:51:01+00:00</updated>
-    <summary type="html">&lt;p&gt;This study analyzes institutional decentralization where knowledge distribution, action incentives, and control rights are co-determined. Using mechanism design and organizational economics, the paper maps trade-offs in blockchain networks, data exchanges, and decentralized AI systems. The results show how access to order flow, data arrival sequencing, and challenge markets dictate where market power concentrates.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.45046&quot;&gt;arXiv Economics (econ.EM, econ.GN, econ.TH)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #decision-theory #ml-theory #cryptography #distributed-systems&lt;/p&gt;</summary>
+    <title>Anisotropic Gaussian FTPL Bounds Regret in Structured Online Learning</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-52-anisotropic-gaussian-follow-the-perturbed"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.49037"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-52-anisotropic-gaussian-follow-the-perturbed</id>
+    <updated>2026-12-30T18:23:46+00:00</updated>
+    <summary type="html">&lt;p&gt;The authors derive regret bounds for Gaussian Follow-the-Perturbed-Leader (FTPL) with arbitrary covariance matrices in linear reward environments. They introduce a compatibility measure between the covariance matrix and action/reward sets to demonstrate minimax optimal regret $O(\sqrt{T \log m})$ in maximum matching tasks where isotropic perturbations fail. The framework also provides tighter bounds for structured binary action sets with sufficient separation.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49037&quot;&gt;arXiv Statistical Machine Learning (stat.ML)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #decision-theory #optimization&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Matching Lower Bounds Established for High-Dimensional Online Forecaster Calibration</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-50-sharp-bounds-for-high-dimensional"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.46695"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-50-sharp-bounds-for-high-dimensional</id>
-    <updated>2026-12-29T14:31:05+00:00</updated>
-    <summary type="html">&lt;p&gt;Optimal round complexity bounds were established for calibrating online forecasters against high-dimensional adversarial vectors. For $d$ events, the tight optimal round count is $d^{(1+o(1))/\varepsilon}$, whereas for the Euclidean unit ball it is $\Theta(e^{\pi/\varepsilon})$. The proofs demonstrate that exponential complexity in $1/\varepsilon$ is unavoidable even when outcomes are selected prior to the first round.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.46695&quot;&gt;arXiv Game Theory, Complex Systems &amp;amp; Soc-Phys (cs.GT, nlin.AO, physics.soc-ph)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #algorithms #decision-theory&lt;/p&gt;</summary>
+    <title>SafetyFusion Blocks Indic Language Jailbreaks via Soft Prompts and Routing</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-27-contrastive-strategy-geometry-soft-prompt"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.48416"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-27-contrastive-strategy-geometry-soft-prompt</id>
+    <updated>2026-12-30T13:13:58+00:00</updated>
+    <summary type="html">&lt;p&gt;SafetyFusion introduces a defense framework for Indic language jailbreaks using a Contrastive Safety Encoder, soft-prompt projection, and fail-closed routing. The system achieves a perfect 1.00 Safety Score on the LingualSafety benchmark with a 99.44% harmful reasoning classification rate. However, it exhibits a high over-refusal rate of 70.93% due to retrieval bleed, missing router tags, and benign classification priors.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.48416&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #ml-theory #llm&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>TickSSM 4 Improves Financial Microstructure Forecasting With Bounded Oscillatory Architecture</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-48-tickssm-4-bounded-drive-oscillatory"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.47039"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-48-tickssm-4-bounded-drive-oscillatory</id>
-    <updated>2026-12-29T17:49:21+00:00</updated>
-    <summary type="html">&lt;p&gt;TickSSM 4 integrates a scale-invariant 10-level limit order book spatial encoder with a bounded-drive oscillatory block and Log-HAR anchoring. The model guarantees bounded state norms under unseen assets, reducing peak state norm by 10.1x. Across out-of-sample financial datasets, TickSSM 4 Base achieved positive 60s net-of-spread PnL under extreme market stress where standard baselines failed.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.47039&quot;&gt;arXiv Quantitative Finance (q-fin.ST, q-fin.MF, q-fin.TR, q-fin.EC)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #quant-finance #ml-theory&lt;/p&gt;</summary>
+    <title>What the Trading Desk Knows: Knowledge and Practice Gaps in LLM Option Valuation</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-78-what-the-trading-desk-knows"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.47398"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-78-what-the-trading-desk-knows</id>
+    <updated>2026-12-29T21:52:23+00:00</updated>
+    <summary type="html">&lt;p&gt;Adding a reference document to the prompt is a common way to fix a language model&amp;apos;s errors on technical calculations. We ask what such a document must contain to help.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.47398&quot;&gt;arXiv Quantitative Finance (q-fin.ST, q-fin.MF, q-fin.TR, q-fin.EC)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #quant-finance #ml-theory #llm&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Neural network predicts XPS inelastic background without manual calibration</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-56-learning-the-inelastic-background-of"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.47000"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-56-learning-the-inelastic-background-of</id>
-    <updated>2026-12-29T17:30:07+00:00</updated>
-    <summary type="html">&lt;p&gt;Researchers trained a 1D U-Net called bg-NN on SESSA electron-transport simulations to predict inelastic background noise in XPS spectra without human intervention. The model processes spectra with blanked peaks and achieves a mean under-peak error of $2.2 \times 10^{-3}$ of the spectrum maximum on 16 blind simulated materials. On noisy spectrum channels, bg-NN achieves an error 1.9 to 4.7 times lower than straight-line interpolation baseline methods.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.47000&quot;&gt;arXiv Quantitative Biology &amp;amp; Materials (q-bio, mtrl-sci)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #materials-science #ml-theory&lt;/p&gt;</summary>
+    <title>OMWU Achieves Linear Last-Iterate Convergence Without Nash Equilibrium Uniqueness</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-30-optimistic-multiplicative-weights-in-zero"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.48891"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-30-optimistic-multiplicative-weights-in-zero</id>
+    <updated>2026-12-30T17:12:29+00:00</updated>
+    <summary type="html">&lt;p&gt;This work proves that simultaneous and alternating Optimistic Multiplicative Weights Update (OMWU) algorithms exhibit linear last-iterate convergence in two-player zero-sum matrix and extensive-form games without requiring Nash equilibrium uniqueness. The authors derive exact necessity and sufficiency thresholds for prediction strengths ($λ_X + λ_Y &amp;gt; 1$ for simultaneous, $λ_X + λ_Y &amp;gt; 0$ for alternating updates) that guarantee convergence under sufficiently small learning rates. The iterates converge to a strictly complementary equilibrium in the relative interior of the Nash set, enabling exponential decay of un-used action probabilities.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.48891&quot;&gt;arXiv Game Theory, Complex Systems &amp;amp; Soc-Phys (cs.GT, nlin.AO, physics.soc-ph)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #decision-theory #ml-theory #optimization&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>MnemBound benchmark reveals cross-tenant memory hallucination in multi-tenant AI agents</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-67-mnembound-fragment-faithful-event-false"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.46914"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-67-mnembound-fragment-faithful-event-false</id>
-    <updated>2026-12-29T16:43:44+00:00</updated>
-    <summary type="html">&lt;p&gt;This study identifies a security issue in multi-tenant agent memory systems termed &amp;apos;fragment-faithful, event-false recall,&amp;apos; where generated facts are faithful to retrieved fragments but aggregate into fabricated events across tenant boundaries. Evaluating 14,400 model responses showed that cross-boundary evidence retrieval leads to a 99.1% boundary-invalid recall rate across instruction-tuned open-weights models. Neither cautious prompting nor block rendering solves the problem, but providing a trusted boundary-sharing signal enables robust verification.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.46914&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #ml-theory #infosec&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Prediction Error Bounds Reduce Autobidding Trial Complexity Across Multiple Platforms</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-30-trial-complexity-of-multi-platform"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.46923"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-30-trial-complexity-of-multi-platform</id>
-    <updated>2026-12-29T16:48:09+00:00</updated>
-    <summary type="html">&lt;p&gt;This paper investigates multi-platform autobidding when advertisers utilize predictions and aggregate feedback subject to budget and ROI constraints. The authors identify a threshold for prediction error bounds linked to value loss tolerance that reduces trial complexity from quadratic to linear in the number of platforms. They further prove that testing the minimum allowable number of platforms optimizes trial count for platforms offering multiple nonzero bid levels.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.46923&quot;&gt;arXiv Game Theory, Complex Systems &amp;amp; Soc-Phys (cs.GT, nlin.AO, physics.soc-ph)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #decision-theory #ml-theory&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Joint learning enables optimal repeated linear contracting under unknown actions</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-40-repeated-linear-contract-under-joint"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.46752"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-40-repeated-linear-contract-under-joint</id>
-    <updated>2026-12-29T15:00:27+00:00</updated>
-    <summary type="html">&lt;p&gt;This study establishes a repeated linear contracting framework where both the principal and agent simultaneously learn action qualities from stochastic interaction. The agent uses a no-regret learning algorithm while the principal attempts to identify inducibility regions and target actions. The authors prove that the principal learns near-optimal contracts in finite steps while the agent maintains sublinear regret.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.46752&quot;&gt;arXiv Game Theory, Complex Systems &amp;amp; Soc-Phys (cs.GT, nlin.AO, physics.soc-ph)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #decision-theory #ml-theory&lt;/p&gt;</summary>
+    <title>Generative AI Discovers 13 Magnetic Ce-Co-Fe-Cu Candidates via DFT Validation</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-46-a-generative-language-model-route"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.48995"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-46-a-generative-language-model-route</id>
+    <updated>2026-12-30T17:58:47+00:00</updated>
+    <summary type="html">&lt;p&gt;A generative language model proposed novel compositions in the Ce-Co-Fe-Cu system, while CIF-LLaMA predicted crystal structures from cell compositions alone. A universal potential combined with magnetism screening filtered 167,823 candidate structures down to 371 for density functional theory (DFT) validation. DFT confirmed low hull distance ($\le 0.04$ eV/atom) and high magnetic moments for 13 novel compositions, five of which align with known experimental solid solutions.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.48995&quot;&gt;arXiv Quantitative Biology &amp;amp; Materials (q-bio, mtrl-sci)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #materials-science #ml-theory&lt;/p&gt;</summary>
   </entry>
 </feed>

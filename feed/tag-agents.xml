@@ -5,37 +5,21 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-agents.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-agents.xml</id>
-  <updated>2026-12-30T09:27:04.741553026+00:00</updated>
+  <updated>2026-12-31T06:38:29.602284177+00:00</updated>
   <entry>
-    <title>LLM agents improve performance by directly editing model weights</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-12-when-agents-can-rewrite-model"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.44245"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-12-when-agents-can-rewrite-model</id>
-    <updated>2026-12-27T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;This study demonstrates that modern LLM agents can edit model weights directly without gradients to fix bugs, optimize architectures, and enforce formatting constraints. GPT-6.3 achieved 95.6% mean compliance across five output rules and recovered 78.2% of lost performance in damaged RL runs. Additionally, targeted edits of approximately one thousand weights in an 800M model eliminated post-answer restart loops.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.44245&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #agents #llm&lt;/p&gt;</summary>
+    <title>Separating Detection and Dissemination Agents for V2X Misbehavior Alerts Without a Roadside Unit</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-05-separating-detection-and-dissemination-agents"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.48833"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-05-separating-detection-and-dissemination-agents</id>
+    <updated>2026-12-30T16:45:56+00:00</updated>
+    <summary type="html">&lt;p&gt;When no roadside unit is in reach, connected vehicles that detect misbehavior have to warn each other directly over V2V, and each receiver must decide whether to relay the warning. An in-vehicle design can give detection and forwarding to one integrated agent or to two separate agents, and the choice determines what the forwarding decision can see.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.48833&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #agents #networking&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Upgrading pricing agent information risks severe seller revenue losses</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-18-safe-to-adopt-risky-to"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.45325"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-18-safe-to-adopt-risky-to</id>
-    <updated>2026-12-28T18:33:33+00:00</updated>
-    <summary type="html">&lt;p&gt;This theoretical study models delegated pricing to an AI agent that optimizes profit combined with a weighted share $\beta$ of buyer surplus. Providing the agent with superior information structures can eliminate expected personalization gains and cause significant profit losses, bounded by $\min\{s-M,\frac{\beta}{1-\beta}(G-s)\}$. However, replacing static price floors with finite price menus bounds profit losses to $O(\sqrt{\delta})$ based on total variation shifts $\delta$.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.45325&quot;&gt;arXiv Economics (econ.EM, econ.GN, econ.TH)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #market-design #decision-theory #agents&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>ATLAS dual-loop controller reduces satellite IoT uplink transmission energy</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-75-atlas-per-terminal-agentic-uplink"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.47128"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-75-atlas-per-terminal-agentic-uplink</id>
-    <updated>2026-12-29T18:31:11+00:00</updated>
-    <summary type="html">&lt;p&gt;ATLAS is proposed as an agentic dual-loop uplink scheduling controller for direct-to-satellite IoT networks. It utilizes a predictive world model combining orbital geometry and estimated terminal trajectories to evaluate reception probabilities and pick tailored access rules or multi-pass plans. Simulations show that ATLAS saves 6-9% energy per delivered message under blockage or high mobility compared to static access rules.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.47128&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #networking #agents #embedded&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Machine-Checkable Rule Verification Replaces Allowlists in Execution Platforms</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-87-the-3-party-problem"/>
-    <link rel="related" href="https://ethresear.ch/t/the-3-party-problem/26578"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-87-the-3-party-problem</id>
-    <updated>2026-12-30T09:09:29+00:00</updated>
-    <summary type="html">&lt;p&gt;This post proposes replacing manual allowlists and risky execution in multi-party smart contract platforms with machine-checkable rule verifications. Platforms specify declarative rules and execution environment parameters as cryptographic hashes. Developers then submit light, independent proofs of code compliance that can be verified automatically in seconds prior to execution.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/the-3-party-problem/26578&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #agents #llm #smart-contracts&lt;/p&gt;</summary>
+    <title>LLM Prompts Automate CPU Profiling and Systems Optimization</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-35-performance-prompts"/>
+    <link rel="related" href="http://www.brendangregg.com/blog//2026-12-29/performance-prompts.html"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-35-performance-prompts</id>
+    <updated>2026-12-28T13:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;The author presents an approach to system performance engineering centered around automated AI prompts and subagents. The presented prompt collects CPU profiles, identifies top optimization opportunities sorted by speedup, and filters out proposals already under active development by colleagues. This reduces the manual triage phase for systems performance engineers.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;http://www.brendangregg.com/blog//2026-12-29/performance-prompts.html&quot;&gt;Brendan Gregg (Systems Performance &amp;amp; eBPF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #performance #agents&lt;/p&gt;</summary>
   </entry>
 </feed>

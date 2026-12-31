@@ -5,77 +5,77 @@
   <link href="https://latifkedi.github.io/ahbar/feed/area-ai.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/area-ai.xml</id>
-  <updated>2026-12-30T09:27:04.741553026+00:00</updated>
+  <updated>2026-12-31T06:38:29.602284177+00:00</updated>
   <entry>
-    <title>LLM Code Execution Directly Generates Physically Consistent Video Pixels</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-02-pixelworld-physically-consistent-video-generation"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.47147"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-02-pixelworld-physically-consistent-video-generation</id>
+    <title>PreciseGen: Enabling Precise Image Generation and Editing in Unified Multimodal Models</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-02-precisegen-enabling-precise-image-generation"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.47191"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-02-precisegen-enabling-precise-image-generation</id>
     <updated>2026-12-28T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;PixelWorld replaces external physics engines and diffusion models by prompting LLMs to write and execute Python code that directly computes physical dynamics and outputs raw RGB frames. Evaluated across 9 benchmarks covering physical video, embodied video, and image tasks, the framework uses models such as GPT-6.3-Astra and GPT-6.2-Sol to eliminate 3D geometry distortion and motion alteration. The system outperforms diffusion and hybrid baselines on primary metrics, maintaining high physical consistency even without visual tokens.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.47147&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #python #computer-vision #llm&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;Existing unified multimodal models (UMMs) struggle with fine-grained image generation and editing, such as multi-object composition and precise spatial manipulation. This limitation mainly stems from an internal capability disconnect: although the understanding tower exhibits strong visual grounding and planning, UMMs lack an effective mechanism to transfer these priors to the generation tower for precise synthesis.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.47191&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-vision&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>LLM agents improve performance by directly editing model weights</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-12-when-agents-can-rewrite-model"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.44245"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-12-when-agents-can-rewrite-model</id>
-    <updated>2026-12-27T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;This study demonstrates that modern LLM agents can edit model weights directly without gradients to fix bugs, optimize architectures, and enforce formatting constraints. GPT-6.3 achieved 95.6% mean compliance across five output rules and recovered 78.2% of lost performance in damaged RL runs. Additionally, targeted edits of approximately one thousand weights in an 800M model eliminated post-answer restart loops.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.44245&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #agents #llm&lt;/p&gt;</summary>
+    <title>Guide Explains Large Language Model Operations Intuitively</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-12-how-llms-work-an-intuitive"/>
+    <link rel="related" href="https://www.jonathanlhuang.com/llms/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-12-how-llms-work-an-intuitive</id>
+    <updated>2026-12-30T16:38:29Z</updated>
+    <summary type="html">&lt;p&gt;An intuitive and visual guide detailing the inner workings of Large Language Models. No additional technical text is provided in the source record.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.jonathanlhuang.com/llms/&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>YiMu model streams interactive real-time video avatars using causal distillation</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-22-yimu-direct-your-avatar-in"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.45409"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-22-yimu-direct-your-avatar-in</id>
-    <updated>2026-12-27T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;YiMu v1 provides real-time audiovisual avatar generation conditioned on dynamic user prompts, audio references, and temporal action instructions. The model adapts the MiniMax-H3 architecture to causal autoregressive generation via a two-stage teacher forcing process combined with causal ODE and windowed distribution matching distillation. The system produces 768p video at 24 frames per second with a 900 ms latency to the initial frame while avoiding drift over long interaction sequences.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.45409&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-vision&lt;/p&gt;</summary>
+    <title>VisualFD Framework Synthesizes 27k Hours of Audio-Visual Full-Duplex Dialogue</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-22-visualfd-27k-building-27k-hour"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.46430"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-22-visualfd-27k-building-27k-hour</id>
+    <updated>2026-12-28T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;Researchers introduced VisualFD, a framework that synthesizes audio-visual full-duplex dialogue from real-world videos using Streaming Causal Vision-Speech Rollout to align dialogue timing with unfolding visual scenes. The resulting VisualFD-27k dataset contains 27.3K hours of interaction across nearly 600K dialogues, featuring interruptions and mid-utterance self-revisions. Fine-tuning MiniCPM-o 4.5 on this dataset improved user intent tracking from 70% to 81% on the VisualFD-Bench benchmark.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.46430&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #multimodal&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Video Demonstrates Building Small Custom Language Models From Scratch</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-32-small-quirky-needy-building-language"/>
-    <link rel="related" href="https://media.ccc.de/v/40c3-3594-small-quirky-needy-building-language-models-from-scratch"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-32-small-quirky-needy-building-language</id>
-    <updated>2026-12-29T16:30:26Z</updated>
-    <summary type="html">&lt;p&gt;A educational video presentation detailing the end-to-end process of constructing custom small language models from scratch.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://media.ccc.de/v/40c3-3594-small-quirky-needy-building-language-models-from-scratch&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory&lt;/p&gt;</summary>
+    <title>OmniALE Benchmark Evaluates Autonomous Agents on Professional Audiovisual Workflows</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-32-omni-agents-last-exam"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.48994"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-32-omni-agents-last-exam</id>
+    <updated>2026-12-29T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;The authors introduce Omni Agents&amp;apos; Last Exam (OmniALE), a benchmark comprising 88 long-horizon tasks across 8 domains designed to test joint audio-visual execution in professional media software. Evaluation of 17 frontier model-harness configurations showed top performer Claude Opus 5.6 achieving an average score of only 62.34 out of 100. Perception errors and missing deliverables accounted for the majority of execution failures, highlighting significant gaps in current autonomous agent capabilities.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.48994&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; &lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Log-Sobolev inequalities bound essential noise levels for discrete diffusion models</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-42-which-noise-levels-matter-in"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.47148"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-42-which-noise-levels-matter-in</id>
-    <updated>2026-12-29T18:44:15+00:00</updated>
-    <summary type="html">&lt;p&gt;This paper establishes theoretical guarantees for learning and sampling in discrete sequence diffusion using log-Sobolev inequalities (LSI) with constant $C$. It proves that score errors integrated over a finite band control KL divergence, with upper endpoints stopping at single-letter scales independent of sequence length. Under Gaussian convolutions and uniform replacement noise, the analysis provides optimal truncation costs and reveals that high-dimensional discrete laws couple at single-letter noise scales.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.47148&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #probability-stats #computer-vision&lt;/p&gt;</summary>
+    <title>AGAM introduces alignment-gated momentum to optimize deep learning training</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-42-agam-alignment-gated-momentum-for"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.49043"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-42-agam-alignment-gated-momentum-for</id>
+    <updated>2026-12-30T18:25:05+00:00</updated>
+    <summary type="html">&lt;p&gt;AGAM introduces a state-preserving gating mechanism designed to address gradient misalignment caused by changing loss geometry and mini-batch noise. The method transiently attenuates historical momentum contributions via a tensor-wise, alignment-adaptive gating coefficient without adding extra hyperparameters. Empirical evaluations across ResNet classification, MAE ViT pre-training, and LLM fine-tuning show consistent improvements over baseline optimizers.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49043&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #optimization #llm&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Theoretical analysis proves exact conditional flow matching memorization boundaries</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-72-which-interventions-leave-the-training"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.47173"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-72-which-interventions-leave-the-training</id>
-    <updated>2026-12-29T18:54:34+00:00</updated>
-    <summary type="html">&lt;p&gt;This work analyzes when modifications to exact conditional flow matching fields—such as classifier-free guidance, label noise, or compositional generation—escape training data memorization. The authors prove that fixed positive mixtures or affine combinations of two fields only alter example output frequencies without generating off-dataset endpoints unless three or more fields are combined with subtraction. They derive exact conditions under which class conjunctions yield midpoint blending and note that current neural velocity networks fail to replicate these theoretical guidance thresholds.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.47173&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #analysis-pde&lt;/p&gt;</summary>
+    <title>Gaussian Process Covariances for the Prediction Error of Boosted Trees</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-62-gaussian-process-covariances-for-the"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.48777"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-62-gaussian-process-covariances-for-the</id>
+    <updated>2026-12-30T16:23:32+00:00</updated>
+    <summary type="html">&lt;p&gt;Gradient-boosted trees do not report how far a prediction may be from the regression function or how errors at different inputs are related. We model the error of a fitted boosted model as a Gaussian process whose mean is the boosted prediction, whose scale comes from held-out residuals after a noise variance is removed, and whose covariance shape is supplied separately.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.48777&quot;&gt;arXiv Statistical Machine Learning (stat.ML)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #quant-finance&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>ARISE Framework Enables Efficient Infrastructure Sharing for AI-RAN Workloads</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-82-arise-ai-ran-infrastructure-sharing"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.47152"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-82-arise-ai-ran-infrastructure-sharing</id>
-    <updated>2026-12-29T18:45:40+00:00</updated>
-    <summary type="html">&lt;p&gt;ARISE addresses the tension between radio access network (RAN) reliability and AI resource utilization by introducing a full-stack resource management framework for edge clusters. The system incorporates modular lifecycle orchestration, isolation-aware fine-grained GPU multiplexing, and a near-optimal energy-efficient allocation algorithm. Experimental evaluation on a private 5G testbed with commercial radios shows that ARISE expands co-located LLM KV cache size by $6.3\times$ and supports 64 concurrent inference users without degrading RAN performance, while cutting power usage by $28$--$44\%$.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.47152&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #distributed-systems #networking #llm&lt;/p&gt;</summary>
+    <title>When Labels Are Scarce: Synthetic Supervision for Financial Text Analysis</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-72-when-labels-are-scarce-synthetic"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.48738"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-72-when-labels-are-scarce-synthetic</id>
+    <updated>2026-12-30T16:07:57+00:00</updated>
+    <summary type="html">&lt;p&gt;We examine whether synthetic training data can help researchers construct economically informative measures from financial text when human-labelled data are scarce, costly to obtain, or proprietary. We develop a generate-tag-consensus procedure that uses generative language models to construct labelled financial text across six classification tasks.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.48738&quot;&gt;arXiv Statistical Machine Learning (stat.ML)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #llm #quant-finance&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Bipartite Stochastic Block Models Outperform Tensorial Alternatives in Network Modeling</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-52-tensorial-block-models-are-typically"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.46471"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-52-tensorial-block-models-are-typically</id>
-    <updated>2026-12-29T12:06:09+00:00</updated>
-    <summary type="html">&lt;p&gt;Nonparametric Bayesian tensorial stochastic block models were compared against standard bipartite stochastic block models on 593 empirical networks using description length. Results show tensorial models are overparameterized, offering shorter descriptions in only a minority of cases. Simple bipartite stochastic block models remain preferable due to lower parameter complexity and comparable compression performance.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.46471&quot;&gt;arXiv Statistical Machine Learning (stat.ML)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #complex-systems&lt;/p&gt;</summary>
+    <title>In-context calibration enables universal motor decoding across individuals, tasks and species</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-82-in-context-calibration-enables-universal"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.49156"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-82-in-context-calibration-enables-universal</id>
+    <updated>2026-12-30T18:59:37+00:00</updated>
+    <summary type="html">&lt;p&gt;Motor decoders translate brain activity into movement, yet recorded neural populations rarely share a fixed correspondence across individuals or remain stable over time. As a result, even large pretrained motor decoders require fine-tuning or new unit embeddings whenever a subject, task or session changes.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49156&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #neuroscience #ml-theory&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Multi-metric framework exposes structured regularities in 3D movement variability</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-62-revealing-structure-in-movement-variability"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.47174"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-62-revealing-structure-in-movement-variability</id>
-    <updated>2026-12-29T18:54:39+00:00</updated>
-    <summary type="html">&lt;p&gt;This study analyzes 3D motion capture data from 31 participants performing spatial target transport tasks to structure upper-limb movement variability. By establishing a multi-metric framework combining movement plane angles, peak velocity, and velocity profile asymmetry, researchers raised target discriminative separability from 72.6% to 76.4%. The findings show that while trajectories vary predictably across directions, individual variability profiles remain highly consistent across trials.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.47174&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #neuroscience #robotics&lt;/p&gt;</summary>
+    <title>Anisotropic Gaussian FTPL Bounds Regret in Structured Online Learning</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-52-anisotropic-gaussian-follow-the-perturbed"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.49037"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-52-anisotropic-gaussian-follow-the-perturbed</id>
+    <updated>2026-12-30T18:23:46+00:00</updated>
+    <summary type="html">&lt;p&gt;The authors derive regret bounds for Gaussian Follow-the-Perturbed-Leader (FTPL) with arbitrary covariance matrices in linear reward environments. They introduce a compatibility measure between the covariance matrix and action/reward sets to demonstrate minimax optimal regret $O(\sqrt{T \log m})$ in maximum matching tasks where isotropic perturbations fail. The framework also provides tighter bounds for structured binary action sets with sufficient separation.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49037&quot;&gt;arXiv Statistical Machine Learning (stat.ML)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #decision-theory #optimization&lt;/p&gt;</summary>
   </entry>
 </feed>

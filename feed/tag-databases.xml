@@ -5,13 +5,13 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-databases.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-databases.xml</id>
-  <updated>2026-12-30T09:27:04.741553026+00:00</updated>
+  <updated>2026-12-31T06:38:29.602284177+00:00</updated>
   <entry>
-    <title>Parallel Jellyfish Merkle Tree Cuts Blockchain State Root Commit Time</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-07-parallel-jellyfish-merkle-tree-construction"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.47003"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-07-parallel-jellyfish-merkle-tree-construction</id>
-    <updated>2026-12-29T17:31:46+00:00</updated>
-    <summary type="html">&lt;p&gt;This paper presents the parallel Jellyfish Merkle Tree (pJMT), a root-construction engine designed to remove state Merkleization bottlenecks in blockchain execution. By parallelizing batched updates up to a configurable cutoff depth $d$, pJMT generates up to $16^d$ independent subtrees and distributes state storage across 16 database shards. Evaluated on 25,000 Ethereum mainnet blocks, pJMT constructed Merkle roots $41.1\times$ faster than Reth&amp;apos;s sequential MPT and $13.8\times$ faster than a sequential JMT, reducing total end-to-end block processing time by $3.18\times$.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.47003&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #distributed-systems #cryptography #databases #consensus&lt;/p&gt;</summary>
+    <title>Rewind and Replay: Updatable and Time-Travel PIR from a Stale Hint</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-57-rewind-and-replay-updatable-and"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/3717"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-57-rewind-and-replay-updatable-and</id>
+    <updated>2026-12-31T03:30:26+00:00</updated>
+    <summary type="html">&lt;p&gt;Rewind and Replay let a FrodoPIR or SimplePIR client keep one hint while the database changes and read any record at any recent version, revealing neither. A hint describes one database; its entry-level patch from incremental SimplePIR costs $n$ multiply-adds per changed cell for LWE dimension $n$.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3717&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #databases #consensus&lt;/p&gt;</summary>
   </entry>
 </feed>

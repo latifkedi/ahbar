@@ -5,29 +5,13 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-formal-proofs.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-formal-proofs.xml</id>
-  <updated>2026-12-30T09:27:04.741553026+00:00</updated>
+  <updated>2026-12-31T06:38:29.602284177+00:00</updated>
   <entry>
-    <title>Majorization proof establishes LPT bounds under round-robin constraints</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-43-balancing-a-decreasing-sequence-under"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.46879"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-43-balancing-a-decreasing-sequence-under</id>
-    <updated>2026-12-29T16:17:49+00:00</updated>
-    <summary type="html">&lt;p&gt;This work proves that Graham&amp;apos;s LPT allocation rule majorizes the round-robin constrained greedy rule (RLPT/LD) after every item for any number of players $n$. The concise proof utilizes an invariant state relation tracking elements across consecutive blocks of items. The paper proves RLPT is the worst-performing algorithm among a broad class of quota-respecting rules and solves bounds for block-spread profiles while disproving a conjecture by Diaz.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.46879&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #decision-theory #algorithms #combinatorics #formal-proofs&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Policy-bound vault mandate constrains autonomous agent spending on-chain</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-17-policy-bound-mandates-for-autonomous"/>
-    <link rel="related" href="https://ethresear.ch/t/policy-bound-mandates-for-autonomous-agents-commitment-backed-spend-caps-payee-bound-allowlists-and-epoch-kill-switches/26575"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-17-policy-bound-mandates-for-autonomous</id>
-    <updated>2026-12-29T13:01:37+00:00</updated>
-    <summary type="html">&lt;p&gt;This work introduces a smart contract vault mechanism enforcing commitment-backed spending bounds for AI agents. The design maintains policy caps, counterparty allowlists, and immediate epoch revocation mechanisms without storing confidential policy variables in public contract storage. On-chain validation guarantees spending limits are enforced even if the agent&amp;apos;s private keys are compromised.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/policy-bound-mandates-for-autonomous-agents-commitment-backed-spend-caps-payee-bound-allowlists-and-epoch-kill-switches/26575&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #infosec #typescript #formal-proofs&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Collision-Map CFTP Achieves Exact Sampling at Target Probability Scale</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-83-exact-probability-powering-from-samples"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.47133"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-83-exact-probability-powering-from-samples</id>
-    <updated>2026-12-29T18:33:56+00:00</updated>
-    <summary type="html">&lt;p&gt;This study introduces Collision-map CFTP, an algorithm that draws exact samples proportional to $p_i^k$ for unknown discrete distributions without requiring explicit probability evaluation. The method constructs a random map using the first $k$-fold collision and preceding outcomes, composing independent maps backward in time via Coupling From The Past. The expected sample complexity matches the fundamental lower bound derived from expected $k$-fold collision waiting times up to a factor depending only on $k$, and all theorems are verified in Lean 4.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.47133&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #algorithms #formal-proofs #probability-stats&lt;/p&gt;</summary>
+    <title>The Price of Proof: A Pilot Study of API Cost and Verifier Acceptance in LLM Generation of Formally Verified Code</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-83-the-price-of-proof-a"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.49132"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-83-the-price-of-proof-a</id>
+    <updated>2026-12-30T18:54:52+00:00</updated>
+    <summary type="html">&lt;p&gt;Formal verification gives LLM-generated code something rare: machine-checked evidence that the code satisfies a fixed specification. A family of benchmarks now reports how often models earn that evidence.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49132&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #software-architecture #formal-proofs #llm&lt;/p&gt;</summary>
   </entry>
 </feed>

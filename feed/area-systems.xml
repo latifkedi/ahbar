@@ -5,77 +5,77 @@
   <link href="https://latifkedi.github.io/ahbar/feed/area-systems.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/area-systems.xml</id>
-  <updated>2026-12-30T09:27:04.741553026+00:00</updated>
+  <updated>2026-12-31T06:38:29.602284177+00:00</updated>
   <entry>
-    <title>Benchmark evaluation flaws falsely alter network intrusion detector performance rankings</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-15-benchmark-choices-can-reverse-detector"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.46376"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-15-benchmark-choices-can-reverse-detector</id>
-    <updated>2026-12-29T10:47:02+00:00</updated>
-    <summary type="html">&lt;p&gt;An empirical analysis of 12,869 NIDS papers reveals widespread inconsistencies in benchmark evaluation practices that obscure model comparisons. The authors showed that replacing random data splits with chronological splits reverses relative algorithm performance rankings, while baseline classifiers can distinguish benign background traffic between datasets with a Macro-F1 of 0.995. They emphasize that proper evaluation requires explicit reporting of data boundaries, temporal splits, and class-specific error trade-offs.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.46376&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #networking #infosec&lt;/p&gt;</summary>
+    <title>Separating Detection and Dissemination Agents for V2X Misbehavior Alerts Without a Roadside Unit</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-05-separating-detection-and-dissemination-agents"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.48833"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-05-separating-detection-and-dissemination-agents</id>
+    <updated>2026-12-30T16:45:56+00:00</updated>
+    <summary type="html">&lt;p&gt;When no roadside unit is in reach, connected vehicles that detect misbehavior have to warn each other directly over V2V, and each receiver must decide whether to relay the warning. An in-vehicle design can give detection and forwarding to one integrated agent or to two separate agents, and the choice determines what the forwarding decision can see.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.48833&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #agents #networking&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>KIRANE Refines Network Security Intentions Using Dynamic Threat Intelligence</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-05-knowledge-driven-security-policy-refinement"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.46614"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-05-knowledge-driven-security-policy-refinement</id>
-    <updated>2026-12-29T13:46:13+00:00</updated>
-    <summary type="html">&lt;p&gt;This paper presents KIRANE, a knowledge-driven framework that separates general security policy refinement logic from intent-interpretation models and security control capabilities. By deriving interpretation rules directly from evolving cyber threat intelligence, the system automatically determines where and how to deploy firewall and policy rules across heterogeneous networks. The framework maintains operational provenance to preserve active protections during context changes, reallocations, and policy revocations.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.46614&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #networking #infosec&lt;/p&gt;</summary>
+    <title>Network Telemetry Joins Suffer Silent Mixed-Record Errors Under Standard Linkage Rules</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-25-silent-mixed-record-linkage-in"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.48033"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-25-silent-mixed-record-linkage-in</id>
+    <updated>2026-12-30T08:57:03+00:00</updated>
+    <summary type="html">&lt;p&gt;This study evaluated cross-source session correlation in network monitoring telemetry across 3,456 generator-side pairs and 576 toolchain invocations. The benchmark revealed that standard declared-contract linkage rules led to silent unsafe joins without producing multiplicity abstentions, yielding a 1.0 mixed or wrong accepted-case rate in five unsafe test arms. Furthermore, implementing an interval-freshness guard reduced coverage without improving accuracy, while different exporter stages closed target records at divergent times.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.48033&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #networking #cryptography&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>KVM Forum 2026 highlights in-place memory conversion for confidential VMs</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-25-in-place-memory-conversion-for"/>
-    <link rel="related" href="https://lwn.net/Articles/1113887/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-25-in-place-memory-conversion-for</id>
-    <updated>2026-12-29T14:20:37+00:00</updated>
-    <summary type="html">&lt;p&gt;This technical article summarizes KVM Forum 2026 presentations on in-place page state conversion between private and shared memory for confidential virtual machines. It details kernel state-tracking implementations and ongoing efforts in QEMU software integration.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1113887/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os&lt;/p&gt;</summary>
+    <title>First-order logic framework automates topology-aware mobile network security assurance</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-15-a-knowledge-based-framework-for"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.48555"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-15-a-knowledge-based-framework-for</id>
+    <updated>2026-12-30T14:42:25+00:00</updated>
+    <summary type="html">&lt;p&gt;The authors present a knowledge-based framework for discovering assets and assessing security risks across complex mobile network topologies. First-order logic integrates network probing and signaling observations to classify assets, while graph reachability measures downstream vulnerability impact. In controlled testbed evaluations, the system achieved a 1.00 classification precision and a 0.778 macro-F1 score across target network function instances.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.48555&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #networking #cryptography #topology #infosec&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Linux Distributions Patch Vulnerabilities Across Core Enterprise System Packages</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-35-security-updates-for-tuesday"/>
-    <link rel="related" href="https://lwn.net/Articles/1116900/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-35-security-updates-for-tuesday</id>
-    <updated>2026-12-29T14:10:09+00:00</updated>
-    <summary type="html">&lt;p&gt;Debian, Fedora, Mageia, Red Hat, SUSE, and Ubuntu have released official security advisories and software patches for multiple core packages.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1116900/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #python #infosec&lt;/p&gt;</summary>
+    <title>Three stable kernels for Wednesday</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-55-three-stable-kernels-for-wednesday"/>
+    <link rel="related" href="https://lwn.net/Articles/1117028/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-55-three-stable-kernels-for-wednesday</id>
+    <updated>2026-12-30T13:59:55+00:00</updated>
+    <summary type="html">&lt;p&gt;Greg Kroah-Hartman has announced the release of the 6.12.124 , 6.6.167 , and 6.1.197 stable kernels. He has also explained why there was no -rc announcement ahead of their release: I was trying to take it a bit easy over the holiday break, but the constant &amp;quot;why isn&amp;apos;t this CVE fix in this older LTS kernel release yet&amp;quot; emails finally wore me down.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1117028/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Linux distributions release multiple security updates for core packages</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-45-security-updates-for-monday"/>
-    <link rel="related" href="https://lwn.net/Articles/1116733/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-45-security-updates-for-monday</id>
-    <updated>2026-12-28T14:12:43+00:00</updated>
-    <summary type="html">&lt;p&gt;Multiple Linux distributions including AlmaLinux, Debian, Fedora, Mageia, Slackware, SUSE, and Ubuntu have issued security updates for various system packages and libraries.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1116733/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #python #distributed-systems #infosec&lt;/p&gt;</summary>
+    <title>Security updates for Wednesday</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-65-security-updates-for-wednesday"/>
+    <link rel="related" href="https://lwn.net/Articles/1117027/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-65-security-updates-for-wednesday</id>
+    <updated>2026-12-30T13:50:41+00:00</updated>
+    <summary type="html">&lt;p&gt;Security updates have been issued by Debian (exim4, ruby-mustache, and samba), Fedora (baresip, buildstream, libdigidocpp, libre, perl-Cache-Cache, proftpd, prometheus-podman-exporter, prosody, qdigidoc, relval, and seamonkey), Gentoo (glibc), Mageia (aide, armagetron, graphicsmagick, imagemagick, oath-toolkit, openssl, plexus-utils, webkit2, and zoneminder), Slackware (glibc and openssh), SUSE (blosc2-devel…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1117027/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #python&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Search for extraterrestrial life relies on defining definitive biosignatures</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-55-how-will-we-know-when"/>
-    <link rel="related" href="https://www.technologyreview.com/2026/12/29/1152476/biosignatures-how-will-we-know-life-beyond-earth/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-55-how-will-we-know-when</id>
-    <updated>2026-12-29T10:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;This overview discusses historical and modern planetary exploration efforts aimed at detecting signs of life on Mars and other celestial bodies. It examines the technological challenges of distinguishing biological markers from abiotic geochemical processes.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.technologyreview.com/2026/12/29/1152476/biosignatures-how-will-we-know-life-beyond-earth/&quot;&gt;MIT Technology Review&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #robotics&lt;/p&gt;</summary>
+    <title>Job titles of the future: Neural implant trainer</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-75-job-titles-of-the-future"/>
+    <link rel="related" href="https://www.technologyreview.com/2026/12/30/1151811/job-titles-nicholas-card-neural-implant-trainer/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-75-job-titles-of-the-future</id>
+    <updated>2026-12-30T10:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;One morning in the summer of 2023, Nicholas Card sat down for the first of 84 training sessions with Casey Harrell, a climate activist whose speech was greatly impaired by amyotrophic lateral sclerosis (ALS).&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.technologyreview.com/2026/12/30/1151811/job-titles-nicholas-card-neural-implant-trainer/&quot;&gt;MIT Technology Review&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #neuroscience&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>MIT Technology Review provides cybersecurity predictions for 2027</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-65-four-predictions-for-cybersecurity-in"/>
-    <link rel="related" href="https://www.technologyreview.com/2026/12/29/1154954/four-predictions-for-cybersecurity-in-2027/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-65-four-predictions-for-cybersecurity-in</id>
-    <updated>2026-12-29T10:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;The article discusses emerging trends and predictions for cybersecurity in 2027. It highlights recent systemic outages and vulnerabilities driven by software updates and AI-driven flaw discovery. Detailed analytical content is absent from the provided excerpt.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.technologyreview.com/2026/12/29/1154954/four-predictions-for-cybersecurity-in-2027/&quot;&gt;MIT Technology Review&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec&lt;/p&gt;</summary>
+    <title>Here are the climate highs and lows of 2026</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-85-here-are-the-climate-highs"/>
+    <link rel="related" href="https://www.technologyreview.com/2026/12/30/1153957/climate-good-news-bad-news-2026/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-85-here-are-the-climate-highs</id>
+    <updated>2026-12-30T10:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;Covering climate change in any given year requires making sense of a mishmash of advances and setbacks. We’re constantly bombarded with news of technological breakthroughs, market stumbles, policy progress, and worsening climate impacts.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.technologyreview.com/2026/12/30/1153957/climate-good-news-bad-news-2026/&quot;&gt;MIT Technology Review&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #clean-tech&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Next in Research Mentorship Initiative Engages Students in Scientific Papers</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-85-teen-mentors-open-the-door"/>
-    <link rel="related" href="https://spectrum.ieee.org/teen-mentors-stem-research"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-85-teen-mentors-open-the-door</id>
-    <updated>2026-12-29T19:00:03+00:00</updated>
-    <summary type="html">&lt;p&gt;High school students created Next in Research (NIR), a mentorship initiative matching middle schoolers with high school mentors to perform research projects over the summer. Through NIR, participants learned scientific methods, produced research papers, and presented their work at professional academic platforms such as the IEEE MIT Undergraduate Research Technology Conference.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://spectrum.ieee.org/teen-mentors-stem-research&quot;&gt;IEEE Spectrum (Semiconductors &amp;amp; Hardware)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #neuroscience #robotics&lt;/p&gt;</summary>
+    <title>LLM Prompts Automate CPU Profiling and Systems Optimization</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-35-performance-prompts"/>
+    <link rel="related" href="http://www.brendangregg.com/blog//2026-12-29/performance-prompts.html"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-35-performance-prompts</id>
+    <updated>2026-12-28T13:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;The author presents an approach to system performance engineering centered around automated AI prompts and subagents. The presented prompt collects CPU profiles, identifies top optimization opportunities sorted by speedup, and filters out proposals already under active development by colleagues. This reduces the manual triage phase for systems performance engineers.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;http://www.brendangregg.com/blog//2026-12-29/performance-prompts.html&quot;&gt;Brendan Gregg (Systems Performance &amp;amp; eBPF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #performance #agents&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>ATLAS dual-loop controller reduces satellite IoT uplink transmission energy</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-75-atlas-per-terminal-agentic-uplink"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.47128"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-75-atlas-per-terminal-agentic-uplink</id>
-    <updated>2026-12-29T18:31:11+00:00</updated>
-    <summary type="html">&lt;p&gt;ATLAS is proposed as an agentic dual-loop uplink scheduling controller for direct-to-satellite IoT networks. It utilizes a predictive world model combining orbital geometry and estimated terminal trajectories to evaluate reception probabilities and pick tailored access rules or multi-pass plans. Simulations show that ATLAS saves 6-9% energy per delivered message under blockage or high mobility compared to static access rules.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.47128&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #networking #agents #embedded&lt;/p&gt;</summary>
+    <title>Paperless-ngx advances automated open-source document management</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-45-paperless-ngx-a-document-management"/>
+    <link rel="related" href="https://lwn.net/Articles/1107829/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-45-paperless-ngx-a-document-management</id>
+    <updated>2026-12-30T14:55:28+00:00</updated>
+    <summary type="html">&lt;p&gt;Paperless-ngx provides an open-source document management platform for converting physical documents into indexed digital archives. It integrates optical character recognition (OCR), automated tagging, full-text search, and event-based workflow automation. The system enables bulk ingestion of scanned documents with minimal human intervention.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1107829/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #open-source&lt;/p&gt;</summary>
   </entry>
 </feed>

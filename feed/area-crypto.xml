@@ -5,77 +5,77 @@
   <link href="https://latifkedi.github.io/ahbar/feed/area-crypto.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/area-crypto.xml</id>
-  <updated>2026-12-30T09:27:04.741553026+00:00</updated>
+  <updated>2026-12-31T06:38:29.602284177+00:00</updated>
   <entry>
-    <title>Parallel Jellyfish Merkle Tree Cuts Blockchain State Root Commit Time</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-07-parallel-jellyfish-merkle-tree-construction"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.47003"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-07-parallel-jellyfish-merkle-tree-construction</id>
-    <updated>2026-12-29T17:31:46+00:00</updated>
-    <summary type="html">&lt;p&gt;This paper presents the parallel Jellyfish Merkle Tree (pJMT), a root-construction engine designed to remove state Merkleization bottlenecks in blockchain execution. By parallelizing batched updates up to a configurable cutoff depth $d$, pJMT generates up to $16^d$ independent subtrees and distributes state storage across 16 database shards. Evaluated on 25,000 Ethereum mainnet blocks, pJMT constructed Merkle roots $41.1\times$ faster than Reth&amp;apos;s sequential MPT and $13.8\times$ faster than a sequential JMT, reducing total end-to-end block processing time by $3.18\times$.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.47003&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #distributed-systems #cryptography #databases #consensus&lt;/p&gt;</summary>
+    <title>NIST – Cryptographic Algorithm Transitions</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-07-nist-cryptographic-algorithm-transitions"/>
+    <link rel="related" href="https://csrc.nist.gov/projects/crypto-transitions"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-07-nist-cryptographic-algorithm-transitions</id>
+    <updated>2026-12-30T22:47:32Z</updated>
+    <summary type="html">&lt;p&gt;NIST – Cryptographic Algorithm Transitions&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://csrc.nist.gov/projects/crypto-transitions&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; &lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Policy-bound vault mandate constrains autonomous agent spending on-chain</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-17-policy-bound-mandates-for-autonomous"/>
-    <link rel="related" href="https://ethresear.ch/t/policy-bound-mandates-for-autonomous-agents-commitment-backed-spend-caps-payee-bound-allowlists-and-epoch-kill-switches/26575"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-17-policy-bound-mandates-for-autonomous</id>
-    <updated>2026-12-29T13:01:37+00:00</updated>
-    <summary type="html">&lt;p&gt;This work introduces a smart contract vault mechanism enforcing commitment-backed spending bounds for AI agents. The design maintains policy caps, counterparty allowlists, and immediate epoch revocation mechanisms without storing confidential policy variables in public contract storage. On-chain validation guarantees spending limits are enforced even if the agent&amp;apos;s private keys are compromised.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/policy-bound-mandates-for-autonomous-agents-commitment-backed-spend-caps-payee-bound-allowlists-and-epoch-kill-switches/26575&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #infosec #typescript #formal-proofs&lt;/p&gt;</summary>
+    <title>UniCoMark co-design achieves robust multi-bit LLM watermarking without quality loss</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-17-unicomark-unbiased-and-robust-multi"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.48677"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-17-unicomark-unbiased-and-robust-multi</id>
+    <updated>2026-12-30T15:38:37+00:00</updated>
+    <summary type="html">&lt;p&gt;UniCoMark introduces a co-designed multi-bit watermarking framework for large language models that couples linear coding soft-information decoding with an optimal transport sampling rule. The design enforces an unbiasedness constraint to protect generation quality while establishing rigorous recovery bounds. Experiments show UniCoMark reaches 94.9% accuracy on 32-bit payloads over 256 tokens and maintains over 87% accuracy under severe editing attacks.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.48677&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #llm&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>MatRange protocol reduces batched range proof size using matrix commitments</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-27-matrange-scrutinizing-the-succinctness-of"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/3165"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-27-matrange-scrutinizing-the-succinctness-of</id>
-    <updated>2026-12-02T06:58:25+00:00</updated>
-    <summary type="html">&lt;p&gt;This paper presents MatRange, a pairing-based zero-knowledge range proof construction for batched values based on matrix commitments. By encoding binary representations of values into a bit matrix, the scheme evaluates correctness using a single pairing-product equation. For 64-bit values, MatRange yields a 336-byte proof size with verification times under 3.55 ms for large batch sizes.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3165&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography&lt;/p&gt;</summary>
+    <title>SafetyFusion Blocks Indic Language Jailbreaks via Soft Prompts and Routing</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-27-contrastive-strategy-geometry-soft-prompt"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.48416"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-27-contrastive-strategy-geometry-soft-prompt</id>
+    <updated>2026-12-30T13:13:58+00:00</updated>
+    <summary type="html">&lt;p&gt;SafetyFusion introduces a defense framework for Indic language jailbreaks using a Contrastive Safety Encoder, soft-prompt projection, and fail-closed routing. The system achieves a perfect 1.00 Safety Score on the LingualSafety benchmark with a 99.44% harmful reasoning classification rate. However, it exhibits a high over-refusal rate of 70.93% due to retrieval bleed, missing router tags, and benign classification priors.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.48416&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #ml-theory #llm&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Reed protocol integrates post-quantum aggregate signatures into BFT consensus</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-37-reed-post-quantum-secure-byzantine"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/3640"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-37-reed-post-quantum-secure-byzantine</id>
-    <updated>2026-12-26T00:17:55+00:00</updated>
-    <summary type="html">&lt;p&gt;Reed adapts QUASI post-quantum signature aggregation for Byzantine fault-tolerant consensus under partial synchrony. Operating with $n=3f+s+1$ parties, it prevents conflicting certificates during leader equivocation and provides transferable certificates using $O(n^2)$ messages per view. The protocol achieves the optimal resilience bound $n\geq 3f+r$ for deterministic coded voting with Reed-Solomon codes.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3640&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #consensus #post-quantum&lt;/p&gt;</summary>
+    <title>Rewind and Replay: Updatable and Time-Travel PIR from a Stale Hint</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-57-rewind-and-replay-updatable-and"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/3717"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-57-rewind-and-replay-updatable-and</id>
+    <updated>2026-12-31T03:30:26+00:00</updated>
+    <summary type="html">&lt;p&gt;Rewind and Replay let a FrodoPIR or SimplePIR client keep one hint while the database changes and read any record at any recent version, revealing neither. A hint describes one database; its entry-level patch from incremental SimplePIR costs $n$ multiply-adds per changed cell for LWE dimension $n$.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3717&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #databases #consensus&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>NP-complete subexponential hardness assumption yields advanced cryptographic primitives</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-77-more-bang-for-your-buck"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.46855"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-77-more-bang-for-your-buck</id>
-    <updated>2026-12-29T16:02:00+00:00</updated>
-    <summary type="html">&lt;p&gt;This paper expands upon the Hair-Sahai public-key encryption construction based on subexponential worst-case hardness of NP-complete promise problems. The authors demonstrate that this assumption implies oblivious transfer, CCA-secure public-key encryption, compact leveled FHE, IBE, and NIZK proofs for NP. The reduction works by showing the assumption implies the hardness of decision LWE with unbounded samples and polynomial moduli.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.46855&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp&lt;/p&gt;</summary>
+    <title>Quantum Advice Bounds Proven for Sponge Construction One-Wayness</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-37-one-wayness-of-the-sponge"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/3559"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-37-one-wayness-of-the-sponge</id>
+    <updated>2026-12-23T02:43:17+00:00</updated>
+    <summary type="html">&lt;p&gt;The authors evaluate the one-wayness of sponge cryptographic constructions against adversaries equipped with an $S$-qubit quantum advice state and $T$ online quantum queries. They prove a single-round success probability bound of $O(ST/R + T^2/L)$ using compressed permutation oracles and spectral-moment arguments, avoiding simulation losses. The results establish lower bounds matching Grover&amp;apos;s search scale when quantum advice is limited.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3559&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #quantum-computing&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>MnemBound benchmark reveals cross-tenant memory hallucination in multi-tenant AI agents</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-67-mnembound-fragment-faithful-event-false"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.46914"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-67-mnembound-fragment-faithful-event-false</id>
-    <updated>2026-12-29T16:43:44+00:00</updated>
-    <summary type="html">&lt;p&gt;This study identifies a security issue in multi-tenant agent memory systems termed &amp;apos;fragment-faithful, event-false recall,&amp;apos; where generated facts are faithful to retrieved fragments but aggregate into fabricated events across tenant boundaries. Evaluating 14,400 model responses showed that cross-boundary evidence retrieval leads to a 99.1% boundary-invalid recall rate across instruction-tuned open-weights models. Neither cautious prompting nor block rendering solves the problem, but providing a trusted boundary-sharing signal enables robust verification.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.46914&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #ml-theory #infosec&lt;/p&gt;</summary>
+    <title>Simplicity: A Filtered LFSR Stream Cipher for Hybrid Homomorphic Encryption</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-67-simplicity-a-filtered-lfsr-stream"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.49159"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-67-simplicity-a-filtered-lfsr-stream</id>
+    <updated>2026-12-30T18:59:56+00:00</updated>
+    <summary type="html">&lt;p&gt;Hybrid Homomorphic Encryption (HHE) combines fully homomorphic encryption with a symmetric primitive to reduce client-side overhead in privacy-preserving computation. The homomorphic evaluation of the symmetric primitive is a fundamental cost that directly impacts transciphering latency and throughput.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49159&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Exclusive-OR Affine Property Causes Inherent Key Ambiguity in Side-Channel Attacks</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-47-side-channel-analysis-of-exclusive"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/3639"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-47-side-channel-analysis-of-exclusive</id>
-    <updated>2026-12-25T19:41:35+00:00</updated>
-    <summary type="html">&lt;p&gt;Correlation, mutual information, and distance correlation side-channel distinguishers were evaluated on Exclusive-OR operations in Add-Rotate-Xor ciphers. The study shows that sign ambiguity in key recovery stems directly from the affine property of Exclusive-OR rather than the distinguisher used. Non-affine operations like modular addition are necessary to resolve this sign tie in ciphers such as CHASKEY.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3639&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography&lt;/p&gt;</summary>
+    <title>Decoding-Enforced Verification Yields Efficient Code-Based Digital Signature Scheme</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-47-decoding-enforced-verification-in-code"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/3677"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-47-decoding-enforced-verification-in-code</id>
+    <updated>2026-12-30T06:33:30+00:00</updated>
+    <summary type="html">&lt;p&gt;This paper presents a code-based digital signature scheme based on decoding-enforced verification, ensuring that signature acceptance implies solving a parity-check decoding problem. The architecture utilizes a structured trapdoor for efficient low-weight preimage sampling during signing while avoiding exponential signing delays. The construction achieves EUF-CMA security in the random oracle model based on the computational hardness of fixed-weight syndrome decoding in single- and multi-target settings.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3677&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #post-quantum&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Truncated speech encoders impact deepfake detection depending on codec type</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-57-when-does-encoder-depth-improve"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.46938"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-57-when-does-encoder-depth-improve</id>
-    <updated>2026-12-29T16:55:36+00:00</updated>
-    <summary type="html">&lt;p&gt;The authors evaluated speech deepfake detection performance by truncating a frozen WavLM Large encoder to different layer depths. Retaining the first third of the encoder reduced median latency by 46% while scoring a 4.47% mean equal error rate (EER) on the ASVspoof 2021 benchmark. However, deeper models improved robustness against EnCodec compression while degrading performance under Descript Audio Codec at low bitrates.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.46938&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #multimodal&lt;/p&gt;</summary>
+    <title>Migration for Independently-Generated Non-BIP39 &amp; Never Used EOAs</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-77-migration-for-independently-generated-non"/>
+    <link rel="related" href="https://ethresear.ch/t/migration-for-independently-generated-non-bip39-never-used-eoas/26580"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-77-migration-for-independently-generated-non</id>
+    <updated>2026-12-30T11:42:21+00:00</updated>
+    <summary type="html">&lt;p&gt;For addresses that are characterized with ALL the features below: Private key + public address singly generated ex-mnemonic phrases (non-BIP39). Raw + independently and CSPRNG-generated.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/migration-for-independently-generated-non-bip39-never-used-eoas/26580&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #post-quantum&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Machine-Checkable Rule Verification Replaces Allowlists in Execution Platforms</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-87-the-3-party-problem"/>
-    <link rel="related" href="https://ethresear.ch/t/the-3-party-problem/26578"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-87-the-3-party-problem</id>
-    <updated>2026-12-30T09:09:29+00:00</updated>
-    <summary type="html">&lt;p&gt;This post proposes replacing manual allowlists and risky execution in multi-party smart contract platforms with machine-checkable rule verifications. Platforms specify declarative rules and execution environment parameters as cryptographic hashes. Developers then submit light, independent proofs of code compliance that can be verified automatically in seconds prior to execution.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/the-3-party-problem/26578&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #agents #llm #smart-contracts&lt;/p&gt;</summary>
+    <title>Two-Axis Orthogonal Fenced High Availability for Stateful leanXMSS Validators (with TLA+/TLC Proof)</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-87-two-axis-orthogonal-fenced-high"/>
+    <link rel="related" href="https://ethresear.ch/t/two-axis-orthogonal-fenced-high-availability-for-stateful-leanxmss-validators-with-tla-tlc-proof/26574"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-87-two-axis-orthogonal-fenced-high</id>
+    <updated>2026-12-29T08:27:13+00:00</updated>
+    <summary type="html">&lt;p&gt;TL;DR Post-quantum Ethereum consensus ( EIP-8483 / EIP-8530 / EIP-8558 ) replaces BLS with stateful hash-based leanXMSS signatures.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/two-axis-orthogonal-fenced-high-availability-for-stateful-leanxmss-validators-with-tla-tlc-proof/26574&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #post-quantum&lt;/p&gt;</summary>
   </entry>
 </feed>

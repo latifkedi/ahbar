@@ -5,37 +5,37 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-python.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-python.xml</id>
-  <updated>2026-12-30T09:27:04.741553026+00:00</updated>
+  <updated>2026-12-31T06:38:29.602284177+00:00</updated>
   <entry>
-    <title>LLM Code Execution Directly Generates Physically Consistent Video Pixels</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-02-pixelworld-physically-consistent-video-generation"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.47147"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-02-pixelworld-physically-consistent-video-generation</id>
-    <updated>2026-12-28T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;PixelWorld replaces external physics engines and diffusion models by prompting LLMs to write and execute Python code that directly computes physical dynamics and outputs raw RGB frames. Evaluated across 9 benchmarks covering physical video, embodied video, and image tasks, the framework uses models such as GPT-6.3-Astra and GPT-6.2-Sol to eliminate 3D geometry distortion and motion alteration. The system outperforms diffusion and hybrid baselines on primary metrics, maintaining high physical consistency even without visual tokens.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.47147&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #python #computer-vision #llm&lt;/p&gt;</summary>
+    <title>PA-ConST framework improves virtual spatial transcriptomics accuracy and calibration</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-16-pa-const-predictability-aware-gradient"/>
+    <link rel="related" href="https://www.biorxiv.org/content/10.64898/2026.12.25.776771v1?rss=1"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-16-pa-const-predictability-aware-gradient</id>
+    <updated>2026-12-30T00:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;PA-ConST addresses negative transfer and unreliable uncertainty bounds in predicting spatial gene expression from H&amp;amp;E histology images. The framework incorporates training-fold GMRF-EPS estimation, straight-through gradient gating, and morphology-localized conformal calibration. Benchmarking across 61 whole-slide sections demonstrates improved cross-patient transcript correlation when scaling to large vision foundation models.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.biorxiv.org/content/10.64898/2026.12.25.776771v1?rss=1&quot;&gt;bioRxiv Bioinformatics Preprints&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #bioinformatics #python&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Pyntegrate enables scalable out-of-core multi-omic sequencing data integration</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-16-pyntegrate-a-scalable-python-framework"/>
-    <link rel="related" href="https://www.biorxiv.org/content/10.64898/2026.12.18.775207v1?rss=1"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-16-pyntegrate-a-scalable-python-framework</id>
-    <updated>2026-12-29T00:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;Pyntegrate is an open-source Python framework designed for scalable, integrated analysis of RNA-seq, ChIP-seq, and ATAC-seq data using memory-mapped arrays for out-of-core computation. Re-analysis of a published human multi-omic dataset successfully reproduced key biological findings while reducing processing runtime from hours to minutes on a standard workstation.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.biorxiv.org/content/10.64898/2026.12.18.775207v1?rss=1&quot;&gt;bioRxiv Bioinformatics Preprints&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #bioinformatics #python #genomics-proteins&lt;/p&gt;</summary>
+    <title>tclock Tool Quantifies Transcriptional Timing Shifts at Donor Level</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-26-tclock-donor-level-inference-for"/>
+    <link rel="related" href="https://www.biorxiv.org/content/10.64898/2026.12.28.777173v1?rss=1"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-26-tclock-donor-level-inference-for</id>
+    <updated>2026-12-30T00:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;The Python tool tclock estimates timing shifts in bulk RNA-seq data by placing paired control and perturbed donor samples onto a shared reference time course. Using a donor-level interval and an exact statistical test, it avoids false positives caused by treating paired samples as independent. In validation testing, tclock correctly recovered artificial time offsets and detected a 2.8-hour delay in monocytes exposed to a hypoxia mimetic ($P = 0.016$).&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.biorxiv.org/content/10.64898/2026.12.28.777173v1?rss=1&quot;&gt;bioRxiv Bioinformatics Preprints&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #bioinformatics #python&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Linux Distributions Patch Vulnerabilities Across Core Enterprise System Packages</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-35-security-updates-for-tuesday"/>
-    <link rel="related" href="https://lwn.net/Articles/1116900/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-35-security-updates-for-tuesday</id>
-    <updated>2026-12-29T14:10:09+00:00</updated>
-    <summary type="html">&lt;p&gt;Debian, Fedora, Mageia, Red Hat, SUSE, and Ubuntu have released official security advisories and software patches for multiple core packages.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1116900/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #python #infosec&lt;/p&gt;</summary>
+    <title>Security updates for Wednesday</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-65-security-updates-for-wednesday"/>
+    <link rel="related" href="https://lwn.net/Articles/1117027/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-65-security-updates-for-wednesday</id>
+    <updated>2026-12-30T13:50:41+00:00</updated>
+    <summary type="html">&lt;p&gt;Security updates have been issued by Debian (exim4, ruby-mustache, and samba), Fedora (baresip, buildstream, libdigidocpp, libre, perl-Cache-Cache, proftpd, prometheus-podman-exporter, prosody, qdigidoc, relval, and seamonkey), Gentoo (glibc), Mageia (aide, armagetron, graphicsmagick, imagemagick, oath-toolkit, openssl, plexus-utils, webkit2, and zoneminder), Slackware (glibc and openssh), SUSE (blosc2-devel…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1117027/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #python&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Linux distributions release multiple security updates for core packages</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-30&amp;item=2026-12-30-45-security-updates-for-monday"/>
-    <link rel="related" href="https://lwn.net/Articles/1116733/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-30-45-security-updates-for-monday</id>
-    <updated>2026-12-28T14:12:43+00:00</updated>
-    <summary type="html">&lt;p&gt;Multiple Linux distributions including AlmaLinux, Debian, Fedora, Mageia, Slackware, SUSE, and Ubuntu have issued security updates for various system packages and libraries.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1116733/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #python #distributed-systems #infosec&lt;/p&gt;</summary>
+    <title>Astronomical computation pipeline dates historical Kerala inscriptions using Parahita system</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-20-dating-kerala-inscriptions-with-kerala"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.48957"/>
+    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-20-dating-kerala-inscriptions-with-kerala</id>
+    <updated>2026-12-30T17:43:27+00:00</updated>
+    <summary type="html">&lt;p&gt;This study applies the traditional Parahita astronomical system of Kerala to date historical inscriptions by combining textual records with exact celestial positions. Using open-source computational tools, the authors analyzed 128 entries from major epigraphical compilations to resolve conflicting dates and clarify the founding timeline of the Kollam era. The results show that astronomical details can definitively verify dates when sufficient parameters are present, while highlighting limitations when records lack unique calendar years.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.48957&quot;&gt;arXiv Game Theory, Complex Systems &amp;amp; Soc-Phys (cs.GT, nlin.AO, physics.soc-ph)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #python&lt;/p&gt;</summary>
   </entry>
 </feed>
