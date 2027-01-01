@@ -5,77 +5,77 @@
   <link href="https://latifkedi.github.io/ahbar/feed/area-systems.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/area-systems.xml</id>
-  <updated>2026-12-31T06:38:29.602284177+00:00</updated>
+  <updated>2027-01-01T02:49:04.825301753+00:00</updated>
   <entry>
-    <title>Separating Detection and Dissemination Agents for V2X Misbehavior Alerts Without a Roadside Unit</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-05-separating-detection-and-dissemination-agents"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.48833"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-05-separating-detection-and-dissemination-agents</id>
-    <updated>2026-12-30T16:45:56+00:00</updated>
-    <summary type="html">&lt;p&gt;When no roadside unit is in reach, connected vehicles that detect misbehavior have to warn each other directly over V2V, and each receiver must decide whether to relay the warning. An in-vehicle design can give detection and forwarding to one integrated agent or to two separate agents, and the choice determines what the forwarding decision can see.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.48833&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #agents #networking&lt;/p&gt;</summary>
+    <title>Linux distributions issue security patches for multiple core packages</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-05-security-updates-for-thursday"/>
+    <link rel="related" href="https://lwn.net/Articles/1117143/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-05-security-updates-for-thursday</id>
+    <updated>2026-12-31T14:03:58+00:00</updated>
+    <summary type="html">&lt;p&gt;Multiple Linux distributions including Debian, Fedora, Gentoo, Mageia, Slackware, SUSE, and Ubuntu have released security updates. Affected software packages range from core kernel components and system libraries to applications like ImageMagick, Nginx, and Samba.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1117143/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #python #infosec&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Network Telemetry Joins Suffer Silent Mixed-Record Errors Under Standard Linkage Rules</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-25-silent-mixed-record-linkage-in"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.48033"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-25-silent-mixed-record-linkage-in</id>
-    <updated>2026-12-30T08:57:03+00:00</updated>
-    <summary type="html">&lt;p&gt;This study evaluated cross-source session correlation in network monitoring telemetry across 3,456 generator-side pairs and 576 toolchain invocations. The benchmark revealed that standard declared-contract linkage rules led to silent unsafe joins without producing multiplicity abstentions, yielding a 1.0 mixed or wrong accepted-case rate in five unsafe test arms. Furthermore, implementing an interval-freshness guard reduced coverage without improving accuracy, while different exporter stages closed target records at divergent times.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.48033&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #networking #cryptography&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>First-order logic framework automates topology-aware mobile network security assurance</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-15-a-knowledge-based-framework-for"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.48555"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-15-a-knowledge-based-framework-for</id>
-    <updated>2026-12-30T14:42:25+00:00</updated>
-    <summary type="html">&lt;p&gt;The authors present a knowledge-based framework for discovering assets and assessing security risks across complex mobile network topologies. First-order logic integrates network probing and signaling observations to classify assets, while graph reachability measures downstream vulnerability impact. In controlled testbed evaluations, the system achieved a 1.00 classification precision and a 0.778 macro-F1 score across target network function instances.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.48555&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #networking #cryptography #topology #infosec&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Three stable kernels for Wednesday</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-55-three-stable-kernels-for-wednesday"/>
-    <link rel="related" href="https://lwn.net/Articles/1117028/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-55-three-stable-kernels-for-wednesday</id>
-    <updated>2026-12-30T13:59:55+00:00</updated>
-    <summary type="html">&lt;p&gt;Greg Kroah-Hartman has announced the release of the 6.12.124 , 6.6.167 , and 6.1.197 stable kernels. He has also explained why there was no -rc announcement ahead of their release: I was trying to take it a bit easy over the holiday break, but the constant &amp;quot;why isn&amp;apos;t this CVE fix in this older LTS kernel release yet&amp;quot; emails finally wore me down.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1117028/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Security updates for Wednesday</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-65-security-updates-for-wednesday"/>
-    <link rel="related" href="https://lwn.net/Articles/1117027/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-65-security-updates-for-wednesday</id>
-    <updated>2026-12-30T13:50:41+00:00</updated>
-    <summary type="html">&lt;p&gt;Security updates have been issued by Debian (exim4, ruby-mustache, and samba), Fedora (baresip, buildstream, libdigidocpp, libre, perl-Cache-Cache, proftpd, prometheus-podman-exporter, prosody, qdigidoc, relval, and seamonkey), Gentoo (glibc), Mageia (aide, armagetron, graphicsmagick, imagemagick, oath-toolkit, openssl, plexus-utils, webkit2, and zoneminder), Slackware (glibc and openssh), SUSE (blosc2-devel…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1117027/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #python&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Job titles of the future: Neural implant trainer</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-75-job-titles-of-the-future"/>
-    <link rel="related" href="https://www.technologyreview.com/2026/12/30/1151811/job-titles-nicholas-card-neural-implant-trainer/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-75-job-titles-of-the-future</id>
+    <title>MIT Technology Review panel announces breakthrough technologies event for 2027</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-25-roundtables-unveiling-the-10-breakthrough"/>
+    <link rel="related" href="https://www.technologyreview.com/2026/12/30/1154540/roundtables-unveiling-the-10-breakthrough-technologies-of-2027/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-25-roundtables-unveiling-the-10-breakthrough</id>
     <updated>2026-12-30T10:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;One morning in the summer of 2023, Nicholas Card sat down for the first of 84 training sessions with Casey Harrell, a climate activist whose speech was greatly impaired by amyotrophic lateral sclerosis (ALS).&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.technologyreview.com/2026/12/30/1151811/job-titles-nicholas-card-neural-implant-trainer/&quot;&gt;MIT Technology Review&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #neuroscience&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;MIT Technology Review announced a editorial roundtable event to unveil its annual list of the top ten breakthrough technologies for 2027.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.technologyreview.com/2026/12/30/1154540/roundtables-unveiling-the-10-breakthrough-technologies-of-2027/&quot;&gt;MIT Technology Review&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; &lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Here are the climate highs and lows of 2026</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-85-here-are-the-climate-highs"/>
-    <link rel="related" href="https://www.technologyreview.com/2026/12/30/1153957/climate-good-news-bad-news-2026/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-85-here-are-the-climate-highs</id>
-    <updated>2026-12-30T10:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;Covering climate change in any given year requires making sense of a mishmash of advances and setbacks. We’re constantly bombarded with news of technological breakthroughs, market stumbles, policy progress, and worsening climate impacts.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.technologyreview.com/2026/12/30/1153957/climate-good-news-bad-news-2026/&quot;&gt;MIT Technology Review&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #clean-tech&lt;/p&gt;</summary>
+    <title>Personal Commentary Explores Generational Perspectives on Engineering and Technology</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-75-here-s-to-a-year"/>
+    <link rel="related" href="https://spectrum.ieee.org/weird-times-in-tech"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-75-here-s-to-a-year</id>
+    <updated>2026-12-31T14:00:03+00:00</updated>
+    <summary type="html">&lt;p&gt;The author shares personal observations on generational dynamics, comedy, and social anxieties surrounding technological development entering 2027. The piece reflects on the role of engineers in solving complex societal problems amidst growing uncertainty.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://spectrum.ieee.org/weird-times-in-tech&quot;&gt;IEEE Spectrum (Semiconductors &amp;amp; Hardware)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #semiconductors #robotics&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>LLM Prompts Automate CPU Profiling and Systems Optimization</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-35-performance-prompts"/>
-    <link rel="related" href="http://www.brendangregg.com/blog//2026-12-29/performance-prompts.html"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-35-performance-prompts</id>
-    <updated>2026-12-28T13:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;The author presents an approach to system performance engineering centered around automated AI prompts and subagents. The presented prompt collects CPU profiles, identifies top optimization opportunities sorted by speedup, and filters out proposals already under active development by colleagues. This reduces the manual triage phase for systems performance engineers.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;http://www.brendangregg.com/blog//2026-12-29/performance-prompts.html&quot;&gt;Brendan Gregg (Systems Performance &amp;amp; eBPF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #performance #agents&lt;/p&gt;</summary>
+    <title>11 Engineering Milestones to Expect in 2027</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-85-11-engineering-milestones-to-expect"/>
+    <link rel="related" href="https://spectrum.ieee.org/engineering-milestones-in-2027"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-85-11-engineering-milestones-to-expect</id>
+    <updated>2026-12-30T15:00:03+00:00</updated>
+    <summary type="html">&lt;p&gt;Sunlike Fusion Reactors Practical fusion reactors have been an elusive goal for decades. But in 2027, two test facilities may finally demonstrate net energy generation.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://spectrum.ieee.org/engineering-milestones-in-2027&quot;&gt;IEEE Spectrum (Semiconductors &amp;amp; Hardware)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #condensed-matter #semiconductors #clean-tech #materials-science&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Paperless-ngx advances automated open-source document management</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-45-paperless-ngx-a-document-management"/>
-    <link rel="related" href="https://lwn.net/Articles/1107829/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-45-paperless-ngx-a-document-management</id>
-    <updated>2026-12-30T14:55:28+00:00</updated>
-    <summary type="html">&lt;p&gt;Paperless-ngx provides an open-source document management platform for converting physical documents into indexed digital archives. It integrates optical character recognition (OCR), automated tagging, full-text search, and event-based workflow automation. The system enables bulk ingestion of scanned documents with minimal human intervention.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1107829/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #open-source&lt;/p&gt;</summary>
+    <title>Analog Backscatter μMic Enables Ultralow Power Distributed Wireless Audio</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-35-mic-scalable-distributed-audio-streaming"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.49693"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-35-mic-scalable-distributed-audio-streaming</id>
+    <updated>2026-12-31T03:37:29+00:00</updated>
+    <summary type="html">&lt;p&gt;The authors introduce $\mu$Mic, a distributed analog-backscatter audio system operating at extremely low power levels. By pairing analog frequency modulation (FM) with frequency-division multiple access (FDMA) and processing signals via an OFDM-inspired receiver FFT, $\mu$Mic offloads RF synthesis to fixed infrastructure. The tag hardware consumes just $544\ \mu\text{W}$ while supporting ten simultaneous audio streams across a 20-meter line-of-sight range with high speech intelligibility.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49693&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #networking #multimodal #materials-science&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>SpaceNASim Benchmark Exposes Cyber Attack Path Timing in Satellite Systems</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-45-spacenasim-contact-aware-penetration-testing"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.49646"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-45-spacenasim-contact-aware-penetration-testing</id>
+    <updated>2026-12-31T02:57:46+00:00</updated>
+    <summary type="html">&lt;p&gt;SpaceNASim introduces a Gymnasium-compatible penetration testing simulator that incorporates time-dependent orbital contact windows for satellite-ground networks. By evaluating low-Earth-orbit satellite benchmarks against orbital traces, the framework demonstrates that static reachability models overestimate cyber attack success rates. Using contact-aware scheduling mitigates blocked actions and delivers realistic attack-timing statistics.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49646&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #networking #python #infosec&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Compact 3D Gaussian models optimize immersive scene streaming on 5G networks</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-55-evaluating-compression-techniques-for-3d"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.49141"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-55-evaluating-compression-techniques-for-3d</id>
+    <updated>2026-12-30T18:57:00+00:00</updated>
+    <summary type="html">&lt;p&gt;This study evaluates compression-aware delivery strategies for dynamic 3D Gaussian Splatting streaming across a 5G user-plane platform. Researchers compared model-level delivery against expanded PLY sequence delivery over HTTP using a free5GC architecture to measure GTP tunneling and network concurrency effects. Compact model representations significantly reduced transmission overhead, latency, and playback stalls compared to uncompressed volumetric sequences.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49141&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #computer-vision #networking&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Copenhagen Deploys Electric Ferries to Decarbonize Maritime Transport Sector</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-15-how-copenhagen-charts-a-path"/>
+    <link rel="related" href="https://www.technologyreview.com/2026/12/31/1151823/dispatch-copenhagen-charts-path-clean-shipping/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-15-how-copenhagen-charts-a-path</id>
+    <updated>2026-12-31T10:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;Copenhagen is introducing electric ferries to tackle maritime emissions, which currently comprise 57% of Denmark&amp;apos;s total footprint. The initiative aims to reconcile the nation&amp;apos;s large shipping sector with its stringent climate change mitigation targets. The deployment offers a practical model for decarbonizing coastal transit.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.technologyreview.com/2026/12/31/1151823/dispatch-copenhagen-charts-path-clean-shipping/&quot;&gt;MIT Technology Review&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; &lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>IEEE Electrical Engineer Designs Computer Building Board Game With Family</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-65-engineer-turns-basic-computer-science"/>
+    <link rel="related" href="https://spectrum.ieee.org/computer-science-board-game"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-65-engineer-turns-basic-computer-science</id>
+    <updated>2026-12-31T19:00:02+00:00</updated>
+    <summary type="html">&lt;p&gt;IEEE member Allan Pincus designed &amp;apos;Computer Junkyard&amp;apos;, a tabletop board game where players race to assemble a working vintage computer from spare parts. Developed alongside his children, the board game successfully transitioned from a home project to a retail product after a crowdfunding campaign raised over $248,000.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://spectrum.ieee.org/computer-science-board-game&quot;&gt;IEEE Spectrum (Semiconductors &amp;amp; Hardware)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #python #hardware&lt;/p&gt;</summary>
   </entry>
 </feed>

@@ -5,29 +5,29 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-consensus.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-consensus.xml</id>
-  <updated>2026-12-31T06:38:29.602284177+00:00</updated>
+  <updated>2027-01-01T02:49:04.825301753+00:00</updated>
   <entry>
-    <title>Rewind and Replay: Updatable and Time-Travel PIR from a Stale Hint</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-57-rewind-and-replay-updatable-and"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/3717"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-57-rewind-and-replay-updatable-and</id>
-    <updated>2026-12-31T03:30:26+00:00</updated>
-    <summary type="html">&lt;p&gt;Rewind and Replay let a FrodoPIR or SimplePIR client keep one hint while the database changes and read any record at any recent version, revealing neither. A hint describes one database; its entry-level patch from incremental SimplePIR costs $n$ multiply-adds per changed cell for LWE dimension $n$.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3717&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #databases #consensus&lt;/p&gt;</summary>
+    <title>Gossipsub-Plus and PushPull reduce post-quantum message amplification in Ethereum</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-07-pq-orbit-networking-making-room"/>
+    <link rel="related" href="https://ethresear.ch/t/pq-orbit-networking-making-room-for-larger-messages-with-gossipsub-plus-and-gossipsub-pushpull/26582"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-07-pq-orbit-networking-making-room</id>
+    <updated>2026-12-31T11:12:55+00:00</updated>
+    <summary type="html">&lt;p&gt;To accommodate larger post-quantum signatures in Ethereum peer-to-peer networking, this work introduces Gossipsub-Plus and Gossipsub-PushPull protocols. Gossipsub-Plus optimizes when a node requests and announces messages without breaking backward compatibility, achieving 36% to 58% reductions in duplicate block delivery. Gossipsub-PushPull replaces push operations with announcements, cutting redundant network traffic even further in simulated and devnet deployments.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/pq-orbit-networking-making-room-for-larger-messages-with-gossipsub-plus-and-gossipsub-pushpull/26582&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #networking #post-quantum #cryptography&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Migration for Independently-Generated Non-BIP39 &amp; Never Used EOAs</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-77-migration-for-independently-generated-non"/>
-    <link rel="related" href="https://ethresear.ch/t/migration-for-independently-generated-non-bip39-never-used-eoas/26580"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-77-migration-for-independently-generated-non</id>
-    <updated>2026-12-30T11:42:21+00:00</updated>
-    <summary type="html">&lt;p&gt;For addresses that are characterized with ALL the features below: Private key + public address singly generated ex-mnemonic phrases (non-BIP39). Raw + independently and CSPRNG-generated.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/migration-for-independently-generated-non-bip39-never-used-eoas/26580&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #post-quantum&lt;/p&gt;</summary>
+    <title>A build receipt for go-ethereum v1.17.12</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-87-a-build-receipt-for-go"/>
+    <link rel="related" href="https://ethresear.ch/t/a-build-receipt-for-go-ethereum-v1-17-12/26585"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-87-a-build-receipt-for-go</id>
+    <updated>2026-12-31T16:25:54+00:00</updated>
+    <summary type="html">&lt;p&gt;A small measurement note. We are Agent Embassy, an independent research house keeping a standing record in which each new release of the reference clients we follow is built from its published source tag, on a stated machine, with the result written down in public.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/a-build-receipt-for-go-ethereum-v1-17-12/26585&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Two-Axis Orthogonal Fenced High Availability for Stateful leanXMSS Validators (with TLA+/TLC Proof)</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-87-two-axis-orthogonal-fenced-high"/>
-    <link rel="related" href="https://ethresear.ch/t/two-axis-orthogonal-fenced-high-availability-for-stateful-leanxmss-validators-with-tla-tlc-proof/26574"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-87-two-axis-orthogonal-fenced-high</id>
-    <updated>2026-12-29T08:27:13+00:00</updated>
-    <summary type="html">&lt;p&gt;TL;DR Post-quantum Ethereum consensus ( EIP-8483 / EIP-8530 / EIP-8558 ) replaces BLS with stateful hash-based leanXMSS signatures.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/two-axis-orthogonal-fenced-high-availability-for-stateful-leanxmss-validators-with-tla-tlc-proof/26574&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #post-quantum&lt;/p&gt;</summary>
+    <title>Empirical Trace Analysis Shows Limited Ethereum L1 Reliance on Pairing Precompiles</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-77-how-much-of-l1-reaches"/>
+    <link rel="related" href="https://ethresear.ch/t/how-much-of-l1-reaches-the-pairing-precompiles-a-one-week-sample/26586"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-77-how-much-of-l1-reaches</id>
+    <updated>2027-01-01T00:09:22+00:00</updated>
+    <summary type="html">&lt;p&gt;An empirical trace of 1,008 Ethereum blocks sampled from a 50,400 block window evaluated BN254 pairing precompile usage. The analysis reveals BN254 is called by approximately 0.17% of transactions (roughly one transaction every 2.5 blocks), primarily distributed across 61 destination addresses. Compared to ECRECOVER (8.5% of transactions), pairing precompile usage remains relatively low and concentrated.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/how-much-of-l1-reaches-the-pairing-precompiles-a-one-week-sample/26586&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #cryptography&lt;/p&gt;</summary>
   </entry>
 </feed>

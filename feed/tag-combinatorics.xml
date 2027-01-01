@@ -5,21 +5,45 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-combinatorics.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-combinatorics.xml</id>
-  <updated>2026-12-31T06:38:29.602284177+00:00</updated>
+  <updated>2027-01-01T02:49:04.825301753+00:00</updated>
   <entry>
-    <title>FocusBranch 2: Fast Few-Pixel Robustness Verification on GPUs</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-61-focusbranch-2-fast-few-pixel"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.49125"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-61-focusbranch-2-fast-few-pixel</id>
-    <updated>2026-12-30T18:52:48+00:00</updated>
-    <summary type="html">&lt;p&gt;Changing a few pixels can be enough to flip an image classifier&amp;apos;s prediction. Proving that no such perturbation exists is a combinatorial problem: even for five pixels, an MNIST image has over $10^{12}$ sets of pixels to rule out.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49125&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #logic #software-architecture #combinatorics&lt;/p&gt;</summary>
+    <title>Importance Sampling Algorithm Approximates Quantum Spin Partition Functions Rapidly</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-44-fast-algorithms-for-approximating-quantum"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.49441"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-44-fast-algorithms-for-approximating-quantum</id>
+    <updated>2026-12-30T22:47:59+00:00</updated>
+    <summary type="html">&lt;p&gt;The authors present a fully polynomial randomised approximation scheme (FPRAS) for computing high-temperature partition functions of quantum spin systems. Using importance sampling on cluster expansions via Penrose&amp;apos;s tree-graph identity, the algorithm avoids compute-heavy Ursell functions or series truncation. After linear-time preprocessing, the estimator runtime scales quadratically with both the number of qubits and the inverse error bound.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49441&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #quantum-computing #algorithms #combinatorics&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Diameters of random plane maps</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-03-diameters-of-random-plane-maps"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.48978"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-03-diameters-of-random-plane-maps</id>
-    <updated>2026-12-30T17:53:47+00:00</updated>
-    <summary type="html">&lt;p&gt;We give uniform bounds on the diameter of a uniform random bipartite plane map with~$n$ edges and prescribed face-degree statistics. Provided that a positive proportion of the faces have degree at least~$4$, the diameter is of order between~$n^{1/4}$ and~$\sqrt n$ with high probability, with constants independent of the prescribed face-degree statistics.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.48978&quot;&gt;arXiv Mathematics (NT, CO, AG, LO, AT, GR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #probability-stats #combinatorics&lt;/p&gt;</summary>
+    <title>Search algorithms sharpen comparison bounds for element selection problems</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-23-improved-bounds-on-selecting-the"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.49678"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-23-improved-bounds-on-selecting-the</id>
+    <updated>2026-12-31T03:22:47+00:00</updated>
+    <summary type="html">&lt;p&gt;The authors tighten bounds for finding the $i$-th largest element out of $n$ elements for $n \le 32$. Using automated search programs combined with verification scripts written in Python and Rust, exact values were established for 27 cells while 149 other bounds were improved.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49678&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #algorithms #combinatorics #rust #python&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Formal Series Nonnegativity Proof Solves Zhou Conjecture on Jacobi Tails</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-43-a-universal-extension-of-the"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.49704"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-43-a-universal-extension-of-the</id>
+    <updated>2026-12-31T03:44:13+00:00</updated>
+    <summary type="html">&lt;p&gt;This paper proves that a specific formal power series $F_k(x,y)$ has non-negative coefficients for all integers $k \ge 2$. By mapping monomials to an exponent lattice grid and constructing an injection from negative to positive points, the authors confirm that each matched pair contributes nonnegative coefficients. Applying variable substitutions settles Zhou&amp;apos;s conjecture on the strict positivity of finite Jacobi triple product tails.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49704&quot;&gt;arXiv Mathematics (NT, CO, AG, LO, AT, GR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #combinatorics #number-theory #algebra-geometry&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Polynomial algorithms compute envy free allocations up to random goods</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-20-computing-envy-free-allocations-up"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.49635"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-20-computing-envy-free-allocations-up</id>
+    <updated>2026-12-31T02:50:20+00:00</updated>
+    <summary type="html">&lt;p&gt;The authors study envy-free allocations up to a random good (EFR), an intermediate property between EFX and EF1. They present a strongly polynomial-time algorithm operating in $\widetilde{O}(m^8)$ time for four additive agents and complementary completion algorithms for specific valuation structures.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49635&quot;&gt;arXiv Game Theory, Complex Systems &amp;amp; Soc-Phys (cs.GT, nlin.AO, physics.soc-ph)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #decision-theory #combinatorics&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Randomized Algorithm Edge Colors Graphs in Polylogarithmic Span and Near Linear Work</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-73-parallel-1-edge-coloring-with"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.49689"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-73-parallel-1-edge-coloring-with</id>
+    <updated>2026-12-31T03:31:46+00:00</updated>
+    <summary type="html">&lt;p&gt;Researchers introduced a randomized CREW PRAM algorithm for $(Δ+1)$-edge coloring simple graphs with maximum degree $Δ$. The algorithm temporarily removes selected vertices and constructs edge-disjoint matchings via small unweighted bipartite graphs, reserving colors to guide parallel recoloring along alternating paths. It achieves near-linear work $\widetilde O(m)$ and polylogarithmic span $\operatorname{polylog}(n)$ with high probability.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49689&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #algorithms #combinatorics&lt;/p&gt;</summary>
   </entry>
 </feed>

@@ -5,21 +5,37 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-computer-vision.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-computer-vision.xml</id>
-  <updated>2026-12-31T06:38:29.602284177+00:00</updated>
+  <updated>2027-01-01T02:49:04.825301753+00:00</updated>
   <entry>
-    <title>PreciseGen: Enabling Precise Image Generation and Editing in Unified Multimodal Models</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-02-precisegen-enabling-precise-image-generation"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.47191"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-02-precisegen-enabling-precise-image-generation</id>
-    <updated>2026-12-28T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;Existing unified multimodal models (UMMs) struggle with fine-grained image generation and editing, such as multi-object composition and precise spatial manipulation. This limitation mainly stems from an internal capability disconnect: although the understanding tower exhibits strong visual grounding and planning, UMMs lack an effective mechanism to transfer these priors to the generation tower for precise synthesis.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.47191&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-vision&lt;/p&gt;</summary>
+    <title>Picgrep searches images locally using OCR and CLIP neural embeddings</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-21-show-hn-picgrep-ripgrep-for"/>
+    <link rel="related" href="https://github.com/sunmodza/picgrep"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-21-show-hn-picgrep-ripgrep-for</id>
+    <updated>2026-12-31T07:55:34Z</updated>
+    <summary type="html">&lt;p&gt;Picgrep is a tool designed to search images using natural language queries, object counts, optical character recognition (OCR), and CLIP embeddings.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://github.com/sunmodza/picgrep&quot;&gt;Show HN (Trending Repos &amp;amp; Tools)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #trending-repo #computer-vision&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Slender Diffusion Theory Extended to Complex Surface Reaction Kinetics</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-13-slender-diffusion-theory-for-reactive"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.48980"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-13-slender-diffusion-theory-for-reactive</id>
-    <updated>2026-12-30T17:54:39+00:00</updated>
-    <summary type="html">&lt;p&gt;This work generalizes slender body asymptotic theory to diffusion-controlled transport around chemically active fibres with arbitrary, concentration-dependent surface reaction kinetics. Using a matched-asymptotic expansion on a boundary-integral formulation, the 3D boundary-value problem is simplified to two 1D regularized centerline integral equations for leading angular modes alongside algebraic Fourier-mode reconstructions.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.48980&quot;&gt;arXiv Analysis, PDEs &amp;amp; Probability (AP, PR, NA, OC)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #analysis-pde #materials-science #fluid-dynamics #computer-vision&lt;/p&gt;</summary>
+    <title>Recursive Diffusion Transformer scales compute via parameter sharing and modulation</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-02-r-dit-recursive-diffusion-transformers"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.48479"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-02-r-dit-recursive-diffusion-transformers</id>
+    <updated>2026-12-29T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;The Recursive Diffusion Transformer (R-DiT) introduces recursion depth as a novel compute-scaling axis by repeatedly refining hidden representations through shared Transformer blocks. It incorporates recursion modulation to condition the denoiser on diffusion and recursion time, paired with time-adaptive recursion for dynamic compute allocation. Across modalities, it achieves high image quality with significantly fewer unique parameters, reaching an FID of 1.65 on ImageNet $256\times 256$.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.48479&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-vision #llm&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Human Visual Search Strategies in 3D Medical Images Match Foveated Ideal Searcher Models</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-72-should-i-drill-or-should"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.49638"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-72-should-i-drill-or-should</id>
+    <updated>2026-12-31T02:53:00+00:00</updated>
+    <summary type="html">&lt;p&gt;This study investigates how radiologists search volumetric medical images by assessing the causal effect of drilling versus scanning strategies on target localization. Using eye-tracking experiments alongside a novel 3D Foveated Ideal Searcher (3D-FIS) model, researchers showed that drilling yields higher accuracy for large, low-contrast targets due to peripheral visibility, whereas scanning is optimal for small, high-contrast targets. The emergent visual behavior of human observers closely matches the predictions of peripheral visibility-constrained foveated models.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49638&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #neuroscience #computer-vision&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Compact 3D Gaussian models optimize immersive scene streaming on 5G networks</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-55-evaluating-compression-techniques-for-3d"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.49141"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-55-evaluating-compression-techniques-for-3d</id>
+    <updated>2026-12-30T18:57:00+00:00</updated>
+    <summary type="html">&lt;p&gt;This study evaluates compression-aware delivery strategies for dynamic 3D Gaussian Splatting streaming across a 5G user-plane platform. Researchers compared model-level delivery against expanded PLY sequence delivery over HTTP using a free5GC architecture to measure GTP tunneling and network concurrency effects. Compact model representations significantly reduced transmission overhead, latency, and playback stalls compared to uncompressed volumetric sequences.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49141&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #computer-vision #networking&lt;/p&gt;</summary>
   </entry>
 </feed>

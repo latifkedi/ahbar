@@ -5,77 +5,77 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-cryptography.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-cryptography.xml</id>
-  <updated>2026-12-31T06:38:29.602284177+00:00</updated>
+  <updated>2027-01-01T02:49:04.825301753+00:00</updated>
   <entry>
-    <title>Separating Detection and Dissemination Agents for V2X Misbehavior Alerts Without a Roadside Unit</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-05-separating-detection-and-dissemination-agents"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.48833"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-05-separating-detection-and-dissemination-agents</id>
-    <updated>2026-12-30T16:45:56+00:00</updated>
-    <summary type="html">&lt;p&gt;When no roadside unit is in reach, connected vehicles that detect misbehavior have to warn each other directly over V2V, and each receiver must decide whether to relay the warning. An in-vehicle design can give detection and forwarding to one integrated agent or to two separate agents, and the choice determines what the forwarding decision can see.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.48833&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #agents #networking&lt;/p&gt;</summary>
+    <title>Gossipsub-Plus and PushPull reduce post-quantum message amplification in Ethereum</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-07-pq-orbit-networking-making-room"/>
+    <link rel="related" href="https://ethresear.ch/t/pq-orbit-networking-making-room-for-larger-messages-with-gossipsub-plus-and-gossipsub-pushpull/26582"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-07-pq-orbit-networking-making-room</id>
+    <updated>2026-12-31T11:12:55+00:00</updated>
+    <summary type="html">&lt;p&gt;To accommodate larger post-quantum signatures in Ethereum peer-to-peer networking, this work introduces Gossipsub-Plus and Gossipsub-PushPull protocols. Gossipsub-Plus optimizes when a node requests and announces messages without breaking backward compatibility, achieving 36% to 58% reductions in duplicate block delivery. Gossipsub-PushPull replaces push operations with announcements, cutting redundant network traffic even further in simulated and devnet deployments.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/pq-orbit-networking-making-room-for-larger-messages-with-gossipsub-plus-and-gossipsub-pushpull/26582&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #networking #post-quantum #cryptography&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>UniCoMark co-design achieves robust multi-bit LLM watermarking without quality loss</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-17-unicomark-unbiased-and-robust-multi"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.48677"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-17-unicomark-unbiased-and-robust-multi</id>
-    <updated>2026-12-30T15:38:37+00:00</updated>
-    <summary type="html">&lt;p&gt;UniCoMark introduces a co-designed multi-bit watermarking framework for large language models that couples linear coding soft-information decoding with an optimal transport sampling rule. The design enforces an unbiasedness constraint to protect generation quality while establishing rigorous recovery bounds. Experiments show UniCoMark reaches 94.9% accuracy on 32-bit payloads over 256 tokens and maintains over 87% accuracy under severe editing attacks.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.48677&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #llm&lt;/p&gt;</summary>
+    <title>Waltz Enables Helper-Free Two-Party ML-DSA Signatures Matching FIPS 204 Standards</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-37-waltz-three-round-maliciously-secure"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/3576"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-37-waltz-three-round-maliciously-secure</id>
+    <updated>2026-12-23T09:26:24+00:00</updated>
+    <summary type="html">&lt;p&gt;Waltz is a three-round, helper-free, maliciously secure two-party protocol for ML-DSA signatures adhering to exact FIPS 204 specifications. By replacing arithmetic MACs with range proofs and using row-refreshed Boolean triples with coded table triples, it reduces rejection checks to Galois-ring lookups. Experiments show 47.8–50.6$\times$ reduced online bandwidth and signature-ready latencies of 83.2–89.2 ms over emulated WANs.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3576&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #post-quantum&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Network Telemetry Joins Suffer Silent Mixed-Record Errors Under Standard Linkage Rules</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-25-silent-mixed-record-linkage-in"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.48033"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-25-silent-mixed-record-linkage-in</id>
-    <updated>2026-12-30T08:57:03+00:00</updated>
-    <summary type="html">&lt;p&gt;This study evaluated cross-source session correlation in network monitoring telemetry across 3,456 generator-side pairs and 576 toolchain invocations. The benchmark revealed that standard declared-contract linkage rules led to silent unsafe joins without producing multiplicity abstentions, yielding a 1.0 mixed or wrong accepted-case rate in five unsafe test arms. Furthermore, implementing an interval-freshness guard reduced coverage without improving accuracy, while different exporter stages closed target records at divergent times.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.48033&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #networking #cryptography&lt;/p&gt;</summary>
+    <title>Gust Scheme Enables Field-Agnostic Rate-Shifting Polynomial Commitments</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-17-gust-rate-shifting-polynomial-commitments"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/3570"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-17-gust-rate-shifting-polynomial-commitments</id>
+    <updated>2026-12-23T07:38:10+00:00</updated>
+    <summary type="html">&lt;p&gt;Gust is a field-agnostic, hash-based multilinear polynomial commitment scheme built on a novel construction called inflated codes. By appending sparse linear combinations to base codes, Gust reduces code rate while maintaining high relative distance across arbitrary finite fields. Experiments across multiple fields demonstrate substantial speedups and smaller proof sizes over WHIR, BaseFold, and FRI-Binius.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3570&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #post-quantum&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>SafetyFusion Blocks Indic Language Jailbreaks via Soft Prompts and Routing</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-27-contrastive-strategy-geometry-soft-prompt"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.48416"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-27-contrastive-strategy-geometry-soft-prompt</id>
-    <updated>2026-12-30T13:13:58+00:00</updated>
-    <summary type="html">&lt;p&gt;SafetyFusion introduces a defense framework for Indic language jailbreaks using a Contrastive Safety Encoder, soft-prompt projection, and fail-closed routing. The system achieves a perfect 1.00 Safety Score on the LingualSafety benchmark with a 99.44% harmful reasoning classification rate. However, it exhibits a high over-refusal rate of 70.93% due to retrieval bleed, missing router tags, and benign classification priors.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.48416&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #ml-theory #llm&lt;/p&gt;</summary>
+    <title>Optimal memory lower bound proved for learning parity with noise problem</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-47-an-optimal-memory-lower-bound"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.49123"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-47-an-optimal-memory-lower-bound</id>
+    <updated>2026-12-30T18:52:30+00:00</updated>
+    <summary type="html">&lt;p&gt;The authors resolve a conjecture regarding the memory requirements for solving the parity learning problem with noisy samples. They establish an explicit lower bound of $\Omega(n^2/\varepsilon^2)$ memory bits for any learner succeeding with probability at least $2^{-n/200}$. Their proof technique generalizes to arbitrary concept classes represented by matrices with $\pm 1$ entries.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49123&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #algorithms #ml-theory&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Rewind and Replay: Updatable and Time-Travel PIR from a Stale Hint</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-57-rewind-and-replay-updatable-and"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/3717"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-57-rewind-and-replay-updatable-and</id>
-    <updated>2026-12-31T03:30:26+00:00</updated>
-    <summary type="html">&lt;p&gt;Rewind and Replay let a FrodoPIR or SimplePIR client keep one hint while the database changes and read any record at any recent version, revealing neither. A hint describes one database; its entry-level patch from incremental SimplePIR costs $n$ multiply-adds per changed cell for LWE dimension $n$.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3717&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #databases #consensus&lt;/p&gt;</summary>
+    <title>FHEDijkstra enables side channel resistant pathfinding over homomorphically encrypted graphs</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-27-hiding-the-edges-homomorphically-encrypted"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/3270"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-27-hiding-the-edges-homomorphically-encrypted</id>
+    <updated>2026-12-09T02:08:05+00:00</updated>
+    <summary type="html">&lt;p&gt;FHEDijkstra modifies Dijkstra&amp;apos;s algorithm to execute over Fully Homomorphic Encryption (FHE) without revealing source vertices or path structures. The execution exhibits timing variation under 0.41% across source nodes, mitigating side-channel leaks at a computation overhead cost of $6.6 \cdot 10^6\times$ to $1.6 \cdot 10^7\times$.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3270&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>First-order logic framework automates topology-aware mobile network security assurance</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-15-a-knowledge-based-framework-for"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.48555"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-15-a-knowledge-based-framework-for</id>
-    <updated>2026-12-30T14:42:25+00:00</updated>
-    <summary type="html">&lt;p&gt;The authors present a knowledge-based framework for discovering assets and assessing security risks across complex mobile network topologies. First-order logic integrates network probing and signaling observations to classify assets, while graph reachability measures downstream vulnerability impact. In controlled testbed evaluations, the system achieved a 1.00 classification precision and a 0.778 macro-F1 score across target network function instances.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.48555&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #networking #cryptography #topology #infosec&lt;/p&gt;</summary>
+    <title>Panorama Hilbert space formalism unifies quantum information across spacetime regions</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-57-a-panoramic-model-of-quantum"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.49012"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-57-a-panoramic-model-of-quantum</id>
+    <updated>2026-12-30T18:08:07+00:00</updated>
+    <summary type="html">&lt;p&gt;The authors introduce a theoretical framework that assigns quantum information to arbitrary spacetime regions using a unified state on a panorama Hilbert space. Regions are linked to subsystems of this global space via extraction maps, allowing correlation and independence definitions across regions without a standard joint quantum state. The framework is applied to formalize spacetime-constrained quantum randomness generation based on causal cone independence.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49012&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #quantum-computing&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Quantum Advice Bounds Proven for Sponge Construction One-Wayness</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-37-one-wayness-of-the-sponge"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/3559"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-37-one-wayness-of-the-sponge</id>
-    <updated>2026-12-23T02:43:17+00:00</updated>
-    <summary type="html">&lt;p&gt;The authors evaluate the one-wayness of sponge cryptographic constructions against adversaries equipped with an $S$-qubit quantum advice state and $T$ online quantum queries. They prove a single-round success probability bound of $O(ST/R + T^2/L)$ using compressed permutation oracles and spectral-moment arguments, avoiding simulation losses. The results establish lower bounds matching Grover&amp;apos;s search scale when quantum advice is limited.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3559&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #quantum-computing&lt;/p&gt;</summary>
+    <title>SpaceNASim Benchmark Exposes Cyber Attack Path Timing in Satellite Systems</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-45-spacenasim-contact-aware-penetration-testing"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.49646"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-45-spacenasim-contact-aware-penetration-testing</id>
+    <updated>2026-12-31T02:57:46+00:00</updated>
+    <summary type="html">&lt;p&gt;SpaceNASim introduces a Gymnasium-compatible penetration testing simulator that incorporates time-dependent orbital contact windows for satellite-ground networks. By evaluating low-Earth-orbit satellite benchmarks against orbital traces, the framework demonstrates that static reachability models overestimate cyber attack success rates. Using contact-aware scheduling mitigates blocked actions and delivers realistic attack-timing statistics.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49646&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #networking #python #infosec&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Simplicity: A Filtered LFSR Stream Cipher for Hybrid Homomorphic Encryption</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-67-simplicity-a-filtered-lfsr-stream"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.49159"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-67-simplicity-a-filtered-lfsr-stream</id>
-    <updated>2026-12-30T18:59:56+00:00</updated>
-    <summary type="html">&lt;p&gt;Hybrid Homomorphic Encryption (HHE) combines fully homomorphic encryption with a symmetric primitive to reduce client-side overhead in privacy-preserving computation. The homomorphic evaluation of the symmetric primitive is a fundamental cost that directly impacts transciphering latency and throughput.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49159&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography&lt;/p&gt;</summary>
+    <title>Diffusion Classifiers Resist Data Poisoning Better Than Standard Neural Networks</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-67-how-robust-are-diffusion-classifiers"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.48958"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-67-how-robust-are-diffusion-classifiers</id>
+    <updated>2026-12-30T17:44:21+00:00</updated>
+    <summary type="html">&lt;p&gt;This paper provides a systematic evaluation of diffusion classifiers (DCs) under data poisoning, demonstrating higher resilience to clean-label, backdoor, and indiscriminate poisoning attacks compared to baseline ResNets. Analysis shows that DCs exhibit significantly smaller decision margin shifts under attack due to their reconstruction-based classification mechanism. To exploit this mechanism, the authors introduce DiffPoison, a targeted clean-label attack achieving multi-layer U-Net representation collisions that flips 28 out of 50 target labels on CIFAR-10 at $\ell_\infty=16/255$ with 2% poison.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.48958&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #ml-theory&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Decoding-Enforced Verification Yields Efficient Code-Based Digital Signature Scheme</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-47-decoding-enforced-verification-in-code"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/3677"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-47-decoding-enforced-verification-in-code</id>
-    <updated>2026-12-30T06:33:30+00:00</updated>
-    <summary type="html">&lt;p&gt;This paper presents a code-based digital signature scheme based on decoding-enforced verification, ensuring that signature acceptance implies solving a parity-check decoding problem. The architecture utilizes a structured trapdoor for efficient low-weight preimage sampling during signing while avoiding exponential signing delays. The construction achieves EUF-CMA security in the random oracle model based on the computational hardness of fixed-weight syndrome decoding in single- and multi-target settings.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3677&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #post-quantum&lt;/p&gt;</summary>
+    <title>Empirical Trace Analysis Shows Limited Ethereum L1 Reliance on Pairing Precompiles</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-77-how-much-of-l1-reaches"/>
+    <link rel="related" href="https://ethresear.ch/t/how-much-of-l1-reaches-the-pairing-precompiles-a-one-week-sample/26586"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-77-how-much-of-l1-reaches</id>
+    <updated>2027-01-01T00:09:22+00:00</updated>
+    <summary type="html">&lt;p&gt;An empirical trace of 1,008 Ethereum blocks sampled from a 50,400 block window evaluated BN254 pairing precompile usage. The analysis reveals BN254 is called by approximately 0.17% of transactions (roughly one transaction every 2.5 blocks), primarily distributed across 61 destination addresses. Compared to ECRECOVER (8.5% of transactions), pairing precompile usage remains relatively low and concentrated.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/how-much-of-l1-reaches-the-pairing-precompiles-a-one-week-sample/26586&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #cryptography&lt;/p&gt;</summary>
   </entry>
 </feed>

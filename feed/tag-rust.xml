@@ -5,5 +5,29 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-rust.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-rust.xml</id>
-  <updated>2026-12-31T06:38:29.602284177+00:00</updated>
+  <updated>2027-01-01T02:49:04.825301753+00:00</updated>
+  <entry>
+    <title>Lobsters interviews Doug Moen on Curv software and computer conviviality</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-04-lobsters-interview-with-doug-moen"/>
+    <link rel="related" href="https://alexalejandre.com/interviews/doug-moen/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-04-lobsters-interview-with-doug-moen</id>
+    <updated>2026-12-31T10:02:48+00:00</updated>
+    <summary type="html">&lt;p&gt;An interview with Doug Moen explores the creation of Curv for 3D mathematical art, tracing historical influences from APL, Haskell, and Scheme. The discussion touches upon user-centric computing philosophies, historical visions like Ted Nelson&amp;apos;s Computer Lib, and modern software design.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://alexalejandre.com/interviews/doug-moen/&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #rust #c-cpp #compilers&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Search algorithms sharpen comparison bounds for element selection problems</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-23-improved-bounds-on-selecting-the"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.49678"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-23-improved-bounds-on-selecting-the</id>
+    <updated>2026-12-31T03:22:47+00:00</updated>
+    <summary type="html">&lt;p&gt;The authors tighten bounds for finding the $i$-th largest element out of $n$ elements for $n \le 32$. Using automated search programs combined with verification scripts written in Python and Rust, exact values were established for 27 cells while 149 other bounds were improved.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49678&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #algorithms #combinatorics #rust #python&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>ZeroCDC: One-to-Many Database Replication Without a Change Log</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-83-zerocdc-one-to-many-database"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.49671"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-83-zerocdc-one-to-many-database</id>
+    <updated>2026-12-31T03:19:17+00:00</updated>
+    <summary type="html">&lt;p&gt;Keeping derived copies in sinks such as a search index or data warehouse synchronized with a primary database is a common problem in data infrastructure. With log access, change data capture (CDC) tails the transaction log to propagate live changes.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49671&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #databases #distributed-systems #rust #formal-proofs&lt;/p&gt;</summary>
+  </entry>
 </feed>

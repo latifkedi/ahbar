@@ -5,37 +5,45 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-python.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-python.xml</id>
-  <updated>2026-12-31T06:38:29.602284177+00:00</updated>
+  <updated>2027-01-01T02:49:04.825301753+00:00</updated>
   <entry>
-    <title>PA-ConST framework improves virtual spatial transcriptomics accuracy and calibration</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-16-pa-const-predictability-aware-gradient"/>
-    <link rel="related" href="https://www.biorxiv.org/content/10.64898/2026.12.25.776771v1?rss=1"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-16-pa-const-predictability-aware-gradient</id>
-    <updated>2026-12-30T00:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;PA-ConST addresses negative transfer and unreliable uncertainty bounds in predicting spatial gene expression from H&amp;amp;E histology images. The framework incorporates training-fold GMRF-EPS estimation, straight-through gradient gating, and morphology-localized conformal calibration. Benchmarking across 61 whole-slide sections demonstrates improved cross-patient transcript correlation when scaling to large vision foundation models.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.biorxiv.org/content/10.64898/2026.12.25.776771v1?rss=1&quot;&gt;bioRxiv Bioinformatics Preprints&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #bioinformatics #python&lt;/p&gt;</summary>
+    <title>Open Source UltrafastQ Models Quantum Optical Dynamics in Strong Fields</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-34-ultrafastq-an-open-source-library"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.49608"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-34-ultrafastq-an-open-source-library</id>
+    <updated>2026-12-31T02:28:18+00:00</updated>
+    <summary type="html">&lt;p&gt;The authors introduce `ultrafastQ`, an open-source Python toolkit designed for simulating strong-field and attosecond dynamics with quantum light states. The framework incorporates photon statistics into non-linear matter dynamics, revealing phenomena such as enhanced harmonic bunching and fluctuation-dominated interband yields. Validated against multi-code benchmarks and empirical datasets, the software establishes a reproducible pipeline for quantum attosecond optics.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49608&quot;&gt;arXiv Quantum &amp;amp; Condensed Matter (quant-ph, cond-mat)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #optics-photonics #quantum-computing #python&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>tclock Tool Quantifies Transcriptional Timing Shifts at Donor Level</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-26-tclock-donor-level-inference-for"/>
-    <link rel="related" href="https://www.biorxiv.org/content/10.64898/2026.12.28.777173v1?rss=1"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-26-tclock-donor-level-inference-for</id>
-    <updated>2026-12-30T00:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;The Python tool tclock estimates timing shifts in bulk RNA-seq data by placing paired control and perturbed donor samples onto a shared reference time course. Using a donor-level interval and an exact statistical test, it avoids false positives caused by treating paired samples as independent. In validation testing, tclock correctly recovered artificial time offsets and detected a 2.8-hour delay in monocytes exposed to a hypoxia mimetic ($P = 0.016$).&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.biorxiv.org/content/10.64898/2026.12.28.777173v1?rss=1&quot;&gt;bioRxiv Bioinformatics Preprints&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #bioinformatics #python&lt;/p&gt;</summary>
+    <title>Search algorithms sharpen comparison bounds for element selection problems</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-23-improved-bounds-on-selecting-the"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.49678"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-23-improved-bounds-on-selecting-the</id>
+    <updated>2026-12-31T03:22:47+00:00</updated>
+    <summary type="html">&lt;p&gt;The authors tighten bounds for finding the $i$-th largest element out of $n$ elements for $n \le 32$. Using automated search programs combined with verification scripts written in Python and Rust, exact values were established for 27 cells while 149 other bounds were improved.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49678&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #algorithms #combinatorics #rust #python&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Security updates for Wednesday</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-65-security-updates-for-wednesday"/>
-    <link rel="related" href="https://lwn.net/Articles/1117027/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-65-security-updates-for-wednesday</id>
-    <updated>2026-12-30T13:50:41+00:00</updated>
-    <summary type="html">&lt;p&gt;Security updates have been issued by Debian (exim4, ruby-mustache, and samba), Fedora (baresip, buildstream, libdigidocpp, libre, perl-Cache-Cache, proftpd, prometheus-podman-exporter, prosody, qdigidoc, relval, and seamonkey), Gentoo (glibc), Mageia (aide, armagetron, graphicsmagick, imagemagick, oath-toolkit, openssl, plexus-utils, webkit2, and zoneminder), Slackware (glibc and openssh), SUSE (blosc2-devel…&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1117027/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #python&lt;/p&gt;</summary>
+    <title>Linux distributions issue security patches for multiple core packages</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-05-security-updates-for-thursday"/>
+    <link rel="related" href="https://lwn.net/Articles/1117143/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-05-security-updates-for-thursday</id>
+    <updated>2026-12-31T14:03:58+00:00</updated>
+    <summary type="html">&lt;p&gt;Multiple Linux distributions including Debian, Fedora, Gentoo, Mageia, Slackware, SUSE, and Ubuntu have released security updates. Affected software packages range from core kernel components and system libraries to applications like ImageMagick, Nginx, and Samba.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1117143/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #python #infosec&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Astronomical computation pipeline dates historical Kerala inscriptions using Parahita system</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-20-dating-kerala-inscriptions-with-kerala"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.48957"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-20-dating-kerala-inscriptions-with-kerala</id>
-    <updated>2026-12-30T17:43:27+00:00</updated>
-    <summary type="html">&lt;p&gt;This study applies the traditional Parahita astronomical system of Kerala to date historical inscriptions by combining textual records with exact celestial positions. Using open-source computational tools, the authors analyzed 128 entries from major epigraphical compilations to resolve conflicting dates and clarify the founding timeline of the Kollam era. The results show that astronomical details can definitively verify dates when sufficient parameters are present, while highlighting limitations when records lack unique calendar years.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.48957&quot;&gt;arXiv Game Theory, Complex Systems &amp;amp; Soc-Phys (cs.GT, nlin.AO, physics.soc-ph)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #python&lt;/p&gt;</summary>
+    <title>SpaceNASim Benchmark Exposes Cyber Attack Path Timing in Satellite Systems</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-45-spacenasim-contact-aware-penetration-testing"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.49646"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-45-spacenasim-contact-aware-penetration-testing</id>
+    <updated>2026-12-31T02:57:46+00:00</updated>
+    <summary type="html">&lt;p&gt;SpaceNASim introduces a Gymnasium-compatible penetration testing simulator that incorporates time-dependent orbital contact windows for satellite-ground networks. By evaluating low-Earth-orbit satellite benchmarks against orbital traces, the framework demonstrates that static reachability models overestimate cyber attack success rates. Using contact-aware scheduling mitigates blocked actions and delivers realistic attack-timing statistics.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49646&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #networking #python #infosec&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>IEEE Electrical Engineer Designs Computer Building Board Game With Family</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-65-engineer-turns-basic-computer-science"/>
+    <link rel="related" href="https://spectrum.ieee.org/computer-science-board-game"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-65-engineer-turns-basic-computer-science</id>
+    <updated>2026-12-31T19:00:02+00:00</updated>
+    <summary type="html">&lt;p&gt;IEEE member Allan Pincus designed &amp;apos;Computer Junkyard&amp;apos;, a tabletop board game where players race to assemble a working vintage computer from spare parts. Developed alongside his children, the board game successfully transitioned from a home project to a retail product after a crowdfunding campaign raised over $248,000.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://spectrum.ieee.org/computer-science-board-game&quot;&gt;IEEE Spectrum (Semiconductors &amp;amp; Hardware)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #python #hardware&lt;/p&gt;</summary>
   </entry>
 </feed>

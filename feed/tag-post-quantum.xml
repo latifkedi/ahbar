@@ -5,29 +5,29 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-post-quantum.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-post-quantum.xml</id>
-  <updated>2026-12-31T06:38:29.602284177+00:00</updated>
+  <updated>2027-01-01T02:49:04.825301753+00:00</updated>
   <entry>
-    <title>Decoding-Enforced Verification Yields Efficient Code-Based Digital Signature Scheme</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-47-decoding-enforced-verification-in-code"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/3677"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-47-decoding-enforced-verification-in-code</id>
-    <updated>2026-12-30T06:33:30+00:00</updated>
-    <summary type="html">&lt;p&gt;This paper presents a code-based digital signature scheme based on decoding-enforced verification, ensuring that signature acceptance implies solving a parity-check decoding problem. The architecture utilizes a structured trapdoor for efficient low-weight preimage sampling during signing while avoiding exponential signing delays. The construction achieves EUF-CMA security in the random oracle model based on the computational hardness of fixed-weight syndrome decoding in single- and multi-target settings.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3677&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #post-quantum&lt;/p&gt;</summary>
+    <title>Gossipsub-Plus and PushPull reduce post-quantum message amplification in Ethereum</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-07-pq-orbit-networking-making-room"/>
+    <link rel="related" href="https://ethresear.ch/t/pq-orbit-networking-making-room-for-larger-messages-with-gossipsub-plus-and-gossipsub-pushpull/26582"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-07-pq-orbit-networking-making-room</id>
+    <updated>2026-12-31T11:12:55+00:00</updated>
+    <summary type="html">&lt;p&gt;To accommodate larger post-quantum signatures in Ethereum peer-to-peer networking, this work introduces Gossipsub-Plus and Gossipsub-PushPull protocols. Gossipsub-Plus optimizes when a node requests and announces messages without breaking backward compatibility, achieving 36% to 58% reductions in duplicate block delivery. Gossipsub-PushPull replaces push operations with announcements, cutting redundant network traffic even further in simulated and devnet deployments.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/pq-orbit-networking-making-room-for-larger-messages-with-gossipsub-plus-and-gossipsub-pushpull/26582&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #networking #post-quantum #cryptography&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Migration for Independently-Generated Non-BIP39 &amp; Never Used EOAs</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-77-migration-for-independently-generated-non"/>
-    <link rel="related" href="https://ethresear.ch/t/migration-for-independently-generated-non-bip39-never-used-eoas/26580"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-77-migration-for-independently-generated-non</id>
-    <updated>2026-12-30T11:42:21+00:00</updated>
-    <summary type="html">&lt;p&gt;For addresses that are characterized with ALL the features below: Private key + public address singly generated ex-mnemonic phrases (non-BIP39). Raw + independently and CSPRNG-generated.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/migration-for-independently-generated-non-bip39-never-used-eoas/26580&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #post-quantum&lt;/p&gt;</summary>
+    <title>Waltz Enables Helper-Free Two-Party ML-DSA Signatures Matching FIPS 204 Standards</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-37-waltz-three-round-maliciously-secure"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/3576"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-37-waltz-three-round-maliciously-secure</id>
+    <updated>2026-12-23T09:26:24+00:00</updated>
+    <summary type="html">&lt;p&gt;Waltz is a three-round, helper-free, maliciously secure two-party protocol for ML-DSA signatures adhering to exact FIPS 204 specifications. By replacing arithmetic MACs with range proofs and using row-refreshed Boolean triples with coded table triples, it reduces rejection checks to Galois-ring lookups. Experiments show 47.8–50.6$\times$ reduced online bandwidth and signature-ready latencies of 83.2–89.2 ms over emulated WANs.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3576&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #post-quantum&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Two-Axis Orthogonal Fenced High Availability for Stateful leanXMSS Validators (with TLA+/TLC Proof)</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-87-two-axis-orthogonal-fenced-high"/>
-    <link rel="related" href="https://ethresear.ch/t/two-axis-orthogonal-fenced-high-availability-for-stateful-leanxmss-validators-with-tla-tlc-proof/26574"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-87-two-axis-orthogonal-fenced-high</id>
-    <updated>2026-12-29T08:27:13+00:00</updated>
-    <summary type="html">&lt;p&gt;TL;DR Post-quantum Ethereum consensus ( EIP-8483 / EIP-8530 / EIP-8558 ) replaces BLS with stateful hash-based leanXMSS signatures.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/two-axis-orthogonal-fenced-high-availability-for-stateful-leanxmss-validators-with-tla-tlc-proof/26574&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #post-quantum&lt;/p&gt;</summary>
+    <title>Gust Scheme Enables Field-Agnostic Rate-Shifting Polynomial Commitments</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-17-gust-rate-shifting-polynomial-commitments"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/3570"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-17-gust-rate-shifting-polynomial-commitments</id>
+    <updated>2026-12-23T07:38:10+00:00</updated>
+    <summary type="html">&lt;p&gt;Gust is a field-agnostic, hash-based multilinear polynomial commitment scheme built on a novel construction called inflated codes. By appending sparse linear combinations to base codes, Gust reduces code rate while maintaining high relative distance across arbitrary finite fields. Experiments across multiple fields demonstrate substantial speedups and smaller proof sizes over WHIR, BaseFold, and FRI-Binius.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3570&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #post-quantum&lt;/p&gt;</summary>
   </entry>
 </feed>

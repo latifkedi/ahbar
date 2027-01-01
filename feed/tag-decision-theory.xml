@@ -5,45 +5,53 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-decision-theory.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-decision-theory.xml</id>
-  <updated>2026-12-31T06:38:29.602284177+00:00</updated>
+  <updated>2027-01-01T02:49:04.825301753+00:00</updated>
   <entry>
-    <title>Anisotropic Gaussian FTPL Bounds Regret in Structured Online Learning</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-52-anisotropic-gaussian-follow-the-perturbed"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.49037"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-52-anisotropic-gaussian-follow-the-perturbed</id>
-    <updated>2026-12-30T18:23:46+00:00</updated>
-    <summary type="html">&lt;p&gt;The authors derive regret bounds for Gaussian Follow-the-Perturbed-Leader (FTPL) with arbitrary covariance matrices in linear reward environments. They introduce a compatibility measure between the covariance matrix and action/reward sets to demonstrate minimax optimal regret $O(\sqrt{T \log m})$ in maximum matching tasks where isotropic perturbations fail. The framework also provides tighter bounds for structured binary action sets with sufficient separation.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49037&quot;&gt;arXiv Statistical Machine Learning (stat.ML)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #decision-theory #optimization&lt;/p&gt;</summary>
+    <title>Cap rules optimize scoring under easily manipulable untrusted evidence</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-08-capping-untrusted-evidence-optimal-scoring"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.49302"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-08-capping-untrusted-evidence-optimal-scoring</id>
+    <updated>2026-12-30T20:10:45+00:00</updated>
+    <summary type="html">&lt;p&gt;This study formulates optimal scoring policies when combining trusted signals with easily manipulated untrusted evidence. The authors prove that the Bayes-optimal evaluation rule is non-linear, imposing a strict cap $k^*$ on how far an unverified estimate can exceed a trusted benchmark. Under worst-case bounds, clipping scores to a window around trusted signals yields a Huber-type robust estimator that preserves real incentives.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49302&quot;&gt;arXiv Economics (econ.EM, econ.GN, econ.TH)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #decision-theory #market-design&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Lease guarantees allow GPU suppliers to manipulate allocation and boost sales</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-18-who-gets-the-chips-lease"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.48485"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-18-who-gets-the-chips-lease</id>
-    <updated>2026-12-30T13:59:24+00:00</updated>
-    <summary type="html">&lt;p&gt;This study analyzes how a supplier can alter GPU allocation between competing AI cloud providers without changing unit prices or formal allocation rules. By guaranteeing facility lease payments against default, the supplier reduces rent costs, driving larger GPU orders under proportional rationing. The model shows that targeted lease guarantees and equity stakes can steer chip supply toward specific providers even when total supply chain profitability decreases.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.48485&quot;&gt;arXiv Economics (econ.EM, econ.GN, econ.TH)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #market-design #decision-theory #trade-industry&lt;/p&gt;</summary>
+    <title>A $(1-1/e-\varepsilon)$ Approximation for Submodular Maximin Shares in Large Populations</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-90-a-1-1-e-varepsilon"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.48870"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-90-a-1-1-e-varepsilon</id>
+    <updated>2026-12-30T17:01:39+00:00</updated>
+    <summary type="html">&lt;p&gt;An agent&amp;apos;s maximin share (MMS) is the largest value she can guarantee by partitioning the goods into as many bundles as there are agents and receiving the least valuable bundle. We present a randomized algorithm that computes a $(1-1/e-\varepsilon)$-MMS allocation using polynomially many value queries when valuations are nonnegative, monotone, and submodular.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.48870&quot;&gt;arXiv Game Theory, Complex Systems &amp;amp; Soc-Phys (cs.GT, nlin.AO, physics.soc-ph)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #decision-theory #algorithms&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Monopolist Technology Sales Create Artificial Scarcity to Shift Input Prices</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-28-artificial-scarcity"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.47607"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-28-artificial-scarcity</id>
-    <updated>2026-12-30T02:35:25+00:00</updated>
-    <summary type="html">&lt;p&gt;This study analyzes optimal technology licensing mechanisms for a monopolist selling access to firms facing competitive input markets. The revenue-maximizing mechanism uses a mixture of at most $n+1$ posted prices for $n$ inputs, creating artificial scarcity through pricing and rationing. When input is labor, this power marks up wages for labor-substituting technology and marks down wages for labor-complementing technology.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.47607&quot;&gt;arXiv Economics (econ.EM, econ.GN, econ.TH)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #market-design #decision-theory&lt;/p&gt;</summary>
+    <title>Polynomial algorithms compute envy free allocations up to random goods</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-20-computing-envy-free-allocations-up"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.49635"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-20-computing-envy-free-allocations-up</id>
+    <updated>2026-12-31T02:50:20+00:00</updated>
+    <summary type="html">&lt;p&gt;The authors study envy-free allocations up to a random good (EFR), an intermediate property between EFX and EF1. They present a strongly polynomial-time algorithm operating in $\widetilde{O}(m^8)$ time for four additive agents and complementary completion algorithms for specific valuation structures.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49635&quot;&gt;arXiv Game Theory, Complex Systems &amp;amp; Soc-Phys (cs.GT, nlin.AO, physics.soc-ph)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #decision-theory #combinatorics&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>OMWU Achieves Linear Last-Iterate Convergence Without Nash Equilibrium Uniqueness</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-30-optimistic-multiplicative-weights-in-zero"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.48891"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-30-optimistic-multiplicative-weights-in-zero</id>
-    <updated>2026-12-30T17:12:29+00:00</updated>
-    <summary type="html">&lt;p&gt;This work proves that simultaneous and alternating Optimistic Multiplicative Weights Update (OMWU) algorithms exhibit linear last-iterate convergence in two-player zero-sum matrix and extensive-form games without requiring Nash equilibrium uniqueness. The authors derive exact necessity and sufficiency thresholds for prediction strengths ($λ_X + λ_Y &amp;gt; 1$ for simultaneous, $λ_X + λ_Y &amp;gt; 0$ for alternating updates) that guarantee convergence under sufficiently small learning rates. The iterates converge to a strictly complementary equilibrium in the relative interior of the Nash set, enabling exponential decay of un-used action probabilities.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.48891&quot;&gt;arXiv Game Theory, Complex Systems &amp;amp; Soc-Phys (cs.GT, nlin.AO, physics.soc-ph)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #decision-theory #ml-theory #optimization&lt;/p&gt;</summary>
+    <title>Best Response Search Algorithm Accelerates Stochastic Game Evaluation Hundredfold</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-30-certified-best-response-search-in"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.49536"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-30-certified-best-response-search-in</id>
+    <updated>2026-12-31T01:13:54+00:00</updated>
+    <summary type="html">&lt;p&gt;The authors introduce a certified best-response search algorithm for multiplayer imperfect-information stochastic games featuring persistent private types and acyclic public state graphs. The framework maintains joint type distributions over opponents to generate contingent plans with guaranteed payoff loss bounds. Evaluated on a four-player naval security benchmark, the method achieves a $100\times$ speedup compared to prior parallel search baselines.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49536&quot;&gt;arXiv Game Theory, Complex Systems &amp;amp; Soc-Phys (cs.GT, nlin.AO, physics.soc-ph)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #decision-theory #agents&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Borel monadic theory of binary trees proven undecidable using games</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2026-12-31&amp;item=2026-12-31-43-the-borel-monadic-theory-of"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.49160"/>
-    <id>https://latifkedi.github.io/ahbar/item/2026-12-31-43-the-borel-monadic-theory-of</id>
-    <updated>2026-12-30T18:59:57+00:00</updated>
-    <summary type="html">&lt;p&gt;The paper establishes that the monadic theory of $2^{\le\omega}$ with quantification restricted to Borel sets, or Boolean combinations of $F_\sigma$ sets, is undecidable. The authors encode forcing names of natural numbers vertically by using strategic games to locally define unboundedness. Additionally, they extend finite memory determinacy to a broader class of prioritized Borel games.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49160&quot;&gt;arXiv Mathematics (NT, CO, AG, LO, AT, GR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #logic #decision-theory&lt;/p&gt;</summary>
+    <title>Polycritical Framework Structures Human-Centered AI Integration in Scientific Research</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-10-concretization-and-abstraction-in-the"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.49328"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-10-concretization-and-abstraction-in-the</id>
+    <updated>2026-12-31T07:22:32+00:00</updated>
+    <summary type="html">&lt;p&gt;This perspective proposes the polycritical method to establish a Goldilocks zone for AI adoption in research, credit, and teaching. It introduces a six-part taxonomy of AI&amp;apos;s role in conjectures and proofs to ensure authorship and responsibility remain strictly human. Structural proposals extend this framework across funding, academia, policy, and evaluation mechanisms.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49328&quot;&gt;arXiv Game Theory, Complex Systems &amp;amp; Soc-Phys (cs.GT, nlin.AO, physics.soc-ph)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #complex-systems #ai-ethics #philosophy-of-science #decision-theory&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Fitness tracking metrics substitute algorithmic scores for genuine health outcomes</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-60-fitness-trackers-substitute-scores-for"/>
+    <link rel="related" href="https://nautil.us/fitness-trackers-substitute-scores-for-health-goals-stressing-you-out-and-undermining-your-judgment-1287954/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-60-fitness-trackers-substitute-scores-for</id>
+    <updated>2026-12-29T13:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;This article examines how fitness trackers replace internal bodily awareness and true health goals with artificial quantitative metrics. By encouraging users to maximize arbitrary numerical scores, these devices can induce anxiety and distort personal judgment regarding well-being. The author argues that reliance on tracker outputs creates a proxy conflict where metrics override natural physiological cues.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://nautil.us/fitness-trackers-substitute-scores-for-health-goals-stressing-you-out-and-undermining-your-judgment-1287954/&quot;&gt;Nautilus&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #decision-theory&lt;/p&gt;</summary>
   </entry>
 </feed>
