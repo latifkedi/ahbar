@@ -5,13 +5,13 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-formal-proofs.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-formal-proofs.xml</id>
-  <updated>2027-01-01T02:49:04.825301753+00:00</updated>
+  <updated>2027-01-02T07:49:05.900635856+00:00</updated>
   <entry>
-    <title>ZeroCDC: One-to-Many Database Replication Without a Change Log</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-83-zerocdc-one-to-many-database"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.49671"/>
-    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-83-zerocdc-one-to-many-database</id>
-    <updated>2026-12-31T03:19:17+00:00</updated>
-    <summary type="html">&lt;p&gt;Keeping derived copies in sinks such as a search index or data warehouse synchronized with a primary database is a common problem in data infrastructure. With log access, change data capture (CDC) tails the transaction log to propagate live changes.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49671&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #databases #distributed-systems #rust #formal-proofs&lt;/p&gt;</summary>
+    <title>Cyclith tool translates SystemVerilog into certified Rocq semantics</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-02&amp;item=2027-01-02-15-cyclith-importing-systemverilog-rtl-into"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.49946"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-02-15-cyclith-importing-systemverilog-rtl-into</id>
+    <updated>2026-12-31T07:09:22+00:00</updated>
+    <summary type="html">&lt;p&gt;This paper presents Cyclith, an open-source tool that translates synchronous, two-state SystemVerilog RTL into bit-precise cycle-level transition systems within the Rocq proof assistant. By decoupling slang static elaboration from Rocq&amp;apos;s in-kernel semantic backend using a typed intermediate representation, Cyclith guarantees formal equivalence to IEEE event-driven scheduling semantics. The evaluation confirms significantly higher translation coverage compared to existing tools while preserving a small trusted computing base.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49946&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #formal-proofs&lt;/p&gt;</summary>
   </entry>
 </feed>

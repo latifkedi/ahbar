@@ -5,61 +5,85 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-ml-theory.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-ml-theory.xml</id>
-  <updated>2027-01-01T02:49:04.825301753+00:00</updated>
+  <updated>2027-01-02T07:49:05.900635856+00:00</updated>
   <entry>
-    <title>NEO Omni unifies cross modal learning directly within encoder free architecture</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-22-from-pixels-to-sounds-towards"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.46057"/>
-    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-22-from-pixels-to-sounds-towards</id>
-    <updated>2026-12-28T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;NEO-Omni presents an encoder-free architecture that integrates audio, visual, and text tokens into a shared backbone. It interleaves audio and video tokens in temporal order using Native RoPE to facilitate cross-modal interactions through an 81B token progressive training regime.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.46057&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #ml-theory&lt;/p&gt;</summary>
+    <title>ARM-FAT enhances federated learning robustness using adaptive vertex mixup</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-02&amp;item=2027-01-02-12-arm-fat-adaptive-vertex-mixup"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.51060"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-02-12-arm-fat-adaptive-vertex-mixup</id>
+    <updated>2026-12-30T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;This paper presents Adaptive veRtex Mixup Federated Adversarial Training (ARM-FAT) to secure distributed machine learning against adversarial attacks. The framework combines clean data representation loss and robustness representation loss with an AVmixup loss dynamically scaled by cosine similarity. Evaluated on datasets like CIFAR-100 and architectures across IID and non-IID settings, ARM-FAT consistently outperforms conventional defense baselines.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.51060&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #ml-theory&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>SMART framework enables verifiable LLM agent calculations in quantum materials</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-52-smart-verifiable-llm-agent-calculations"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.49673"/>
-    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-52-smart-verifiable-llm-agent-calculations</id>
-    <updated>2026-12-31T03:20:12+00:00</updated>
-    <summary type="html">&lt;p&gt;Researchers developed SMART, a framework that enforces physical and numerical verification checks on LLM coding agents solving quantum many-body Hamiltonians. In benchmark tests across seven models, SMART raised task success rates from 76% to 94% and verifiable record retention from 28% to 93%. Applying the framework to 50 moiré materials revealed an isolated flat Chern band in AB-stacked twisted $\text{SnSe}_2$.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49673&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #agents #llm #condensed-matter&lt;/p&gt;</summary>
+    <title>Circular Topological Transforms Achieve Complete Chirality-Aware Graph Representations</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-02&amp;item=2027-01-02-42-circular-topological-transforms-geometric-chirality"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.51048"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-02-42-circular-topological-transforms-geometric-chirality</id>
+    <updated>2026-12-31T18:12:25+00:00</updated>
+    <summary type="html">&lt;p&gt;The authors introduce Circular Topological Transforms (CIRCUiT), a framework rendering directional transforms both SE(n)-complete and chirality-aware on frames with equivariant properties. By structuring directional scans into ordered circular formats, CIRCUiT enables geometric graph representations to distinguish chiral mirror structures globally. Applied to persistent homology transforms, it secures precise chiral retrieval across molecular benchmark datasets.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.51048&quot;&gt;arXiv Statistical Machine Learning (stat.ML)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #topology&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>RunePPI Accelerates Proteome-Wide Interaction Screening Using Sequence-Based Candidate Mining</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-16-runeppi-learning-to-rank-protein"/>
-    <link rel="related" href="https://www.biorxiv.org/content/10.64898/2026.12.30.777453v1?rss=1"/>
-    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-16-runeppi-learning-to-rank-protein</id>
-    <updated>2026-12-31T00:00:00+00:00</updated>
-    <summary type="html">&lt;p&gt;RunePPI is a sequence-only retrieval model for proteome-wide protein-protein interaction screening. It encodes proteins into independent query and key space vectors and mines high-scoring unlabeled pairs during training. Across human, yeast, and fruit fly proteomes, RunePPI significantly outperforms baseline retrieval models while drastically reducing compute time.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.biorxiv.org/content/10.64898/2026.12.30.777453v1?rss=1&quot;&gt;bioRxiv Bioinformatics Preprints&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #bioinformatics #genomics-proteins #ml-theory&lt;/p&gt;</summary>
+    <title>Adaptive Data Fusion Achieves Optimal Community Recovery Under Unknown Sub-Gaussian Noise</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-02&amp;item=2027-01-02-52-when-features-need-supervision-optimal"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.51147"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-02-52-when-features-need-supervision-optimal</id>
+    <updated>2026-12-31T18:50:45+00:00</updated>
+    <summary type="html">&lt;p&gt;This study addresses community detection in the Degree-Corrected Contextual Stochastic Block Model when feature noise tails are sub-Gaussian and unknown. The authors prove a fundamental supervision barrier showing that feature separation alone cannot guarantee unsupervised recovery without network edges or labels. They propose an efficient adaptive data fusion algorithm that automatically calibrates feature-to-network weighting to achieve minimax optimal exact recovery above a sharp theoretical threshold.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.51147&quot;&gt;arXiv Statistical Machine Learning (stat.ML)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #probability-stats&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>LocalKMeans: Convergence of Lloyd’s Algorithm with Distributed Local Iterations</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-82-localkmeans-convergence-of-lloyd-s"/>
-    <link rel="related" href="http://jmlr.org/papers/v27/25-2787.html"/>
-    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-82-localkmeans-convergence-of-lloyd-s</id>
-    <updated>2027-01-01T02:49:04.825301753+00:00</updated>
-    <summary type="html">&lt;p&gt;In this paper, we analyze the classical K-means alternating-minimization algorithm, also known as Lloyd&amp;apos;s algorithm (Lloyd, 1956), for a mixture of Gaussians in a data-distributed setting that incorporates local steps.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;http://jmlr.org/papers/v27/25-2787.html&quot;&gt;Journal of Machine Learning Research (JMLR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory&lt;/p&gt;</summary>
+    <title>Riesz regression improves adaptive experimental design for treatment effect estimation</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-02&amp;item=2027-01-02-62-adaptive-experimental-design-for-efficient"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.50778"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-02-62-adaptive-experimental-design-for-efficient</id>
+    <updated>2026-12-31T16:01:31+00:00</updated>
+    <summary type="html">&lt;p&gt;This paper presents an adaptive experimental design framework that optimizes Average Treatment Effect (ATE) estimation using Riesz regression for covariate balancing. The authors prove that the Neyman regret equals the weighted cumulative squared error of the Riesz representer. They show that adaptive augmented inverse probability weighting (A2IPW) and regression adjustment estimators attain asymptotic normality and efficiency.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.50778&quot;&gt;arXiv Statistical Machine Learning (stat.ML)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #econometrics #probability-stats&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Optimal memory lower bound proved for learning parity with noise problem</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-47-an-optimal-memory-lower-bound"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.49123"/>
-    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-47-an-optimal-memory-lower-bound</id>
-    <updated>2026-12-30T18:52:30+00:00</updated>
-    <summary type="html">&lt;p&gt;The authors resolve a conjecture regarding the memory requirements for solving the parity learning problem with noisy samples. They establish an explicit lower bound of $\Omega(n^2/\varepsilon^2)$ memory bits for any learner succeeding with probability at least $2^{-n/200}$. Their proof technique generalizes to arbitrary concept classes represented by matrices with $\pm 1$ entries.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49123&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #algorithms #ml-theory&lt;/p&gt;</summary>
+    <title>BBVI framework enables high-dimensional Bayesian inversion with black-box simulators</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-02&amp;item=2027-01-02-72-high-dimensional-bayesian-inversion-with"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.51164"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-02-72-high-dimensional-bayesian-inversion-with</id>
+    <updated>2026-12-31T18:53:58+00:00</updated>
+    <summary type="html">&lt;p&gt;Researchers designed a modular framework combining Black-Box Variational Inference (BBVI) with deep generative adversarial priors to enable derivative-free Bayesian inversion. The method introduces a gradient correction term and specialized sampling scheme that reduces gradient estimation errors by multiple orders of magnitude with small batch sizes. Applied to hydraulic tomography, the approach matches MCMC accuracy while reducing forward model evaluation counts by an order of magnitude.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.51164&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #climate-earth&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Diffusion Classifiers Resist Data Poisoning Better Than Standard Neural Networks</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-67-how-robust-are-diffusion-classifiers"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.48958"/>
-    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-67-how-robust-are-diffusion-classifiers</id>
-    <updated>2026-12-30T17:44:21+00:00</updated>
-    <summary type="html">&lt;p&gt;This paper provides a systematic evaluation of diffusion classifiers (DCs) under data poisoning, demonstrating higher resilience to clean-label, backdoor, and indiscriminate poisoning attacks compared to baseline ResNets. Analysis shows that DCs exhibit significantly smaller decision margin shifts under attack due to their reconstruction-based classification mechanism. To exploit this mechanism, the authors introduce DiffPoison, a targeted clean-label attack achieving multi-layer U-Net representation collisions that flips 28 out of 50 target labels on CIFAR-10 at $\ell_\infty=16/255$ with 2% poison.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.48958&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #ml-theory&lt;/p&gt;</summary>
+    <title>ClawDojo Benchmark Evaluates Security Defenses in Personal AI Agents</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-02&amp;item=2027-01-02-07-clawdojo-safe-programmable-defense-testing"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.50412"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-02-07-clawdojo-safe-programmable-defense-testing</id>
+    <updated>2026-12-31T12:52:48+00:00</updated>
+    <summary type="html">&lt;p&gt;ClawDojo is a testing framework developed to evaluate security defenses operating inside personal AI agents against prompt injection and malicious tool actions. The environment safely tags tool results with provenance labels while isolating agent execution within sandboxed environments. Tests across 11 defense configurations and five models revealed that tool-call policy enforcement defenses are effective but often impose significant utility costs on benign workflows.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.50412&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #ml-theory #llm&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Compact 3D Gaussian models optimize immersive scene streaming on 5G networks</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-55-evaluating-compression-techniques-for-3d"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.49141"/>
-    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-55-evaluating-compression-techniques-for-3d</id>
-    <updated>2026-12-30T18:57:00+00:00</updated>
-    <summary type="html">&lt;p&gt;This study evaluates compression-aware delivery strategies for dynamic 3D Gaussian Splatting streaming across a 5G user-plane platform. Researchers compared model-level delivery against expanded PLY sequence delivery over HTTP using a free5GC architecture to measure GTP tunneling and network concurrency effects. Compact model representations significantly reduced transmission overhead, latency, and playback stalls compared to uncompressed volumetric sequences.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49141&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #computer-vision #networking&lt;/p&gt;</summary>
+    <title>Neural quantum states extrapolate exact diagonalization data to larger quantum systems</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-02&amp;item=2027-01-02-82-supervised-extrapolation-of-quantum-many"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.51148"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-02-82-supervised-extrapolation-of-quantum-many</id>
+    <updated>2026-12-31T18:50:58+00:00</updated>
+    <summary type="html">&lt;p&gt;Researchers introduced convolutional neural network quantum states trained on exact diagonalization data from small interacting fermion systems to predict ground-state wavefunctions of larger systems. Applied to the one-dimensional $t-t&amp;apos;-U$ Hubbard model, the method achieves accurate wavefunction approximations within a few percentage infidelity and energy errors per site. The framework also successfully extrapolates observables not included during training.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.51148&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #quantum-computing&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Optimal regret bound established for adversarial robust pricing mechanisms</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-02&amp;item=2027-01-02-70-optimal-robust-pricing-via-online"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.50413"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-02-70-optimal-robust-pricing-via-online</id>
+    <updated>2026-12-31T12:54:03+00:00</updated>
+    <summary type="html">&lt;p&gt;Researchers characterized the optimal regret bound for deterministic robust pricing algorithms facing up to $C$ adversarial corruptions across $T$ rounds. By reformulating robust pricing as an online product design problem with $C+1$ virtual valuation upper bounds, the algorithm maintains safety checks to spot corruptions. The proven optimal regret scaling is $Θ\left(C+\frac{(C+1)\log\log T}{\log(C+2)}\right)$, matching lower bounds.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.50413&quot;&gt;arXiv Game Theory, Complex Systems &amp;amp; Soc-Phys (cs.GT, nlin.AO, physics.soc-ph)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #decision-theory&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Deep learning model predicts long-timescale atomic ordering rearrangements</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-02&amp;item=2027-01-02-26-deep-learning-the-timescape-of"/>
+    <link rel="related" href="https://www.nature.com/articles/s43588-026-01090-x"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-02-26-deep-learning-the-timescape-of</id>
+    <updated>2026-12-28T00:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;A novel deep learning framework has been introduced to predict the macroscopic timescales of atomic ordering rearrangements. By overcoming the limitations of conventional atomistic simulations, the approach enables accurate modeling of long-term material phase transitions and structural evolution.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.nature.com/articles/s43588-026-01090-x&quot;&gt;Nature Computational Science&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #materials-science&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Locality accelerates neural variational Monte Carlo for quantum chemistry</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-02&amp;item=2027-01-02-16-accurate-ab-initio-neural-network"/>
+    <link rel="related" href="https://www.nature.com/articles/s43588-026-01105-7"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-02-16-accurate-ab-initio-neural-network</id>
+    <updated>2026-12-29T00:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;This study demonstrates that incorporating spatial locality into neural-network variational Monte Carlo speeds up ab initio electronic structure calculations by an order of magnitude. The increased computational efficiency enables highly accurate quantum chemistry simulations for large systems, such as organometallic compounds.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.nature.com/articles/s43588-026-01105-7&quot;&gt;Nature Computational Science&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory&lt;/p&gt;</summary>
   </entry>
 </feed>

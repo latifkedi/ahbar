@@ -5,61 +5,37 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-algorithms.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-algorithms.xml</id>
-  <updated>2027-01-01T02:49:04.825301753+00:00</updated>
+  <updated>2027-01-02T07:49:05.900635856+00:00</updated>
   <entry>
-    <title>Importance Sampling Algorithm Approximates Quantum Spin Partition Functions Rapidly</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-44-fast-algorithms-for-approximating-quantum"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.49441"/>
-    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-44-fast-algorithms-for-approximating-quantum</id>
-    <updated>2026-12-30T22:47:59+00:00</updated>
-    <summary type="html">&lt;p&gt;The authors present a fully polynomial randomised approximation scheme (FPRAS) for computing high-temperature partition functions of quantum spin systems. Using importance sampling on cluster expansions via Penrose&amp;apos;s tree-graph identity, the algorithm avoids compute-heavy Ursell functions or series truncation. After linear-time preprocessing, the estimator runtime scales quadratically with both the number of qubits and the inverse error bound.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49441&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #quantum-computing #algorithms #combinatorics&lt;/p&gt;</summary>
+    <title>Proof confirms Jerrum&apos;s conjecture on rapid Glauber dynamics mixing</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-02&amp;item=2027-01-02-13-the-glauber-dynamics-mixes-rapidly"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.51126"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-02-13-the-glauber-dynamics-mixes-rapidly</id>
+    <updated>2026-12-31T18:44:08+00:00</updated>
+    <summary type="html">&lt;p&gt;This paper settles Jerrum&amp;apos;s conjecture regarding single-site heat-bath Glauber dynamics for proper vertex colorings using $q \ge \Delta + 2$ colors. The authors prove that the relaxation time on any finite graph of maximum degree $\Delta$ is upper bounded by $C n \Delta^C$ for an absolute constant $C &amp;gt; 0$. They also construct bipartite graph counterexamples showing that the bound is tight with relaxation and mixing times reaching $\Omega(n^{4/3})$ when $q = \Delta + 2$.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.51126&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #algorithms #combinatorics #probability-stats&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Optimal integer homology in codimension one reduces to network flow</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-03-optimal-homology-in-codimension-one"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.49574"/>
-    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-03-optimal-homology-in-codimension-one</id>
-    <updated>2026-12-31T01:57:34+00:00</updated>
-    <summary type="html">&lt;p&gt;This work proves that the optimal homologous cycle problem and simplicial flat norm in codimension one over integers equate to minimum-cost network flow problems. On orientable weak pseudomanifolds, the dual problem reduces to minimum-cost circulation on a augmented dual graph. For complexes embedded in $\mathbb{R}^{d+1}$, optimal cycles can be constructed using threshold theorems via nested minimum cuts weighted by winding numbers.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49574&quot;&gt;arXiv Mathematics (NT, CO, AG, LO, AT, GR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #topology #optimization #algorithms&lt;/p&gt;</summary>
+    <title>Quantum Schur Transform for Partition Algebra Achieves Sub-Exponential Gate Complexity</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-02&amp;item=2027-01-02-44-quantum-schur-transform-for-the"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.51078"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-02-44-quantum-schur-transform-for-the</id>
+    <updated>2026-12-31T18:25:43+00:00</updated>
+    <summary type="html">&lt;p&gt;This work introduces a quantum Schur transform operating on the symmetric group $S_d$ and partition algebra $P_n(d)$ for qudit operations. The authors construct a quantum Clebsch-Gordan transform requiring $\widetilde{O}(d^{3/2})$ gates to couple representations. Cascading these operations yields a quantum Schur transform circuit running in $\widetilde{O}(nd^{3/2})$ gates, with compressed circuits using $\widetilde{O}(n^3)$ gates for large alphabets.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.51078&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #quantum-computing #algorithms #algebra-geometry&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Polynomial Space Algorithms Break Longstanding Divide and Conquer Bounds for Weighted TSP</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-64-weighted-tsp-in-polynomial-space"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.49398"/>
-    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-64-weighted-tsp-in-polynomial-space</id>
-    <updated>2026-12-30T22:01:34+00:00</updated>
-    <summary type="html">&lt;p&gt;This study presents polynomial-space algorithms for the weighted traveling salesman problem on $k$ cities that break the traditional classical $O^*(4^k)$ and quantum $O^*(2^k)$ divide-and-conquer bounds. By fixing a tie-broken optimal assignment of cities to tour intervals, the method uses solutions to random overlapping subproblems to predict or recover city placements across unbalanced cuts. The randomized classical algorithm achieves $O^*(3.974570^k)$ time, while the quantum algorithm operates in $O^*(1.993633^k)$ gate count time without qRAM.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49398&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #quantum-computing #algorithms&lt;/p&gt;</summary>
+    <title>Ring CSP Framework Counts Graph Subgraphs in Subexponential Time</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-02&amp;item=2027-01-02-73-counting-connected-and-acyclic-sets"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.51118"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-02-73-counting-connected-and-acyclic-sets</id>
+    <updated>2026-12-31T18:41:29+00:00</updated>
+    <summary type="html">&lt;p&gt;This work demonstrates deterministic, polynomial-space algorithms to count node-weighted connected and acyclic subgraphs in subexponential time relative to vertex count. By reformulating the counting task as a Ring Constraint Satisfaction Problem (CSP), the framework evaluates order polynomials to count directed feedback vertex sets, strongly connected subgraphs, and compute the Tutte polynomial. The approach achieves running times of $2^{O(n(\log\log n)^2/\sqrt{\log n})}$ independently of edge count.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.51118&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #algorithms #combinatorics&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Search algorithms sharpen comparison bounds for element selection problems</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-23-improved-bounds-on-selecting-the"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.49678"/>
-    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-23-improved-bounds-on-selecting-the</id>
-    <updated>2026-12-31T03:22:47+00:00</updated>
-    <summary type="html">&lt;p&gt;The authors tighten bounds for finding the $i$-th largest element out of $n$ elements for $n \le 32$. Using automated search programs combined with verification scripts written in Python and Rust, exact values were established for 27 cells while 149 other bounds were improved.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49678&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #algorithms #combinatorics #rust #python&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Optimal memory lower bound proved for learning parity with noise problem</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-47-an-optimal-memory-lower-bound"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.49123"/>
-    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-47-an-optimal-memory-lower-bound</id>
-    <updated>2026-12-30T18:52:30+00:00</updated>
-    <summary type="html">&lt;p&gt;The authors resolve a conjecture regarding the memory requirements for solving the parity learning problem with noisy samples. They establish an explicit lower bound of $\Omega(n^2/\varepsilon^2)$ memory bits for any learner succeeding with probability at least $2^{-n/200}$. Their proof technique generalizes to arbitrary concept classes represented by matrices with $\pm 1$ entries.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49123&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #algorithms #ml-theory&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>A $(1-1/e-\varepsilon)$ Approximation for Submodular Maximin Shares in Large Populations</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-90-a-1-1-e-varepsilon"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.48870"/>
-    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-90-a-1-1-e-varepsilon</id>
-    <updated>2026-12-30T17:01:39+00:00</updated>
-    <summary type="html">&lt;p&gt;An agent&amp;apos;s maximin share (MMS) is the largest value she can guarantee by partitioning the goods into as many bundles as there are agents and receiving the least valuable bundle. We present a randomized algorithm that computes a $(1-1/e-\varepsilon)$-MMS allocation using polynomially many value queries when valuations are nonnegative, monotone, and submodular.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.48870&quot;&gt;arXiv Game Theory, Complex Systems &amp;amp; Soc-Phys (cs.GT, nlin.AO, physics.soc-ph)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #decision-theory #algorithms&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Randomized Algorithm Edge Colors Graphs in Polylogarithmic Span and Near Linear Work</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-73-parallel-1-edge-coloring-with"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.49689"/>
-    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-73-parallel-1-edge-coloring-with</id>
-    <updated>2026-12-31T03:31:46+00:00</updated>
-    <summary type="html">&lt;p&gt;Researchers introduced a randomized CREW PRAM algorithm for $(Δ+1)$-edge coloring simple graphs with maximum degree $Δ$. The algorithm temporarily removes selected vertices and constructs edge-disjoint matchings via small unweighted bipartite graphs, reserving colors to guide parallel recoloring along alternating paths. It achieves near-linear work $\widetilde O(m)$ and polylogarithmic span $\operatorname{polylog}(n)$ with high probability.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49689&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #algorithms #combinatorics&lt;/p&gt;</summary>
+    <title>Meta-theorem establishes optimal vertex kernels for H-free graph edge modification</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-02&amp;item=2027-01-02-83-a-kernelization-meta-theorem-for"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.50795"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-02-83-a-kernelization-meta-theorem-for</id>
+    <updated>2026-12-31T16:10:11+00:00</updated>
+    <summary type="html">&lt;p&gt;Authors developed a graph-based re-encoding framework to derive kernelization meta-theorems for $H$-free edge modification problems, establishing upper and lower bounds on kernel vertex counts. For $H$-free edge deletion where $H$ has clique number $t \ge 3$, they obtained a kernel with $O(k^{(t-1)/2}\sqrt{\log k})$ vertices, achieving linear bounds for $t=3$. Their lower bounds prove optimality up to constant factors for paw-free deletion/editing and diamond-free deletion under $\mathrm{NP} \ne \mathrm{coNP}$.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.50795&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #algorithms #combinatorics&lt;/p&gt;</summary>
   </entry>
 </feed>

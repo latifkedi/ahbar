@@ -5,5 +5,29 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-zkp.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-zkp.xml</id>
-  <updated>2027-01-01T02:49:04.825301753+00:00</updated>
+  <updated>2027-01-02T07:49:05.900635856+00:00</updated>
+  <entry>
+    <title>PoADL verifies data product authorization without exposing raw data</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-02&amp;item=2027-01-02-17-trust-but-verify-proofs-of"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/3667"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-02-17-trust-but-verify-proofs-of</id>
+    <updated>2026-12-30T03:44:23+00:00</updated>
+    <summary type="html">&lt;p&gt;The authors introduce PoADL, a cryptographic framework designed for two-layer exchange-assisted data marketplaces to verify data lineage and computation integrity. PoADL relies on a novel obliviously-verifiable partially-blind three-party signature (OPTS) primitive instantiated using Pedersen commitments, standard signatures, and two-party ECDSA. The system allows buyers to verify that data products were legally derived from authorized datasets without revealing underlying raw data or confidential contract terms.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3667&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>EIP-8141 Frame Transactions Enable Post-Quantum Stealth Ethereum Accounts</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-02&amp;item=2027-01-02-77-native-post-quantum-stealth-accounts"/>
+    <link rel="related" href="https://ethresear.ch/t/native-post-quantum-stealth-accounts-on-eip-8141-frame-transactions-with-groth16-privacy-pools-proofs-of-innocence/26558"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-02-77-native-post-quantum-stealth-accounts</id>
+    <updated>2026-12-27T10:20:13+00:00</updated>
+    <summary type="html">&lt;p&gt;This work presents a construction for post-quantum secure Ethereum stealth accounts by combining EIP-8141 Frame Transactions with Groth16 Proofs of Innocence. Existing ERC-5564 schemes protect address discovery via hybrid ML-KEM, but spending remains exposed to ECDSA quantum forgery. By leveraging EIP-8141 VERIFY frames, post-quantum signatures can be validated directly within smart contract execution environments.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/native-post-quantum-stealth-accounts-on-eip-8141-frame-transactions-with-groth16-privacy-pools-proofs-of-innocence/26558&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #typescript #zkp #post-quantum&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Post-quantum confidential token system constructed for EVM using MLWE proofs</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-02&amp;item=2027-01-02-67-pqz-with-mlwe-lazer-and"/>
+    <link rel="related" href="https://ethresear.ch/t/pqz-with-mlwe-lazer-and-ligero-post-quantum-confidential-tokens-and-an-anonymity-pool-for-the-evm-with-measured-prover-and-verifier-cost/26591"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-02-67-pqz-with-mlwe-lazer-and</id>
+    <updated>2027-01-01T16:48:57+00:00</updated>
+    <summary type="html">&lt;p&gt;Developers built PQZ, an un-audited post-quantum confidential token framework designed for Ethereum Virtual Machine (EVM) smart contracts. The scheme replaces elliptic-curve ElGamal encryption with Module-Lattice-Based Learning With Errors (Module-LWE) and utilizes two distinct zero-knowledge proof systems: lattice-based LNP22 via LaZer and hash-based Ligero. By substituting elliptic curve points with post-quantum primitives, token state and ciphertext sizes increase to approximately 18 KB per key.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/pqz-with-mlwe-lazer-and-ligero-post-quantum-confidential-tokens-and-an-anonymity-pool-for-the-evm-with-measured-prover-and-verifier-cost/26591&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #cryptography #zkp #post-quantum&lt;/p&gt;</summary>
+  </entry>
 </feed>

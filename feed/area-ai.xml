@@ -5,77 +5,77 @@
   <link href="https://latifkedi.github.io/ahbar/feed/area-ai.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/area-ai.xml</id>
-  <updated>2027-01-01T02:49:04.825301753+00:00</updated>
+  <updated>2027-01-02T07:49:05.900635856+00:00</updated>
   <entry>
-    <title>Recursive Diffusion Transformer scales compute via parameter sharing and modulation</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-02-r-dit-recursive-diffusion-transformers"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.48479"/>
-    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-02-r-dit-recursive-diffusion-transformers</id>
-    <updated>2026-12-29T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;The Recursive Diffusion Transformer (R-DiT) introduces recursion depth as a novel compute-scaling axis by repeatedly refining hidden representations through shared Transformer blocks. It incorporates recursion modulation to condition the denoiser on diffusion and recursion time, paired with time-adaptive recursion for dynamic compute allocation. Across modalities, it achieves high image quality with significantly fewer unique parameters, reaching an FID of 1.65 on ImageNet $256\times 256$.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.48479&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-vision #llm&lt;/p&gt;</summary>
+    <title>DreamOne Boosts Robotic Task Generalization via Video Dreaming and Self-Evaluation</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-02&amp;item=2027-01-02-02-dreamone-video-only-dreaming-enables"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.51192"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-02-02-dreamone-video-only-dreaming-enables</id>
+    <updated>2026-12-30T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;DreamOne introduces a test-time self-improvement framework for unified world-action models (WAMs) that optimizes action predictions through video generation and evaluation. The system generates imagined future video trajectories for unseen tasks, uses multimodal video understanding to select successful rollouts, and performs test-time finetuning without requiring additional physical actions or demonstrations. Experiments on simulation and real-world Franka robot arms show improved task generalization.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.51192&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #robotics #reinforcement-learning&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Data Foundations Survey Maps Multimodal Pretraining and Mid-Training Strategies</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-12-the-data-foundations-of-multimodal"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.47699"/>
-    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-12-the-data-foundations-of-multimodal</id>
-    <updated>2026-12-29T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;This survey analyzes how data curation decisions shape pretraining and mid-training corpora for text, speech, vision, and embodied intelligence. It categorizes processing pipelines to distinguish source material reuse from method reuse across specialist documents, code, videos, and multi-image tasks. The work clarifies factors like evaluation data contamination, synthetic text evidence, and modal exposure.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.47699&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #robotics&lt;/p&gt;</summary>
+    <title>ARM-FAT enhances federated learning robustness using adaptive vertex mixup</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-02&amp;item=2027-01-02-12-arm-fat-adaptive-vertex-mixup"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.51060"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-02-12-arm-fat-adaptive-vertex-mixup</id>
+    <updated>2026-12-30T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;This paper presents Adaptive veRtex Mixup Federated Adversarial Training (ARM-FAT) to secure distributed machine learning against adversarial attacks. The framework combines clean data representation loss and robustness representation loss with an AVmixup loss dynamically scaled by cosine similarity. Evaluated on datasets like CIFAR-100 and architectures across IID and non-IID settings, ARM-FAT consistently outperforms conventional defense baselines.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.51060&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #ml-theory&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>NEO Omni unifies cross modal learning directly within encoder free architecture</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-22-from-pixels-to-sounds-towards"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.46057"/>
-    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-22-from-pixels-to-sounds-towards</id>
-    <updated>2026-12-28T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;NEO-Omni presents an encoder-free architecture that integrates audio, visual, and text tokens into a shared backbone. It interleaves audio and video tokens in temporal order using Native RoPE to facilitate cross-modal interactions through an 81B token progressive training regime.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.46057&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #ml-theory&lt;/p&gt;</summary>
+    <title>MetaEnv optimizes human environments to enhance autonomous AI agent capabilities</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-02&amp;item=2027-01-02-22-metaenv-learning-to-build-an"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.39189"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-02-22-metaenv-learning-to-build-an</id>
+    <updated>2026-12-22T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;The authors propose Agentic World Optimization, a paradigm shifting the focus from adapting AI agents to adapting human environments for machine capabilities. They introduce MetaEnv, an experience-guided framework that distills agent-human differences and retrieves relevant environmental experiences to construct targeted adapters. Theoretical and empirical evaluations show MetaEnv outperforms baseline methods across diverse benchmarks.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.39189&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #agents #reinforcement-learning&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>FOSSY Presentation Analyzes Copyright Constraints on Local Language Models</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-42-fossy-2026-copyright-is-bad"/>
-    <link rel="related" href="https://www.youtube.com/watch?v=ec9bL6xDotI"/>
-    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-42-fossy-2026-copyright-is-bad</id>
-    <updated>2026-12-31T16:59:06+00:00</updated>
-    <summary type="html">&lt;p&gt;Matthew Garrett&amp;apos;s presentation at FOSSY 2026 evaluates software freedom philosophy, copyright law, and copyleft licensing in the context of open local LLMs. The talk addresses whether accessible local models effectively grant user sovereignty over computing without needing傳統 source code modifications.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.youtube.com/watch?v=ec9bL6xDotI&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #multimodal #llm #open-source&lt;/p&gt;</summary>
+    <title>Annual overview highlights major LLM and AI agent developments</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-02&amp;item=2027-01-02-32-2026-in-llms-the-year"/>
+    <link rel="related" href="https://simonwillison.net/2027/Jan/1/2026-in-llms/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-02-32-2026-in-llms-the-year</id>
+    <updated>2027-01-02T01:14:47Z</updated>
+    <summary type="html">&lt;p&gt;This retrospective post highlights key trends in large language models and autonomous agents throughout 2026. It covers the standardization of agentic tool execution loops, advancements in open-weight models, AI impact on software development workflows, and automated reasoning breakthroughs.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://simonwillison.net/2027/Jan/1/2026-in-llms/&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>SMART framework enables verifiable LLM agent calculations in quantum materials</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-52-smart-verifiable-llm-agent-calculations"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.49673"/>
-    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-52-smart-verifiable-llm-agent-calculations</id>
-    <updated>2026-12-31T03:20:12+00:00</updated>
-    <summary type="html">&lt;p&gt;Researchers developed SMART, a framework that enforces physical and numerical verification checks on LLM coding agents solving quantum many-body Hamiltonians. In benchmark tests across seven models, SMART raised task success rates from 76% to 94% and verifiable record retention from 28% to 93%. Applying the framework to 50 moiré materials revealed an isolated flat Chern band in AB-stacked twisted $\text{SnSe}_2$.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49673&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #agents #llm #condensed-matter&lt;/p&gt;</summary>
+    <title>Circular Topological Transforms Achieve Complete Chirality-Aware Graph Representations</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-02&amp;item=2027-01-02-42-circular-topological-transforms-geometric-chirality"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.51048"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-02-42-circular-topological-transforms-geometric-chirality</id>
+    <updated>2026-12-31T18:12:25+00:00</updated>
+    <summary type="html">&lt;p&gt;The authors introduce Circular Topological Transforms (CIRCUiT), a framework rendering directional transforms both SE(n)-complete and chirality-aware on frames with equivariant properties. By structuring directional scans into ordered circular formats, CIRCUiT enables geometric graph representations to distinguish chiral mirror structures globally. Applied to persistent homology transforms, it secures precise chiral retrieval across molecular benchmark datasets.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.51048&quot;&gt;arXiv Statistical Machine Learning (stat.ML)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #topology&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Human Visual Search Strategies in 3D Medical Images Match Foveated Ideal Searcher Models</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-72-should-i-drill-or-should"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.49638"/>
-    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-72-should-i-drill-or-should</id>
-    <updated>2026-12-31T02:53:00+00:00</updated>
-    <summary type="html">&lt;p&gt;This study investigates how radiologists search volumetric medical images by assessing the causal effect of drilling versus scanning strategies on target localization. Using eye-tracking experiments alongside a novel 3D Foveated Ideal Searcher (3D-FIS) model, researchers showed that drilling yields higher accuracy for large, low-contrast targets due to peripheral visibility, whereas scanning is optimal for small, high-contrast targets. The emergent visual behavior of human observers closely matches the predictions of peripheral visibility-constrained foveated models.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49638&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #neuroscience #computer-vision&lt;/p&gt;</summary>
+    <title>Adaptive Data Fusion Achieves Optimal Community Recovery Under Unknown Sub-Gaussian Noise</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-02&amp;item=2027-01-02-52-when-features-need-supervision-optimal"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.51147"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-02-52-when-features-need-supervision-optimal</id>
+    <updated>2026-12-31T18:50:45+00:00</updated>
+    <summary type="html">&lt;p&gt;This study addresses community detection in the Degree-Corrected Contextual Stochastic Block Model when feature noise tails are sub-Gaussian and unknown. The authors prove a fundamental supervision barrier showing that feature separation alone cannot guarantee unsupervised recovery without network edges or labels. They propose an efficient adaptive data fusion algorithm that automatically calibrates feature-to-network weighting to achieve minimax optimal exact recovery above a sharp theoretical threshold.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.51147&quot;&gt;arXiv Statistical Machine Learning (stat.ML)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #probability-stats&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Mixed-precision framework optimizes budget-adaptive vision-language-action robotic policies</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-62-a-budget-adaptive-deployment-framework"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.49644"/>
-    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-62-a-budget-adaptive-deployment-framework</id>
-    <updated>2026-12-31T02:56:07+00:00</updated>
-    <summary type="html">&lt;p&gt;This paper presents a deployment framework for vision-language-action (VLA) models on edge devices that adapts layer precision to dynamic memory budgets. The method calculates first-order contributions to action errors, reserving higher bit precision for the most sensitive layers without relying on rigid module-level rules. Deployed on an NVIDIA Jetson AGX Orin, the system maintains consistent inference latency while cutting policy success rate degradation significantly under tight memory limits.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49644&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #robotics&lt;/p&gt;</summary>
+    <title>Riesz regression improves adaptive experimental design for treatment effect estimation</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-02&amp;item=2027-01-02-62-adaptive-experimental-design-for-efficient"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.50778"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-02-62-adaptive-experimental-design-for-efficient</id>
+    <updated>2026-12-31T16:01:31+00:00</updated>
+    <summary type="html">&lt;p&gt;This paper presents an adaptive experimental design framework that optimizes Average Treatment Effect (ATE) estimation using Riesz regression for covariate balancing. The authors prove that the Neyman regret equals the weighted cumulative squared error of the Riesz representer. They show that adaptive augmented inverse probability weighting (A2IPW) and regression adjustment estimators attain asymptotic normality and efficiency.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.50778&quot;&gt;arXiv Statistical Machine Learning (stat.ML)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #econometrics #probability-stats&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>LocalKMeans: Convergence of Lloyd’s Algorithm with Distributed Local Iterations</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-82-localkmeans-convergence-of-lloyd-s"/>
-    <link rel="related" href="http://jmlr.org/papers/v27/25-2787.html"/>
-    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-82-localkmeans-convergence-of-lloyd-s</id>
-    <updated>2027-01-01T02:49:04.825301753+00:00</updated>
-    <summary type="html">&lt;p&gt;In this paper, we analyze the classical K-means alternating-minimization algorithm, also known as Lloyd&amp;apos;s algorithm (Lloyd, 1956), for a mixture of Gaussians in a data-distributed setting that incorporates local steps.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;http://jmlr.org/papers/v27/25-2787.html&quot;&gt;Journal of Machine Learning Research (JMLR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory&lt;/p&gt;</summary>
+    <title>BBVI framework enables high-dimensional Bayesian inversion with black-box simulators</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-02&amp;item=2027-01-02-72-high-dimensional-bayesian-inversion-with"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.51164"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-02-72-high-dimensional-bayesian-inversion-with</id>
+    <updated>2026-12-31T18:53:58+00:00</updated>
+    <summary type="html">&lt;p&gt;Researchers designed a modular framework combining Black-Box Variational Inference (BBVI) with deep generative adversarial priors to enable derivative-free Bayesian inversion. The method introduces a gradient correction term and specialized sampling scheme that reduces gradient estimation errors by multiple orders of magnitude with small batch sizes. Applied to hydraulic tomography, the approach matches MCMC accuracy while reducing forward model evaluation counts by an order of magnitude.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.51164&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #climate-earth&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>GNU Project Clarifies Legal Position Against Installing LLM Generated Code</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-32-please-do-not-install-code"/>
-    <link rel="related" href="https://www.gnu.org/philosophy/tentative-no-llm-code.html"/>
-    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-32-please-do-not-install-code</id>
-    <updated>2026-12-31T07:19:44+00:00</updated>
-    <summary type="html">&lt;p&gt;The GNU project has shared guidance advising against including code generated by Large Language Models (LLMs) into GNU packages. The stance primary centers on copyright, licensing, and legal ownership concerns surrounding machine-generated artifacts.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.gnu.org/philosophy/tentative-no-llm-code.html&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-source&lt;/p&gt;</summary>
+    <title>Neural quantum states extrapolate exact diagonalization data to larger quantum systems</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-02&amp;item=2027-01-02-82-supervised-extrapolation-of-quantum-many"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.51148"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-02-82-supervised-extrapolation-of-quantum-many</id>
+    <updated>2026-12-31T18:50:58+00:00</updated>
+    <summary type="html">&lt;p&gt;Researchers introduced convolutional neural network quantum states trained on exact diagonalization data from small interacting fermion systems to predict ground-state wavefunctions of larger systems. Applied to the one-dimensional $t-t&amp;apos;-U$ Hubbard model, the method achieves accurate wavefunction approximations within a few percentage infidelity and energy errors per site. The framework also successfully extrapolates observables not included during training.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.51148&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #quantum-computing&lt;/p&gt;</summary>
   </entry>
 </feed>

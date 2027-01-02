@@ -5,29 +5,29 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-post-quantum.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-post-quantum.xml</id>
-  <updated>2027-01-01T02:49:04.825301753+00:00</updated>
+  <updated>2027-01-02T07:49:05.900635856+00:00</updated>
   <entry>
-    <title>Gossipsub-Plus and PushPull reduce post-quantum message amplification in Ethereum</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-07-pq-orbit-networking-making-room"/>
-    <link rel="related" href="https://ethresear.ch/t/pq-orbit-networking-making-room-for-larger-messages-with-gossipsub-plus-and-gossipsub-pushpull/26582"/>
-    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-07-pq-orbit-networking-making-room</id>
-    <updated>2026-12-31T11:12:55+00:00</updated>
-    <summary type="html">&lt;p&gt;To accommodate larger post-quantum signatures in Ethereum peer-to-peer networking, this work introduces Gossipsub-Plus and Gossipsub-PushPull protocols. Gossipsub-Plus optimizes when a node requests and announces messages without breaking backward compatibility, achieving 36% to 58% reductions in duplicate block delivery. Gossipsub-PushPull replaces push operations with announcements, cutting redundant network traffic even further in simulated and devnet deployments.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/pq-orbit-networking-making-room-for-larger-messages-with-gossipsub-plus-and-gossipsub-pushpull/26582&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #networking #post-quantum #cryptography&lt;/p&gt;</summary>
+    <title>QROM Reductions to MLWE Remove Self-Target Assumptions With Linear Loss</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-02&amp;item=2027-01-02-37-eliminating-self-target-assumptions-with"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/3637"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-02-37-eliminating-self-target-assumptions-with</id>
+    <updated>2026-12-25T17:20:27+00:00</updated>
+    <summary type="html">&lt;p&gt;This work eliminates self-target assumptions in lattice-based signature security proofs by offering direct QROM reductions to decisional MLWE with linear security loss. It unifies bimodal self-target assumptions into Generalized-SelfTargetMSIS and exploits the algebraic verification structure of Dilithium-2. The reduction relies on a two-sided random rotation and Fourier compensation to map Euclidean Collapse to discrete Gaussian MLWE.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3637&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #post-quantum #quantum-computing&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Waltz Enables Helper-Free Two-Party ML-DSA Signatures Matching FIPS 204 Standards</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-37-waltz-three-round-maliciously-secure"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/3576"/>
-    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-37-waltz-three-round-maliciously-secure</id>
-    <updated>2026-12-23T09:26:24+00:00</updated>
-    <summary type="html">&lt;p&gt;Waltz is a three-round, helper-free, maliciously secure two-party protocol for ML-DSA signatures adhering to exact FIPS 204 specifications. By replacing arithmetic MACs with range proofs and using row-refreshed Boolean triples with coded table triples, it reduces rejection checks to Galois-ring lookups. Experiments show 47.8–50.6$\times$ reduced online bandwidth and signature-ready latencies of 83.2–89.2 ms over emulated WANs.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3576&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #post-quantum&lt;/p&gt;</summary>
+    <title>EIP-8141 Frame Transactions Enable Post-Quantum Stealth Ethereum Accounts</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-02&amp;item=2027-01-02-77-native-post-quantum-stealth-accounts"/>
+    <link rel="related" href="https://ethresear.ch/t/native-post-quantum-stealth-accounts-on-eip-8141-frame-transactions-with-groth16-privacy-pools-proofs-of-innocence/26558"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-02-77-native-post-quantum-stealth-accounts</id>
+    <updated>2026-12-27T10:20:13+00:00</updated>
+    <summary type="html">&lt;p&gt;This work presents a construction for post-quantum secure Ethereum stealth accounts by combining EIP-8141 Frame Transactions with Groth16 Proofs of Innocence. Existing ERC-5564 schemes protect address discovery via hybrid ML-KEM, but spending remains exposed to ECDSA quantum forgery. By leveraging EIP-8141 VERIFY frames, post-quantum signatures can be validated directly within smart contract execution environments.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/native-post-quantum-stealth-accounts-on-eip-8141-frame-transactions-with-groth16-privacy-pools-proofs-of-innocence/26558&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #typescript #zkp #post-quantum&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Gust Scheme Enables Field-Agnostic Rate-Shifting Polynomial Commitments</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-17-gust-rate-shifting-polynomial-commitments"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/3570"/>
-    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-17-gust-rate-shifting-polynomial-commitments</id>
-    <updated>2026-12-23T07:38:10+00:00</updated>
-    <summary type="html">&lt;p&gt;Gust is a field-agnostic, hash-based multilinear polynomial commitment scheme built on a novel construction called inflated codes. By appending sparse linear combinations to base codes, Gust reduces code rate while maintaining high relative distance across arbitrary finite fields. Experiments across multiple fields demonstrate substantial speedups and smaller proof sizes over WHIR, BaseFold, and FRI-Binius.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3570&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #post-quantum&lt;/p&gt;</summary>
+    <title>Post-quantum confidential token system constructed for EVM using MLWE proofs</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-02&amp;item=2027-01-02-67-pqz-with-mlwe-lazer-and"/>
+    <link rel="related" href="https://ethresear.ch/t/pqz-with-mlwe-lazer-and-ligero-post-quantum-confidential-tokens-and-an-anonymity-pool-for-the-evm-with-measured-prover-and-verifier-cost/26591"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-02-67-pqz-with-mlwe-lazer-and</id>
+    <updated>2027-01-01T16:48:57+00:00</updated>
+    <summary type="html">&lt;p&gt;Developers built PQZ, an un-audited post-quantum confidential token framework designed for Ethereum Virtual Machine (EVM) smart contracts. The scheme replaces elliptic-curve ElGamal encryption with Module-Lattice-Based Learning With Errors (Module-LWE) and utilizes two distinct zero-knowledge proof systems: lattice-based LNP22 via LaZer and hash-based Ligero. By substituting elliptic curve points with post-quantum primitives, token state and ciphertext sizes increase to approximately 18 KB per key.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/pqz-with-mlwe-lazer-and-ligero-post-quantum-confidential-tokens-and-an-anonymity-pool-for-the-evm-with-measured-prover-and-verifier-cost/26591&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #cryptography #zkp #post-quantum&lt;/p&gt;</summary>
   </entry>
 </feed>

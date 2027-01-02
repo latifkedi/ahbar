@@ -5,45 +5,69 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-combinatorics.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-combinatorics.xml</id>
-  <updated>2027-01-01T02:49:04.825301753+00:00</updated>
+  <updated>2027-01-02T07:49:05.900635856+00:00</updated>
   <entry>
-    <title>Importance Sampling Algorithm Approximates Quantum Spin Partition Functions Rapidly</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-44-fast-algorithms-for-approximating-quantum"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.49441"/>
-    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-44-fast-algorithms-for-approximating-quantum</id>
-    <updated>2026-12-30T22:47:59+00:00</updated>
-    <summary type="html">&lt;p&gt;The authors present a fully polynomial randomised approximation scheme (FPRAS) for computing high-temperature partition functions of quantum spin systems. Using importance sampling on cluster expansions via Penrose&amp;apos;s tree-graph identity, the algorithm avoids compute-heavy Ursell functions or series truncation. After linear-time preprocessing, the estimator runtime scales quadratically with both the number of qubits and the inverse error bound.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49441&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #quantum-computing #algorithms #combinatorics&lt;/p&gt;</summary>
+    <title>Proof confirms Jerrum&apos;s conjecture on rapid Glauber dynamics mixing</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-02&amp;item=2027-01-02-13-the-glauber-dynamics-mixes-rapidly"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.51126"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-02-13-the-glauber-dynamics-mixes-rapidly</id>
+    <updated>2026-12-31T18:44:08+00:00</updated>
+    <summary type="html">&lt;p&gt;This paper settles Jerrum&amp;apos;s conjecture regarding single-site heat-bath Glauber dynamics for proper vertex colorings using $q \ge \Delta + 2$ colors. The authors prove that the relaxation time on any finite graph of maximum degree $\Delta$ is upper bounded by $C n \Delta^C$ for an absolute constant $C &amp;gt; 0$. They also construct bipartite graph counterexamples showing that the bound is tight with relaxation and mixing times reaching $\Omega(n^{4/3})$ when $q = \Delta + 2$.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.51126&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #algorithms #combinatorics #probability-stats&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Search algorithms sharpen comparison bounds for element selection problems</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-23-improved-bounds-on-selecting-the"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.49678"/>
-    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-23-improved-bounds-on-selecting-the</id>
-    <updated>2026-12-31T03:22:47+00:00</updated>
-    <summary type="html">&lt;p&gt;The authors tighten bounds for finding the $i$-th largest element out of $n$ elements for $n \le 32$. Using automated search programs combined with verification scripts written in Python and Rust, exact values were established for 27 cells while 149 other bounds were improved.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49678&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #algorithms #combinatorics #rust #python&lt;/p&gt;</summary>
+    <title>Polynomial expansion models strong fixed points in random permutations</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-02&amp;item=2027-01-02-33-strong-fixed-points-of-random"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.51193"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-02-33-strong-fixed-points-of-random</id>
+    <updated>2026-12-31T18:58:54+00:00</updated>
+    <summary type="html">&lt;p&gt;This study derives two asymptotic approximations for the distribution $I_n$ of strong fixed points in uniformly chosen random permutations. The first method expands the probability generating polynomial using reciprocal falling factorials, obtaining explicit bounds on total variation distance. The second approach models the count via a Poisson point process over a random interval, yielding full $1/n$ expansions for fixed point probabilities.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.51193&quot;&gt;arXiv Mathematics (NT, CO, AG, LO, AT, GR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #combinatorics #probability-stats&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Formal Series Nonnegativity Proof Solves Zhou Conjecture on Jacobi Tails</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-43-a-universal-extension-of-the"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.49704"/>
-    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-43-a-universal-extension-of-the</id>
-    <updated>2026-12-31T03:44:13+00:00</updated>
-    <summary type="html">&lt;p&gt;This paper proves that a specific formal power series $F_k(x,y)$ has non-negative coefficients for all integers $k \ge 2$. By mapping monomials to an exponent lattice grid and constructing an injection from negative to positive points, the authors confirm that each matched pair contributes nonnegative coefficients. Applying variable substitutions settles Zhou&amp;apos;s conjecture on the strict positivity of finite Jacobi triple product tails.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49704&quot;&gt;arXiv Mathematics (NT, CO, AG, LO, AT, GR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #combinatorics #number-theory #algebra-geometry&lt;/p&gt;</summary>
+    <title>Zero-sum combinatorics linked to quantum conference key distillation</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-02&amp;item=2027-01-02-14-a-zero-sum-characterization-of"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.51143"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-02-14-a-zero-sum-characterization-of</id>
+    <updated>2026-12-31T18:50:20+00:00</updated>
+    <summary type="html">&lt;p&gt;This work links conference key distillation from quantum stabilizer codes to zero-sum combinatorics, resolving two open conjectures on genuinely entangled stabilizer subspaces. For pure distance-two quantum maximum distance separable (MDS) codes of prime dimension, the authors characterize positive key capacity via zero-sum subsets and detail a local GHZ distillation protocol. They further prove an exact activation criterion where three non-distillable sources can jointly yield a perfect qutrit GHZ state.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.51143&quot;&gt;arXiv Quantum &amp;amp; Condensed Matter (quant-ph, cond-mat)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #quantum-computing #cryptography #combinatorics&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Polynomial algorithms compute envy free allocations up to random goods</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-20-computing-envy-free-allocations-up"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.49635"/>
-    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-20-computing-envy-free-allocations-up</id>
-    <updated>2026-12-31T02:50:20+00:00</updated>
-    <summary type="html">&lt;p&gt;The authors study envy-free allocations up to a random good (EFR), an intermediate property between EFX and EF1. They present a strongly polynomial-time algorithm operating in $\widetilde{O}(m^8)$ time for four additive agents and complementary completion algorithms for specific valuation structures.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49635&quot;&gt;arXiv Game Theory, Complex Systems &amp;amp; Soc-Phys (cs.GT, nlin.AO, physics.soc-ph)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #decision-theory #combinatorics&lt;/p&gt;</summary>
+    <title>Duality Framework Proves Uniform Rahmani Conjecture on Finite CA Groups</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-02&amp;item=2027-01-02-43-duality-and-exact-reduction-for"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.51183"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-02-43-duality-and-exact-reduction-for</id>
+    <updated>2026-12-31T18:57:12+00:00</updated>
+    <summary type="html">&lt;p&gt;This paper extends the primal-dual framework for Burnside processes to finite two-component Gibbs samplers. It proves that state partitions preserve the dual kernel if and only if they maintain one-step total variation distance to stationarity from any initial law. Applying this model to commuting chains on finite CA groups proves that total variation mixing time is comparable to relaxation time, settling the uniform form of Rahmani&amp;apos;s conjecture.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.51183&quot;&gt;arXiv Mathematics (NT, CO, AG, LO, AT, GR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #probability-stats #combinatorics&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Randomized Algorithm Edge Colors Graphs in Polylogarithmic Span and Near Linear Work</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-73-parallel-1-edge-coloring-with"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.49689"/>
-    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-73-parallel-1-edge-coloring-with</id>
-    <updated>2026-12-31T03:31:46+00:00</updated>
-    <summary type="html">&lt;p&gt;Researchers introduced a randomized CREW PRAM algorithm for $(Δ+1)$-edge coloring simple graphs with maximum degree $Δ$. The algorithm temporarily removes selected vertices and constructs edge-disjoint matchings via small unweighted bipartite graphs, reserving colors to guide parallel recoloring along alternating paths. It achieves near-linear work $\widetilde O(m)$ and polylogarithmic span $\operatorname{polylog}(n)$ with high probability.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49689&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #algorithms #combinatorics&lt;/p&gt;</summary>
+    <title>Ring CSP Framework Counts Graph Subgraphs in Subexponential Time</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-02&amp;item=2027-01-02-73-counting-connected-and-acyclic-sets"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.51118"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-02-73-counting-connected-and-acyclic-sets</id>
+    <updated>2026-12-31T18:41:29+00:00</updated>
+    <summary type="html">&lt;p&gt;This work demonstrates deterministic, polynomial-space algorithms to count node-weighted connected and acyclic subgraphs in subexponential time relative to vertex count. By reformulating the counting task as a Ring Constraint Satisfaction Problem (CSP), the framework evaluates order polynomials to count directed feedback vertex sets, strongly connected subgraphs, and compute the Tutte polynomial. The approach achieves running times of $2^{O(n(\log\log n)^2/\sqrt{\log n})}$ independently of edge count.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.51118&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #algorithms #combinatorics&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Study analyzes fixed points and word complexity in gapped digit substitutions</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-02&amp;item=2027-01-02-23-don-t-mind-the-gap"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.51194"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-02-23-don-t-mind-the-gap</id>
+    <updated>2026-12-31T18:59:14+00:00</updated>
+    <summary type="html">&lt;p&gt;This paper investigates gapped digit substitutions, examining properties such as fixed points and consecutive digit patches in integers. The authors analyze the central patch—the longest patch of consecutive digits—and establish sufficient conditions for arbitrarily long symbol sequences. Numerical results regarding word complexity are also detailed.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.51194&quot;&gt;arXiv Mathematics (NT, CO, AG, LO, AT, GR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #analysis-pde #number-theory #combinatorics&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Organoid Perturbation Atlas Maps Cell Context Sensitivity to Signaling Inhibitors</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-02&amp;item=2027-01-02-76-a-human-organoid-atlas-and"/>
+    <link rel="related" href="https://www.biorxiv.org/content/10.64898/2026.12.29.777364v1?rss=1"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-02-76-a-human-organoid-atlas-and</id>
+    <updated>2027-01-01T00:00:00+00:00</updated>
+    <summary type="html">&lt;p&gt;Researchers generated an integrated organoid atlas comprising ~620,000 cells across more than 20 cell types to study drug pathway responses. By performing combinatorial barcoding single-nucleus RNA-seq on brain, retina, and intestinal organoids perturbed with 31 pathway inhibitors, they isolated cell-type-specific effect sizes. The study reveals that network interactions in the local protein-protein interaction neighborhood of a target—rather than target gene expression level—predict cellular response variability.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.biorxiv.org/content/10.64898/2026.12.29.777364v1?rss=1&quot;&gt;bioRxiv Bioinformatics Preprints&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #bioinformatics #combinatorics #genomics-proteins&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Meta-theorem establishes optimal vertex kernels for H-free graph edge modification</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-02&amp;item=2027-01-02-83-a-kernelization-meta-theorem-for"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.50795"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-02-83-a-kernelization-meta-theorem-for</id>
+    <updated>2026-12-31T16:10:11+00:00</updated>
+    <summary type="html">&lt;p&gt;Authors developed a graph-based re-encoding framework to derive kernelization meta-theorems for $H$-free edge modification problems, establishing upper and lower bounds on kernel vertex counts. For $H$-free edge deletion where $H$ has clique number $t \ge 3$, they obtained a kernel with $O(k^{(t-1)/2}\sqrt{\log k})$ vertices, achieving linear bounds for $t=3$. Their lower bounds prove optimality up to constant factors for paw-free deletion/editing and diamond-free deletion under $\mathrm{NP} \ne \mathrm{coNP}$.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.50795&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #algorithms #combinatorics&lt;/p&gt;</summary>
   </entry>
 </feed>

@@ -5,37 +5,45 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-infosec.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-infosec.xml</id>
-  <updated>2027-01-01T02:49:04.825301753+00:00</updated>
+  <updated>2027-01-02T07:49:05.900635856+00:00</updated>
   <entry>
-    <title>ChatGPT Desktop uploads local code with training and analytics turned off</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-01-chatgpt-desktop-uploads-local-code"/>
-    <link rel="related" href="https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass"/>
-    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-01-chatgpt-desktop-uploads-local-code</id>
-    <updated>2026-12-31T15:01:25Z</updated>
-    <summary type="html">&lt;p&gt;The ChatGPT Desktop application reportedly uploads local user code to servers even when data training and analytics features are disabled. This raises data privacy concerns for developers handling sensitive source code locally.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec&lt;/p&gt;</summary>
+    <title>Vim flaw allows Linux and macOS command execution during file opening</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-02&amp;item=2027-01-02-21-vim-flaw-allows-linux-macos"/>
+    <link rel="related" href="https://github.com/vim/vim/security/advisories/GHSA-f7c2-f595-5frh"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-02-21-vim-flaw-allows-linux-macos</id>
+    <updated>2026-12-28T19:09:21Z</updated>
+    <summary type="html">&lt;p&gt;A security vulnerability in the Vim text editor allows arbitrary command execution on Linux and macOS systems when a user opens a specially crafted file.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://github.com/vim/vim/security/advisories/GHSA-f7c2-f595-5frh&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Linux distributions issue security patches for multiple core packages</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-05-security-updates-for-thursday"/>
-    <link rel="related" href="https://lwn.net/Articles/1117143/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-05-security-updates-for-thursday</id>
-    <updated>2026-12-31T14:03:58+00:00</updated>
-    <summary type="html">&lt;p&gt;Multiple Linux distributions including Debian, Fedora, Gentoo, Mageia, Slackware, SUSE, and Ubuntu have released security updates. Affected software packages range from core kernel components and system libraries to applications like ImageMagick, Nginx, and Samba.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1117143/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #python #infosec&lt;/p&gt;</summary>
+    <title>ARM-FAT enhances federated learning robustness using adaptive vertex mixup</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-02&amp;item=2027-01-02-12-arm-fat-adaptive-vertex-mixup"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.51060"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-02-12-arm-fat-adaptive-vertex-mixup</id>
+    <updated>2026-12-30T19:00:00.000Z</updated>
+    <summary type="html">&lt;p&gt;This paper presents Adaptive veRtex Mixup Federated Adversarial Training (ARM-FAT) to secure distributed machine learning against adversarial attacks. The framework combines clean data representation loss and robustness representation loss with an AVmixup loss dynamically scaled by cosine similarity. Evaluated on datasets like CIFAR-100 and architectures across IID and non-IID settings, ARM-FAT consistently outperforms conventional defense baselines.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.51060&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec #ml-theory&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>SpaceNASim Benchmark Exposes Cyber Attack Path Timing in Satellite Systems</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-45-spacenasim-contact-aware-penetration-testing"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.49646"/>
-    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-45-spacenasim-contact-aware-penetration-testing</id>
-    <updated>2026-12-31T02:57:46+00:00</updated>
-    <summary type="html">&lt;p&gt;SpaceNASim introduces a Gymnasium-compatible penetration testing simulator that incorporates time-dependent orbital contact windows for satellite-ground networks. By evaluating low-Earth-orbit satellite benchmarks against orbital traces, the framework demonstrates that static reachability models overestimate cyber attack success rates. Using contact-aware scheduling mitigates blocked actions and delivers realistic attack-timing statistics.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49646&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #networking #python #infosec&lt;/p&gt;</summary>
+    <title>Major Linux distributions issue security updates for multiple core packages</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-02&amp;item=2027-01-02-25-security-updates-for-friday"/>
+    <link rel="related" href="https://lwn.net/Articles/1117214/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-02-25-security-updates-for-friday</id>
+    <updated>2027-01-01T14:09:11+00:00</updated>
+    <summary type="html">&lt;p&gt;Debian, Fedora, SUSE, and Ubuntu have released patch updates addressing software vulnerabilities across multiple packages. Affected components include the Linux kernel, python-django, podman, webkitgtk, and system utilities.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lwn.net/Articles/1117214/&quot;&gt;LWN.net (Linux &amp;amp; Kernel Engineering)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #kernel-os #python #infosec&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Kremlin tech presents security threats to Ukraine allies</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-19-kremlin-linked-tech-is-putin"/>
-    <link rel="related" href="https://www.atlanticcouncil.org/blogs/ukrainealert/kremlin-linked-tech-is-putins-secret-weapon-in-russias-shadow-war/"/>
-    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-19-kremlin-linked-tech-is-putin</id>
-    <updated>2026-12-31T13:28:46+00:00</updated>
-    <summary type="html">&lt;p&gt;Kremlin-linked technology is identified as a critical tool for Russian strategic posture and shadow warfare targeting European allies. The piece argues that this infrastructure poses growing security risks that demand enhanced regulatory and technical scrutiny.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.atlanticcouncil.org/blogs/ukrainealert/kremlin-linked-tech-is-putins-secret-weapon-in-russias-shadow-war/&quot;&gt;Atlantic Council (Geopolitics, Statecraft &amp;amp; Tech Strategy)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #geopolitics #infosec&lt;/p&gt;</summary>
+    <title>Weekly security blog post opens open discussion on prehistoric squid discovery</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-02&amp;item=2027-01-02-87-friday-squid-blogging-new-information"/>
+    <link rel="related" href="https://www.schneier.com/blog/archives/2027/01/friday-squid-blogging-new-information-on-prehistoric-squid-ancestors.html"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-02-87-friday-squid-blogging-new-information</id>
+    <updated>2027-01-01T22:01:41+00:00</updated>
+    <summary type="html">&lt;p&gt;The blog post introduces a brief update on prehistoric squid ancestors and invites readers to discuss unrelated security news stories in the comments. No detailed technical mechanisms, models, or quantitative results are provided in the source text.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.schneier.com/blog/archives/2027/01/friday-squid-blogging-new-information-on-prehistoric-squid-ancestors.html&quot;&gt;Schneier on Security&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Dual-Phase Framework Improves Incident Response Playbook Selection via Attack Graphs</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-02&amp;item=2027-01-02-47-semantic-and-provenance-aware-selection"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.50988"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-02-47-semantic-and-provenance-aware-selection</id>
+    <updated>2026-12-31T17:46:56+00:00</updated>
+    <summary type="html">&lt;p&gt;A dual-phase framework links attack graph generation with playbook repository management and incident-time decision support. Attack-graph incidents are exported as machine-readable playbooks and integrated into an ontology linking MITRE ATT&amp;amp;CK, CVE evidence, digital artifacts, and MITRE D3FEND data. Retrieval combines provenance data, Sentence-BERT links, and ontological mapping, using multi-criteria ranking to optimize MITRE ATT&amp;amp;CK coverage.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.50988&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #infosec&lt;/p&gt;</summary>
   </entry>
 </feed>

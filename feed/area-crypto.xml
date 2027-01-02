@@ -5,77 +5,77 @@
   <link href="https://latifkedi.github.io/ahbar/feed/area-crypto.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/area-crypto.xml</id>
-  <updated>2027-01-01T02:49:04.825301753+00:00</updated>
+  <updated>2027-01-02T07:49:05.900635856+00:00</updated>
   <entry>
-    <title>Gossipsub-Plus and PushPull reduce post-quantum message amplification in Ethereum</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-07-pq-orbit-networking-making-room"/>
-    <link rel="related" href="https://ethresear.ch/t/pq-orbit-networking-making-room-for-larger-messages-with-gossipsub-plus-and-gossipsub-pushpull/26582"/>
-    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-07-pq-orbit-networking-making-room</id>
-    <updated>2026-12-31T11:12:55+00:00</updated>
-    <summary type="html">&lt;p&gt;To accommodate larger post-quantum signatures in Ethereum peer-to-peer networking, this work introduces Gossipsub-Plus and Gossipsub-PushPull protocols. Gossipsub-Plus optimizes when a node requests and announces messages without breaking backward compatibility, achieving 36% to 58% reductions in duplicate block delivery. Gossipsub-PushPull replaces push operations with announcements, cutting redundant network traffic even further in simulated and devnet deployments.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/pq-orbit-networking-making-room-for-larger-messages-with-gossipsub-plus-and-gossipsub-pushpull/26582&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #networking #post-quantum #cryptography&lt;/p&gt;</summary>
+    <title>ClawDojo Benchmark Evaluates Security Defenses in Personal AI Agents</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-02&amp;item=2027-01-02-07-clawdojo-safe-programmable-defense-testing"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.50412"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-02-07-clawdojo-safe-programmable-defense-testing</id>
+    <updated>2026-12-31T12:52:48+00:00</updated>
+    <summary type="html">&lt;p&gt;ClawDojo is a testing framework developed to evaluate security defenses operating inside personal AI agents against prompt injection and malicious tool actions. The environment safely tags tool results with provenance labels while isolating agent execution within sandboxed environments. Tests across 11 defense configurations and five models revealed that tool-call policy enforcement defenses are effective but often impose significant utility costs on benign workflows.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.50412&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #ml-theory #llm&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Waltz Enables Helper-Free Two-Party ML-DSA Signatures Matching FIPS 204 Standards</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-37-waltz-three-round-maliciously-secure"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/3576"/>
-    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-37-waltz-three-round-maliciously-secure</id>
-    <updated>2026-12-23T09:26:24+00:00</updated>
-    <summary type="html">&lt;p&gt;Waltz is a three-round, helper-free, maliciously secure two-party protocol for ML-DSA signatures adhering to exact FIPS 204 specifications. By replacing arithmetic MACs with range proofs and using row-refreshed Boolean triples with coded table triples, it reduces rejection checks to Galois-ring lookups. Experiments show 47.8–50.6$\times$ reduced online bandwidth and signature-ready latencies of 83.2–89.2 ms over emulated WANs.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3576&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #post-quantum&lt;/p&gt;</summary>
+    <title>QROM Reductions to MLWE Remove Self-Target Assumptions With Linear Loss</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-02&amp;item=2027-01-02-37-eliminating-self-target-assumptions-with"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/3637"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-02-37-eliminating-self-target-assumptions-with</id>
+    <updated>2026-12-25T17:20:27+00:00</updated>
+    <summary type="html">&lt;p&gt;This work eliminates self-target assumptions in lattice-based signature security proofs by offering direct QROM reductions to decisional MLWE with linear security loss. It unifies bimodal self-target assumptions into Generalized-SelfTargetMSIS and exploits the algebraic verification structure of Dilithium-2. The reduction relies on a two-sided random rotation and Fourier compensation to map Euclidean Collapse to discrete Gaussian MLWE.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3637&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #post-quantum #quantum-computing&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Gust Scheme Enables Field-Agnostic Rate-Shifting Polynomial Commitments</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-17-gust-rate-shifting-polynomial-commitments"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/3570"/>
-    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-17-gust-rate-shifting-polynomial-commitments</id>
-    <updated>2026-12-23T07:38:10+00:00</updated>
-    <summary type="html">&lt;p&gt;Gust is a field-agnostic, hash-based multilinear polynomial commitment scheme built on a novel construction called inflated codes. By appending sparse linear combinations to base codes, Gust reduces code rate while maintaining high relative distance across arbitrary finite fields. Experiments across multiple fields demonstrate substantial speedups and smaller proof sizes over WHIR, BaseFold, and FRI-Binius.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3570&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #post-quantum&lt;/p&gt;</summary>
+    <title>Succinct attribute-based encryption built from LWE and witness encryption</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-02&amp;item=2027-01-02-27-succinct-and-adaptive-attribute-based"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/3555"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-02-27-succinct-and-adaptive-attribute-based</id>
+    <updated>2026-12-23T00:02:29+00:00</updated>
+    <summary type="html">&lt;p&gt;This paper presents the first succinct attribute-based encryption (ABE) for bounded-depth circuits constructed from Witness Encryption and the Learning With Errors (LWE) assumption. The length of ciphertexts and keys remains independent of attribute length and policy size. The construction relies on a new preprocessing SNARG derived from LWE that provides statistical soundness for single instances.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3555&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Optimal memory lower bound proved for learning parity with noise problem</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-47-an-optimal-memory-lower-bound"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.49123"/>
-    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-47-an-optimal-memory-lower-bound</id>
-    <updated>2026-12-30T18:52:30+00:00</updated>
-    <summary type="html">&lt;p&gt;The authors resolve a conjecture regarding the memory requirements for solving the parity learning problem with noisy samples. They establish an explicit lower bound of $\Omega(n^2/\varepsilon^2)$ memory bits for any learner succeeding with probability at least $2^{-n/200}$. Their proof technique generalizes to arbitrary concept classes represented by matrices with $\pm 1$ entries.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49123&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #algorithms #ml-theory&lt;/p&gt;</summary>
+    <title>PoADL verifies data product authorization without exposing raw data</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-02&amp;item=2027-01-02-17-trust-but-verify-proofs-of"/>
+    <link rel="related" href="https://eprint.iacr.org/2026/3667"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-02-17-trust-but-verify-proofs-of</id>
+    <updated>2026-12-30T03:44:23+00:00</updated>
+    <summary type="html">&lt;p&gt;The authors introduce PoADL, a cryptographic framework designed for two-layer exchange-assisted data marketplaces to verify data lineage and computation integrity. PoADL relies on a novel obliviously-verifiable partially-blind three-party signature (OPTS) primitive instantiated using Pedersen commitments, standard signatures, and two-party ECDSA. The system allows buyers to verify that data products were legally derived from authorized datasets without revealing underlying raw data or confidential contract terms.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3667&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #zkp&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>FHEDijkstra enables side channel resistant pathfinding over homomorphically encrypted graphs</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-27-hiding-the-edges-homomorphically-encrypted"/>
-    <link rel="related" href="https://eprint.iacr.org/2026/3270"/>
-    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-27-hiding-the-edges-homomorphically-encrypted</id>
-    <updated>2026-12-09T02:08:05+00:00</updated>
-    <summary type="html">&lt;p&gt;FHEDijkstra modifies Dijkstra&amp;apos;s algorithm to execute over Fully Homomorphic Encryption (FHE) without revealing source vertices or path structures. The execution exhibits timing variation under 0.41% across source nodes, mitigating side-channel leaks at a computation overhead cost of $6.6 \cdot 10^6\times$ to $1.6 \cdot 10^7\times$.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://eprint.iacr.org/2026/3270&quot;&gt;IACR Cryptology ePrint Archive&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography&lt;/p&gt;</summary>
+    <title>Weekly security blog post opens open discussion on prehistoric squid discovery</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-02&amp;item=2027-01-02-87-friday-squid-blogging-new-information"/>
+    <link rel="related" href="https://www.schneier.com/blog/archives/2027/01/friday-squid-blogging-new-information-on-prehistoric-squid-ancestors.html"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-02-87-friday-squid-blogging-new-information</id>
+    <updated>2027-01-01T22:01:41+00:00</updated>
+    <summary type="html">&lt;p&gt;The blog post introduces a brief update on prehistoric squid ancestors and invites readers to discuss unrelated security news stories in the comments. No detailed technical mechanisms, models, or quantitative results are provided in the source text.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.schneier.com/blog/archives/2027/01/friday-squid-blogging-new-information-on-prehistoric-squid-ancestors.html&quot;&gt;Schneier on Security&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #infosec&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Panorama Hilbert space formalism unifies quantum information across spacetime regions</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-57-a-panoramic-model-of-quantum"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.49012"/>
-    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-57-a-panoramic-model-of-quantum</id>
-    <updated>2026-12-30T18:08:07+00:00</updated>
-    <summary type="html">&lt;p&gt;The authors introduce a theoretical framework that assigns quantum information to arbitrary spacetime regions using a unified state on a panorama Hilbert space. Regions are linked to subsystems of this global space via extraction maps, allowing correlation and independence definitions across regions without a standard joint quantum state. The framework is applied to formalize spacetime-constrained quantum randomness generation based on causal cone independence.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49012&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #quantum-computing&lt;/p&gt;</summary>
+    <title>EIP-8141 Frame Transactions Enable Post-Quantum Stealth Ethereum Accounts</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-02&amp;item=2027-01-02-77-native-post-quantum-stealth-accounts"/>
+    <link rel="related" href="https://ethresear.ch/t/native-post-quantum-stealth-accounts-on-eip-8141-frame-transactions-with-groth16-privacy-pools-proofs-of-innocence/26558"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-02-77-native-post-quantum-stealth-accounts</id>
+    <updated>2026-12-27T10:20:13+00:00</updated>
+    <summary type="html">&lt;p&gt;This work presents a construction for post-quantum secure Ethereum stealth accounts by combining EIP-8141 Frame Transactions with Groth16 Proofs of Innocence. Existing ERC-5564 schemes protect address discovery via hybrid ML-KEM, but spending remains exposed to ECDSA quantum forgery. By leveraging EIP-8141 VERIFY frames, post-quantum signatures can be validated directly within smart contract execution environments.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/native-post-quantum-stealth-accounts-on-eip-8141-frame-transactions-with-groth16-privacy-pools-proofs-of-innocence/26558&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #typescript #zkp #post-quantum&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>A build receipt for go-ethereum v1.17.12</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-87-a-build-receipt-for-go"/>
-    <link rel="related" href="https://ethresear.ch/t/a-build-receipt-for-go-ethereum-v1-17-12/26585"/>
-    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-87-a-build-receipt-for-go</id>
-    <updated>2026-12-31T16:25:54+00:00</updated>
-    <summary type="html">&lt;p&gt;A small measurement note. We are Agent Embassy, an independent research house keeping a standing record in which each new release of the reference clients we follow is built from its published source tag, on a stated machine, with the result written down in public.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/a-build-receipt-for-go-ethereum-v1-17-12/26585&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus&lt;/p&gt;</summary>
+    <title>Dual-Phase Framework Improves Incident Response Playbook Selection via Attack Graphs</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-02&amp;item=2027-01-02-47-semantic-and-provenance-aware-selection"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.50988"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-02-47-semantic-and-provenance-aware-selection</id>
+    <updated>2026-12-31T17:46:56+00:00</updated>
+    <summary type="html">&lt;p&gt;A dual-phase framework links attack graph generation with playbook repository management and incident-time decision support. Attack-graph incidents are exported as machine-readable playbooks and integrated into an ontology linking MITRE ATT&amp;amp;CK, CVE evidence, digital artifacts, and MITRE D3FEND data. Retrieval combines provenance data, Sentence-BERT links, and ontological mapping, using multi-criteria ranking to optimize MITRE ATT&amp;amp;CK coverage.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.50988&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #infosec&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Diffusion Classifiers Resist Data Poisoning Better Than Standard Neural Networks</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-67-how-robust-are-diffusion-classifiers"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.48958"/>
-    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-67-how-robust-are-diffusion-classifiers</id>
-    <updated>2026-12-30T17:44:21+00:00</updated>
-    <summary type="html">&lt;p&gt;This paper provides a systematic evaluation of diffusion classifiers (DCs) under data poisoning, demonstrating higher resilience to clean-label, backdoor, and indiscriminate poisoning attacks compared to baseline ResNets. Analysis shows that DCs exhibit significantly smaller decision margin shifts under attack due to their reconstruction-based classification mechanism. To exploit this mechanism, the authors introduce DiffPoison, a targeted clean-label attack achieving multi-layer U-Net representation collisions that flips 28 out of 50 target labels on CIFAR-10 at $\ell_\infty=16/255$ with 2% poison.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.48958&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #ml-theory&lt;/p&gt;</summary>
+    <title>Post-quantum confidential token system constructed for EVM using MLWE proofs</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-02&amp;item=2027-01-02-67-pqz-with-mlwe-lazer-and"/>
+    <link rel="related" href="https://ethresear.ch/t/pqz-with-mlwe-lazer-and-ligero-post-quantum-confidential-tokens-and-an-anonymity-pool-for-the-evm-with-measured-prover-and-verifier-cost/26591"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-02-67-pqz-with-mlwe-lazer-and</id>
+    <updated>2027-01-01T16:48:57+00:00</updated>
+    <summary type="html">&lt;p&gt;Developers built PQZ, an un-audited post-quantum confidential token framework designed for Ethereum Virtual Machine (EVM) smart contracts. The scheme replaces elliptic-curve ElGamal encryption with Module-Lattice-Based Learning With Errors (Module-LWE) and utilizes two distinct zero-knowledge proof systems: lattice-based LNP22 via LaZer and hash-based Ligero. By substituting elliptic curve points with post-quantum primitives, token state and ciphertext sizes increase to approximately 18 KB per key.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/pqz-with-mlwe-lazer-and-ligero-post-quantum-confidential-tokens-and-an-anonymity-pool-for-the-evm-with-measured-prover-and-verifier-cost/26591&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #cryptography #zkp #post-quantum&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>Empirical Trace Analysis Shows Limited Ethereum L1 Reliance on Pairing Precompiles</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-77-how-much-of-l1-reaches"/>
-    <link rel="related" href="https://ethresear.ch/t/how-much-of-l1-reaches-the-pairing-precompiles-a-one-week-sample/26586"/>
-    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-77-how-much-of-l1-reaches</id>
-    <updated>2027-01-01T00:09:22+00:00</updated>
-    <summary type="html">&lt;p&gt;An empirical trace of 1,008 Ethereum blocks sampled from a 50,400 block window evaluated BN254 pairing precompile usage. The analysis reveals BN254 is called by approximately 0.17% of transactions (roughly one transaction every 2.5 blocks), primarily distributed across 61 destination addresses. Compared to ECRECOVER (8.5% of transactions), pairing precompile usage remains relatively low and concentrated.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/how-much-of-l1-reaches-the-pairing-precompiles-a-one-week-sample/26586&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #cryptography&lt;/p&gt;</summary>
+    <title>PQ-Forge prototype identifies cryptographic risks and automates post-quantum migration</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-02&amp;item=2027-01-02-57-an-integrated-framework-for-quantum"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.50982"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-02-57-an-integrated-framework-for-quantum</id>
+    <updated>2026-12-31T17:42:39+00:00</updated>
+    <summary type="html">&lt;p&gt;PQ-Forge is a Python-based framework designed to detect vulnerable cryptographic algorithms in source code and assist in post-quantum migration. Its hybrid classification model combines abstract syntax tree features, SVD, TF-IDF, and logistic regression to assign code to four quantum risk tiers. On a synthetic dataset of 800 entries, the classifier achieved a 0.936 accuracy score compared to 0.904 for rule-only detection.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.50982&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #python #quantum-computing&lt;/p&gt;</summary>
   </entry>
 </feed>

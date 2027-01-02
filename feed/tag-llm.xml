@@ -5,53 +5,29 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-llm.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-llm.xml</id>
-  <updated>2027-01-01T02:49:04.825301753+00:00</updated>
+  <updated>2027-01-02T07:49:05.900635856+00:00</updated>
   <entry>
-    <title>Recursive Diffusion Transformer scales compute via parameter sharing and modulation</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-02-r-dit-recursive-diffusion-transformers"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.48479"/>
-    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-02-r-dit-recursive-diffusion-transformers</id>
-    <updated>2026-12-29T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;The Recursive Diffusion Transformer (R-DiT) introduces recursion depth as a novel compute-scaling axis by repeatedly refining hidden representations through shared Transformer blocks. It incorporates recursion modulation to condition the denoiser on diffusion and recursion time, paired with time-adaptive recursion for dynamic compute allocation. Across modalities, it achieves high image quality with significantly fewer unique parameters, reaching an FID of 1.65 on ImageNet $256\times 256$.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.48479&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-vision #llm&lt;/p&gt;</summary>
+    <title>Discussion post addresses language model hallucinations in autonomous agent systems</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-02&amp;item=2027-01-02-61-agents-don-t-hallucinate"/>
+    <link rel="related" href="https://lucumr.pocoo.org/2027/1/1/agents-dont-hallucinate/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-02-61-agents-don-t-hallucinate</id>
+    <updated>2027-01-01T15:22:21+00:00</updated>
+    <summary type="html">&lt;p&gt;The post discusses misconceptions regarding hallucinations in large language model agents. It addresses ongoing online community debates about how hallucination issues impact operational software agents.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://lucumr.pocoo.org/2027/1/1/agents-dont-hallucinate/&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>NEO Omni unifies cross modal learning directly within encoder free architecture</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-22-from-pixels-to-sounds-towards"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.46057"/>
-    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-22-from-pixels-to-sounds-towards</id>
-    <updated>2026-12-28T19:00:00.000Z</updated>
-    <summary type="html">&lt;p&gt;NEO-Omni presents an encoder-free architecture that integrates audio, visual, and text tokens into a shared backbone. It interleaves audio and video tokens in temporal order using Native RoPE to facilitate cross-modal interactions through an 81B token progressive training regime.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.46057&quot;&gt;Hugging Face Daily Papers&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #ml-theory&lt;/p&gt;</summary>
+    <title>Annual overview highlights major LLM and AI agent developments</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-02&amp;item=2027-01-02-32-2026-in-llms-the-year"/>
+    <link rel="related" href="https://simonwillison.net/2027/Jan/1/2026-in-llms/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-02-32-2026-in-llms-the-year</id>
+    <updated>2027-01-02T01:14:47Z</updated>
+    <summary type="html">&lt;p&gt;This retrospective post highlights key trends in large language models and autonomous agents throughout 2026. It covers the standardization of agentic tool execution loops, advancements in open-weight models, AI impact on software development workflows, and automated reasoning breakthroughs.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://simonwillison.net/2027/Jan/1/2026-in-llms/&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>FOSSY Presentation Analyzes Copyright Constraints on Local Language Models</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-42-fossy-2026-copyright-is-bad"/>
-    <link rel="related" href="https://www.youtube.com/watch?v=ec9bL6xDotI"/>
-    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-42-fossy-2026-copyright-is-bad</id>
-    <updated>2026-12-31T16:59:06+00:00</updated>
-    <summary type="html">&lt;p&gt;Matthew Garrett&amp;apos;s presentation at FOSSY 2026 evaluates software freedom philosophy, copyright law, and copyleft licensing in the context of open local LLMs. The talk addresses whether accessible local models effectively grant user sovereignty over computing without needing傳統 source code modifications.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.youtube.com/watch?v=ec9bL6xDotI&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #multimodal #llm #open-source&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>SMART framework enables verifiable LLM agent calculations in quantum materials</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-52-smart-verifiable-llm-agent-calculations"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.49673"/>
-    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-52-smart-verifiable-llm-agent-calculations</id>
-    <updated>2026-12-31T03:20:12+00:00</updated>
-    <summary type="html">&lt;p&gt;Researchers developed SMART, a framework that enforces physical and numerical verification checks on LLM coding agents solving quantum many-body Hamiltonians. In benchmark tests across seven models, SMART raised task success rates from 76% to 94% and verifiable record retention from 28% to 93%. Applying the framework to 50 moiré materials revealed an isolated flat Chern band in AB-stacked twisted $\text{SnSe}_2$.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49673&quot;&gt;arXiv AI &amp;amp; ML (cs.AI, cs.LG, cs.CL, cs.CV, cs.RO)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #ml-theory #agents #llm #condensed-matter&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>GNU Project Clarifies Legal Position Against Installing LLM Generated Code</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-32-please-do-not-install-code"/>
-    <link rel="related" href="https://www.gnu.org/philosophy/tentative-no-llm-code.html"/>
-    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-32-please-do-not-install-code</id>
-    <updated>2026-12-31T07:19:44+00:00</updated>
-    <summary type="html">&lt;p&gt;The GNU project has shared guidance advising against including code generated by Large Language Models (LLMs) into GNU packages. The stance primary centers on copyright, licensing, and legal ownership concerns surrounding machine-generated artifacts.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://www.gnu.org/philosophy/tentative-no-llm-code.html&quot;&gt;Lobste.rs&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #open-source&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Network Based Text Mining Recovers Emerging Rare Concepts for Foresight</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-80-keeping-weak-signals-in-view"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.49400"/>
-    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-80-keeping-weak-signals-in-view</id>
-    <updated>2026-12-30T22:02:20+00:00</updated>
-    <summary type="html">&lt;p&gt;A network-based text mining method recovers weak signals and rare concepts from historical research abstracts for technology foresight. Tested on space research text from 2010–2015 using time-bounded language model embeddings, the network approach links similar outlier papers rather than discarding them. It captured significantly more phrases that later became prevalent in 2020–2025 compared to standard topic modeling algorithms.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49400&quot;&gt;arXiv Game Theory, Complex Systems &amp;amp; Soc-Phys (cs.GT, nlin.AO, physics.soc-ph)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #llm #rag #complex-systems&lt;/p&gt;</summary>
+    <title>ClawDojo Benchmark Evaluates Security Defenses in Personal AI Agents</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-02&amp;item=2027-01-02-07-clawdojo-safe-programmable-defense-testing"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.50412"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-02-07-clawdojo-safe-programmable-defense-testing</id>
+    <updated>2026-12-31T12:52:48+00:00</updated>
+    <summary type="html">&lt;p&gt;ClawDojo is a testing framework developed to evaluate security defenses operating inside personal AI agents against prompt injection and malicious tool actions. The environment safely tags tool results with provenance labels while isolating agent execution within sandboxed environments. Tests across 11 defense configurations and five models revealed that tool-call policy enforcement defenses are effective but often impose significant utility costs on benign workflows.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.50412&quot;&gt;arXiv Cryptography &amp;amp; Security (cs.CR)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #cryptography #ml-theory #llm&lt;/p&gt;</summary>
   </entry>
 </feed>

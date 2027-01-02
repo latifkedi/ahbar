@@ -5,29 +5,21 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-consensus.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-consensus.xml</id>
-  <updated>2027-01-01T02:49:04.825301753+00:00</updated>
+  <updated>2027-01-02T07:49:05.900635856+00:00</updated>
   <entry>
-    <title>Gossipsub-Plus and PushPull reduce post-quantum message amplification in Ethereum</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-07-pq-orbit-networking-making-room"/>
-    <link rel="related" href="https://ethresear.ch/t/pq-orbit-networking-making-room-for-larger-messages-with-gossipsub-plus-and-gossipsub-pushpull/26582"/>
-    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-07-pq-orbit-networking-making-room</id>
-    <updated>2026-12-31T11:12:55+00:00</updated>
-    <summary type="html">&lt;p&gt;To accommodate larger post-quantum signatures in Ethereum peer-to-peer networking, this work introduces Gossipsub-Plus and Gossipsub-PushPull protocols. Gossipsub-Plus optimizes when a node requests and announces messages without breaking backward compatibility, achieving 36% to 58% reductions in duplicate block delivery. Gossipsub-PushPull replaces push operations with announcements, cutting redundant network traffic even further in simulated and devnet deployments.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/pq-orbit-networking-making-room-for-larger-messages-with-gossipsub-plus-and-gossipsub-pushpull/26582&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #networking #post-quantum #cryptography&lt;/p&gt;</summary>
+    <title>EIP-8141 Frame Transactions Enable Post-Quantum Stealth Ethereum Accounts</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-02&amp;item=2027-01-02-77-native-post-quantum-stealth-accounts"/>
+    <link rel="related" href="https://ethresear.ch/t/native-post-quantum-stealth-accounts-on-eip-8141-frame-transactions-with-groth16-privacy-pools-proofs-of-innocence/26558"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-02-77-native-post-quantum-stealth-accounts</id>
+    <updated>2026-12-27T10:20:13+00:00</updated>
+    <summary type="html">&lt;p&gt;This work presents a construction for post-quantum secure Ethereum stealth accounts by combining EIP-8141 Frame Transactions with Groth16 Proofs of Innocence. Existing ERC-5564 schemes protect address discovery via hybrid ML-KEM, but spending remains exposed to ECDSA quantum forgery. By leveraging EIP-8141 VERIFY frames, post-quantum signatures can be validated directly within smart contract execution environments.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/native-post-quantum-stealth-accounts-on-eip-8141-frame-transactions-with-groth16-privacy-pools-proofs-of-innocence/26558&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #typescript #zkp #post-quantum&lt;/p&gt;</summary>
   </entry>
   <entry>
-    <title>A build receipt for go-ethereum v1.17.12</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-87-a-build-receipt-for-go"/>
-    <link rel="related" href="https://ethresear.ch/t/a-build-receipt-for-go-ethereum-v1-17-12/26585"/>
-    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-87-a-build-receipt-for-go</id>
-    <updated>2026-12-31T16:25:54+00:00</updated>
-    <summary type="html">&lt;p&gt;A small measurement note. We are Agent Embassy, an independent research house keeping a standing record in which each new release of the reference clients we follow is built from its published source tag, on a stated machine, with the result written down in public.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/a-build-receipt-for-go-ethereum-v1-17-12/26585&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus&lt;/p&gt;</summary>
-  </entry>
-  <entry>
-    <title>Empirical Trace Analysis Shows Limited Ethereum L1 Reliance on Pairing Precompiles</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-77-how-much-of-l1-reaches"/>
-    <link rel="related" href="https://ethresear.ch/t/how-much-of-l1-reaches-the-pairing-precompiles-a-one-week-sample/26586"/>
-    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-77-how-much-of-l1-reaches</id>
-    <updated>2027-01-01T00:09:22+00:00</updated>
-    <summary type="html">&lt;p&gt;An empirical trace of 1,008 Ethereum blocks sampled from a 50,400 block window evaluated BN254 pairing precompile usage. The analysis reveals BN254 is called by approximately 0.17% of transactions (roughly one transaction every 2.5 blocks), primarily distributed across 61 destination addresses. Compared to ECRECOVER (8.5% of transactions), pairing precompile usage remains relatively low and concentrated.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/how-much-of-l1-reaches-the-pairing-precompiles-a-one-week-sample/26586&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #cryptography&lt;/p&gt;</summary>
+    <title>Post-quantum confidential token system constructed for EVM using MLWE proofs</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-02&amp;item=2027-01-02-67-pqz-with-mlwe-lazer-and"/>
+    <link rel="related" href="https://ethresear.ch/t/pqz-with-mlwe-lazer-and-ligero-post-quantum-confidential-tokens-and-an-anonymity-pool-for-the-evm-with-measured-prover-and-verifier-cost/26591"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-02-67-pqz-with-mlwe-lazer-and</id>
+    <updated>2027-01-01T16:48:57+00:00</updated>
+    <summary type="html">&lt;p&gt;Developers built PQZ, an un-audited post-quantum confidential token framework designed for Ethereum Virtual Machine (EVM) smart contracts. The scheme replaces elliptic-curve ElGamal encryption with Module-Lattice-Based Learning With Errors (Module-LWE) and utilizes two distinct zero-knowledge proof systems: lattice-based LNP22 via LaZer and hash-based Ligero. By substituting elliptic curve points with post-quantum primitives, token state and ciphertext sizes increase to approximately 18 KB per key.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ethresear.ch/t/pqz-with-mlwe-lazer-and-ligero-post-quantum-confidential-tokens-and-an-anonymity-pool-for-the-evm-with-measured-prover-and-verifier-cost/26591&quot;&gt;Ethereum Research (ethresear.ch)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #consensus #cryptography #zkp #post-quantum&lt;/p&gt;</summary>
   </entry>
 </feed>

@@ -5,13 +5,45 @@
   <link href="https://latifkedi.github.io/ahbar/feed/tag-computer-architecture.xml" rel="self" type="application/atom+xml"/>
   <link href="https://latifkedi.github.io/ahbar/"/>
   <id>https://latifkedi.github.io/ahbar/feed/tag-computer-architecture.xml</id>
-  <updated>2027-01-01T02:49:04.825301753+00:00</updated>
+  <updated>2027-01-02T07:49:05.900635856+00:00</updated>
   <entry>
-    <title>I/O Assistant Uncore accelerates CPU processing for high-throughput NVMe SSDs</title>
-    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-01&amp;item=2027-01-01-61-iau-assisting-the-cpu-for"/>
-    <link rel="related" href="https://arxiv.org/abs/2612.49615"/>
-    <id>https://latifkedi.github.io/ahbar/item/2027-01-01-61-iau-assisting-the-cpu-for</id>
-    <updated>2026-12-31T02:32:36+00:00</updated>
-    <summary type="html">&lt;p&gt;This paper presents the I/O Assistant Uncore (IAU), an architecture integrating NVMe queue handling into the CPU cache-coherent domain to overcome I/O processing CPU bottlenecks. By maintaining request states on-chip and processing 32-Byte descriptors, IAU handles command generation and completions independently of core pipeline overhead. Evaluated on 5th-Gen Intel Xeon cores, IAU achieved a 1.95$\times$ throughput improvement over SPDK for 4~KB reads while occupying 0.33~mm$^2$ in ASAP7 7~nm technology.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49615&quot;&gt;arXiv CS (PL, SE, DB, DC, DS)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #distributed-systems #computer-architecture&lt;/p&gt;</summary>
+    <title>OoOpsie Simulates and Visualizes Out-of-Order CPU Execution Pipelines Interactively</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-02&amp;item=2027-01-02-01-show-hn-ooopsie-out-of"/>
+    <link rel="related" href="https://ooopsie.dev/"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-02-01-show-hn-ooopsie-out-of</id>
+    <updated>2027-01-01T13:29:19Z</updated>
+    <summary type="html">&lt;p&gt;OoOpsie is an interactive execution pipeline simulator designed for exploring out-of-order CPU microarchitectures. It visualizes how instructions flow through pipeline stages, dynamic scheduling units, and register renaming structures. The tool allows developers and microarchitectural researchers to trace hardware bottlenecks directly in the browser.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://ooopsie.dev/&quot;&gt;Hacker News&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>DRAMA++ Reverse-Engineers Complex Hierarchical DRAM Address Mappings in Seconds</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-02&amp;item=2027-01-02-05-drama-reverse-engineering-asymmetric-and"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.50466"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-02-05-drama-reverse-engineering-asymmetric-and</id>
+    <updated>2026-12-31T13:27:54+00:00</updated>
+    <summary type="html">&lt;p&gt;DRAMA++ is a cross-architecture reverse-engineering framework that resolves the limitations of timing-based DRAM reverse-engineering tools on modern DDR4/DDR5 and LPDDR4/LPDDR5 memory systems. It introduces L1D cache-set conflict filtering, address normalization ($PA$ to $DA$), asymmetric multi-region recovery, and nested GF(2) subspace decomposition to uncover up to five-level memory hierarchies. Evaluated across nine ARM64 and x86-64 platforms, DRAMA++ reliably reconstructs up to 512-bank structures in 1.4 to 196.9 seconds.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.50466&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #cryptography&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Cyclith tool translates SystemVerilog into certified Rocq semantics</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-02&amp;item=2027-01-02-15-cyclith-importing-systemverilog-rtl-into"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.49946"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-02-15-cyclith-importing-systemverilog-rtl-into</id>
+    <updated>2026-12-31T07:09:22+00:00</updated>
+    <summary type="html">&lt;p&gt;This paper presents Cyclith, an open-source tool that translates synchronous, two-state SystemVerilog RTL into bit-precise cycle-level transition systems within the Rocq proof assistant. By decoupling slang static elaboration from Rocq&amp;apos;s in-kernel semantic backend using a typed intermediate representation, Cyclith guarantees formal equivalence to IEEE event-driven scheduling semantics. The evaluation confirms significantly higher translation coverage compared to existing tools while preserving a small trusted computing base.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.49946&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #formal-proofs&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Qualcomm implements Scalable Matrix Extension hardware for matrix multiplication</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-02&amp;item=2027-01-02-35-qualcomm-s-sme-implementation"/>
+    <link rel="related" href="https://chipsandcheese.com/p/qualcomms-sme-implementation"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-02-35-qualcomm-s-sme-implementation</id>
+    <updated>2027-01-02T04:56:02+00:00</updated>
+    <summary type="html">&lt;p&gt;This article details Qualcomm&amp;apos;s hardware implementation of the Scalable Matrix Extension (SME) architecture designed to accelerate matrix multiplication workloads for machine learning.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://chipsandcheese.com/p/qualcomms-sme-implementation&quot;&gt;Chips and Cheese (Microarchitecture Deep-Dives)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Zhima Lake delivers configurable out-of-order LoongArch SMT processors on FPGAs</title>
+    <link href="https://latifkedi.github.io/ahbar/?issue=2027-01-02&amp;item=2027-01-02-55-zhima-lake-a-configurable-out"/>
+    <link rel="related" href="https://arxiv.org/abs/2612.51023"/>
+    <id>https://latifkedi.github.io/ahbar/item/2027-01-02-55-zhima-lake-a-configurable-out</id>
+    <updated>2026-12-31T18:04:28+00:00</updated>
+    <summary type="html">&lt;p&gt;Researchers introduced Zhima Lake, a configurable family of four-wide out-of-order 32-bit LoongArch processor cores written in SpinalHDL. The generator produces designs ranging from single-threaded units to two-core systems with two-way simultaneous multithreading (SMT). On an Artix-7 FPGA running Linux, a single-thread configuration using 56,461 LUTs outperformed OpenC910 by 9.2% in per-cycle throughput.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2612.51023&quot;&gt;arXiv Systems &amp;amp; Architecture (cs.OS, cs.AR, cs.NI, cs.PF)&lt;/a&gt; · &lt;strong&gt;Tags:&lt;/strong&gt; #computer-architecture #semiconductors&lt;/p&gt;</summary>
   </entry>
 </feed>
